@@ -715,7 +715,7 @@ This section uses mission numbers 00 to 06. Older parts of these notes count mis
 
 - **Arcade** is the game as built: seven missions, one run, the board. It stays wordless.
 - **Story** is the same flying under rules of its own, with the story told on screens of its own. It has no score. It counts people: on Earth, left behind, and dead.
-- **Is there enough to build a story mode?** The frame, the rules of play and a fifth draft of the script are here. What is missing: the owner's read of the script, the numbers the rules leave open (how many people each moon holds, what a return trip is like), and the mode's screens, which have not been drawn.
+- **Is there enough to build a story mode?** The frame, the rules of play and version 1 of the script are here. What is missing: the owner's read of the script, the numbers the rules leave open (how many people each moon holds, what a return trip is like), and the mode's screens, which have not been drawn.
 
 ### The title
 
@@ -776,7 +776,7 @@ Each mission is flown at one moon, further down the chain and nearer the drill. 
 
 ### Draft lines
 
-Everything that is said in a first playthrough is in `story-script.md`, now in its fifth draft. The lines are kept there only, so that there is one copy to revise. The briefing, as a sample:
+Everything that is said in a first playthrough is in `story-script.md`, now at version 1. The lines are kept there only, so that there is one copy to revise. The briefing, as a sample:
 
 > CONTROL TO LANTERN
 > Pilot, you are nearest a distress call.
@@ -920,7 +920,7 @@ First called the roll; the owner renamed it on 2026-11-22 ("Manifest, rename it"
 
 Besides the choices above:
 
-- **The script.** The fifth draft is waiting for the owner, who has not yet read the script itself. It is about 40 transmissions against 15 to 20 minutes of flying; the Producer judges that right for a story mode.
+- **The script.** Version 1 is committed for the owner's review (2026-12-04); version 2 will follow the owner's feedback. It is about 40 transmissions against 15 to 20 minutes of flying; the Producer judges that right for a story mode.
 - ~~**A second playthrough.**~~ Decided by the owner on 2026-11-22: there is none. Each story starts as a new one, told the same way from the briefing.
 - ~~**Whether the manifest can be opened from the start screen.**~~ Decided by the owner on 2026-11-22: "Ending only". The lamps for endings already reached are seen only at an ending, and nothing is told differently to a captain who has flown before.
 - ~~**Whether the chain of moons shows a gap.**~~ Decided by the owner on 2026-11-22: "Yes, show the gap". From the stop at `m02n` until `m04n` and `m05n` are named, the chain shows `m06n` at the far end with nothing between. The script's table "When each moon is named" decides what is drawn and has to stay exact.

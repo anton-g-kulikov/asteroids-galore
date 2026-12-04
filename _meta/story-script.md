@@ -1,6 +1,6 @@
-# Lightboat — story script, fifth draft
+# Lightboat — story script, version 1
 
-**Spoilers, and a draft.** Written on 2026-11-22; this draft follows the Game Producer's review of the fourth, which the owner has read. This draft follows the owner's rules for story mode and the owner's account of the *Lantern* as a freighter, both of the same day and both in "Planned: story mode rules" in `game-design.md`. **This script is being built from.** The owner told the Game Engineer to start building story mode on 2026-11-22, with this file as the source of every line. A change to a line, a sender's name, the words of a choice or the table "When each moon is named" is a change to something being built: tell the Game Engineer when one is made. The frame is the "Story" section of the same notes.
+**Spoilers.** Version 1, committed on 2026-12-04 for the owner's review; version 2 follows the owner's feedback. Written on 2026-11-22 as the fifth draft; this draft follows the Game Producer's review of the fourth, which the owner has read. This draft follows the owner's rules for story mode and the owner's account of the *Lantern* as a freighter, both of the same day and both in "Planned: story mode rules" in `game-design.md`. **This script is being built from.** The owner told the Game Engineer to start building story mode on 2026-11-22, with this file as the source of every line. A change to a line, a sender's name, the words of a choice or the table "When each moon is named" is a change to something being built: tell the Game Engineer when one is made. The frame is the "Story" section of the same notes.
 
 This is everything said in a story, in the order a player meets it. Nothing is said while flying: each block below is one screen, shown where the game has stopped.
 
@@ -365,6 +365,8 @@ The top of every story screen is the chain of moons the captain has been told ab
 | `m05n` | The night shift | The stop at `m04n` |
 
 `m06n` is named early, as where the drill is, while `m04n` and `m05n` are still unknown. So from `m02n` to `m03n` the chain has a gap in it: the captain knows something is at the far end and not what lies between. The owner chose to show it: "Yes, show the gap". So this table decides what is drawn, and it has to stay exact: moving a line that names a moon moves the picture. It was checked against the lines on 2026-11-22.
+
+**Six moons on the chart from the start,** the owner's play test note of 2026-12-04: "the moon counter should always show 6 months (with 7th shown when story introduces it)". So the chain shows `m00n` to `m05n` from the briefing, and `m06n` only from the line that names it, the shift hand's at `m02n`. No line changes for it. The company's chart has six moons; what the lines tell is who is on them. Control's "Four manned moons, m00n to m03n. / The rest run themselves, it says." now speaks of two moons the pilot can already see, which makes the night shift's "We were the automation." land harder. `m06n` is the moon off the chart: the drill's own. The gap between `m03n` and `m06n`, which the owner had chosen to show ("Yes, show the gap"), no longer occurs, and of this table only the row for `m06n` still decides what is drawn.
 
 The table is for the chain at the top of the story's screens. The manifest follows it too, with one exception: in "The commission" it shows rows for `m04n`, `m05n` and `m06n` whether or not they were named, as the other ship's report (see [The manifest](#the-manifest)).
 
