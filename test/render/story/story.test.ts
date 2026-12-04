@@ -50,7 +50,7 @@ test('STORY-R01 with story mode in, the start screen has two entries and neither
   expect(story.texts()).toContain('STORY · m02n')
   expect(story.texts()).not.toContain('TAP TO START')
   expect(story.texts()).not.toContain('BEST 1,200')
-  expect(story.texts()).toContain('LIGHTB0AT')   // the title and the hold hints stay
+  expect(story.texts()).toContain('LIGHTB AT')   // the title (its zero drawn by itself) and the hold hints stay
   expect(story.texts()).toContain('hold left')
 })
 
@@ -98,16 +98,16 @@ test('STORY-R05 a voice has its colour, and a faint one is dimmer with a broken 
   expect(foreman.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(true)
 })
 
-test('STORY-R06 the chain draws one circle per named moon, and a broken stretch only where moons are not yet named', () => {
+test('STORY-R06 the chain always shows m00n to m05n on one solid line, and m06n once the story has named it', () => {
   const g = game()
-  const dashes = (named: number[]) => {
-    const r = recorder(); drawChain(r.ctx, g, { named: named as never, current: 2 }, 58)
+  const chain = (named: number[], current: number) => {
+    const r = recorder(); drawChain(r.ctx, g, { named: named as never, current: current as never }, 58)
     return { circles: r.calls.filter(c => c.name === 'arc').length, broken: r.calls.filter(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0).length }
   }
-  expect(dashes([0, 1, 2, 3])).toEqual({ circles: 4, broken: 0 })
-  expect(dashes([0, 1, 2, 3, 6])).toEqual({ circles: 5, broken: 1 })
-  expect(dashes([0, 1, 2, 3, 4, 6])).toEqual({ circles: 6, broken: 1 })
-  expect(dashes([0, 1, 2, 3, 4, 5, 6])).toEqual({ circles: 7, broken: 0 })
+  expect(chain([0], 0)).toEqual({ circles: 6, broken: 0 })
+  expect(chain([0, 1, 2, 3], 2)).toEqual({ circles: 6, broken: 0 })
+  expect(chain([0, 1, 2, 3, 6], 3)).toEqual({ circles: 7, broken: 0 })
+  expect(chain([0, 1, 2, 3, 4, 5, 6], 6)).toEqual({ circles: 7, broken: 0 })
 })
 
 test('STORY-R07 the stop after a trip shows the counts and the choice; people on the moon are STILL there, not LEFT', () => {
@@ -346,4 +346,23 @@ test('STORY-R21 someone the second freighter did not reach is a violet ring, apa
   expect(a.calls.some(c => c.name === 'fill')).toBe(false)
   const b = recorder(); drawMark(b.ctx, g, 100, 100, 'left')
   expect(b.calls.filter(c => c.name === 'stroke').map(c => c.strokeStyle)).toEqual(['#8fc4cc'])
+})
+
+test('STORY-R23 every screen of a moon shows its people under its name, one mark each: aboard, still there, lost; an ending shows none', () => {
+  const g = game()
+  const marks = (v: StoryScreenView) => {
+    const r = recorder(); drawStoryScreen(r.ctx, g, v)
+    return {
+      aboard: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length,
+      lost: r.calls.filter(c => c.name === 'stroke' && c.strokeStyle === '#ff7b54').length,
+      calls: r.calls.length,
+    }
+  }
+  const people = { aboard: 2, still: 3, lost: 1 }
+  const first = screen({ transmissions: [said(['Nine of us.'])], people: { aboard: 0, still: 9, lost: 0 }, tapToContinue: true })
+  expect(marks(first).calls).toBeGreaterThan(marks({ ...first, people: null }).calls)   // nine small figures
+  expect(marks(screen({ transmissions: [said(['One.'])], people }))).toMatchObject({ aboard: 2, lost: 1 })
+  expect(marks(screen({ transmissions: [said(['One.'])], people, lantern: { ...lantern, aboard: 0 } }))).toMatchObject({ aboard: 2, lost: 1 })
+  const ending = screen({ ending: true, title: 'HOME', chain: { named: [0, 1, 2, 3, 4, 5, 6], current: null }, people })
+  expect(marks(ending)).toMatchObject({ aboard: 0, lost: 0 })
 })

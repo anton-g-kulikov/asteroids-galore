@@ -74,6 +74,9 @@ export function text(
 /**
  * A word drawn the way the ship is: black inside, an outline of light with a
  * glow. Used for the title. Always centred on `x`.
+ * Its zeros are drawn by the game, the same on every device: a plain ring, the font's letter O narrowed
+ * to the zero's width, with one line of light across it. A font's own slashed zero, outlined, turns its
+ * slash into a hollow capsule that reads as a shape of its own (the owner's LIGHTB0AT, 2026-12-04).
  */
 export function outlined(
   ctx: CanvasRenderingContext2D, str: string, x: number, y: number, size: number, color = '#5ff5ff', weight = 800,
@@ -81,13 +84,40 @@ export function outlined(
   ctx.font = `${weight} ${Math.round(size)}px ${FONT}`
   ctx.textAlign = 'center'
   ctx.lineJoin = 'round'
-  ctx.lineWidth = Math.max(1.5, size * 0.038)
+  const lw = Math.max(1.5, size * 0.038)
+  ctx.lineWidth = lw
   ctx.strokeStyle = color
+  const word = str.replace(/0/g, ' ')
+  // measured only with a zero to draw; a context that measures nothing (the checks' fakes) gives 0s
+  const measure = (s: string): Partial<TextMetrics> => (ctx.measureText(s) as TextMetrics | undefined) ?? {}
+  const wide = (s: string): number => measure(s).width ?? 0
+  const zeros: number[] = []
+  const left = str.includes('0') ? x - wide(str) / 2 : 0, advance = str.includes('0') ? wide('0') : 0
+  for (let i = str.indexOf('0'); i >= 0; i = str.indexOf('0', i + 1)) zeros.push(left + wide(str.slice(0, i)) + advance / 2)
+  const ink = (s: string): number => { const m = measure(s); return (m.actualBoundingBoxLeft ?? 0) + (m.actualBoundingBoxRight ?? 0) }
+  const narrow = zeros.length && ink('O') > 0 ? Math.min(1, ink('0') / ink('O')) : 1
+  const ring = (cx: number, paint: (s: string) => void): void => {
+    ctx.save(); ctx.translate(cx, y); ctx.scale(narrow, 1); ctx.lineWidth = lw / narrow
+    paint('O'); ctx.restore()
+  }
   glow(ctx, color, size * 0.25)
-  ctx.strokeText(str, x, y)        // the glow, from the outline
+  ctx.strokeText(word, x, y)       // the glow, from the outline
+  for (const cx of zeros) ring(cx, s => ctx.strokeText(s, 0, 0))
   glow(ctx)
   ctx.fillStyle = '#000000'
-  ctx.fillText(str, x, y)          // black inside, so the grid does not show through
-  ctx.strokeText(str, x, y)        // the line again, crisp over the fill
-  slashZeros(ctx, str, x, y, size, color, ctx.lineWidth)
+  ctx.fillText(word, x, y)         // black inside, so the grid does not show through
+  ctx.strokeText(word, x, y)       // the line again, crisp over the fill
+  for (const cx of zeros) ring(cx, s => { ctx.fillText(s, 0, 0); ctx.strokeText(s, 0, 0) })
+  if (!zeros.length) return
+  // the slash: one line from low left to high right, ending on the ring's line so it reads as the zero's own
+  const top = measure('O').actualBoundingBoxAscent || size * 0.7
+  const a = Math.max(lw, (ink('0') || advance * 0.8) / 2 - lw / 2), b = top / 2 - lw / 2, k = 1 / Math.hypot(0.42 / a, 1 / b)
+  ctx.save()
+  ctx.lineCap = 'round'
+  glow(ctx, color, size * 0.12)
+  for (const cx of zeros) {
+    ctx.beginPath(); ctx.moveTo(cx - k * 0.42, y - top / 2 + k); ctx.lineTo(cx + k * 0.42, y - top / 2 - k); ctx.stroke()
+  }
+  glow(ctx)
+  ctx.restore()
 }

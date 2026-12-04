@@ -10,38 +10,42 @@ const TEXT_X = 30, BAR_X = 18
 const LINE_SIZE = 14, LINE_STEP = 21, GAP = 34
 
 /**
- * The chain of moons the captain has been told about, centred on `y`. Moons next to each other
- * stand 24 apart on a solid line; a stretch not yet named is a longer, broken line with no circles,
- * so the chain says something lies between without saying how much. The moon in play is lit.
+ * The chain of moons, centred on `y`: m00n to m05n always, 24 apart on a solid line, and m06n once
+ * the story has named it (the owner, 2026-12-04: "the moon counter should always show 6 moons, with
+ * 7th shown when story introduces it"). The moon in play is lit; moons left behind are dimmer.
  */
 export function drawChain(ctx: CanvasRenderingContext2D, g: Game, v: ChainView, y: number): void {
   const { W, U } = g
-  const xs: number[] = []
-  let x = 0
-  v.named.forEach((m, i) => { if (i) x += (m === v.named[i - 1] + 1 ? 24 : 44) * U; xs.push(x) })
-  const x0 = W / 2 - x / 2
+  const moons = v.named.includes(6) || v.current === 6 ? 7 : 6, step = 24 * U
+  const x0 = W / 2 - (moons - 1) * step / 2
   ctx.save()
   ctx.lineWidth = U
-  v.named.forEach((m, i) => {
-    if (!i) return
-    const gap = m !== v.named[i - 1] + 1
-    ctx.strokeStyle = `rgba(143,196,204,${gap ? 0.35 : 0.5})`
-    ctx.setLineDash(gap ? [2 * U, 5 * U] : [])
-    ctx.beginPath(); ctx.moveTo(x0 + xs[i - 1], y); ctx.lineTo(x0 + xs[i], y); ctx.stroke()
-  })
-  ctx.setLineDash([])
-  v.named.forEach((m, i) => {
-    const lit = m === v.current
-    ctx.beginPath(); ctx.arc(x0 + xs[i], y, (lit ? 6 : 4.5) * U, 0, TAU)
+  ctx.strokeStyle = 'rgba(143,196,204,.5)'
+  ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (moons - 1) * step, y); ctx.stroke()
+  for (let m = 0; m < moons; m++) {
+    const lit = m === v.current, x = x0 + m * step
+    ctx.beginPath(); ctx.arc(x, y, (lit ? 6 : 4.5) * U, 0, TAU)
     ctx.fillStyle = '#000000'; ctx.fill()
     if (lit) { ctx.fillStyle = LINE; glow(ctx, LINE, 12 * U); ctx.fill(); glow(ctx) }
     else {
-      // moons already left are dimmer than moons still ahead
       ctx.strokeStyle = v.current !== null && m < v.current ? 'rgba(143,196,204,.55)' : PALE
       ctx.lineWidth = 1.3 * U; ctx.stroke()
     }
-  })
+  }
   ctx.restore()
+}
+
+/**
+ * The moon's people under its name, one mark each, as the stop has always shown them: aboard the
+ * *Lantern* (green disc), still on the moon (the small figure that waves from the rocks), lost with a
+ * wrecked boat (orange cross). On every screen of a moon (the owner, 2026-12-04: "under the m00n title
+ * should always be the counter"). Centred on `y`.
+ */
+export function drawPeopleRow(ctx: CanvasRenderingContext2D, g: Game, p: { aboard: number; still: number; lost: number }, y: number): void {
+  const { W, U } = g
+  const n = p.aboard + p.still + p.lost, step = Math.min(13, 340 / Math.max(1, n)) * U
+  const x0 = W / 2 - (n - 1) * step / 2
+  for (let i = 0; i < n; i++) drawMark(ctx, g, x0 + i * step, y, i < p.aboard ? 'aboard' : i < p.aboard + p.still ? 'still' : 'lost')
 }
 
 /** The characters of a transmission's lines, all together. */
@@ -129,15 +133,15 @@ export function drawStoryScreen(ctx: CanvasRenderingContext2D, g: Game, v: Story
   if (v.ending) outlined(ctx, v.title, W / 2, 112 * U, Math.min(40, 600 / Math.max(1, v.title.length)) * U)   // a long name is drawn smaller
   else outlined(ctx, v.title, W / 2, chainY + 50 * U, 30 * U)
 
+  // the moon's people, under its name on every screen of the moon
+  if (v.people && !v.ending) drawPeopleRow(ctx, g, v.people, chainY + 76 * U)
+
   let footY = 580 * U
-  if (v.people) {
-    // the stop after a trip: one mark per person of this moon, the ship, and three lines of count
-    const { aboard, still, lost } = v.people, n = aboard + still + lost, step = Math.min(13, 340 / Math.max(1, n)) * U
-    const x0 = W / 2 - (n - 1) * step / 2
-    for (let i = 0; i < n; i++) drawMark(ctx, g, x0 + i * step, 128 * U, i < aboard ? 'aboard' : i < aboard + still ? 'still' : 'lost')
+  if (v.counts) {
+    // the stop after a trip: the *Lantern* and three lines of count
     if (v.lantern) drawLantern(ctx, g, v.lantern, W / 2 - 22 * U, 156 * U)
   } else {
-    let y = (v.lantern ? 142 : 172) * U
+    let y = (v.lantern ? (v.people ? 150 : 142) : 172) * U
     for (const t of v.transmissions) y = drawTransmission(ctx, g, t, y)
     if (v.lantern) {
       const top = y - (GAP - 14) * U
