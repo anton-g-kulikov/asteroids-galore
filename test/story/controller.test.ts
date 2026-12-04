@@ -11,22 +11,40 @@ const tick = (c: StoryController, seconds: number) => { for (let i = 0; i < seco
 /** Reads a screen to its end: every tap shows the rest of the one typing, or the next. */
 const readAll = (c: StoryController) => { for (let i = 0; i < 40 && !(c.screenView()?.tapToContinue || c.screenView()?.choice); i++) c.tap() }
 const holdFor = (c: StoryController, side: 'left' | 'right' | 1 | 2 | 3, seconds = FEEL.holdSeconds + 0.05) => { c.hold(side); tick(c, seconds) }
-/** Past the briefing and the picker, into the first flight in the four. */
-const toFirstFlight = (c: StoryController) => { readAll(c); c.tap(); holdFor(c, 1) }
+/** Past the opening's three cards, to the briefing. */
+const pastOpening = (c: StoryController) => { for (let i = 0; i < 3; i++) { readAll(c); c.tap() } }
+/** Past the opening, the briefing and the picker, into the first flight (in the four unless told). */
+const toFirstFlight = (c: StoryController, boat: 1 | 2 | 3 = 1) => { pastOpening(c); readAll(c); c.tap(); holdFor(c, boat) }
 
-test('STORY-C01 the briefing types out after its call, a tap finishes a transmission and the next brings the next; then the first flight', () => {
+test('STORY-C01 a story opens on three cards, each its own screen with no chain, title or people and no call; then the briefing', () => {
   const { c } = make()
+  for (const year of ['2047', '3022', null]) {
+    const v = c.screenView()!
+    expect([v.chain, v.title, v.people, v.lantern, v.transmissions.length, v.transmissions[0].sender]).toEqual([null, '', null, null, 1, null])
+    expect(v.transmissions[0].lines[0]).toEqual(year ? `# ${year}` : expect.stringMatching(/^A Lantern flies itself/))
+    expect(c.takeEvents()).toEqual([])                                      // a card makes no call
+    readAll(c)
+    expect(c.screenView()!.transmissions[0].typed).toBe(c.screenView()!.transmissions[0].lines.join('').length - (year ? 2 * (year === '2047' ? 3 : 1) : 0))   // the year's mark is not typed
+    expect(c.takeEvents()).toEqual([])                                      // nor a channel to close
+    c.tap()
+  }
+  expect([c.screenView()!.chain?.named, c.screenView()!.title]).toEqual([[0], 'm00n'])
+})
+
+test('STORY-C01b the briefing types out after its call, a tap finishes a transmission and the next brings the next; then the first flight', () => {
+  const { c } = make()
+  pastOpening(c)
   const v0 = c.screenView()!
-  expect([c.mode, v0.transmissions.length, v0.transmissions[0].typed, v0.chain.named]).toEqual(['screen', 1, 0, [0]])
-  expect(c.takeEvents()).toEqual([{ kind: 'call', voice: 'control' }])
+  expect([c.mode, v0.transmissions.length, v0.transmissions[0].typed, v0.chain?.named]).toEqual(['screen', 1, 0, [0]])
+  expect(c.takeEvents()).toEqual([{ kind: 'call', voice: 'lantern', faint: false }])
   tick(c, FEEL.callDelay + 0.5)
   const typed = c.screenView()!.transmissions[0].typed
   expect(typed).toBeGreaterThan(20); expect(typed).toBeLessThan(40)              // about 60 a second after the 0.3 s call
   c.tap()
   expect(c.screenView()!.transmissions[0].typed).toBe(c.screenView()!.transmissions[0].lines.join('').length)
-  c.tap(); c.tap(); c.tap()                                                                 // Control on the laps, then the ship's three boats
-  expect(c.screenView()!.transmissions.map(t => t.sender)).toEqual(['CONTROL TO LANTERN', 'CONTROL', 'LANTERN'])
-  c.tap()
+  readAll(c)                                                                                // the Lantern and the Pilot, the Lantern's three boats last
+  expect(c.screenView()!.transmissions.map(t => t.sender)).toEqual(['LANTERN', 'PILOT', 'LANTERN', 'PILOT', 'LANTERN', 'PILOT', 'LANTERN', 'LANTERN', 'LANTERN'])
+  expect(c.takeEvents().filter(e => e.kind === 'call')).toContainEqual({ kind: 'call', voice: 'pilot', faint: false })
   expect(c.screenView()!.tapToContinue).toBe(true)
   c.tap()
   expect([c.mode, c.pickerView()!.boats.map(b => b.ship)]).toEqual(['picker', [1, 2, 3]])   // all three ready: the boat for m00n first
@@ -39,7 +57,7 @@ test('STORY-C02 after a trip: the story\'s lines, then the stop with the choice;
   const { c } = make()
   toFirstFlight(c)
   c.tripEnded({ picked: 4, destroyed: false, shieldsLeft: 2 })
-  expect(c.screenView()!.transmissions[0].sender).toBe('SURVEY HAND, m00n')
+  expect(c.screenView()!.transmissions[0].sender).toBe('MINER 0117, m00n')
   readAll(c); c.tap()
   const stop = c.screenView()!
   expect(stop.people).toEqual({ aboard: 4, still: 2, lost: 0 })
@@ -112,16 +130,16 @@ test('STORY-C06 under the boat picker only the last transmission of the screen b
   const d = make(st).c
   readAll(d); holdFor(d, 'right')                                     // stay with the last boat
   readAll(d)
-  expect(d.screenView()!.transmissions.length).toBe(3)                // Control, the First, the ship
+  expect(d.screenView()!.transmissions.map(t => t.sender)).toEqual(['CAPTAIN', 'LANTERN', 'CAPTAIN', 'LANTERN', 'LANTERN'])
   d.tap()
   expect(d.mode).toBe('picker')
   const under = d.screenView()!
-  expect(under.transmissions.map(t => t.lines[0])).toEqual(['Choose the boat that stays.'])
+  expect(under.transmissions.map(t => t.lines[0])).toEqual(['Choose the boat that stays. The others go home with the ship.'])
   expect([under.choice, under.tapToContinue]).toEqual([null, false])
   expect(d.pickerView()!.captainAboard).toBe(true)
   // going back after a lost boat: the picker over the stop screen shows no Lantern or counts, but the moon's people under its name
   const { c: e } = make()
-  readAll(e); e.tap(); e.tap(); e.tap(); readAll(e); e.tap(); holdFor(e, 3)
+  toFirstFlight(e, 3)
   e.tripEnded({ picked: 0, destroyed: true, shieldsLeft: 0 })
   readAll(e); e.tap()
   expect(e.screenView()!.lantern).not.toBeNull()                      // the stop itself shows the Lantern
@@ -133,6 +151,8 @@ test('STORY-C06 under the boat picker only the last transmission of the screen b
 
 test('STORY-C07 the moon\'s people stand under its name on every screen of a moon, those lost in wrecked boats included; not on an ending', () => {
   const { c } = make()
+  expect(c.screenView()!.people).toBeNull()                                   // the opening stands before any moon
+  pastOpening(c)
   expect(c.screenView()!.people).toEqual({ aboard: 0, still: 6, lost: 0 })   // the briefing at m00n: everyone still there
   toFirstFlight(c)
   c.tripEnded({ picked: 3, destroyed: true, shieldsLeft: 0 })                 // three aboard a wrecked boat

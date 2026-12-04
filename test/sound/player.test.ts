@@ -186,13 +186,13 @@ test('SFX-S04 story screens sound only with the soundtrack\'s instruments loaded
   const t = setup()
   const log: string[] = []
   t.player.unlock()
-  t.player.story({ kind: 'call', voice: 'lantern' }, 1.2)
+  t.player.story({ kind: 'call', voice: 'lantern', faint: false }, 1.2)
   expect(log).toEqual([])                                        // not loaded: nothing
   t.player.attachEffects({
     play: p => void log.push(`play ${p.notes[0]?.voice ?? 'none'}`), stopAll: () => void log.push('stop'),
     channel: (open, faint) => void log.push(`channel ${open} ${faint}`), ring: r => void log.push(r ? `ring ${r.root} ${r.seconds}` : 'ring off'),
   }, () => 0)
-  t.player.story({ kind: 'call', voice: 'foreman' }, 1.2)
+  t.player.story({ kind: 'call', voice: 'miner', faint: true }, 1.2)
   t.player.story({ kind: 'typingDone' }, 1.2)
   t.player.story({ kind: 'holdStart' }, 1.5)
   t.player.story({ kind: 'chosen', heavy: true }, 1.5)

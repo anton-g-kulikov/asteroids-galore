@@ -2,12 +2,20 @@ import type { Game } from '../../game/types'
 import type { ChainView, ChoiceView, StoryScreenView, TransmissionView } from '../../story/view'
 import { glow, outlined, text } from '../text'
 import { drawLantern, drawMark, LANTERN_HEIGHT } from './lantern'
-import { GREEN, LINE, ORANGE, PALE, SUIT, TAU, VOICE } from './look'
+import { CARD, GREEN, LINE, ORANGE, PALE, SUIT, TAU, VOICE } from './look'
 
 /** Text of a transmission starts here; its line of light stands at `BAR_X`. */
 const TEXT_X = 30, BAR_X = 18
-/** A line of a transmission: 14 px, 21 apart; 34 between transmissions. A line holds 42 characters. */
+/** A line of a transmission: 14 px, 21 apart; 34 between transmissions. */
 const LINE_SIZE = 14, LINE_STEP = 21, GAP = 34
+/** A row holds 42 characters at 14 px: the font is fixed-width, and a row has 356 between x 30 and the margin. */
+export const LINE_CHARS = 42
+/** A card: 10 between paragraphs, twice that before a heading; a heading (the opening's years) is 20 px, 28 above the row after it. */
+const PARA = 10, HEAD_SIZE = 20, HEAD_STEP = 28
+/** On a card, a paragraph that starts with this is a heading. */
+const HEADING = '# '
+/** How far older rows take to fade out as the stack scrolls up under the head. */
+const FADE = 36
 
 /**
  * The chain of moons, centred on `y`: m00n to m05n always, 24 apart on a solid line, and m06n once
@@ -48,41 +56,115 @@ export function drawPeopleRow(ctx: CanvasRenderingContext2D, g: Game, p: { aboar
   for (let i = 0; i < n; i++) drawMark(ctx, g, x0 + i * step, y, i < p.aboard ? 'aboard' : i < p.aboard + p.still ? 'still' : 'lost')
 }
 
-/** The characters of a transmission's lines, all together. */
-export const transmissionLength = (t: Pick<TransmissionView, 'lines'>): number => t.lines.reduce((n, l) => n + l.length, 0)
+/**
+ * Breaks a paragraph at spaces so that no row shows more than `max` characters; a word longer than a row
+ * is cut. Each row keeps the space it broke at, so the rows put together are the paragraph, character for
+ * character, and the typing counts the same either way.
+ */
+export function wrapLine(line: string, max = LINE_CHARS): string[] {
+  const rows: string[] = []
+  let rest = line
+  while (rest.length > max) {
+    let cut = rest.lastIndexOf(' ', max)
+    if (cut <= 0) cut = max - 1
+    rows.push(rest.slice(0, cut + 1))
+    rest = rest.slice(cut + 1)
+  }
+  rows.push(rest)
+  return rows
+}
+
+/** What a paragraph shows: a card's heading without its mark. */
+const shownText = (p: string): string => p.startsWith(HEADING) ? p.slice(HEADING.length) : p
+
+interface Row { text: string; at: number; y: number; heading: boolean }
+
+/** A block's rows, each with the characters before it and its baseline below the block's `y`; and where the next block starts. */
+function layout(t: TransmissionView, U: number): { rows: Row[]; next: number } {
+  const card = t.sender === null, rows: Row[] = []
+  let y = card ? 0 : LINE_STEP * U, at = 0, last = 0
+  t.lines.forEach((p, k) => {
+    const heading = card && p.startsWith(HEADING), text = shownText(p)
+    if (card && k) y += (heading ? 2 * PARA : PARA) * U
+    if (heading) { rows.push({ text, at, y, heading }); at += text.length; last = y; y += HEAD_STEP * U; return }
+    for (const r of wrapLine(text)) { rows.push({ text: r, at, y, heading }); at += r.length; last = y; y += LINE_STEP * U }
+  })
+  return { rows, next: last + GAP * U }
+}
+
+/** The characters of a transmission's paragraphs, all together, as they are typed (a heading's mark is not typed). */
+export const transmissionLength = (t: Pick<TransmissionView, 'lines'>): number => t.lines.reduce((n, l) => n + shownText(l).length, 0)
 
 /**
- * One transmission with its sender on `y`: the sender in the voice's colour, the lines typed so far
- * beside a line of light in the same colour. Returns the y of the next transmission's sender.
+ * One transmission with its sender on `y`: the sender in the voice's colour, the rows typed so far
+ * beside a line of light in the same colour. A card (no sender) has neither: its words in soft white,
+ * its headings in the ship's line, the first row on `y`. Rows above `fadeTop` are faded out, as the
+ * stack scrolls up under the head. Returns the y of the next block.
  */
-export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: TransmissionView, y: number): number {
+export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: TransmissionView, y: number, fadeTop = -Infinity): number {
   const { U } = g
-  const color = VOICE[t.voice], step = LINE_STEP * U
+  const { rows, next } = layout(t, U)
+  const base = t.faint ? 0.6 : 1
+  const fade = (at: number): number => base * Math.max(0, Math.min(1, (at - fadeTop) / (FADE * U)))
   ctx.save()
-  if (t.faint) ctx.globalAlpha = 0.6
-  text(ctx, t.sender, TEXT_X, y, 12 * U, color, 'left', 700)
-  if (t.faint) {
-    // a weak signal: three bars after the name, one lit
-    const sw = ctx.measureText(t.sender).width
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = color; ctx.globalAlpha = i ? 0.2 : 0.7
-      ctx.fillRect(TEXT_X + sw + (10 + i * 5) * U, y - (3 + i * 3) * U, 3 * U, (3 + i * 3) * U)
+  if (t.sender !== null) {
+    const color = VOICE[t.voice]
+    ctx.globalAlpha = fade(y)
+    text(ctx, t.sender, TEXT_X, y, 12 * U, color, 'left', 700)
+    if (t.faint) {
+      // a weak signal: three bars after the name, one lit
+      const sw = ctx.measureText(t.sender).width, a = ctx.globalAlpha
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = color; ctx.globalAlpha = a * (i ? 0.33 : 1.17)
+        ctx.fillRect(TEXT_X + sw + (10 + i * 5) * U, y - (3 + i * 3) * U, 3 * U, (3 + i * 3) * U)
+      }
     }
-    ctx.globalAlpha = 0.6
+    ctx.globalAlpha = base
+    ctx.lineWidth = 2 * U; glow(ctx, color, 8 * U)
+    ctx.strokeStyle = color
+    const from = Math.max(y - 10 * U, fadeTop), end = y + (rows.length ? rows[rows.length - 1].y : 0) + 4 * U
+    if (from < fadeTop + FADE * U) {
+      // the line fades with the rows beside it
+      const g = ctx.createLinearGradient(0, fadeTop, 0, fadeTop + FADE * U)
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, color)
+      ctx.strokeStyle = g
+    }
+    if (t.faint) ctx.setLineDash([3 * U, 5 * U])
+    ctx.beginPath(); ctx.moveTo(BAR_X, from); ctx.lineTo(BAR_X, end); ctx.stroke()
+    glow(ctx); ctx.setLineDash([])
   }
-  ctx.strokeStyle = color; ctx.lineWidth = 2 * U; glow(ctx, color, 8 * U)
-  if (t.faint) ctx.setLineDash([3 * U, 5 * U])
-  ctx.beginPath(); ctx.moveTo(BAR_X, y - 10 * U); ctx.lineTo(BAR_X, y + t.lines.length * step + 4 * U); ctx.stroke()
-  glow(ctx); ctx.setLineDash([])
-  let left = t.typed
-  t.lines.forEach((l, i) => {
-    if (left <= 0) return
-    const shown = left < l.length ? l.slice(0, left) + '▌' : l   // a block where the typing has got to
-    left -= l.length
-    text(ctx, shown, TEXT_X, y + (i + 1) * step, LINE_SIZE * U, t.faint ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.92)', 'left', 600)
-  })
+  const words = t.sender === null ? CARD : t.faint ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.92)'
+  for (const r of rows) {
+    const left = t.typed - r.at
+    if (left <= 0) break
+    const shown = left < r.text.length ? r.text.slice(0, left) + '▌' : r.text.trimEnd()   // a block where the typing has got to
+    ctx.globalAlpha = fade(y + r.y)
+    if (r.heading) text(ctx, shown, TEXT_X, y + r.y, HEAD_SIZE * U, LINE, 'left', 800)
+    else text(ctx, shown, TEXT_X, y + r.y, LINE_SIZE * U, words, 'left', 600)
+  }
   ctx.restore()
-  return y + t.lines.length * step + GAP * U
+  return y + next
+}
+
+/**
+ * The blocks of a screen from `y`, their last row no lower than `limit`. While they fit they stand from
+ * `y` down; once they do not, the whole stack rides up so the newest row stays on `limit`, and older rows
+ * fade out as they go up under the head. Returns the y under the last block.
+ */
+function drawStack(ctx: CanvasRenderingContext2D, g: Game, blocks: TransmissionView[], y: number, limit: number): number {
+  const { W, H, U } = g
+  let bottom = y
+  for (const t of blocks) bottom += layout(t, U).next
+  const over = Math.max(0, bottom - GAP * U - limit)
+  if (!over) { for (const t of blocks) y = drawTransmission(ctx, g, t, y); return y }
+  // nothing is drawn above `top`; a row is fully faded with its baseline at `top` + 12, so no letter is cut
+  const top = y - 24 * U
+  ctx.save()
+  ctx.beginPath(); ctx.rect(0, top, W, H); ctx.clip()
+  let at = y - over
+  for (const t of blocks) at = drawTransmission(ctx, g, t, at, top + 12 * U)
+  ctx.restore()
+  return at
 }
 
 /** Where the two circles of a choice stand: at the same places as the start screen's hold hints. */
@@ -127,11 +209,11 @@ export function drawChoice(ctx: CanvasRenderingContext2D, g: Game, v: ChoiceView
  */
 export function drawStoryScreen(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView): void {
   const { W, U } = g
-  // the head sits higher on the screens that also carry the *Lantern*
+  // the head sits higher on the screens that also carry the *Lantern*; the opening's cards have none
   const chainY = (v.ending ? 52 : v.lantern ? 44 : 58) * U
-  drawChain(ctx, g, v.chain, chainY)
+  if (v.chain) drawChain(ctx, g, v.chain, chainY)
   if (v.ending) outlined(ctx, v.title, W / 2, 112 * U, Math.min(40, 600 / Math.max(1, v.title.length)) * U)   // a long name is drawn smaller
-  else outlined(ctx, v.title, W / 2, chainY + 50 * U, 30 * U)
+  else if (v.title) outlined(ctx, v.title, W / 2, chainY + 50 * U, 30 * U)
 
   // the moon's people, under its name on every screen of the moon
   if (v.people && !v.ending) drawPeopleRow(ctx, g, v.people, chainY + 76 * U)
@@ -141,10 +223,16 @@ export function drawStoryScreen(ctx: CanvasRenderingContext2D, g: Game, v: Story
     // the stop after a trip: the *Lantern* and three lines of count
     if (v.lantern) drawLantern(ctx, g, v.lantern, W / 2 - 22 * U, 156 * U)
   } else {
-    let y = (v.lantern ? (v.people ? 150 : 142) : 172) * U
-    for (const t of v.transmissions) y = drawTransmission(ctx, g, t, y)
+    // the lowest a row may stand: above the *Lantern*, above a choice, or, with no choice to come
+    // (the opening's cards, an ending), above the prompt
+    const head = !v.chain && !v.title
+    // the opening's cards, with no head, stand in the middle of the field (by their whole text, so they keep still while typed)
+    const tall = v.transmissions.reduce((h, t) => h + layout(t, U).next, -GAP * U)
+    const y = head ? Math.max(110 * U, 345 * U - tall / 2) : (v.lantern ? (v.people ? 150 : 142) : 172) * U
+    const limit = (v.lantern ? 300 : head || v.ending ? 580 : 484) * U   // over the Lantern: seven rows, the longest block of stakes
+    const end = drawStack(ctx, g, v.transmissions, y, limit)
     if (v.lantern) {
-      const top = y - (GAP - 14) * U
+      const top = end - (GAP - 14) * U
       drawLantern(ctx, g, v.lantern, W / 2 - 22 * U, top)
       footY = Math.min(580 * U, top + (LANTERN_HEIGHT + 114) * U)
     }

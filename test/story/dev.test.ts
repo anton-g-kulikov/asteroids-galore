@@ -17,7 +17,8 @@ test('STORY-D01 every moon and place jumps to a story that could have happened, 
       const want = place === 'trip' ? 'flight' : place === 'boats' ? 'picker' : 'screen'
       expect(c.mode, `m0${m}n ${place}`).toBe(want)
       expect(lanternAboard(s), `m0${m}n ${place}`).toBeLessThanOrEqual(s.oreAboard ? 36 : 70)
-      for (const n of s.named) expect(n <= moon + 1 || n === 6).toBe(true)   // m03n is named leaving m01n, so it is known on arrival at m02n
+      const known = [0, 1, 5, 6, 6, 6, 6][moon]                              // script version 2: m03n to m05n are named leaving m01n, m06n at m02n
+      expect(s.named, `m0${m}n ${place}`).toEqual(Array.from({ length: known + 1 }, (_, i) => i))
       if (place === 'afterTrip') expect(c.screenView()!.transmissions.length).toBeGreaterThan(0)
     }
   }

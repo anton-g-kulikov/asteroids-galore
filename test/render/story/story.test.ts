@@ -10,7 +10,7 @@ import { drawManifest } from '../../../src/render/story/manifest'
 import { drawOrbit, orbitBoatAt, orbitPoint, orbitWormholeAt, ORBIT_RISE } from '../../../src/render/story/orbit'
 import type { OrbitView } from '../../../src/render/story/orbit'
 import { drawStoryPicker, storyCardAt, storyCards } from '../../../src/render/story/picker'
-import { choiceSideAt, drawChain, drawStoryScreen, drawTransmission, transmissionLength } from '../../../src/render/story/screen'
+import { choiceSideAt, drawChain, drawStoryScreen, drawTransmission, LINE_CHARS, transmissionLength, wrapLine } from '../../../src/render/story/screen'
 import { startEntryAt, startEntryRects } from '../../../src/render/story/start'
 import type { DevPanelView, LanternView, ManifestView, PickerView, StoryScreenView, TransmissionView } from '../../../src/story/view'
 
@@ -30,7 +30,7 @@ function recorder(): { ctx: CanvasRenderingContext2D; calls: Call[]; texts: () =
 const game = (extra: Partial<Game> = {}): Game => Object.assign(createGame(createRecords(null)), { stateTime: 2 }, extra)
 
 const said = (lines: string[], typed?: number): TransmissionView =>
-  ({ sender: 'SURVEYOR, m00n', voice: 'first', faint: false, lines, typed: typed ?? lines.join('').length })
+  ({ sender: 'MINER 0117, m00n', voice: 'miner', faint: false, lines, typed: typed ?? lines.join('').length })
 
 const lantern: LanternView = { aboard: 18, room: 36, oreAboard: true, boats: ['lost', 'ready', 'ready'] }
 
@@ -78,24 +78,27 @@ test('STORY-R04 a transmission shows its sender and only what has been typed, wi
   const g = game()
   const lines = ['I know who works which moon.', 'Give me your radio.', '2 still on m00n.']
   const whole = recorder(); drawTransmission(whole.ctx, g, said(lines), 172)
-  expect(whole.texts()).toEqual(['SURVEYOR, m00n', ...lines])
+  expect(whole.texts()).toEqual(['MINER 0117, m00n', ...lines])
   const part = recorder(); drawTransmission(part.ctx, g, said(lines, lines[0].length + 4), 172)
-  expect(part.texts()).toEqual(['SURVEYOR, m00n', lines[0], 'Give▌'])
+  expect(part.texts()).toEqual(['MINER 0117, m00n', lines[0], 'Give▌'])
   const none = recorder(); drawTransmission(none.ctx, g, said(lines, 0), 172)
-  expect(none.texts()).toEqual(['SURVEYOR, m00n'])
+  expect(none.texts()).toEqual(['MINER 0117, m00n'])
   expect(transmissionLength(said(lines))).toBe(lines.join('').length)
   // the next transmission starts lower for every line of this one
   expect(drawTransmission(recorder().ctx, g, said(lines), 172)).toBeGreaterThan(drawTransmission(recorder().ctx, g, said(lines.slice(0, 1)), 172))
 })
 
-test('STORY-R05 a voice has its colour, and a faint one is dimmer with a broken line', () => {
+test('STORY-R05 a voice has its colour (the Lantern cyan, the Pilot green, a miner yellow), and a faint one is dimmer with a broken line', () => {
   const g = game()
-  const first = recorder(); drawTransmission(first.ctx, g, said(['One.']), 172)
-  expect(first.calls.find(c => c.name === 'fillText')!.fillStyle).toBe('#5dffa0')
-  expect(first.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(false)
-  const foreman = recorder(); drawTransmission(foreman.ctx, g, { ...said(['Turn back.']), voice: 'foreman', faint: true, sender: 'FOREMAN, m06n' }, 172)
-  expect(foreman.calls.find(c => c.name === 'fillText')!.fillStyle).toBe('#b48cff')
-  expect(foreman.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(true)
+  const colour = (t: TransmissionView) => { const r = recorder(); drawTransmission(r.ctx, g, t, 172); return r.calls.find(c => c.name === 'fillText')!.fillStyle }
+  expect(colour({ ...said(['One.']), sender: 'LANTERN', voice: 'lantern' })).toBe('#5ff5ff')
+  expect(colour({ ...said(['One.']), sender: 'CAPTAIN', voice: 'pilot' })).toBe('#5dffa0')
+  const miner = recorder(); drawTransmission(miner.ctx, g, said(['One.']), 172)
+  expect(miner.calls.find(c => c.name === 'fillText')!.fillStyle).toBe('#ffe66b')
+  expect(miner.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(false)
+  const far = recorder(); drawTransmission(far.ctx, g, { ...said(["Don't come."]), faint: true, sender: 'MINER, m06n' }, 172)
+  expect(far.calls.find(c => c.name === 'fillText')!.fillStyle).toBe('#ffe66b')
+  expect(far.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(true)
 })
 
 test('STORY-R06 the chain always shows m00n to m05n on one solid line, and m06n once the story has named it', () => {
@@ -365,4 +368,67 @@ test('STORY-R23 every screen of a moon shows its people under its name, one mark
   expect(marks(screen({ transmissions: [said(['One.'])], people, lantern: { ...lantern, aboard: 0 } }))).toMatchObject({ aboard: 2, lost: 1 })
   const ending = screen({ ending: true, title: 'HOME', chain: { named: [0, 1, 2, 3, 4, 5, 6], current: null }, people })
   expect(marks(ending)).toMatchObject({ aboard: 0, lost: 0 })
+})
+
+test('STORY-R24 a paragraph of any length wraps at spaces into rows of at most 42 characters, and the typing runs on across the rows', () => {
+  const g = game()
+  const long = 'You can send the boat back for them, or go on while the next moon still holds. There is no rule for which.'
+  const rows = wrapLine(long)
+  expect(rows.length).toBe(3)
+  expect(rows.join('')).toBe(long)                                          // nothing lost, so the typing counts the same
+  for (const r of rows) expect(r.trimEnd().length).toBeLessThanOrEqual(LINE_CHARS)
+  for (const r of rows.slice(0, -1)) expect(r.endsWith(' ')).toBe(true)      // broken at a space, never inside a word
+  expect(wrapLine('x'.repeat(50)).map(r => r.length)).toEqual([42, 8])       // a word longer than a row is cut
+  const whole = recorder(); drawTransmission(whole.ctx, g, said([long]), 172)
+  expect(whole.texts()).toEqual(['MINER 0117, m00n', ...rows.map(r => r.trimEnd())])
+  const part = recorder(); drawTransmission(part.ctx, g, said([long], rows[0].length + 3), 172)
+  expect(part.texts()).toEqual(['MINER 0117, m00n', rows[0].trimEnd(), rows[1].slice(0, 3) + '▌'])
+})
+
+test('STORY-R25 a card has no sender and no line of light: its words in soft white, a heading (# 2047) in the ship\'s line, larger, its mark not shown or typed', () => {
+  const g = game()
+  const card: TransmissionView = { sender: null, voice: 'lantern', faint: false, lines: ['# 2047', 'The Unified Theory is completed.'], typed: 99 }
+  const r = recorder(); drawTransmission(r.ctx, g, card, 120)
+  expect(r.texts()).toEqual(['2047', 'The Unified Theory is completed.'])
+  const [year, words] = r.calls.filter(c => c.name === 'fillText')
+  expect(year.fillStyle).toBe('#5ff5ff')
+  expect(words.fillStyle).toBe('rgba(255,255,255,.86)')
+  expect(r.calls.some(c => c.name === 'moveTo' && c.args[0] === 18)).toBe(false)   // no line of light
+  expect(transmissionLength(card)).toBe(4 + 'The Unified Theory is completed.'.length)
+  const head = recorder(); drawTransmission(head.ctx, g, { ...card, typed: 2 }, 120)
+  expect(head.texts()).toEqual(['20▌'])
+  // the opening's cards stand alone: no chain, no title
+  const opening = recorder(); drawStoryScreen(opening.ctx, g, screen({ chain: null, title: '', transmissions: [card], tapToContinue: true }))
+  expect(opening.calls.filter(c => c.name === 'arc')).toHaveLength(0)
+  expect(opening.texts()).toEqual(['2047', 'The Unified Theory is completed.', 'TAP TO CONTINUE'])
+  const yOf = (r: ReturnType<typeof recorder>) => r.calls.find(c => c.name === 'fillText')!.args[2] as number
+  expect(yOf(opening)).toBeGreaterThan(250 * g.U)                                      // a short card stands in the middle of the field
+  const typing = recorder(); drawStoryScreen(typing.ctx, g, screen({ chain: null, title: '', transmissions: [{ ...card, typed: 2 }] }))
+  expect(yOf(typing)).toBe(yOf(opening))                                               // and keeps still while it is typed
+})
+
+test('STORY-R26 a stack too long for the screen rides up so the newest row stays above the choice, older rows faded and clipped under the head; a short one stands still', () => {
+  const g = game()
+  const long = 'You can send the boat back for them, or go on while the next moon still holds. There is no rule for which.'
+  const choice = { left: ['GO BACK', 'FOR 3'] as [string, string], right: ['GO ON', 'TO m01n'] as [string, string], held: null, progress: 0 }
+  const baselines = (n: number) => {
+    const r = recorder()
+    drawStoryScreen(r.ctx, g, screen({ transmissions: Array.from({ length: n }, () => said([long])), choice }))
+    const rows = r.calls.filter(c => c.name === 'fillText' && c.fillStyle === 'rgba(255,255,255,.92)').map(c => c.args[2] as number)   // every row of words
+    return { rows, clipped: r.calls.some(c => c.name === 'clip') }
+  }
+  const short = baselines(1)
+  expect(short.clipped).toBe(false)
+  expect(short.rows[0]).toBe(172 * g.U + 21 * g.U)                    // first row under the sender at 172
+  const tall = baselines(7)
+  expect(tall.clipped).toBe(true)
+  expect(Math.max(...tall.rows)).toBeLessThanOrEqual(484 * g.U + 0.01)   // the newest row stays above HOLD TO CHOOSE
+  expect(Math.min(...tall.rows)).toBeLessThan(172 * g.U)               // the oldest have gone up under the head
+  // over the Lantern, the longest block of stakes in the script (seven rows) stands whole, sender and all
+  const stakes = "31 aboard, and a hold full of light0re. There is no room for another moon. The cargo is worth more than this ship. The next ship is two days behind us, and I can't tell you what its pilot will decide. Dropping the cargo is a decision only you can make."
+  expect(wrapLine(stakes)).toHaveLength(7)
+  const ore = recorder()
+  drawStoryScreen(ore.ctx, g, screen({ people: { aboard: 9, still: 0, lost: 1 }, lantern, transmissions: [{ ...said([stakes]), sender: 'LANTERN', voice: 'lantern' }], choice }))
+  expect(ore.calls.some(c => c.name === 'clip')).toBe(false)
+  expect(ore.texts()).toContain('LANTERN')
 })

@@ -3,7 +3,7 @@
 // page: main.ts feeds it time, taps, holds and the end of each flight, and draws the views it
 // gives back. Story chance uses `rand`, never the run's seeded numbers.
 
-import { ENDING_NAMES, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, oreChoice, oreDropped, stayed, stop, type Screen, type Tx } from './lines'
+import { ENDING_NAMES, OPENING_CARDS, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, opening, oreChoice, oreDropped, stayed, stop, txLength, type Screen, type Tx } from './lines'
 import { manifestFor } from './manifest'
 import { boatSeats } from './numbers'
 import { loadLamps, loadStory, saveLamps, saveStory, clearStory, type Store } from './progress'
@@ -11,13 +11,13 @@ import {
   afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, lanternAboard, lanternRoom, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
   type Boat, type Ending, type StoryState,
 } from './story'
-import type { ChoiceView, LanternView, ManifestView, PickerView, StoryFlightView, StoryScreenView } from './view'
+import type { ChoiceView, LanternView, ManifestView, PickerView, StoryFlightView, StoryScreenView, Voice } from './view'
 
 /** How the screens feel: the owner wants both tried on a phone (the dev control changes them). */
 export const FEEL = { typingPerSecond: 60, holdSeconds: 1.2, callDelay: 0.3, countGap: 0.9 }
 
 type Choice = 'backOrOn' | 'ore' | 'lantern'
-type Kind = 'briefing' | 'afterTrip' | 'stop' | 'lastBoatLost' | 'leaving' | 'ore' | 'oreDropped' | 'lantern' | 'stayed' | 'ending'
+type Kind = 'opening' | 'briefing' | 'afterTrip' | 'stop' | 'lastBoatLost' | 'leaving' | 'ore' | 'oreDropped' | 'lantern' | 'stayed' | 'ending'
 
 interface ScreenState {
   kind: Kind
@@ -26,11 +26,15 @@ interface ScreenState {
   typed: number          // characters typed of the last shown
   sinceCall: number      // seconds since the last one's sender appeared
   choice: Choice | null
+  /** On the opening: which of its cards, 0 to 2. */
+  card: number
 }
 
 /** What happened, for the sounds. */
 export type StoryEvent =
-  | { kind: 'call'; voice: Tx['voice'] }
+  /** A transmission's sender appears (a card has none, and makes no call). */
+  | { kind: 'call'; voice: Voice; faint: boolean }
+  /** A transmission (not a card) is typed out. */
   | { kind: 'typingDone' }
   | { kind: 'holdStart' }
   | { kind: 'holdCancel' }
@@ -41,7 +45,9 @@ export type StoryEvent =
 /** What main.ts should be doing now. */
 export type Mode = 'screen' | 'flight' | 'picker' | 'manifest' | 'done'
 
-const chars = (t: Tx) => t.lines.join('').length
+const chars = txLength
+const call = (t: Tx | undefined): StoryEvent[] => t && t.sender !== null ? [{ kind: 'call', voice: t.voice, faint: t.faint }] : []
+const typed = (t: Tx): StoryEvent[] => t.sender !== null ? [{ kind: 'typingDone' }] : []
 
 export interface StoryController {
   readonly mode: Mode
@@ -82,13 +88,15 @@ export function createStoryController(opts: {
   const events: StoryEvent[] = []
 
   const save = () => { if (!opts.dev) saveStory(store, s) }
-  const show = (kind: Kind, sc: Screen, choice: Choice | null = null) => {
+  const show = (kind: Kind, sc: Screen, choice: Choice | null = null, card = 0) => {
     s = heard(s, sc.heard)
-    screen = { kind, txs: sc.transmissions, shown: sc.transmissions.length ? 1 : 0, typed: 0, sinceCall: 0, choice }
-    if (screen.txs.length) events.push({ kind: 'call', voice: screen.txs[0].voice })
+    screen = { kind, txs: sc.transmissions, shown: sc.transmissions.length ? 1 : 0, typed: 0, sinceCall: 0, choice, card }
+    events.push(...call(screen.txs[0]))
     mode = 'screen'
     save()
   }
+  /** One of the opening's cards: every story starts with them, a story resumed on its briefing too. */
+  const showOpening = (card: number) => show('opening', { transmissions: [opening(card)], heard: {} }, null, card)
   const fly = () => { trip = tripSetup(s); mode = 'flight'; save() }
   const toManifest = () => {
     mode = 'manifest'; manifest = { ...manifest, countsShown: 0, time: 0, lampLit: false }
@@ -104,7 +112,7 @@ export function createStoryController(opts: {
   /** Where the story goes after the phase it is in now. */
   function enter() {
     switch (s.phase) {
-      case 'briefing': show('briefing', briefing(s, callsign())); break
+      case 'briefing': showOpening(0); break
       case 'flying':
         // closing the app in mission 06 cannot buy a second try: the boat did not come out
         if (s.moon === 6 && trip === null && s.m06Committed && loadedMidFlight && !opts.dev) { s = endTrip(s, { picked: 0, destroyed: true, shieldsLeft: 0 }, rand); toEnding(); break }
@@ -136,7 +144,8 @@ export function createStoryController(opts: {
   /** TAP TO CONTINUE on a screen with no choice. */
   function next() {
     const k = screen!.kind
-    if (k === 'briefing') { s = startFlying(s); if (s.phase === 'picker') { mode = 'picker'; save() } else fly() }
+    if (k === 'opening') { if (screen!.card < OPENING_CARDS - 1) showOpening(screen!.card + 1); else show('briefing', briefing(s, callsign())) }
+    else if (k === 'briefing') { s = startFlying(s); if (s.phase === 'picker') { mode = 'picker'; save() } else fly() }
     else if (k === 'afterTrip') show('stop', { transmissions: [], heard: {} }, still(s) > 0 ? 'backOrOn' : null)
     else if (k === 'stop') { s = goOn(s); show('leaving', leaving(s, callsign())) }
     else if (k === 'lastBoatLost') toEnding()
@@ -161,7 +170,7 @@ export function createStoryController(opts: {
           screen.sinceCall += dt
           const before = screen.typed
           if (screen.sinceCall > FEEL.callDelay) screen.typed = Math.min(chars(cur), screen.typed + FEEL.typingPerSecond * dt)
-          if (before < chars(cur) && screen.typed >= chars(cur)) events.push({ kind: 'typingDone' })
+          if (before < chars(cur) && screen.typed >= chars(cur)) events.push(...typed(cur))
         }
       }
       if (holding) {
@@ -191,8 +200,8 @@ export function createStoryController(opts: {
       if (mode === 'manifest') { if (manifest.lampLit) mode = 'done'; return }
       if (mode !== 'screen' || !screen) return
       const cur = screen.txs[screen.shown - 1]
-      if (cur && screen.typed < chars(cur)) { screen.typed = chars(cur); screen.sinceCall = FEEL.callDelay; events.push({ kind: 'typingDone' }); return }
-      if (screen.shown < screen.txs.length) { screen.shown++; screen.typed = 0; screen.sinceCall = 0; events.push({ kind: 'call', voice: screen.txs[screen.shown - 1].voice }); return }
+      if (cur && screen.typed < chars(cur)) { screen.typed = chars(cur); screen.sinceCall = FEEL.callDelay; events.push(...typed(cur)); return }
+      if (screen.shown < screen.txs.length) { screen.shown++; screen.typed = 0; screen.sinceCall = 0; events.push(...call(screen.txs[screen.shown - 1])); return }
       if (!screen.choice) next()
     },
     hold(side) {
@@ -226,14 +235,15 @@ export function createStoryController(opts: {
         const h = holding && typeof holding.side === 'string' ? holding : null
         return { left, right, held: h ? h.side as 'left' | 'right' : null, progress: h ? Math.min(1, h.time / FEEL.holdSeconds) : 0 }
       }
-      const isEnding = sc.kind === 'ending'
+      const isEnding = sc.kind === 'ending', isOpening = sc.kind === 'opening'
       return {
-        chain: { named: s.named, current: isEnding ? null : s.moon },
-        title: isEnding ? ENDING_NAMES[s.ending as Ending] : moonName(s.moon),
+        // the opening's cards stand before any moon: no chain, no title, no people
+        chain: isOpening ? null : { named: s.named, current: isEnding ? null : s.moon },
+        title: isOpening ? '' : isEnding ? ENDING_NAMES[s.ending as Ending] : moonName(s.moon),
         ending: isEnding,
         transmissions: sc.txs.slice(0, sc.shown).map((t, i) => ({ ...t, typed: i < sc.shown - 1 ? chars(t) : Math.min(chars(t), Math.floor(sc.typed)) })),
         // the moon's people under its name on every screen of a moon, the picker's too (the owner, 2026-12-04)
-        people: isEnding ? null : { aboard: s.saved[s.moon], still: still(s), lost: s.dead[s.moon] },
+        people: isEnding || isOpening ? null : { aboard: s.saved[s.moon], still: still(s), lost: s.dead[s.moon] },
         lantern: isStop || big ? lanternView() : null,
         counts: isStop ? { lantern: lanternAboard(s), room: lanternRoom(s), moon: moonName(s.moon), still: still(s), lost: s.dead[s.moon] } : null,
         choice: choiceView(),

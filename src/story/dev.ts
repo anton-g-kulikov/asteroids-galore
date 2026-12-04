@@ -22,9 +22,9 @@ export interface DevSet {
 export const placesAt = (moon: MoonIndex): DevPlace[] =>
   moon === 6 ? ['trip'] : moon === 3 || moon === 5 ? ['trip', 'afterTrip', 'stop', 'leaving', 'choice', 'boats'] : ['trip', 'afterTrip', 'stop', 'leaving', 'boats']
 
-/** The moons named by the time the captain arrives at `moon`, by the script's table. */
+/** The moons named by the time the captain arrives at `moon` (script version 2: the Lantern lists m03n to m05n leaving m01n, and m06n is named at m02n). */
 const namedOnArrival = (moon: MoonIndex): MoonIndex[] => {
-  const order: [MoonIndex, number][] = [[0, 0], [1, 1], [2, 2], [3, 2], [6, 3], [4, 4], [5, 5]]   // moon named, arriving at
+  const order: [MoonIndex, number][] = [[0, 0], [1, 1], [2, 2], [3, 2], [4, 2], [5, 2], [6, 3]]   // moon named, arriving at
   return order.filter(([, at]) => at <= moon).map(([m]) => m).sort((a, b) => a - b) as MoonIndex[]
 }
 
@@ -43,11 +43,8 @@ export function jumpState(moon: MoonIndex, place: DevPlace, set: DevSet): StoryS
   // the Lantern's people come from the earlier moons, in order; anyone else there was left behind
   let lantern = Math.min(set.lantern, roomOf(set))
   for (let m = 0; m < Math.min(moon, 6); m++) { s.saved[m] = Math.min(MOON_PEOPLE[m], lantern); lantern -= s.saved[m] }
-  for (let m = 0; m < Math.min(moon, 6); m++) { s.spoke[m] = s.saved[m] > 0; s.firstHere[m] = true }
-  s.first = s.saved.findIndex(n => n > 0) as MoonIndex
-  if (s.first < 0) s.first = null
-  s.firstOpened = s.first !== null
-  s.foremanHeard = moon >= 5
+  for (let m = 0; m < Math.min(moon, 6); m++) s.spoke[m] = s.saved[m] > 0
+  s.m06nHeard = moon >= 5
   s.goingBackTold = moon > 0
   s.oreAboard = set.oreAboard
   s.boats = set.boats.map(b => b ? 'ready' : 'lost') as BoatState[] as StoryState['boats']   // all three are on the ship from the start
@@ -62,7 +59,6 @@ export function jumpState(moon: MoonIndex, place: DevPlace, set: DevSet): StoryS
   const stillThere = Math.min(set.still, MOON_PEOPLE[moon] - lost)
   s.dead[moon] = lost
   s.saved[moon] = Math.min(MOON_PEOPLE[moon] - lost - stillThere, Math.max(0, roomOf(set) - s.saved.reduce((a, b) => a + b, 0)))
-  if (s.saved[moon] > 0 && s.first === null) s.first = moon
   s.trips = 1
   s.lastTrip = { picked: s.saved[moon], destroyed: false, boat: s.boat }
   s.phase = place === 'afterTrip' || place === 'stop' ? 'stop' : place === 'leaving' ? 'leaving'

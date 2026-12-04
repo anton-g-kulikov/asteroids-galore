@@ -1,343 +1,401 @@
-# Lightboat — story script, version 1
+# Lightboat — story script, version 2
 
-**Spoilers.** Version 1, committed on 2026-12-04 for the owner's review; version 2 follows the owner's feedback. Written on 2026-11-22 as the fifth draft; this draft follows the Game Producer's review of the fourth, which the owner has read. This draft follows the owner's rules for story mode and the owner's account of the *Lantern* as a freighter, both of the same day and both in "Planned: story mode rules" in `game-design.md`. **This script is being built from.** The owner told the Game Engineer to start building story mode on 2026-11-22, with this file as the source of every line. A change to a line, a sender's name, the words of a choice or the table "When each moon is named" is a change to something being built: tell the Game Engineer when one is made. The frame is the "Story" section of the same notes.
+**Spoilers.** **The game is built from this file:** it is read when the game is built, so the text here is the one copy of every line. Version 2 was written on 2026-12-04 from the owner's feedback on version 1, and the owner approved it for building the same day: "commit your draft, tell the Engineer to implement". Version 1, with its mission control and its First, is in the repository's history at commit `8454400`.
 
-This is everything said in a story, in the order a player meets it. Nothing is said while flying: each block below is one screen, shown where the game has stopped.
-
-No line is longer than 42 characters: the Game Designer's measure for the story's screens, chosen by the owner. Lines that carry the callsign are checked with one of 22 characters; the longest the game makes today is 21, such as WANDERING TORTOISE 42. How the screens look is in "Planned: story mode screens" in `game-design.md`: the sender in capitals, lines in sentence case, a colour per voice, typed out one transmission at a time, with the chain of moons the captain has been told about along the top.
+This is everything said in a story, in the order a player meets it. Nothing is said while flying: each block below is one screen, or one transmission on a screen, shown where the game has stopped.
 
 ## Editing this file
 
-The game reads this file when it is built, so the text here is the one copy of every line. From the Game Engineer, 2026-11-22:
+From the Game Engineer, 2026-12-04, on how the game reads it.
 
-- **A transmission** is a run of `> ` lines that starts with `> **SENDER**`, with ` *(faint)*` after the name where it applies. It is filed under its `##` and `###` headings.
-- **Do not rename a heading, or reword the short paragraph that introduces a telling, without telling the Engineer first.** The game finds each telling by them: the paragraph before each of the two story-ending choices, the ones that begin a captain's answer to a choice, the two bold lines under "The commission", and the one for a boat that comes through empty. They are not repeated here, so that this note cannot be mistaken for one.
-- **The variants written in italics are copied into the code by hand,** not read from here: "If nobody was aboard", "If nobody is left on the moon", "If one boat is left", the "too" in "I've marked them too", "less three boats", and the "Full" line. Changing one needs a note to the Engineer.
-- **Tests check this file:** every line at most 42 characters, with two-digit counts and a 21-character callsign; every section present; and each moon named in order, by its speaker or by the ship's stand-in line.
+- **A transmission** is a run of `> ` lines that starts with `> **SENDER**`, with a note in italics after the name where it applies, such as ` *(faint)*`. The lines after it are what is said.
+- **A card** is a quote with no bold sender. A bold year alone on a line is a heading on it, and an empty `>` line parts its paragraphs.
+- **The opening's cards and each moon's blocks are found by their headings.** Do not rename a `##` or `###` heading without telling the Engineer first.
+- **The tellings are found by the short paragraph before them:** the ones that begin "Then the choice", "If the Pilot drops it", "If the Captain stays", "Another freighter went in" and "It came too late". Do not reword one without telling the Engineer first.
+- **The table under "When a miner is not aboard" is read as it stands:** one row for each moon, `m00n` to `m05n`, with the quoted words in the second column. Keep its shape and the order of its rows.
+- **A test checks that every variant the game swaps in is in this file, word for word:** the notes in italics under a block, and the table "When a count is one, or none". Tell the Engineer when one changes. A plain line can change without a note: the game reads whatever is here.
+- **Any line that mentions a moon names it on the chain.** So no line may mention `m06n` before the stop after `m02n`.
+- **One limit on length:** the two blocks of stakes, under "The three choices".
 
-## The story in six lines
+## What the owner asked for
 
-- The *Lantern* is a freighter hauling light0re home. It is under way to Earth and cannot be stopped. It hears a distress call from a mined moon as it passes. Its captain is the Pilot.
-- The ship cannot stop, so the captain flies its lightboats from it, never aboard them, moon after moon, learning at each one that there is another.
-- After `m03n` the ship is full: people, and a hold of ore. Mission control says that is everyone, and another ship is coming.
-- The captain goes home with the ore and the commission, or drops the ore to make room for people nobody listed.
-- After `m05n` the ship can take no more. The captain takes it home, or sends it home alone on automatic, where it is lost one time in five, and stays with one boat for the last moon.
-- `m06n` is out of the ship's range, so there the captain is aboard the boat. It is flown once. There are more people than seats, and a boat lost there is the captain's death.
+All on 2026-12-04, in the owner's words.
 
-## What changed from the fourth draft
+- **An opening.** "Firs of all: we need an opening, an intro." The owner gave its four dates: the Unified Theory in 2047, the first light0re in the Solar system in 2056, the first load on Earth in 2075, and the Light0re Corp across the Milky Way in 3022. "It's ok to use 2-3 full screens to intoroduce the story and it's details."
+- **Why people still fly.** "the FTL travel is possible, but not FTL communication. [this is why humans still mine ore and pilot ships – they need to be in charge, as even smart machines can't make hard decisions in new and especially dire circumstances]"
+- **Two voices.** "It's Pilot and Lantern. Lantern represents Corp POV, but can only advise, only Pilot can make decisions."
+- **Miners.** "Saved miner stay nameless (Miner0117) and only supply information about other moons."
+- **Tone.** "The tone and the writing shouldn't be so constrained by the amount of characters on the screen. Short dialogues between Pilot and Lantern should be possible. But they shouldn't use too much jargon or be to poetic ('we see the light')."
+- **The two characters.** "Lanter should be 'robot-like' and 'corp', but Pilot can be more human-like, show some emotion, especially when talking to miners."
+- **The aim.** "we need to give players a reason to read story and dialogues (while keeping them relatively concise)."
 
-All from the Game Producer's review, and one rule from the owner.
+- **On the first draft of version 2,** of the miner's line about children asleep under the chart table: "this exactly the kind of 'poetry' I asked to not have in the v2". The exchange at `m03n` was rewritten: the miner now tells only that the night shift is on `m04n`. Three more lines of the same kind are marked in the owner's doc as suggestions, and stay here as written until the owner decides.
 
-- **Why the captain is in the last boat.** `m06n` is out of the ship's range, so a boat there can only be flown from inside. The ship says so before the last choice.
-- **Flying from the ship is said at the start,** in the briefing, so that mission 06 is felt as the first time aboard.
-- **The three choices have their words:** what the two options are called on screen, and one line from the ship that states the stakes.
-- **Coming through mission 06 with nobody aboard** has its own telling.
-- **The second freighter** went through two reaches. This draft first had it bring out some of everyone still there. The owner then decided it reaches only `m04n` to `m06n`, the moons the captain never flew to; see [The commission](#the-commission).
-- **Mission 06 is flown once,** the owner's rule: "m06n has to be one-and-done run, no redos".
-- **Pilot, then Captain,** the owner's arc inside the arc, with the promotion at the ore choice. Five lines changed for it; see [Who speaks](#who-speaks).
-- **Small things:** the children sleep under the chart table, not in a hold that is about to be opened to space.
-- **Added on 2026-11-22 for the build:** what the First signs as when they come from a later moon; what the ship says when a speaker is not aboard, so that every moon is still named in order; and how far the second freighter reaches.
-- **The *Lantern* cannot stop,** the owner's fact of 2026-11-22: "In fact, the Lantern is on it's way to Earth, we can't stop it. This is why the only way is to use lightboats". One line changes: in the briefing Control now says "Your ship can't stop. Fly a boat from it." in place of "Your ship can't go in." So the reason for the boats is said once, before the first flight. Nothing else said had the ship divert, wait or turn: "m01n in range" and "m06n is out of range of this ship" read as a ship passing, and "If you stay, this ship goes home alone" now has its reason, since the ship cannot wait for the captain.
-- **Checked against the orbit on 2026-11-22,** the owner's decision that a story flight is laps around the moon (in `game-design.md` under "The orbit"). A trip is still one flight out from the ship and back by a haul road, and it now holds as many laps as the captain flies. One line changed afterwards, when the owner confirmed that the wormhole comes round once a lap: on leaving `m02n` the First's "Nobody's keeping the timetable now." became "It keeps the timetable now.", said of the drill, since a road that opens on a steady beat is on a timetable. Control says "orbit", by the owner's word ("use orbit"), and nobody else needs to. Staying for another orbit is told once, before the first flight, by the owner's wish: see [Before mission 00](#before-mission-00). The figures quoted below from the Engineer's check (boats lost, people saved, minutes of flight) were measured before the orbit and will change when it is built.
+Four answers the owner gave before the draft was written:
 
-## What this draft assumes
-
-Where the rules are open, the script assumes an answer:
-
-| Assumed | Where it shows |
+| Question | The owner's answer |
 |---|---|
-| Mission control is the freight line's control room: it tasks the rescue, and it answers for the cargo | Every line signed `CONTROL` |
-| The choice after `m03n` is always put, and there is no going on with the ore aboard (the Engineer's proposal) | [Leaving m03n](#leaving-m03n) |
-| The three boats are the four, the eight and the twelve, and all three are ready from the start (the owner). The captain chooses one before a flight; when the choice is put is the Game Engineer's to propose | [Before mission 00](#before-mission-00); [When a boat is destroyed](#when-a-boat-is-destroyed) |
-| With no boat left the *Lantern* goes home, to the ending for where it is | [When the last boat is lost](#when-the-last-boat-is-lost) |
-| The Foreman is never among the saved | [Endings](#endings) |
-| `m06n` is out of the ship's range, which is why the last boat is flown from inside | [Leaving m05n](#leaving-m05n) |
-| A moon comes into range as the ship passes on, and the ship's course to Earth never brings `m06n` into range | "m01n in range"; [Leaving m05n](#leaving-m05n) |
-| Going back is not limited although the ship cannot stop: the haul roads carry the boat out and back wherever the ship is, and the story keeps no clock | No line says so. The First speaks of the haul roads on [Leaving m02n](#leaving-m02n) |
+| Does the plot of version 1 stay? | "Keep the plot": seven moons, three choices, eight endings, the second freighter, the manifest |
+| Does the hero stay "pilot", then "Captain"? | "Keep Pilot, then Captain" |
+| What does the Lantern want? | "Neutral adviser": it gives odds, counts and costs, with no preference. The Corp's view shows only in the endings |
+| Who tells the endings? | "Narrated cards": text screens with no speaker, in the voice of the opening |
+
+## What changed from version 1
+
+- **Mission control is gone.** Messages cannot travel faster than light, so there is nobody to ask. Everything Control said is now the Lantern's, the Pilot's, or a card.
+- **The First is gone:** the surveyor who took the radio and kept the names. The Lantern gives every count. So the stand-in lines for a First who is not aboard are gone too.
+- **The Foreman has no title.** The voice from `m06n` is a miner on a suit radio, with no number.
+- **The Pilot speaks.** Version 1's hero never did.
+- **The mining company is the Light0re Corp,** and its list is the registry the Lantern carries.
+- **Lines are sentences.** The limit of 42 characters is dropped, by the owner's word. The screen has to wrap them.
+- **The opening is new:** three cards before the briefing.
+- **The endings are cards.** No voice tells them, except a last faint transmission from `m06n` where version 1 had one.
+- **The rules, the choices, the endings' names, the manifest and its counts are unchanged.**
 
 ## Who speaks
 
-The story is told in the first person. Nothing is said that the captain could not hear or know.
-
 | Signs as | Who |
 |---|---|
-| `CONTROL` | Mission control, on Earth: one person on the freight line's desk for the whole night. Tasks the rescue, answers for the cargo, and goes by the book |
-| `LANTERN` | The ship itself. It has no crew, only its captain (the owner's decision), so it speaks for itself. It reports boats, room and cargo, and never gives an opinion |
-| `SURVEYOR, m00n` | The First: the first person the captain brings aboard, who takes the radio and keeps the names. Here that is a surveyor from `m00n`. If the first person aboard comes from a later moon, these lines are theirs and they sign as in [What the First signs as](#what-the-first-signs-as) |
-| `FOREMAN, m06n` | The night shift's foreman, heard faintly from mission 04 |
-| Anyone else | A survivor who speaks once, after the first trip to their moon |
+| `PILOT`, and `CAPTAIN` after the ore choice | The hero, and the only person who can decide anything. Human: short sentences, some feeling, most of it when talking to miners |
+| `LANTERN` | The ship. It knows the Corp's registry and rules, counts, gives odds and costs, and logs. It has no preference and gives no order. It is polite, exact, and does not understand why an exact answer is sometimes the wrong one |
+| `MINER 0117, m00n` and the like | Someone brought aboard, who speaks once, at the first stop after their moon. They tell what they know about the other moons. The Corp knows them by number |
+| `MINER, NO NUMBER, m04n` and `m05n` | The night shift: people the registry does not have |
+| `MINER, m06n` *(faint)* | A suit radio on the last moon. Never brought aboard in any ending but the three where the Captain flies there |
+| No sender | A card: the opening and the endings |
 
-**Pilot, then Captain.** The owner's words of 2026-11-22: "here is an ark inside ark: we start by referring to our hero as a pilot, we 'promote' them to captain only after they start making their own decisions". The owner chose the moment the same day: the choice about the ore, on leaving `m03n`, whichever way it goes.
+The numbers: `MINER 0117, m00n`, `MINER 0842, m01n`, `MINER 1263, m02n`, `MINER 2051, m03n`.
 
-- **Before it, the hero is "pilot".** Control opens the briefing with "Pilot,". The first survivor says "Thank you, pilot." And Control's first choice ends "Your boat, your call.": the boat is the pilot's, not yet the ship.
-- **The promotion is said once, by Control.** Dropping the ore: "Your ship, Captain." Going home with it: "The papers call you Captain."
-- **After it, the hero is "Captain":** the First's "Take the page, Captain."
-- **Control otherwise uses the callsign, and the Foreman says "Lightboat",** before and after.
-- **When there is no callsign,** `[CALLSIGN]` reads "pilot" before the ore choice and "Captain" after it, in place of the game's `UNNAMED`.
-- **A story that ends before the ore choice** (the last boat lost with the ore still aboard) ends with a pilot: Control's "Bring them home, [CALLSIGN].", no line about the papers, and `PILOT` on the manifest.
-- **These notes say "the captain" throughout.** The hero is the *Lantern*'s captain in fact from the start, the owner's earlier words. What changes is what the voices call them.
+**Pilot, then Captain.** The owner's arc from version 1 stays, with the promotion at the ore choice, and nobody announces it. The owner's words on the first draft, which had the Lantern explain it: "simplify and don't tell, show", with the line "Dropping a cargo is a decision only you can make", "And afther that start referring to player as a Captain, wihtout explicitely telling them about that". So the Lantern says that line before the choice, as the last of the stakes. The Pilot gives the order as `PILOT`, the Lantern answers it with "Captain", and from then on the hero signs as `CAPTAIN`. A pilot who goes home with the ore is made a captain by the Corp, on a card.
 
-- **Until someone is aboard there is no First.** The ship speaks in their place where it matters: see [When a speaker is not aboard](#when-a-speaker-is-not-aboard).
-- **Nobody speaks of a moon the captain has not been told about.** Each is learned from the moon before it.
-- `[CALLSIGN]` is the player's generated callsign. `[N]` is a number the game fills in.
+**The Lantern's one habit** is that it logs decisions under the Pilot's name. It says so twice: cutting the cargo into shields, and the last choice. It is what "the pilot decides, and answers for it" sounds like from a machine.
 
-### What the First signs as
+`[N]` is a number the game fills in; how a count of one or none reads is in [When a count is one, or none](#when-a-count-is-one-or-none). `[CALLSIGN]` is the player's callsign, used once, in one ending. With no callsign it reads "Captain".
 
-The First is one person for the whole story, and is never the survivor who speaks once at the same moon. So each moon has two names:
+## The opening
 
-| The first person aboard comes from | The First signs as | The survivor who speaks once there |
-|---|---|---|
-| `m00n` | `SURVEYOR, m00n` | `SURVEY HAND, m00n` |
-| `m01n` | `RIG BOSS, m01n` | `RIG HAND, m01n` |
-| `m02n` | `TALLY CLERK, m02n` | `SHIFT HAND, m02n` |
-| `m03n` | `TEACHER, m03n` | `FROM THE TOWN, m03n` |
-| `m04n` | `CHARGE HAND, m04n` | `NIGHT SHIFT, m04n` |
-| `m05n` | `DRILL HAND, m05n` | `NIGHT SHIFT, m05n` |
+Three cards, with no speaker, before the briefing. Every story starts with them: each story is told as a new one.
 
-- **The First's opening block** is shown at the stop where they come aboard, whichever moon that is: "I know who works which moon. / Give me the radio and I'll keep the names. / [N] still on m0Xn."
-- **Every other line of the First's** is the same whoever they are. None of them depends on the First being a surveyor or coming from `m00n`.
+**Card 1**
+
+> **2047**
+> The Unified Theory is completed. It predicts a substance nobody has seen: an ore that holds light, and with it more energy than humankind has ever had. Enough, the theory says, to travel faster than light.
+>
+> **2056**
+> The first light0re is detected in the Solar system, on Io, a moon of Jupiter.
+>
+> **2075**
+> The first load of light0re is mined and delivered to Earth.
+
+**Card 2**
+
+> **3022**
+> The Light0re Corp mines hundreds of moons and planets across the Milky Way. Its freighters, the Lantern class, carry the ore to Earth along the light highways.
+>
+> A ship can travel faster than light. A message can't. Out on a highway a ship can ask nobody what to do, and nobody learns what it did until it arrives.
+
+**Card 3**
+
+> A Lantern flies itself, and knows every rule the Corp has written. What it can't do is decide when something happens that no rule covers.
+>
+> So no mine runs without people, and no Lantern flies without one: the pilot. The ship advises. The pilot decides, and answers for it.
+>
+> You are the pilot of a Lantern, on the way to Earth with a full hold. The ship has just woken you.
+
+The moon of Jupiter is the writer's choice: the owner left it blank. "No mine runs without people" is the owner's point about mines, and it is what makes the registry's two "automated" moons wrong when the Pilot hears of them.
 
 ## Before mission 00
 
-> **CONTROL TO LANTERN**
-> Pilot, you are nearest a distress call.
-> A mined moon, m00n, has broken up.
-> There are people alive on the pieces.
-> Your ship can't stop. Fly a boat from it.
-> Show them a light. Bring out all you can.
+> **LANTERN**
+> Pilot, I woke you for a distress call. It comes from m00n, a Corp mine on our route. The moon has broken up. I am picking up signals from survival suits on the pieces.
 
-> **CONTROL**
-> A road back to the ship opens each orbit.
-> Every orbit you stay, you fly faster.
+> **PILOT**
+> People are alive on that? How many?
 
 > **LANTERN**
-> Three lightboats: 4, 8 and 12 seats.
-> More seats, more boat among the rocks.
-> A boat lost is not replaced.
+> I can count them when a boat is close. No rule covers this, Pilot. Whether we answer is your decision.
 
-The briefing is the one block longer than three lines. The ship's block is the one telling of the boats: all three are ready from the start, the owner's decision ("in story mode – all boats are ready always (they are on the ship)"), so the first choice of boat comes before the first flight. It says what the choice stakes, seats against a bigger boat to hit, and that a boat lost is gone. It stays last on the screen, because the choice of boat is shown under it.
+> **PILOT**
+> We answer. Take us in.
 
-Control's second block is the owner's: "Add a remark in the script, that each orbit run increases the speed, so the pilot needs to be cognizant of the risk". The owner then said where it goes: "it should come before the first orbit run, it sets the premise and explains the rules". So it is on the briefing screen, and it tells the rules of a flight plainly: the way back to the ship comes once an orbit, and each orbit the boat stays out is faster. That a flight from the ship starts slow again is not said: the owner's word, "don't need that line" (the rule itself: "staying on orbit increase the speed, going to lantern and returning to orbit resets the speed"). So the risk of staying is the pilot's own to weigh, told before it is taken. That people missed come round again on the next lap is not said: it is the reason to stay, and is left to be found, as rescues are. It says "orbit": the owner's word, "use orbit", over the writer's first choice of "lap". Orbit is the word for what the arc at the foot of the field shows, and in these notes a lap is one orbit. The Foreman says the same thing late, at `m04n`, as the drill's doing: "The longer you stay, the faster it runs."
+> **LANTERN**
+> I can't. This ship is on a highway with a full hold. It can't stop and it can't turn. But we pass close to m00n, and while it is in range you can fly a lightboat there from this seat.
+
+> **PILOT**
+> Me? You fly better than I do.
+
+> **LANTERN**
+> On a highway. Nobody has flown through a moon in pieces, so there is nothing to teach me. You will have to work it out as you go. I can't do that.
+
+> **LANTERN**
+> Two things I can tell you. A road back to this ship opens once every orbit. And every orbit you stay out, the boat flies faster.
+
+> **LANTERN**
+> There are three lightboats, with 4, 8 and 12 seats. More seats make a bigger boat to get through the rocks. A boat that is lost is not replaced.
+
+The last block stays last on the screen, because the choice of boat is shown under it. The block before it is the owner's remark on the orbit, in the place the owner chose for it, and still says "orbit". "We answer." is the one decision the Pilot makes that the player did not: it is what starting a story means.
 
 ## m00n
 
 ### After the first trip to m00n
 
-> **SURVEY HAND, m00n**
-> We'd stopped looking for a light.
-> Thank you, pilot.
-> m01n is breaking up too.
+> **MINER 0117, m00n**
+> We'd stopped watching for a ship. Thank you, pilot.
 
-> **SURVEYOR, m00n**
-> I know who works which moon.
-> Give me the radio and I'll keep the names.
-> [N] still on m00n.
+> **PILOT**
+> You're aboard now. Sit down and get warm. Is it only m00n?
 
-> **CONTROL**
-> You can send the boat back for them,
-> or go on while the next moon holds.
-> Your boat, your call.
+> **MINER 0117, m00n**
+> No. m01n was breaking up when our radio went. Same as here.
 
-The captain chooses, here and after every trip: back for the people still there, or on (see [The three choices](#the-three-choices)). Control explains the choice only this once.
+> **LANTERN**
+> [N] aboard. [N] signals still on m00n.
 
-With the twelve ready from the start, a first flight can bring out everyone on `m00n`, `m01n`, `m02n` or `m03n`. So two things hold at every moon:
+> **LANTERN**
+> You can send the boat back for them, or go on while the next moon still holds. There is no rule for which. I will give you the counts. The decision is yours, Pilot.
 
-- *If nobody is left on the moon,* the line "[N] still on m0Xn." is "m0Xn is empty." and a line "I have their names." after it is "Every name crossed off." Where the ship gives the count, "[N] signals still on m0Xn." is "No signals left on m0Xn." No choice is put: the story goes on to the screen for leaving.
-- **Control's block is shown at the first stop where the choice is put,** which is the first stop with people still on the moon. That is `m00n` unless the captain empties it in one flight. Its lines name no moon, so they fit wherever that is.
+The Pilot chooses, here and after every trip: back for the people still there, or on (see [The three choices](#the-three-choices)). The Lantern explains the choice only this once.
+
+- *If nobody is left on the moon,* the count is "[N] aboard. No signals left on m00n." No choice is put: the story goes on to the screen for leaving.
+- **The Lantern's last block is shown at the first stop where the choice is put,** which is the first stop with people still on the moon. It names no moon, so it fits wherever that is.
 
 ### Leaving m00n
 
-> **SURVEYOR, m00n**
-> m01n is rig crews: two rigs to a seam.
-> Where there's one, there's another.
+> **LANTERN**
+> m01n is in range. The registry lists it as a drilling moon: rig crews, two rigs to every seam.
+
+> **PILOT**
+> So where I find one crew, there's a second close by.
 
 > **LANTERN**
-> Boat on the rail.
-> m01n in range.
+> That is how the Corp lays them out. The boat is ready.
 
 ## m01n
 
 ### After the first trip to m01n
 
-> **RIG HAND, m01n**
-> There were two rigs on our seam.
-> You came for ours.
-> The other is still out there.
+> **MINER 0842, m01n**
+> There were two rigs on our seam. You came to ours. The other one is still out there.
 
-> **SURVEYOR, m00n**
-> [N] still on m01n.
-> I have their names.
-> Shift crews at m02n are calling now.
+> **PILOT**
+> I have them on the count. What else is out here?
+
+> **MINER 0842, m01n**
+> m02n. Their shift crews were calling for help before we were.
+
+> **LANTERN**
+> [N] aboard. [N] signals still on m01n.
 
 ### Leaving m01n
 
-> **CONTROL**
-> The mining company has sent its list.
-> Four manned moons, m00n to m03n.
-> The rest run themselves, it says.
+> **PILOT**
+> Three moons calling. How far does this go?
+
+> **LANTERN**
+> The registry lists six Corp mines in this system. Four have crews: m00n to m03n. m04n and m05n are listed as automated, with nobody on them.
+
+> **PILOT**
+> I thought no mine ran without people.
+
+> **LANTERN**
+> That is the rule. I am telling you what the registry says.
 
 ## m02n
 
 ### After the first trip to m02n
 
-> **SHIFT HAND, m02n**
-> The drill at m06n went to the core
-> for the last of the light0re.
-> It never shut down. It's pulling us in.
+> **MINER 1263, m02n**
+> It's the drill on m06n. That's what is doing this.
 
-> **SURVEYOR, m00n**
-> [N] still on m02n.
-> I have their names.
+> **PILOT**
+> m06n? The ship says six mines. That would make seven.
+
+> **MINER 1263, m02n**
+> It won't be in your ship's books. They drilled m06n to the core for the last of the light0re, and the drill never shut down. Now it's pulling every moon in towards it.
+
+> **LANTERN**
+> m06n is not in the registry. I have added it to the chart.
+
+> **LANTERN**
+> [N] aboard. [N] signals still on m02n.
 
 ### Leaving m02n
 
-> **SURVEYOR, m00n**
-> That's why the haul roads still open.
-> The drill opens them.
-> It keeps the timetable now.
+> **PILOT**
+> If that drill is tearing the moons apart, why do the roads back to you still open?
 
 > **LANTERN**
-> Cutting cargo light0re into shields.
-> They will follow the boat in.
+> The drill opens them. They were built to haul ore out, one every orbit. The drill is still running, so they still open.
 
-> **CONTROL**
-> That cargo is not yours to cut.
-> I didn't see it.
+> **PILOT**
+> And every moon from here is closer to it. What can you give the boat?
+
+> **LANTERN**
+> Light0re stops rock. I can cut cargo into shields and send them in with the boat. Each shield costs more than the boat does. Cutting cargo needs a pilot's order.
+
+> **PILOT**
+> You have it. Cut what the boat needs.
+
+> **LANTERN**
+> Logged, under your name.
 
 ## m03n
 
 ### After the first trip to m03n
 
-> **FROM THE TOWN, m03n**
-> My two are asleep under your chart table.
-> They want to meet whoever flies the light.
+> **MINER 2051, m03n**
+> Is the ship going on to m04n? The night shift was sent there.
 
-> **SURVEYOR, m00n**
-> [N] still on m03n.
-> I have their names.
+> **PILOT**
+> The registry says m04n runs itself.
+
+> **MINER 2051, m03n**
+> The registry is wrong. They were never given numbers. They're on nobody's list.
+
+> **LANTERN**
+> [N] aboard. [N] signals still on m03n.
 
 ### Leaving m03n
 
 The turn.
 
-> **CONTROL**
-> That's every moon on the company's list.
-> Bring your cargo and your people home.
-> Another ship is two days out.
+> **LANTERN**
+> That is every crewed moon in the registry. The next Lantern on this highway passes here in two days.
 
-> **SURVEYOR, m00n**
-> The night shift was sent on to m04n.
-> They're on nobody's list.
-> Two days is a long time out there.
+> **PILOT**
+> And m04n?
+
+> **LANTERN**
+> I am picking up suit signals on m04n. None of them matches a Corp number.
+
+> **PILOT**
+> Can they last two days?
+
+> **LANTERN**
+> I can't calculate that. Nobody has measured a moon doing this.
 
 Then the choice, with the ship stating the stakes:
 
 > **LANTERN**
-> [N] aboard, and a hold full of light0re.
-> No room for another moon.
+> [N] aboard, and a hold full of light0re. There is no room for another moon. The cargo is worth more than this ship. The next ship is two days behind us, and I can't tell you what its pilot will decide. Dropping the cargo is a decision only you can make.
 
-Going home with the ore is the ending [The commission](#the-commission). If the captain drops it:
+Going home with the ore is the ending [The commission](#the-commission). If the Pilot drops it:
 
-> **CONTROL**
-> That cargo is worth more than your ship.
-> Nothing I have covers this.
-> Your ship, Captain.
+> **PILOT**
+> Open the hold.
 
 > **LANTERN**
-> Hold open. Light0re away.
-> It will drift in ahead of the boat.
+> Hold open. Light0re away. It will drift in ahead of the boat. m04n is in range, Captain.
 
 ## m04n
 
 ### After the first trip to m04n
 
-> **NIGHT SHIFT, m04n**
-> They told the company m04n was automated.
-> We were the automation.
-> They said the same of m05n.
+> **MINER, NO NUMBER, m04n**
+> The Corp's books say m04n runs itself. We're what ran it. Night shift: no numbers, no contracts. m05n is the same.
 
-> **SURVEYOR, m00n**
-> [N] still on m04n.
-> Now I have their names.
+> **CAPTAIN**
+> How many on m05n?
+
+> **MINER, NO NUMBER, m04n**
+> A full shift. Nobody will be looking for them either.
+
+> **CAPTAIN**
+> Somebody is.
+
+> **LANTERN**
+> I have no numbers for these people, so I can't enter them in the registry.
+
+> **CAPTAIN**
+> Then ask them their names and write those down.
+
+> **LANTERN**
+> The registry has no field for names. I have started a list of my own.
+
+> **LANTERN**
+> [N] aboard. [N] signals still on m04n.
 
 ### Leaving m04n
 
-> **FOREMAN, m06n** *(faint)*
-> Lightboat, turn back.
-> We're holding the drill.
-> It goes when we go.
+> **MINER, m06n** *(faint)*
+> Lightboat, turn back. We're holding the drill. When we let go, it runs free. Don't be near it.
 
-> **CONTROL**
-> That signal is from m06n.
-> The list has nobody at m06n.
-> I'm starting a new page.
+> **CAPTAIN**
+> Lantern, who is that?
+
+> **LANTERN**
+> A suit radio on m06n. No Corp number. The registry has nobody on m06n. The registry does not have m06n.
+
+> **CAPTAIN**
+> So there are people at the drill.
+
+> **LANTERN**
+> At least one. I can't count them from here.
 
 ## m05n
 
 ### After the first trip to m05n
 
-> **NIGHT SHIFT, m05n**
-> The Foreman sent us out and stayed.
-> Somebody has to hold it.
+> **MINER, NO NUMBER, m05n**
+> We were on m06n when it started. Our foreman put our shift on the last road out and stayed with the rest. Somebody has to hold the drill.
 
-> **SURVEYOR, m00n**
-> [N] still on m05n.
-> Now I have their names.
+> **CAPTAIN**
+> And if they stop holding it?
+
+> **MINER, NO NUMBER, m05n**
+> Then it runs free, and there are no moons left for you to fly to. They've been buying you time all night.
+
+> **LANTERN**
+> [N] aboard. [N] signals still on m05n.
 
 ### Leaving m05n
 
 The second turn. The story's screen first:
 
 > **LANTERN**
-> m06n is out of range of this ship.
-> A boat there must be flown from inside.
-> Its one road out leads to Earth, not back.
+> m05n is the last moon this ship passes. m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. And m06n has one road out. It leads to Earth, not back to this ship.
 
-> **FOREMAN, m06n** *(faint)*
-> There are more of us than you have seats.
-> The longer you stay, the faster it runs.
-> Don't come.
+> **MINER, m06n** *(faint)*
+> Lightboat. There are more of us than you have seats. And the longer you stay here, the faster it runs. Don't come.
 
-> **SURVEYOR, m00n**
-> No other ship will reach m06n in time.
-> I never had their names.
-> Nobody did.
+> **CAPTAIN**
+> When does the next ship reach them?
+
+> **LANTERN**
+> It doesn't. No other ship will reach m06n in time.
 
 Then the choice, with the ship stating the stakes (see [The three choices](#the-three-choices)):
 
 > **LANTERN**
-> [N] aboard. Room for [N] more.
-> If you stay, this ship goes home alone.
-> Sent home alone, it is lost one in five.
+> [N] aboard. Room for [N] more. If you go, this ship goes home without you. It can't wait and it can't follow. A Lantern with nobody to decide for it, in this system, is lost one time in five. Those are the numbers, Captain.
 
-- *If everyone on the six moons is aboard,* the first line is "Full. Every place aboard is taken."
+- *If everyone on the six moons is aboard,* the first two sentences are "Full. Every place aboard is taken."
 
-So the captain knows four things before choosing: the boat has to be flown from inside, nobody else can reach `m06n`, the captain cannot come back to the ship, and a ship sent home without its captain is lost 2 times in 10, the owner's number. The ship gives the figure and no opinion.
+So the Captain knows four things before choosing, as in version 1: the boat has to be flown from inside, nobody else can reach `m06n`, there is no coming back to the ship, and a ship sent home alone is lost 2 times in 10, the owner's number. Version 2 gives that number its reason: the opening says what a Lantern cannot do without a pilot.
 
-That no other ship can reach `m06n` in time stays as said: the owner's decision of 2026-11-22 ("Keep the claim"), with the owner's reason: "by the time the captain faces the last choice, nobody can reach the mo6n other then them". The writer had asked, because in "The commission" a second freighter does reach `m06n`, 60 times in 100. That is on another road through the story; on this one, by this moment, the captain is the only one who can.
+Going home is the ending [Past the list](#past-the-list) or, with every place taken, [A full ship](#a-full-ship). If the Captain stays:
 
-Going home is the ending [Past the list](#past-the-list) or, with every place taken, [A full ship](#a-full-ship). If the captain stays:
-
-> **CONTROL**
-> I can't order you into that boat.
-> I won't order you out.
-
-> **SURVEYOR, m00n**
-> Take the page, Captain.
-> Ask them their names.
-> We'll see you on Earth.
+> **CAPTAIN**
+> You've had all night to run the numbers. What would you do?
 
 > **LANTERN**
-> Choose the boat that stays.
-> The others go home with the ship.
+> I would follow the rule. There isn't one. That is why the Corp puts a person aboard.
 
-- *If one boat is left:* "One boat left. / It stays with you."
+> **CAPTAIN**
+> Then here's a rule. Get them home. Every one of them.
 
-The Lantern goes on to Earth without its captain, and mission 06 is flown with the captain aboard, once.
+> **LANTERN**
+> Logged, under your name. I have copied my list to your boat. The page for m06n is empty.
+
+> **LANTERN**
+> Choose the boat that stays. The others go home with the ship.
+
+- *If one boat is left,* the last block is "One boat is left. It stays with you."
+
+The Lantern goes on to Earth without its captain, and mission 06 is flown with the Captain aboard, once.
 
 ## The three choices
 
-As the owner chose them on 2026-11-22. A tap only reads on; a choice is made by holding one side. Left is always back or home, right is always further in, and neither is marked as the good one. The words stand in two lines under each side.
+Unchanged from version 1. A tap only reads on; a choice is made by holding one side. Left is always back or home, right is always further in, and neither is marked as the good one.
 
 | Choice | Left | Right |
 |---|---|---|
@@ -345,328 +403,279 @@ As the owner chose them on 2026-11-22. A tap only reads on; a choice is made by 
 | Leaving `m03n` | `GO HOME` / `WITH THE ORE` | `DROP` / `THE ORE` |
 | Leaving `m05n` | `GO HOME WITH` / `THE LANTERN` | `STAY WITH` / `THE LAST BOAT` |
 
-- **Going back or going on is chosen on the stop itself,** under what the survivor and the First have just said. It is not a screen of its own.
-- **`LEAVE` is used twice.** At `m03n` the next moon has not been named to the captain yet. At `m05n` going on does not lead to `m06n` but to the last choice.
-- **The two choices that can end the story** show the ship's transmission above the picture of the Lantern: "[N] aboard, and a hold full of light0re. / No room for another moon." and "[N] aboard. Room for [N] more. / If you stay, this ship goes home alone. / Sent home alone, it is lost one in five."
-- **The choice of boat** keeps arcade's picker and has no words.
+The two choices that can end the story show the Lantern's block of stakes above the picture of the ship. Those two blocks are longer than version 1's: they are the place where every number the choice turns on is said.
 
-## When each moon is named
+**Those two blocks have a limit: seven rows of 42 characters,** counted with two-digit numbers for `[N]`. It is the room above the picture of the ship, from the Game Designer on 2026-12-04. Leaving `m03n` the block is exactly seven rows, and leaving `m05n` it is six, in both its forms. A word added to either has to be paid for with a word cut from the same block, or the block scrolls and its sender fades. No other transmission has a limit.
 
-The top of every story screen is the chain of moons the captain has been told about, so the order in which the lines name them decides what is drawn. No moon is flown before it is named.
+## When a miner is not aboard
 
-| Moon | Named by | When |
-|---|---|---|
-| `m00n` | Control | The briefing |
-| `m01n` | The survey hand | The stop at `m00n` |
-| `m02n` | The First | The stop at `m01n` |
-| `m03n` | Control, reading the company's list | Leaving `m01n` |
-| `m06n` | The shift hand | The stop at `m02n` |
-| `m04n` | The First | Leaving `m03n`, at the turn |
-| `m05n` | The night shift | The stop at `m04n` |
+A miner speaks once, at the first stop where someone from their moon has come aboard, and the Pilot's lines in that exchange are shown with them. If the Pilot leaves a moon having brought nobody out of it, that exchange is never shown. Where it carried something the story needs, the Lantern says it instead, on the screen for leaving that moon.
 
-`m06n` is named early, as where the drill is, while `m04n` and `m05n` are still unknown. So from `m02n` to `m03n` the chain has a gap in it: the captain knows something is at the far end and not what lies between. The owner chose to show it: "Yes, show the gap". So this table decides what is drawn, and it has to stay exact: moving a line that names a moon moves the picture. It was checked against the lines on 2026-11-22.
-
-**Six moons on the chart from the start,** the owner's play test note of 2026-12-04: "the moon counter should always show 6 months (with 7th shown when story introduces it)". So the chain shows `m00n` to `m05n` from the briefing, and `m06n` only from the line that names it, the shift hand's at `m02n`. No line changes for it. The company's chart has six moons; what the lines tell is who is on them. Control's "Four manned moons, m00n to m03n. / The rest run themselves, it says." now speaks of two moons the pilot can already see, which makes the night shift's "We were the automation." land harder. `m06n` is the moon off the chart: the drill's own. The gap between `m03n` and `m06n`, which the owner had chosen to show ("Yes, show the gap"), no longer occurs, and of this table only the row for `m06n` still decides what is drawn.
-
-The table is for the chain at the top of the story's screens. The manifest follows it too, with one exception: in "The commission" it shows rows for `m04n`, `m05n` and `m06n` whether or not they were named, as the other ship's report (see [The manifest](#the-manifest)).
-
-## When a speaker is not aboard
-
-A survivor speaks once, at the first stop where someone from their moon has come aboard. If the captain leaves a moon having brought nobody out of it, that survivor never speaks. And until someone is aboard at all, there is no First. The chain of moons still has to grow in the same order, so the ship speaks in their place wherever a moon is named or a count is given. The ship reports and does not explain.
-
-| What is missing | The ship says, signed `LANTERN` |
+| What is missing | The Lantern says |
 |---|---|
-| The First's count at any stop | "[N] signals still on m0Xn." |
-| The survey hand, who names `m01n` | "New signals from m01n." |
-| The First at `m01n`, who names `m02n` | "[N] signals still on m01n. / New signals from m02n." |
-| The shift hand, who names `m06n` | "The pull comes from m06n." |
-| The First at the turn, who names `m04n` | "Signals from m04n. / The company's list has nobody there." |
-| The night shift at `m04n`, who names `m05n` | "New signals from m05n." |
-| The First before the last choice | "No other ship can reach m06n in time." |
+| Miner 0117, who names `m01n` | "New signals from m01n." |
+| Miner 0842, who names `m02n` | "New signals from m02n." |
+| Miner 1263, who names `m06n` | "Something is pulling these moons towards a seventh. It is not in the registry. By the Corp's numbering it would be m06n. I have added it to the chart." |
+| Miner 2051, who says the night shift is on `m04n` | Nothing: at the turn the Pilot asks about `m04n` and the Lantern answers, whether or not the miner spoke |
+| The night shift at `m04n`, who names `m05n` | "Suit signals on m05n too. No Corp numbers." |
+| The night shift at `m05n` | Nothing |
 
-- **Where the ship names a moon for a survivor who never spoke,** it does so on the screen for leaving that moon.
-- **Every other block of a missing speaker is left out,** with nothing in its place: the First's lines on rig crews and the haul roads, the parting at `m05n`, and the First's block in each ending.
-- **With nobody aboard at all,** Control's counts in the endings read "Nobody came home with it" and "Nobody is coming home" in place of "[N] people".
+This table is a third of the length of version 1's, because the Lantern now gives the counts and there is no First to stand in for.
 
 ## Blocks used at any moon from m00n to m05n
 
+The hero signs as `PILOT` in these before the ore choice and `CAPTAIN` after it.
+
 ### After a return trip
 
-> **SURVEYOR, m00n**
-> [N] more names crossed off.
-> [N] still on m0Xn.
+> **LANTERN**
+> [N] more aboard. [N] signals still on m0Xn.
 
-The captain chooses again. When nobody is left:
+The Pilot chooses again. When nobody is left:
 
-> **SURVEYOR, m00n**
-> m0Xn is empty.
-> Every name crossed off.
+> **LANTERN**
+> [N] more aboard. No signals left on m0Xn.
 
-Going back is not limited: the owner's decision ("Don't limit; it's a risk assessment decision from a captain/pilot").
+Going back is not limited: the owner's decision of 2026-11-22 ("Don't limit; it's a risk assessment decision from a captain/pilot").
 
 ### Going on with people still there
 
 Shown before the "Leaving" screen of that moon.
 
-> **SURVEYOR, m00n**
-> [N] left on m0Xn.
-> I'm keeping their names.
+> **LANTERN**
+> [N] left on m0Xn. Logged.
 
 ### When a boat is destroyed
 
-The captain is on the Lantern. The people aboard the boat die, and the boat is gone for the rest of the story.
+The Pilot is on the Lantern. The people aboard the boat die, and the boat is gone for the rest of the story.
 
 > **LANTERN**
-> Lightboat-8 is lost.
-> [N] aboard. None recovered.
-> Two boats left.
+> Lightboat-8 is lost. [N] aboard. None recovered. Two boats left.
 
-- *The ship names the boat and counts what is left:* "Lightboat-4", "Lightboat-8" or "Lightboat-12", the owner's wording of 2026-11-22. If nobody was aboard, the second line is "Nobody aboard."
+> **PILOT**
+> I had them. They were in the boat.
 
-> **SURVEYOR, m00n**
-> I've marked them.
-> [N] still on m0Xn.
+> **LANTERN**
+> I have marked them. [N] signals still on m0Xn.
 
-- *After a second boat is lost,* the first line is "I've marked them too."
-
-The captain then chooses as after any trip. With three boats this screen is seen at most twice; the third loss is the block below.
-
-One odd case: when the boat is destroyed on the first trip to a moon, this screen is shown in place of that moon's first stop, so the First's line naming the next moon is never said. The ship then names it on leaving, with its stand-in line.
+- *The ship names the boat:* "Lightboat-4", "Lightboat-8" or "Lightboat-12", the owner's wording of 2026-11-22, and counts what is left: "Two boats left." or "One boat left."
+- *If nobody was aboard,* the first block reads "Lightboat-8 is lost. Nobody aboard. Two boats left.", the Pilot says nothing, and the last block is the count alone.
+- *After a second boat is lost,* the Pilot's line is "Not again." and the Lantern's begins "I have marked them too."
 
 ### When the last boat is lost
 
-Before mission 06, with no boat left to send. Under the rules as decided, the Engineer's check found this is how the story ends for one average captain in four, and almost never for strong ones. So it is written as an ending of its own.
+Before mission 06, with no boat left to send.
 
 > **LANTERN**
-> Lightboat-4 is lost.
-> [N] aboard. None recovered.
-> No boats left.
+> Lightboat-4 is lost. [N] aboard. None recovered. No boats left.
 
-> **CONTROL**
-> Nothing left to send.
-> Bring them home, [CALLSIGN].
+> **LANTERN**
+> There is nothing left to send. This ship goes on to Earth with [N] aboard.
 
-The story goes to the ending [The empty rail](#the-empty-rail). If the ore is still aboard, which is rare, it goes to "The commission" with its first block changed as noted there.
+> **PILOT**
+> Then get them there.
+
+The story goes to the ending [The empty rail](#the-empty-rail), or to "The commission" if the ore is still aboard.
 
 ### When a trip brings nobody
 
 > **LANTERN**
-> Boat back.
-> No one aboard.
+> Boat back. No one aboard.
 
-The ship's block stands in for the survivor's. When there is a First, their block for that stop still follows it: the count, and on the first stop at a moon the line that names the next one. The First keeps the names of who is still out whether or not the boat brought anyone back. Each moon's First block is said once: when someone from that moon comes aboard on a later trip, only the survivor speaks. Built this way by the Game Engineer on 2026-11-22.
+The ship gives no count here: the stop's screen shows the counts. On the first stop at a moon the miner's exchange is not shown, since nobody from that moon is aboard, and the Lantern's line from "When a miner is not aboard" follows on leaving.
+
+## When a count is one, or none
+
+The lines are written for a count of two or more. Where the game fills in one or none, the words around the number change as below, wherever they stand. A count the table does not cover reads with its number: "0 aboard.", "1 more aboard.", "Room for 1 more."
+
+| As written | When it is one | When it is none |
+|---|---|---|
+| "[N] signals still on m0Xn." | "1 signal still on m0Xn." | "No signals left on m0Xn." |
+| "[N] people" | "1 person" | "nobody" |
+| "[N] people were aboard it." | "1 person was aboard it." | "Nobody was aboard it." |
+| "[N] were still on the moons." | "1 was still on the moons." | "Nobody was still on the moons." |
+| "[N] died in the boats." | "1 died in the boats." | "Nobody died in the boats." |
+| "[N] lives" | "1 life" | "no lives" |
+| "[N] left on m0Xn. Logged." | "1 left on m0Xn. Logged." | Not shown: nobody is left |
+
+- **"With [N] people"** so reads "with 1 person" or "with nobody", as in "You brought the Lantern to Earth with nobody and no cargo." and "with nobody aboard".
+- **In "The commission"** the first card has its own words for nobody, given there.
+- **A boat that comes out of `m06n` empty** has its own words, given under "Home" and "Lightboat".
 
 ## Endings
 
-Eight. Each closes with three counts on the story's manifest: on Earth, left behind, dead.
+Eight. Each is told on cards with no speaker, in the voice of the opening and to "you", and closes on the manifest. This is where the Corp's view is heard: in what it paid and what its inquiry found.
 
-A Lantern that the captain takes home always arrives. A Lantern sent home alone arrives 8 times in 10.
+The rules behind them, all the owner's:
 
-Mission 06 is flown once in a story: the owner's rule is "m06n has to be one-and-done run, no redos". However it ends, seeing another of its endings means a new story from `m00n`. And every story is told the same way from the start: there is no telling for a second playthrough. The owner's words: "no "second" playthroughs, each story starts as a new one". The captain learns which only by coming through mission 06 alive.
+- **A Lantern that the hero takes home always arrives.** A Lantern sent home alone arrives 8 times in 10.
+- **Mission 06 is flown once in a story:** "m06n has to be one-and-done run, no redos". However it ends, seeing another of its endings means a new story from `m00n`.
+- **Every story is told the same way from the start:** "no "second" playthroughs, each story starts as a new one".
+- **With the ore dropped, the Lantern has room for everyone on `m00n` to `m05n`.** It is full only when nobody on those six moons was left behind and nobody died in a lost boat. The two best endings ask for that.
+- **The story is in the first person:** "if the protagonist dies, they won't know how the whole story unfolded." So nothing is told that the hero could not have learned.
 
-With the ore dropped, the Lantern has room for everyone on `m00n` to `m05n`. It is full only when nobody on those six moons was left behind and nobody died in a lost boat. The two best endings ask for that.
+The cards tell only what the hero lived to learn. In six endings the last voice before the cards is the faint one from `m06n`, as in version 1.
 
 ### The commission
 
-The captain took the Lantern home after `m03n`, with the ore. This is not written as the bad ending: by the owner's decision, more often than not the ship that Control promised does come.
+The Pilot took the Lantern home after `m03n`, with the ore. Not the bad ending: more often than not the next ship does go in.
 
-> **CONTROL**
-> Cargo delivered. Commission paid in full.
-> [N] people came home with it.
-> The papers call you Captain.
+> You brought the Lantern to Earth on time, with its cargo and [N] people.
+>
+> The Corp paid your commission in full and made you a captain. Its report says you did everything the rules asked.
 
-Then one of two tellings. Chance picks, not anything the captain did.
+- *With nobody aboard,* the first sentence ends "with its cargo. Nobody came with it."
+- *If the Lantern went home because its last boat was lost,* the second paragraph is "The Corp paid your commission, less the price of three lightboats." The card says nothing of rank: the manifest under it is headed `PILOT [CALLSIGN]`. The owner's comment on the first draft's "You are still a pilot.": "show, don't tell".
+
+Then one of two cards. Chance picks, not anything the Pilot did.
 
 **Another freighter went in.** 60 times in 100, the owner's number.
 
-> **CONTROL**
-> A second freighter went in after you.
-> It went past the list. It brought out [N].
-> Same commission. Same papers.
-
-> **SURVEYOR, m00n**
-> [N] of them. Not all.
-> I have their names now.
-
-The owner's decision of 2026-11-22: "The second freighter only covers m04n to mo6n – it's a narrative device, and yes, it shouldn't save all crew". So it goes where this captain did not, to `m04n`, `m05n` and `m06n`, and brings out some of the people there, never all. It brings out nobody the captain left on `m00n` to `m03n`: they stay left behind. "Past the list" is also the name of the ending for a captain who dropped the ore, so the line says the other ship flew the mission this captain declined.
-
-How many it brings out: half of the people on each of the three moons, rounded up, which is 8, 9 and 10 of 16, 18 and 20. The half is the Game Engineer's number and can be tuned; that it is never all is the owner's. The captain never flew to those moons, so everyone is still there and the second freighter never comes back with nobody. "[N] of them. Not all." is the First's answer to their own "Two days is a long time out there." The report is how the captain hears of `m05n`, so the manifest has rows for `m04n`, `m05n` and `m06n`, with the people that ship brought out marked on them and counted under `BY ANOTHER SHIP`. The people it did not bring out are marked apart and counted under `ON NOBODY'S LIST`. The rows for `m00n` to `m03n` show the people left there as left behind.
+> A second freighter passed the moons two days after you. It was flying out empty. Its pilot went past the registry, to m04n, m05n and m06n.
+>
+> It brought out [N] of the people there. Not all of them.
 
 **It came too late.** 40 times in 100.
 
-> **CONTROL**
-> A second freighter went in after you.
-> It was a day late.
-> It found no signals.
+> A second freighter passed the moons two days after you. It was a day too late. It found no signals on m04n, m05n or m06n.
+>
+> [N] people were on those moons. None of them was in the registry, and the Corp's report does not mention them.
 
-> **SURVEYOR, m00n**
-> They were on nobody's list.
-> I've kept a page for them.
+The owner's decision of 2026-11-22: "The second freighter only covers m04n to mo6n – it's a narrative device, and yes, it shouldn't save all crew". So it goes where this pilot did not, and brings out nobody who was left on `m00n` to `m03n`: they stay left behind.
 
-On the manifest `m04n`, `m05n` and `m06n` have their rows here too, and all 54 people on them are counted under `ON NOBODY'S LIST`: the First's own words for them. The people left on `m00n` to `m03n` stay as left behind.
-
-- *If the Lantern went home because its last boat was lost,* Control's first block is: "Cargo delivered. Commission paid, / less three boats. / [N] people came home with it." The papers are not mentioned.
+- **When it goes in,** it brings out half of the people on each of the three moons, rounded up: 8, 9 and 10 of 16, 18 and 20, so `[N]` is 27. The half is the Game Engineer's number and can be tuned; that it is never all is the owner's.
+- **When it comes too late,** `[N]` is everyone on those moons: 54.
+- **On the manifest** `m04n`, `m05n` and `m06n` have rows in both tellings, as the other ship's report.
 
 ### Past the list
 
-The captain dropped the ore, went past the list, and went home with the Lantern after `m05n`.
+The Captain dropped the ore, went past the registry, and went home with the Lantern after `m05n`. By the numbers this is the better choice, and the owner asked that it be acknowledged as a rational one. The Corp's inquiry does that.
 
-By the numbers this is the better choice for every captain: staying stakes everyone aboard at one in five for at most twelve more. The owner's words: "if the captain does the math a decides not to risk already saved crew and sacrifice mo6n crew – that should be at least aknowledged (if not praised) as a rational decision". So Control, who goes by the book, says it was the right order, and the First, whose life was the stake, says what it cost and what it bought.
+> **MINER, m06n** *(faint)*
+> Lightboat. You turned back. Good.
 
-> **FOREMAN, m06n** *(faint)*
-> Lightboat. You turned back.
-> Good.
-
-> **CONTROL**
-> [N] people are coming home. No commission.
-> You wouldn't stake them at one in five.
-> It's the order I'd have given.
-
-> **SURVEYOR, m00n**
-> I wanted you to go.
-> I'm alive because you didn't.
-> The page for m06n stays blank.
+> You brought the Lantern to Earth with [N] people and no cargo.
+>
+> The Corp paid no commission. Its inquiry found that dropping the ore broke the rules, and that turning back from m06n was correct: to go on, you would have staked everyone aboard at one in five, for twelve more at most.
+>
+> Nobody came out of m06n.
 
 ### A full ship
 
-As "Past the list", with every place on the Lantern taken. It is earned, not rare: a strong captain who keeps going back can fill the ship. The Foreman's block is the same.
+As "Past the list", with every place on the Lantern taken. The faint block is the same.
 
-> **CONTROL**
-> The Lantern comes in full. No commission.
-> Every name from six moons. None staked.
-> It's the order I'd have given.
-
-> **SURVEYOR, m00n**
-> Six moons, and no name left on my list.
-> I wanted you to go. I'm glad you didn't.
-> The page for m06n stays blank.
+> You brought the Lantern to Earth full: every person from six moons, [N] in all. Nobody was left behind and nobody was lost.
+>
+> The Corp paid no commission. Its inquiry found that dropping the ore broke the rules, and that turning back from m06n was correct. You staked none of them.
+>
+> Nobody came out of m06n.
 
 ### The empty rail
 
-The captain dropped the ore, went on, and lost the last of the three boats before mission 06. The Lantern goes home with its captain aboard, so it arrives. For an average captain this is a common ending, and it is not written as a failure.
+The Captain dropped the ore, went on, and lost the last of the three boats before mission 06. Common for an average player, and not written as a failure.
 
-> **FOREMAN, m06n** *(faint; only if the Foreman has been heard)*
-> Lightboat. We counted three lights.
-> Nobody came further.
+> **MINER, m06n** *(faint; only if this voice has been heard)*
+> Lightboat. We counted three boats. Nobody came further.
 
-> **CONTROL**
-> [N] people are coming home.
-> You flew until the rail was empty.
-> There is no commission.
-
-> **SURVEYOR, m00n**
-> [N] names I couldn't cross off.
-> [N] I had to mark.
-> You went back for every one you could.
+> You flew until there was no boat left to fly. The Lantern reached Earth with [N] people and no cargo.
+>
+> [N] were still on the moons. [N] died in the boats.
+>
+> The Corp paid no commission. Its inquiry found that you went back for everyone you could reach, until you had nothing left to send.
 
 ### Home
 
-The captain stayed, flew mission 06 and came out by the road to Earth.
+The Captain stayed, flew mission 06 and came out by the road to Earth.
 
-> **FOREMAN, m06n** *(faint, as the boat leaves)*
-> Your boat is lit with what we dig.
-> Take them home.
-> We'll hold it till you're through.
+> **MINER, m06n** *(faint, as the boat leaves)*
+> Go. We'll hold it until you're through.
 
-> **CONTROL**
-> The sum said go home. You stayed.
-> [N] people reached Earth in the Lantern.
-> [N] more came in your boat.
+> The numbers said go home. You stayed.
+>
+> The Lantern reached Earth without you, with [N] people aboard. Your boat came out on the road to Earth with [N] more.
+>
+> The Corp's inquiry found that you risked [N] lives at one in five to bring out [N]. It did not say you were wrong. It did not say you were right.
 
-> **SURVEYOR, m00n**
-> [N] names I couldn't cross off.
-> Read me the ones from m06n.
-
-*If the boat comes through with nobody aboard,* the three blocks are:
-
-> **FOREMAN, m06n** *(faint, as the boat leaves)*
-> You came.
-> Nobody else did.
-
-> **CONTROL**
-> The sum said go home. You stayed.
-> [N] people reached Earth in the Lantern.
-> Your boat came in empty.
-
-> **SURVEYOR, m00n**
-> [N] names I couldn't cross off.
-> The page for m06n came back blank.
+*If the boat comes through with nobody aboard,* the faint block is "You came. Nobody else did.", the second paragraph ends "Your boat came out on the road to Earth empty.", and the inquiry "found that you risked [N] lives at one in five and brought nobody out of m06n."
 
 ### The light that stayed
 
-As "Home", when the Lantern left full and every seat of the last boat is full too. It is the best a captain can do, and it is earned, not rare. Full means the seats of whichever boat was left: with the four, that is four people. So nobody on the six moons was left behind and nobody died in a lost boat. The Foreman's block is the same.
+As "Home", when the Lantern left full and every seat of the last boat is full too. The best a player can do. The faint block is the same.
 
-> **CONTROL**
-> The sum said go home. You stayed.
-> The Lantern came in full. Your boat too.
-> Welcome home, [CALLSIGN].
-
-> **SURVEYOR, m00n**
-> Six moons, and no name left on my list.
-> Read me the ones from m06n.
+> The numbers said go home. You stayed.
+>
+> The Lantern reached Earth full. So did your boat. Nobody was left on six moons, and every seat out of m06n was taken.
+>
+> The Corp's inquiry did not say you were right. Welcome home, [CALLSIGN].
 
 ### Lightboat
 
-Rare: 2 times in 10 for a captain who stays and comes through. It is picked by chance, not by how the captain flew: a full Lantern runs the same risk as any other. The name and that rule are the owner's decisions of 2026-11-22. The captain stayed, flew mission 06 and came out by the road to Earth. The Lantern, sent home alone, never arrived. The Foreman's block is the same as in "Home".
+Rare: 2 times in 10 for a Captain who stays and comes through, picked by chance. The Lantern, sent home alone, never arrived. The faint block is the same as in "Home".
 
-> **CONTROL**
-> [CALLSIGN]. You are through.
-> The Lantern never reached Earth.
-> The automatic failed. We don't know where.
+> Your boat came out on the road to Earth with [N] people.
+>
+> The Lantern never arrived. [N] people were aboard it. Nobody knows where it was lost, or why.
+>
+> The Corp's inquiry is still open.
 
-> **CONTROL**
-> [N] people came in your boat.
-> Read me their names.
-> I'm starting a new page.
+*If the boat comes through with nobody aboard,* the faint block is "You came. Nobody else did." and the first paragraph is "Your boat came out on the road to Earth empty."
 
-Nobody else speaks: the First was aboard the ship. Nobody says the captain was told the odds. The player knows. This telling replaces "Home" or "The light that stayed", whichever the captain had earned. The ending takes the game's name: the one boat that came home.
+Nobody says the Captain was told the odds. The player knows.
 
 ### Lost at the Heart
 
-The last boat was destroyed in mission 06. The captain and everyone aboard it are dead.
-
-There is no story screen and no title: the manifest comes up alone. Nobody speaks. The owner's words: "this is a first-person POV story; if the protagonist dies, they won't know how the whole story unfolded." So nothing is said after the captain's death, not the fate of the Lantern and not what anyone said about the captain.
-
-The manifest shows only what the captain knew: who was aboard the boat, who was left on the moons, who had been marked, and the people on the Lantern as on their way.
-
-- *Cut for this reason,* and kept here in case the owner wants one voice back: the Foreman's "We saw your light go out", Control's "[CALLSIGN] is not through", and the First's "I've added your name to the list."
+Unchanged. The last boat was destroyed in mission 06, and the Captain is dead. There is no card and no voice: the manifest comes up alone, showing only what the Captain knew. The owner's words: "this is a first-person POV story; if the protagonist dies, they won't know how the whole story unfolded."
 
 ## The manifest
 
-It was first called the roll. The owner renamed it on 2026-11-22, wanting a name without the sound of luck: "Manifest, rename it". A manifest lists what a ship carries, people and cargo, so the cargo line belongs on it. It is shown as part of the story's ending.
-
-The Game Designer sketched its form: a row per moon with a mark per person, three counts, and the eight endings as lamps. The owner accepted the form with these words on it.
+It closes every story. A manifest lists what a ship carries, people and cargo, so the cargo line belongs on it. It was first called the roll; the owner renamed it on 2026-11-22, wanting a name without the sound of luck: "Manifest, rename it". The Game Designer drew its form: a row per moon with a mark per person, the counts, and the eight endings as lamps. Its words are as in version 1.
 
 | Where | The words |
 |---|---|
 | Heading | `THE MANIFEST`, and under it `CAPTAIN [CALLSIGN]`; or `PILOT [CALLSIGN]` when the story ended before the ore choice. With no callsign, the one word alone |
-| Rows | The moons' names, lower case: `m00n` to `m06n`. Only moons the captain was told about have a row. The one exception is "The commission", where `m04n`, `m05n` and `m06n` always have rows (the owner: "Yes, show the rows"): they read as the other ship's report |
+| Rows | The moons' names, lower case: `m00n` to `m06n`. Only moons the hero was told about have a row. The one exception is "The commission", where `m04n`, `m05n` and `m06n` always have rows (the owner: "Yes, show the rows"): they read as the other ship's report |
 | The three counts | `ON EARTH`, `LEFT BEHIND`, `DEAD` |
 | After "Lost at the Heart" | The people on the Lantern under `ON THEIR WAY`, not `ON EARTH` |
 | After "Lightboat" | The people on the Lantern under `MISSING`: nobody knows that they are dead |
-| After "The commission", when the second freighter came | The people it brought out under `BY ANOTHER SHIP`, apart from `ON EARTH` |
-| After "The commission", in both tellings | The people on `m04n` to `m06n` whom no ship brought out under `ON NOBODY'S LIST`: 27 of the 54 when the second freighter came, all 54 when it came too late |
+| After "The commission", when the second freighter went in | The people it brought out under `BY ANOTHER SHIP`, apart from `ON EARTH` |
+| After "The commission", in both tellings | The people on `m04n` to `m06n` whom no ship brought out under `ON NOBODY'S LIST`: 27 of the 54 when the second freighter went in, all 54 when it came too late |
 | The cargo, one line under the counts | `COMMISSION PAID`; or `COMMISSION PAID, LESS THREE BOATS`; or `NO COMMISSION` in every ending where the ore was dropped |
 | A lit lamp | The ending's name: `THE COMMISSION`, `PAST THE LIST`, `A FULL SHIP`, `THE EMPTY RAIL`, `HOME`, `THE LIGHT THAT STAYED`, `LIGHTBOAT`, `LOST AT THE HEART` |
 | An unlit lamp | No name |
 
-- **`ON NOBODY'S LIST` is the word for the fifth count,** which the owner asked for ("show people saved/lost by the second freighter on the manifesto as well") and the Game Designer drew with `NOT REACHED` as a stand-in. It is what the First says of the night shift at the turn, "They're on nobody's list.", and again when the second ship comes too late. It claims nothing the captain cannot know: not that they are dead, and not that no ship came near. And it stays apart from `LEFT BEHIND`, which is for people the captain flew to and left. It breaks over two lines as `ON NOBODY'S` / `LIST`.
-- **`BY ANOTHER SHIP` and `MISSING` are two more counts than the sketch has.** They keep `ON EARTH` and `DEAD` true: the first for people the captain did not bring home, the second for people nobody can account for.
+- **`ON NOBODY'S LIST` is said once in the story before it is seen here:** by Miner 2051, at the stop after `m03n`. It claims nothing the hero cannot know: not that those people are dead, and not that no ship came near. It stays apart from `LEFT BEHIND`, which is for people the hero flew to and left. It breaks over two lines as `ON NOBODY'S` / `LIST`.
+- **`BY ANOTHER SHIP` and `MISSING`** keep `ON EARTH` and `DEAD` true: the first is for people the hero did not bring home, the second for people nobody can account for.
 - **The cargo line is the only place the commission is shown.** There is no score, so this is where it is recorded.
-- **The lamps are kept, and nothing else.** The owner's words: "Keep the lamps". The game remembers across stories which endings have been reached, and no counts and no past manifests. The lamps are shown only when a story ends, and nothing in the telling depends on them: each story starts as a new one.
+- **The lamps are kept, and nothing else.** The owner's words: "Keep the lamps". The game remembers across stories which endings have been reached, and no counts and no past manifests. The lamps are shown only when a story ends, and nothing in the telling depends on them.
 
-## What to look at when reviewing
+## Questions for the owner
 
-- **The price of the ore.** The commission and the fame are told once, in "The commission", and their absence in the endings without the ore ("No commission"). Whether that is enough to make the choice after `m03n` feel like a real one.
-- **Whether the turn is fair to both sides.** Control may be right that another ship will do it, and the Surveyor no longer says the night shift cannot wait, only that two days is a long time. Going home is paid and praised in both tellings.
-- **Control.** It tasks the rescue and answers for the cargo, so it pulls both ways from the start. Its change runs from "That cargo is not yours to cut. I didn't see it" to "I won't order you out". Whether one voice can carry both.
-- **What the captain knows.** The briefing names one moon. Each survivor's line names the next. Whether learning the chain this way is clear, when the screen already reads `MISSION 00/06`.
-- **The Foreman stays.** In no ending is the Foreman saved. This is the writer's choice.
-- **Going home after `m05n`.** It is acknowledged from three sides: the Foreman ("Good"), Control ("It's the order I'd have given") and the First ("I'm alive because you didn't"). Whether that reads as respect and not as consolation.
-- **What the story is about.** The owner's words of 2026-11-22: "the story is about risk assessment, counterfactuals, rationality and responsiblity. It is also about deontological and utilitarian ethic frameworks". Whether each choice reads as real, with its stakes told before it and what the other road would have cost said after it. In the first person a road not taken can only be told as odds, never as what happened: "You wouldn't stake them at one in five.", "The sum said go home. You stayed." Control speaks for the sum, the First for every name on the list.
-- **Staying, against the sum.** Control opens the two endings for a captain who stayed and came through with "The sum said go home. You stayed." It is meant as neither blame nor praise.
-- **How the risk is told.** The ship says "lost one in five" once, before the choice. Whether a plain figure makes the choice fair, or makes most players afraid to stay.
-- **How much is read.** A whole story is about 40 transmissions, roughly 110 short lines, against 15 to 20 minutes of flying (the Engineer's measure). If that is too much, the first to go would be the survivors who speak once at `m01n` and `m05n` and the First's lines on the haul roads.
-- **"I've marked them."** In the Engineer's check an average captain loses about 10 people in boats; an expert under one. So some players meet this screen twice in a story and most strong ones never do.
-- **Why the captain is aboard at `m06n`.** "Out of range" is the writer's answer, built on the ship's earlier "m01n in range". The last choice rests on it.
-- **Nothing is held back for later.** Every story is told the same way from the briefing on, so there are no lines for a second playthrough: the owner's decision of 2026-11-22. This script is the whole of what is said.
+1. **The moon of Jupiter.** The writer put Io in the blank.
+2. **The voice from `m06n`.** The owner's rule is that miners are nameless and tell about other moons. This one is nameless, but is never aboard, and tells the Captain about its own moon. Without it nobody says "Don't come." It can also be the Lantern reading out a received message.
+3. **The Pilot decides twice without the player:** to answer the call, and to cut cargo into shields. Both happen in every story, so they are written as the Pilot's lines.
+4. **"Same commission. Same papers."** Version 1 said this of the second freighter. Version 2 says that ship "was flying out empty", so it had room without dropping anything, and says nothing of what its pilot was paid.
+5. **How much is read.** The longest road through the story is about 75 transmissions and four cards, against about 40 transmissions in version 1, and roughly twice the words. Most transmissions are one or two sentences.
+
+## Lines still open
+
+Four lines are marked in the owner's doc as suggestions and are written here as they stood, until the owner decides:
+
+| Where | As written | Suggested |
+|---|---|---|
+| `m00n`, Miner 0117 | "We'd stopped watching for a ship." | "We thought nobody was coming." |
+| `m05n`, the night shift | "They've been buying you time all night." | "They are holding it so there is time to get people out." |
+| Staying for `m06n`, the Lantern | "The page for m06n is empty." | Cut |
+| "The commission", the first card | "in full and made you a captain." | "in full." |
+
+## Carried from version 1
+
+Decisions of the owner's that the lines rest on and that no note above records. All are of 2026-11-22 unless dated.
+
+- **The Lantern cannot stop:** "In fact, the Lantern is on it's way to Earth, we can't stop it. This is why the only way is to use lightboats".
+- **It has no crew:** "Lantern has no crew, only the captain".
+- **All three boats are ready from the start:** "in story mode – all boats are ready always (they are on the ship)". So the choice of boat comes before the first flight, under the Lantern's last block of the briefing.
+- **The orbit is told before the first flight:** "Add a remark in the script, that each orbit run increases the speed, so the pilot needs to be cognizant of the risk", "it should come before the first orbit run, it sets the premise and explains the rules", and the word is "orbit" ("use orbit"). That a flight from the ship starts slow again is not said: "don't need that line".
+- **Nobody else can reach `m06n`:** the line "No other ship will reach m06n in time." stays although a second freighter does reach it on another road through the story. The owner: "by the time the captain faces the last choice, nobody can reach the mo6n other then them".
+- **A ship sent home alone is lost 2 times in 10,** and going home with the ore meets a second freighter 60 times in 100. Both are the owner's numbers.
+- **Six moons are on the chain from the start** (2026-12-04): "the moon counter should always show 6 months (with 7th shown when story introduces it)".
+- **What the story is about:** "the story is about risk assessment, counterfactuals, rationality and responsiblity. It is also about deontological and utilitarian ethic frameworks".

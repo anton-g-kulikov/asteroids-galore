@@ -18,21 +18,24 @@ const tones = (chord: number) => {
     third: (t: number) => near((r + (chord === 0 ? 3 : 4)) % 12, t),   // A minor's third is minor; F, C and G are major
   }
 }
-/** The A-minor scale, for the Foreman's call: the scale step above a note. */
+/** The A-minor scale, for the far call from m06n: the scale step above a note. */
 const A_MINOR = [9, 11, 0, 2, 4, 5, 7]
 const stepAbove = (m: number) => { for (let x = m + 1; ; x++) if (A_MINOR.includes(x % 12)) return x }
 const note = (voice: FxNote['voice'], midi: number[], at: number, len: FxNote['len'], vel = 1): FxNote => ({ voice, midi, at, len, vel })
 const plan = (notes: FxNote[]): FxPlan => ({ notes, cut: false })
 
-/** A transmission arriving: each voice's two-note call, as the sender's name appears. */
-export function callPlan(voice: Voice, chord: number): FxPlan {
+/**
+ * A transmission arriving: each voice's two-note call, as the sender's name appears. Script version 2
+ * (2026-12-04) has three voices; until the Composer scores them, the Pilot has the First's bell, a miner the
+ * survivor's piano, and the faint voice from m06n the Foreman's far call.
+ */
+export function callPlan(voice: Voice, chord: number, faint = false): FxPlan {
   const { root, fifth, third } = tones(chord)
+  if (faint) { const lo = fifth(40); return plan([note('far', [stepAbove(lo)], 0, 0.3, 0.8), note('far', [lo], 0.22, 0.9, 0.7)]) }   // F2 to E2 under A minor
   switch (voice) {
-    case 'control': { const f = fifth(76); return plan([note('lead', [f], 0, 0.07, 0.72), note('lead', [f], 0.16, 0.07, 0.72)]) }
     case 'lantern': { const r = root(69); return plan([note('arp', [r], 0, 0.08, 0.92), note('arp', [r + 12], 0.12, 0.12, 0.92)]) }
-    case 'first': return plan([note('bell', [root(69)], 0, 0.18), note('bell', [third(74)], 0.14, 0.3)])
-    case 'survivor': return plan([note('piano', [third(74)], 0, 0.2, 0.36), note('piano', [fifth(79)], 0.14, 0.5, 0.33)])
-    case 'foreman': { const lo = fifth(40); return plan([note('far', [stepAbove(lo)], 0, 0.3, 0.8), note('far', [lo], 0.22, 0.9, 0.7)]) }   // F2 to E2 under A minor
+    case 'pilot': return plan([note('bell', [root(69)], 0, 0.18), note('bell', [third(74)], 0.14, 0.3)])
+    case 'miner': return plan([note('piano', [third(74)], 0, 0.2, 0.36), note('piano', [fifth(79)], 0.14, 0.5, 0.33)])
   }
 }
 

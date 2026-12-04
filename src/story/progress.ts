@@ -20,8 +20,11 @@ export function loadStory(store: Store | null): StoryState | null {
     if (!raw) return null
     const s = JSON.parse(raw) as Partial<StoryState> & Pick<StoryState, 'boats'>
     const fresh = newStory()
-    // a story saved before today's rules: Control has explained going back if it got past m00n's first flight, and every boat aboard is ready
+    // a story saved before today's rules: going back has been explained if it got past m00n's first flight, and every boat aboard is ready
     if (!('goingBackTold' in s)) s.goingBackTold = (s.trips ?? 0) > 0 || (s.moon ?? 0) > 0
+    // saved under script version 1, where the voice from m06n was the Foreman's
+    const v1 = s as { foremanHeard?: boolean }
+    if (!('m06nHeard' in s)) s.m06nHeard = v1.foremanHeard ?? (s.moon ?? 0) >= 5
     s.boats = (s.boats as string[]).map(b => b === 'lost' ? 'lost' : 'ready') as StoryState['boats']
     if (Object.keys(fresh).some(k => !(k in s)) || s.phase === 'ending') return null
     return s as StoryState

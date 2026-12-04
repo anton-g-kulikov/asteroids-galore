@@ -5,27 +5,31 @@
 /** The moons, 0 to 6, named m00n to m06n. */
 export type MoonIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
-/** Who speaks, which decides the colour (see "A colour per voice" in the design notes). */
-export type Voice = 'lantern' | 'first' | 'survivor' | 'control' | 'foreman'
+/** Who speaks, which decides the colour (see "A colour per voice" in the design notes): the ship, the Pilot (later the Captain), and every miner. */
+export type Voice = 'lantern' | 'pilot' | 'miner'
 
-/** The chain of moons at the top of a story screen. */
+/** The chain of moons at the top of a story screen: m00n to m05n always, m06n once named. */
 export interface ChainView {
-  /** The moons the captain has been told about, in moon order; a missing number is a gap. */
+  /** The moons the captain has been told about, in moon order: only whether m06n is among them changes the drawing. */
   named: MoonIndex[]
-  /** The moon in play, lit; null on an ending, where none is lit and all seven are shown. */
+  /** The moon in play, lit; null on an ending, where none is lit. */
   current: MoonIndex | null
 }
 
-/** One transmission, typed out. */
+/**
+ * One transmission, or a card, typed out. Script version 2: lines of any length, wrapped by the drawing
+ * at 42 characters (`wrapLine` in src/render/story/screen.ts).
+ */
 export interface TransmissionView {
-  /** The sender in capitals, moon names in lower case: `SURVEYOR, m00n`. */
-  sender: string
+  /** The sender in capitals, moon names in lower case: `MINER 0117, m00n`. Null for a card: a block with no speaker (the opening, the endings). */
+  sender: string | null
+  /** The sender's colour; not used on a card. */
   voice: Voice
   /** Heard faintly: drawn at 0.6 with a broken line and one bar of three lit. */
   faint: boolean
-  /** Up to three lines (the briefing has six), already filled in. */
+  /** The paragraphs, any length, already filled in; each starts on a new line. On a card a paragraph `# 2047` is a heading. */
   lines: string[]
-  /** Characters typed so far, counted across the lines in order; equal to their total once it is all shown. */
+  /** Characters typed so far, counted across the paragraphs in order (`transmissionLength`); equal to their total once it is all shown. */
   typed: number
 }
 
@@ -56,7 +60,8 @@ export type BoatState = 'ready' | 'lost'
 
 /** The story screen: after a trip, leaving a moon, a choice, the briefing or an ending. */
 export interface StoryScreenView {
-  chain: ChainView
+  /** Null on the opening cards, which stand before any moon: no chain and no title. */
+  chain: ChainView | null
   /** The moon's name (30 px), or an ending's name (40 px) when `ending` is true. */
   title: string
   ending: boolean

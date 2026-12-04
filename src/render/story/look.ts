@@ -9,12 +9,17 @@ export const ORANGE = '#ff7b54'   // a person lost
 export const PALE = '#8fc4cc'     // an empty place
 export const SUIT = '#ffe66b'     // the figures on the rocks
 export const VIOLET = '#b48cff'   // the wormholes
-export const WHITE = '#ffffff'
 /** The dev control's amber: no control of the game itself uses it. */
 export const DEV = '#ff9a3c'
 
-/** A colour per voice. */
-export const VOICE: Record<Voice, string> = { lantern: LINE, first: GREEN, survivor: SUIT, control: WHITE, foreman: VIOLET }
+/**
+ * A colour per voice. Script version 2 has three: the *Lantern* in the ship's line, the Pilot (later the
+ * Captain) in the green of a person aboard, as the boat's glass when the Captain flies, and every miner in
+ * the figures' yellow.
+ */
+export const VOICE: Record<Voice, string> = { lantern: LINE, pilot: GREEN, miner: SUIT }
+/** A card's words: white, a little softer than a transmission's; its headings (the opening's years) in the ship's line. */
+export const CARD = 'rgba(255,255,255,.86)'
 
 /** The colour a mark on the manifest, and its count, is drawn in. */
 export const MARK: Record<Mark, string> = { earth: GREEN, left: PALE, dead: ORANGE, anotherShip: BLUE, missing: GREEN, onTheirWay: BLUE, notReached: VIOLET }

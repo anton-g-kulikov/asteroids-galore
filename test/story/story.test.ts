@@ -26,7 +26,7 @@ describe('story rules', () => {
     let s = begin()
     expect(tripSetup(s)).toMatchObject({ level: 1, boat: 1, people: 6, isReturn: false, shields: 3 })
     s = trip(s, 4, false, 1)
-    expect([s.phase, still(s), lanternAboard(s), s.first]).toEqual(['stop', 2, 4, 0])
+    expect([s.phase, still(s), lanternAboard(s)]).toEqual(['stop', 2, 4])
     s = goBack(s)
     expect(tripSetup(s)).toMatchObject({ level: 1, boat: 1, people: 2, isReturn: true, shields: 3, startSpeed: storyStartSpeed(1) })   // the same boat; speed starts again, shields recharged at the Lantern
     s = trip(s, 2)

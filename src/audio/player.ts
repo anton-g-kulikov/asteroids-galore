@@ -150,7 +150,7 @@ export function createSoundPlayer(deps: PlayerDeps): SoundPlayer {
       if (!fx || !audio || muted) return
       const chord = chordNow()
       switch (e.kind) {
-        case 'call': fx.play(callPlan(e.voice, chord)); fx.channel?.(true, e.voice === 'foreman'); break
+        case 'call': fx.play(callPlan(e.voice, chord, e.faint)); fx.channel?.(true, e.faint); break
         case 'typingDone': fx.channel?.(false, false); fx.play(channelClosePlan()); break
         case 'holdStart': fx.ring?.({ root: ringRoot(chord), steps: ringSteps(chord), seconds: holdSeconds }); break
         case 'holdCancel': fx.ring?.(null); break

@@ -5,13 +5,12 @@ import { callPlan, channelClosePlan, chosenPlan, countPlan, lampPlan, ringRoot, 
 const AM = 0, F = 1
 const short = (p: ReturnType<typeof callPlan>) => p.notes.map(n => [n.voice, n.midi.join('+'), n.at, n.len, n.vel])
 
-test('SFX-S01 each voice has its two-note call, on the chord the music is on', () => {
-  expect(short(callPlan('control', AM))).toEqual([['lead', '76', 0, 0.07, 0.72], ['lead', '76', 0.16, 0.07, 0.72]])
+test('SFX-S01 each voice has its two-note call, on the chord the music is on; a faint voice has the far call', () => {
   expect(short(callPlan('lantern', AM))).toEqual([['arp', '69', 0, 0.08, 0.92], ['arp', '81', 0.12, 0.12, 0.92]])
-  expect(short(callPlan('first', AM))).toEqual([['bell', '69', 0, 0.18, 1], ['bell', '72', 0.14, 0.3, 1]])     // A, then A minor's third
-  expect(short(callPlan('first', F))).toEqual([['bell', '65', 0, 0.18, 1], ['bell', '69', 0.14, 0.3, 1]])      // F major's third is A
-  expect(short(callPlan('survivor', AM))).toEqual([['piano', '72', 0, 0.2, 0.36], ['piano', '76', 0.14, 0.5, 0.33]])
-  expect(short(callPlan('foreman', AM))).toEqual([['far', String(noteMidi('F2')), 0, 0.3, 0.8], ['far', String(noteMidi('E2')), 0.22, 0.9, 0.7]])
+  expect(short(callPlan('pilot', AM))).toEqual([['bell', '69', 0, 0.18, 1], ['bell', '72', 0.14, 0.3, 1]])     // A, then A minor's third
+  expect(short(callPlan('pilot', F))).toEqual([['bell', '65', 0, 0.18, 1], ['bell', '69', 0.14, 0.3, 1]])      // F major's third is A
+  expect(short(callPlan('miner', AM))).toEqual([['piano', '72', 0, 0.2, 0.36], ['piano', '76', 0.14, 0.5, 0.33]])
+  expect(short(callPlan('miner', AM, true))).toEqual([['far', String(noteMidi('F2')), 0, 0.3, 0.8], ['far', String(noteMidi('E2')), 0.22, 0.9, 0.7]])
   expect(short(channelClosePlan())).toEqual([['hat', '', 0, '64n', 0.3]])
 })
 

@@ -31,11 +31,9 @@ export interface StoryState {
   shields: number
   /** Moons the captain has been told about, in moon order. */
   named: MoonIndex[]
-  /** The moon of the first person brought aboard, who keeps the names (the First); null until someone is aboard. */
-  first: MoonIndex | null
   /** What the last trip did, for the story's lines. */
   lastTrip: { picked: number; destroyed: boolean; boat: Boat } | null
-  /** Boats lost so far, for the lines ("I've marked them too"). */
+  /** Boats lost so far, for the lines ("I have marked them too"). */
   boatsLost: number
   /** The captain chose to stay: mission 06 is committed and cannot be flown again. */
   m06Committed: boolean
@@ -45,29 +43,23 @@ export interface StoryState {
   anotherShip: number[]
   /** After mission 06: was the Lantern, sent home alone, lost. */
   lanternLost: boolean | null
-  /** Per moon: has its one-time survivor spoken (they speak at the first stop with someone from their moon aboard). */
+  /** Per moon: has its miner spoken (once, at the first stop with someone from their moon aboard). */
   spoke: boolean[]
-  /** Has the First's opening block been shown. */
-  firstOpened: boolean
-  /** Per moon: has the First's block for that moon been shown (at its first stop, whatever the boat brought). */
-  firstHere: boolean[]
-  /** Has the Foreman been heard (leaving m04n). */
-  foremanHeard: boolean
-  /** Has Control explained going back (at the first stop with people still on the moon). */
+  /** Has the faint voice from m06n been heard (leaving m04n). */
+  m06nHeard: boolean
+  /** Has the Lantern explained going back (at the first stop with people still on the moon). */
   goingBackTold: boolean
 }
 
 /** What a screen's transmissions did to the story: moons they named, and who has now spoken. */
-export interface Heard { names?: MoonIndex[]; spoke?: MoonIndex; firstOpened?: boolean; firstHere?: MoonIndex; foremanHeard?: boolean; goingBackTold?: boolean }
+export interface Heard { names?: MoonIndex[]; spoke?: MoonIndex; m06nHeard?: boolean; goingBackTold?: boolean }
 
 /** Records what a story screen said: the chain grows only when a line names a moon (see "When each moon is named"). */
 export function heard(s: StoryState, h: Heard): StoryState {
   const n = copy(s)
   for (const m of h.names ?? []) name(n, m)
   if (h.spoke !== undefined) n.spoke[h.spoke] = true
-  if (h.firstOpened) n.firstOpened = true
-  if (h.firstHere !== undefined) n.firstHere[h.firstHere] = true
-  if (h.foremanHeard) n.foremanHeard = true
+  if (h.m06nHeard) n.m06nHeard = true
   if (h.goingBackTold) n.goingBackTold = true
   return n
 }
@@ -75,13 +67,13 @@ export function heard(s: StoryState, h: Heard): StoryState {
 export function newStory(): StoryState {
   return {
     phase: 'briefing', moon: 0, trips: 0, saved: [0, 0, 0, 0, 0, 0, 0], dead: [0, 0, 0, 0, 0, 0, 0], oreAboard: true,
-    boats: ['ready', 'ready', 'ready'], boat: 1, shields: SHIELDS, named: [0], first: null, lastTrip: null, boatsLost: 0,
+    boats: ['ready', 'ready', 'ready'], boat: 1, shields: SHIELDS, named: [0], lastTrip: null, boatsLost: 0,
     m06Committed: false, ending: null, secondFreighter: null, anotherShip: [0, 0, 0, 0, 0, 0, 0], lanternLost: null,
-    spoke: [false, false, false, false, false, false, false], firstOpened: false, firstHere: [false, false, false, false, false, false, false], foremanHeard: false, goingBackTold: false,
+    spoke: [false, false, false, false, false, false, false], m06nHeard: false, goingBackTold: false,
   }
 }
 
-const copy = (s: StoryState): StoryState => ({ ...s, saved: [...s.saved], dead: [...s.dead], boats: [...s.boats] as StoryState['boats'], named: [...s.named], anotherShip: [...s.anotherShip], spoke: [...s.spoke], firstHere: [...s.firstHere] })
+const copy = (s: StoryState): StoryState => ({ ...s, saved: [...s.saved], dead: [...s.dead], boats: [...s.boats] as StoryState['boats'], named: [...s.named], anotherShip: [...s.anotherShip], spoke: [...s.spoke] })
 const name = (s: StoryState, m: MoonIndex) => { if (!s.named.includes(m)) s.named = [...s.named, m].sort((a, b) => a - b) }
 const need = (ok: boolean, what: string) => { if (!ok) throw new Error(`story: ${what}`) }
 
@@ -149,7 +141,6 @@ export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean
   } else {
     n.saved[m] += out.picked
     n.shields = out.shieldsLeft
-    if (out.picked > 0 && n.first === null) n.first = m
   }
   n.phase = 'stop'
   return n

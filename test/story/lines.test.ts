@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { FIRST_SIGNS, SCRIPT, briefing, ending, lanternChoice, leaving, oreChoice, oreDropped, stayed, stop, type Screen } from '../../src/story/lines'
+import { COUNT_WORDS, SCRIPT, SCRIPT_TEXT, STAND_INS, briefing, counted, ending, lanternChoice, lastBoatLost, leaving, opening, oreChoice, oreDropped, stayed, stop, txLength, type Screen } from '../../src/story/lines'
 import { afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, newStory, pickBoat, readyBoats, startFlying, still, type StoryState } from '../../src/story/story'
 // All three boats are ready: each moon's picker takes the boat a story without losses would have flown before the orbit (the four, then the eight from m02n, the twelve from m04n).
 const go = (s: StoryState, boat?: 1 | 2 | 3) => {
@@ -8,142 +8,193 @@ const go = (s: StoryState, boat?: 1 | 2 | 3) => {
   return pickBoat(s, ready.includes(want) ? want : ready[ready.length - 1])
 }
 
-const CALL = 'QUIETEST HERONWALK 99'                        // 21 characters, the longest callsign
+const CALL = 'QUIETEST HERONWALK 99'
 const never = () => 0.99, always = () => 0
-const said = (sc: Screen) => sc.transmissions.flatMap(t => [t.sender, ...t.lines]).join(' | ')
+const said = (sc: Screen) => sc.transmissions.flatMap(t => [t.sender ?? 'CARD', ...t.lines]).join(' | ')
+const senders = (sc: Screen) => sc.transmissions.map(t => t.sender)
 const trip = (s: StoryState, picked: number, destroyed = false) => endTrip(s, { picked, destroyed, shieldsLeft: 2 }, never)
 // Shows a screen and applies what it said, as the game will.
 const show = (s: StoryState, f: (s: StoryState, c: string) => Screen) => { const sc = f(s, CALL); return { s: heard(s, sc.heard), sc } }
+const begin = () => go(startFlying(show(newStory(), briefing).s))
+/** Every moon from m00n emptied in one flight each, to the ore choice leaving m03n. */
+const toOreChoice = (picked = (s: StoryState) => still(s)) => {
+  let s = begin()
+  for (let m = 0; m < 3; m++) { s = show(trip(s, picked(s)), stop).s; s = go(afterLeaving(show(goOn(s), leaving).s)) }
+  return afterLeaving(show(goOn(show(trip(s, picked(s)), stop).s), leaving).s)
+}
 
 describe('the script as data', () => {
-  test('STORY-L01 the script is read: every section the game uses has its transmissions, each sender has a voice', () => {
-    for (const [section, part] of [['Before mission 00', ''], ['m00n', 'After the first trip to m00n'], ['m03n', 'Leaving m03n'], ['m05n', 'Leaving m05n'],
+  test('STORY-L01 script version 2 is read: every section the game uses has its blocks; three voices, cards with no sender, the stand-ins by moon', () => {
+    for (const [section, part] of [['The opening', ''], ['Before mission 00', ''], ['m00n', 'After the first trip to m00n'], ['m03n', 'Leaving m03n'], ['m05n', 'Leaving m05n'],
       ['Blocks used at any moon from m00n to m05n', 'When a boat is destroyed'], ['Endings', 'The commission'], ['Endings', 'Home']] as const) {
       expect(SCRIPT.filter(b => b.section === section && b.part === part).length, `${section} / ${part}`).toBeGreaterThan(0)
     }
-    expect(SCRIPT.find(b => b.sender === 'FOREMAN, m06n')!).toMatchObject({ voice: 'foreman', faint: true })
-    expect(SCRIPT.find(b => b.sender === 'SURVEYOR, m00n')!.voice).toBe('first')
-    expect(SCRIPT.find(b => b.sender === 'LANTERN')!.voice).toBe('lantern')
+    expect(new Set(SCRIPT.map(b => b.voice))).toEqual(new Set(['lantern', 'pilot', 'miner']))
+    expect(SCRIPT.find(b => b.sender === 'MINER 0117, m00n')!.voice).toBe('miner')
+    expect(SCRIPT.find(b => b.sender === 'CAPTAIN')!.voice).toBe('pilot')
+    expect(SCRIPT.find(b => b.sender === 'MINER, m06n')!).toMatchObject({ voice: 'miner', faint: true })
+    expect(SCRIPT.filter(b => b.section === 'The opening').map(b => [b.sender, b.lines[0].slice(0, 6)])).toEqual([[null, '# 2047'], [null, '# 3022'], [null, 'A Lant']])
+    expect(opening(0).lines.filter(l => l.startsWith('# '))).toEqual(['# 2047', '# 2056', '# 2075'])
+    expect(txLength({ lines: ['# 2047', 'abc'] })).toBe(7)                           // the heading's mark is not typed
+    expect(STAND_INS.map(l => l?.slice(0, 22) ?? null)).toEqual(['New signals from m01n.', 'New signals from m02n.', 'Something is pulling t', null, 'Suit signals on m05n t', null])
   })
 
-  test('STORY-L02 every line is at most 42 characters once filled in, with two-digit counts and the longest callsign', () => {
-    for (const b of SCRIPT) for (const l of b.lines) {
-      const filled = l.replace(/\[N\]/g, '70').replace(/\[CALLSIGN\]/g, CALL).replace(/m0Xn/g, 'm00n')
-      expect(filled.length, `"${filled}" (${b.section} / ${b.part})`).toBeLessThanOrEqual(42)
+  test('STORY-L02 every line the game varies is the script\'s own words', () => {
+    for (const words of ['Not again.', 'I have marked them too.', 'Lightboat-8 is lost. Nobody aboard. Two boats left.', 'Full. Every place aboard is taken.', 'One boat is left. It stays with you.',
+      'with its cargo. Nobody came with it.', 'The Corp paid your commission, less the price of three lightboats.', 'You came. Nobody else did.',
+      'Your boat came out on the road to Earth empty.', 'and brought nobody out of m06n.', 'No signals left on m00n.']) {
+      expect(SCRIPT_TEXT, words).toContain(words)
     }
   })
 })
 
 describe('what each screen says', () => {
-  test('STORY-L03 the briefing names m00n; the first stop with someone aboard: the survivor, the First\'s opening, Control once, and m01n named', () => {
-    let { s } = show(newStory(), briefing)
-    expect(s.named).toEqual([0])
-    s = trip(go(startFlying(s)), 4)
-    const r = show(s, stop)
-    expect(r.sc.transmissions.map(t => t.sender)).toEqual(['SURVEY HAND, m00n', 'SURVEYOR, m00n', 'CONTROL'])
-    expect(said(r.sc)).toContain('2 still on m00n.')
-    expect([r.s.named, r.s.spoke[0], r.s.firstOpened]).toEqual([[0, 1], true, true])
+  test('STORY-L03 the briefing: the Lantern and the Pilot, the three boats last; it names m00n only', () => {
+    const r = show(newStory(), briefing)
+    expect(senders(r.sc)).toEqual(['LANTERN', 'PILOT', 'LANTERN', 'PILOT', 'LANTERN', 'PILOT', 'LANTERN', 'LANTERN', 'LANTERN'])
+    expect(r.sc.transmissions.at(-1)!.lines[0]).toMatch(/^There are three lightboats/)
+    expect(r.s.named).toEqual([0])
+  })
+
+  test('STORY-L04 the first stop with someone aboard: the miner and the Pilot, the count, the Lantern on going back once; m01n named', () => {
+    const r = show(trip(begin(), 4), stop)
+    expect(senders(r.sc)).toEqual(['MINER 0117, m00n', 'PILOT', 'MINER 0117, m00n', 'LANTERN', 'LANTERN'])
+    expect(said(r.sc)).toContain('4 aboard. 2 signals still on m00n.')
+    expect(said(r.sc)).toContain('The decision is yours, Pilot.')
+    expect([r.s.named, r.s.spoke[0], r.s.goingBackTold]).toEqual([[0, 1], true, true])
     expect(said(r.sc)).not.toMatch(/\[N\]|\[CALLSIGN\]|m0Xn/)
+    const back = show(trip(go(goBack(r.s)), 1), stop)                // a return: the count, and no explaining again
+    expect(said(back.sc)).toBe('LANTERN | 1 more aboard. 1 signal still on m00n.')                 // one, in the script's words
+    expect(said(show(trip(go(goBack(back.s)), 1), stop).sc)).toBe('LANTERN | 1 more aboard. No signals left on m00n.')
+    const all = show(trip(begin(), 6), stop)                         // everyone out at once: no choice, so nothing on going back
+    expect(said(all.sc)).toContain('6 aboard. No signals left on m00n.')
+    expect(all.s.goingBackTold).toBe(false)
   })
 
-  test('STORY-L04 with nobody aboard: the ship counts the signals, and names m01n on leaving in the survivor\'s place', () => {
-    let s = trip(go(startFlying(heard(newStory(), { names: [0] }))), 0)
-    const r = show(s, stop)
-    expect(said(r.sc)).toContain('Boat back. | No one aboard.')
-    expect(said(r.sc)).toContain('6 signals still on m00n.')
-    expect(r.s.named).toEqual([0])                                  // not named yet: nobody has said it
-    s = goOn(r.s)
-    const l = show(s, leaving)
-    expect(said(l.sc)).toContain('New signals from m01n.')
+  test('STORY-L05 nobody aboard: "Boat back. No one aboard."; leaving, what is left is logged and the Lantern names m01n in the miner\'s place', () => {
+    const r = show(trip(begin(), 0), stop)
+    expect(said(r.sc)).toMatch(/^LANTERN \| Boat back\. No one aboard\. \| LANTERN \| You can send the boat back/)
+    expect(r.s.named).toEqual([0])
+    const l = show(goOn(r.s), leaving)
+    expect(said(l.sc)).toMatch(/^LANTERN \| 6 left on m00n\. Logged\. \| LANTERN \| New signals from m01n\. \| LANTERN \| m01n is in range\./)
     expect(l.s.named).toEqual([0, 1])
-    expect(said(l.sc)).not.toContain('SURVEYOR')                     // no First, so the First's lines on rig crews are left out
+    // the miner speaks at the first stop with someone from their moon aboard, after an empty trip too
+    expect(senders(stop(trip(go(goBack(r.s)), 2), CALL))[0]).toBe('MINER 0117, m00n')
   })
 
-  test('STORY-L05 a First from a later moon signs by their own job; the chain follows the table through m06n\'s early naming', () => {
-    let s = trip(go(startFlying(heard(newStory(), { names: [0] }))), 0)
-    s = show(s, stop).s; s = show(goOn(s), leaving).s; s = go(afterLeaving(s))
-    s = trip(s, 3)                                                  // the first people aboard come from m01n
-    const r = show(s, stop)
-    expect(r.sc.transmissions.map(t => t.sender)).toEqual(['RIG HAND, m01n', FIRST_SIGNS[1], FIRST_SIGNS[1]])
-    expect(r.s.named).toEqual([0, 1, 2])
-    s = show(goOn(r.s), leaving).s
-    expect(s.named).toEqual([0, 1, 2, 3])                            // Control reads the company's list
-    s = go(afterLeaving(s)); s = go(s)
-    s = show(trip(s, 5), stop).s
-    expect(s.named).toEqual([0, 1, 2, 3, 6])                         // the shift hand names m06n
-    s = show(goOn(s), leaving).s; s = go(afterLeaving(s))
-    s = show(trip(s, 5), stop).s
+  test('STORY-L06 the chain: m03n to m05n named leaving m01n, m06n at m02n by its miner or by the Lantern leaving it', () => {
+    let s = begin()
+    s = show(trip(s, 3), stop).s; s = go(afterLeaving(show(goOn(s), leaving).s))
+    s = show(trip(s, 3), stop).s
+    expect(s.named).toEqual([0, 1, 2])
     s = show(goOn(s), leaving).s
-    expect(s.named).toEqual([0, 1, 2, 3, 4, 6])                      // the First names m04n at the turn
+    expect(s.named).toEqual([0, 1, 2, 3, 4, 5])
+    s = go(afterLeaving(s))
+    const told = show(trip(s, 3), stop)
+    expect(told.s.named).toContain(6)
+    const notTold = show(goOn(show(trip(s, 0), stop).s), leaving)
+    expect(said(notTold.sc)).toContain('By the Corp\'s numbering it would be m06n.')
+    expect(notTold.s.named).toContain(6)
   })
 
-  test('STORY-L06 a boat lost: the ship names it and counts what is left; the First marks them, "too" the second time', () => {
-    let s = trip(go(startFlying(heard(newStory(), { names: [0] }))), 3)
-    s = show(s, stop).s
-    s = trip(go(goBack(s)), 1, true)
-    let r = show(s, stop)
-    expect(said(r.sc)).toContain('Lightboat-4 is lost. | 1 aboard. None recovered. | Two boats left.')
-    expect(said(r.sc)).toContain("I've marked them.")
-    s = trip(go(goBack(r.s), 2), 0, true)                            // the eight chosen after the four was lost
-    r = show(s, stop)
-    expect(said(r.sc)).toContain('Lightboat-8 is lost. | Nobody aboard. | One boat left.')
-    expect(said(r.sc)).toContain("I've marked them too.")
+  test('STORY-L07 a boat lost: the Lantern names it and counts the boats left; the Pilot speaks only if people died, "Not again." the second time', () => {
+    let s = show(trip(begin(), 3), stop).s
+    let r = show(trip(go(goBack(s)), 1, true), stop)
+    expect(said(r.sc)).toContain('Lightboat-4 is lost. 1 aboard. None recovered. Two boats left. | PILOT | I had them. They were in the boat. | LANTERN | I have marked them. 2 signals still on m00n.')
+    s = r.s
+    r = show(trip(go(goBack(s), 2), 0, true), stop)                  // the eight, with nobody aboard
+    expect(said(r.sc)).toBe('LANTERN | Lightboat-8 is lost. Nobody aboard. One boat left. | LANTERN | 2 signals still on m00n.')
+    r = show(trip(go(goBack(s), 2), 2, true), stop)                  // the eight, with the last two aboard
+    expect(said(r.sc)).toContain('PILOT | Not again. | LANTERN | I have marked them too. No signals left on m00n.')
   })
 
-  test('STORY-L07 a return: names crossed off, or the moon empty', () => {
-    let s = show(trip(go(startFlying(heard(newStory(), { names: [0] }))), 4), stop).s
-    s = trip(go(goBack(s)), 1)
-    expect(said(stop(s, CALL))).toContain('1 more names crossed off. | 1 still on m00n.')
-    s = trip(go(goBack(s)), 1)
-    expect(said(stop(s, CALL))).toContain('m00n is empty. | Every name crossed off.')
-  })
-
-  test('STORY-L08 the turns: the ore stakes, the ore dropped naming the boat ready, the last stakes (full or not), staying with one boat', () => {
-    let s = go(startFlying(heard(newStory(), { names: [0] })))
-    for (let m = 0; m < 3; m++) { s = trip(s, still(s)); s = go(afterLeaving(goOn(s))); s = go(s) }
-    s = go(afterLeaving(goOn(trip(s, still(s)))))
+  test('STORY-L08 the turns: m03n the same whether or not its miner spoke; the ore\'s stakes, the order as PILOT answered as Captain, then CAPTAIN', () => {
+    const s = toOreChoice()
     expect(said(oreChoice(s, CALL))).toContain('36 aboard, and a hold full of light0re.')
-    s = go(chooseOre(s, 'drop', never))
-    expect(said(oreDropped(s, CALL))).not.toContain('is ready.')                 // all three boats were ready from the start
-    s = go(s, 3)
-    for (let m = 4; m < 5; m++) { s = trip(s, still(s)); s = go(afterLeaving(goOn(s))) }
-    const full = go(afterLeaving(goOn(trip(s, still(s)))))
-    expect(said(lanternChoice(full, CALL))).toContain('Full. Every place aboard is taken.')
-    const short = go(afterLeaving(goOn(trip(s, 2))))
-    expect(said(lanternChoice(short, CALL))).toContain('54 aboard. Room for 16 more.')
-    const stay = go(chooseLantern(full, 'stay'))
-    expect(said(stayed(stay, CALL))).toContain('Choose the boat that stays.')
+    expect(said(oreChoice(s, CALL))).toContain('Dropping the cargo is a decision only you can make.')
+    const dropped = chooseOre(s, 'drop', never)
+    expect(said(oreDropped(dropped, CALL))).toBe('PILOT | Open the hold. | LANTERN | Hold open. Light0re away. It will drift in ahead of the boat. m04n is in range, Captain.')
+    const lost = show(trip(go(dropped, 3), 2, true), stop)           // a shared block after the ore choice signs CAPTAIN
+    expect(senders(lost.sc)).toContain('CAPTAIN')
+    const quiet = toOreChoice(t => t.moon === 3 ? 0 : still(t))      // nobody brought out of m03n: the turn is unchanged
+    const turn = (x: StoryState) => said(leaving(x.phase === 'oreChoice' ? { ...x, phase: 'leaving' } : x, CALL)).replace(/^LANTERN \| 12 left on m03n\. Logged\. \| /, '')
+    expect(turn(quiet)).toBe(turn(s))
   })
 
-  test('STORY-L09 endings: the commission\'s two tellings, home with an empty boat, Lightboat, and nothing at all after Lost at the Heart', () => {
-    let s = go(startFlying(heard(newStory(), { names: [0] })))
-    for (let m = 0; m < 3; m++) { s = trip(s, 2); s = go(afterLeaving(goOn(s))); s = go(s) }
-    s = go(afterLeaving(goOn(trip(s, 2))))
-    expect(said(ending(go(chooseOre(s, 'home', always)), CALL))).toContain('It brought out')
-    expect(said(ending(go(chooseOre(s, 'home', never)), CALL))).toContain('It was a day late.')
-    expect(said(ending(go(chooseOre(s, 'home', never)), CALL))).toContain('8 people came home with it.')
-    let t = go(chooseOre(s, 'drop', never)); t = go(t, 3)
-    t = trip(t, 3); t = go(afterLeaving(goOn(t))); t = trip(t, 3); t = go(afterLeaving(goOn(t)))
-    t = go(chooseLantern(t, 'stay'), 3)
-    const home0 = endTrip(t, { picked: 0, destroyed: false, shieldsLeft: 1 }, never)
-    expect(said(ending(home0, CALL))).toContain('Your boat came in empty.')
-    const lb = endTrip(t, { picked: 6, destroyed: false, shieldsLeft: 1 }, always)
-    expect(lb.ending).toBe('lightboat')
-    expect(said(ending(lb, CALL))).toContain('6 people came in your boat.')
-    expect(ending(endTrip(t, { picked: 6, destroyed: true, shieldsLeft: 0 }, never), CALL).transmissions).toEqual([])
+  test('STORY-L09 the last turn: its stakes, full or not; staying, the boat that stays, or the one left', () => {
+    let s = go(chooseOre(toOreChoice(), 'drop', never), 3)
+    s = go(afterLeaving(show(goOn(show(trip(s, still(s)), stop).s), leaving).s))
+    const full = afterLeaving(show(goOn(show(trip(s, still(s)), stop).s), leaving).s)
+    expect(said(lanternChoice(full, CALL))).toContain('Full. Every place aboard is taken. If you go,')
+    const short = afterLeaving(show(goOn(show(trip(s, 2), stop).s), leaving).s)
+    expect(said(lanternChoice(short, CALL))).toContain('54 aboard. Room for 16 more.')
+    expect(said(stayed(chooseLantern(full, 'stay'), CALL))).toMatch(/Choose the boat that stays\. The others go home with the ship\.$/)
+    const one = { ...full, boats: ['lost', 'lost', 'ready'] as StoryState['boats'] }
+    expect(said(stayed(chooseLantern(one, 'stay'), CALL))).toMatch(/LANTERN \| One boat is left\. It stays with you\.$/)
+  })
+
+  test('STORY-L10 the last boat lost before m06n: the Lantern\'s report and the Pilot', () => {
+    let s = show(trip(begin(), 3), stop).s
+    s = { ...s, boats: ['ready', 'lost', 'lost'], boatsLost: 2 }
+    s = trip(go(goBack(s)), 2, true)
+    expect(said(lastBoatLost(s, CALL))).toBe('LANTERN | Lightboat-4 is lost. 2 aboard. None recovered. No boats left. | LANTERN | There is nothing left to send. This ship goes on to Earth with 3 aboard. | PILOT | Then get them there.')
   })
 })
 
-test('STORY-L10 a trip that brings nobody replaces the survivor only: the First still speaks for the moon, and names what it names', () => {
-  let s = show(trip(go(startFlying(heard(newStory(), { names: [0] }))), 4), stop).s   // the First is aboard from m00n
-  s = show(goOn(s), leaving).s; s = go(afterLeaving(s))
-  s = trip(s, 0)                                                   // the first trip to m01n brings nobody
-  const r = show(s, stop)
-  expect(said(r.sc)).toContain('Boat back. | No one aboard.')
-  expect(said(r.sc)).toContain('SURVEYOR, m00n | 7 still on m01n.')
-  expect(r.s.named).toContain(2)                                   // the First names m02n, as usual
-  expect(said(r.sc)).not.toContain('RIG HAND')                     // the survivor waits until someone from m01n is aboard
-  s = trip(go(goBack(r.s)), 3)
-  const later = show(s, stop)
-  expect(later.sc.transmissions.map(t => t.sender)).toEqual(['RIG HAND, m01n'])   // the First's block is not said twice
+describe('the endings, on cards', () => {
+  test('STORY-L11 the commission: its card, nobody aboard, the last boat lost; then the second freighter\'s card or "too late" with those on m04n to m06n', () => {
+    const s = toOreChoice(() => 2)
+    const went = ending(chooseOre(s, 'home', always), CALL)
+    expect(went.transmissions.map(t => t.sender)).toEqual([null, null])
+    expect(said(went)).toContain('with its cargo and 8 people. | The Corp paid your commission in full')
+    expect(said(went)).toContain('It brought out 27 of the people there.')                  // ceil of 16, 18, 20 times the share
+    expect(said(ending(chooseOre(s, 'home', never), CALL))).toContain('It was a day too late. It found no signals on m04n, m05n or m06n. | 54 people were on those moons.')
+    const nobody = ending({ ...chooseOre(s, 'home', never), saved: [0, 0, 0, 0, 0, 0, 0] }, CALL)
+    expect(said(nobody)).toContain('You brought the Lantern to Earth on time, with its cargo. Nobody came with it.')
+    const noBoats = ending({ ...chooseOre(s, 'home', never), boats: ['lost', 'lost', 'lost'] }, CALL)
+    expect(said(noBoats)).toContain('| The Corp paid your commission, less the price of three lightboats. | CARD')
+  })
+
+  test('STORY-L12 past the list, a full ship and the empty rail: the faint voice from m06n (on the rail only if it was heard), then the card', () => {
+    const done = { ...newStory(), phase: 'ending' as const, moon: 5 as const, oreAboard: false, saved: [6, 7, 11, 12, 16, 10, 0] }
+    const past = ending({ ...done, ending: 'pastTheList' }, CALL)
+    expect(past.transmissions.map(t => [t.sender, t.faint])).toEqual([['MINER, m06n', true], [null, false]])
+    expect(said(past)).toContain('You brought the Lantern to Earth with 62 people and no cargo.')
+    expect(said(ending({ ...done, saved: [6, 7, 11, 12, 16, 18, 0], ending: 'fullShip' }, CALL))).toContain('every person from six moons, 70 in all.')
+    const rail = { ...done, dead: [0, 0, 0, 0, 3, 2, 0], ending: 'emptyRail' as const }
+    expect(said(ending(rail, CALL))).toBe('CARD | You flew until there was no boat left to fly. The Lantern reached Earth with 62 people and no cargo. | 3 were still on the moons. 5 died in the boats. | The Corp paid no commission. Its inquiry found that you went back for everyone you could reach, until you had nothing left to send.')
+    expect(senders(ending({ ...rail, m06nHeard: true }, CALL))[0]).toBe('MINER, m06n')
+  })
+
+  test('STORY-L13 after m06n: home, home with an empty boat, the light that stayed with the callsign, Lightboat, and nothing after Lost at the Heart', () => {
+    const at6 = { ...newStory(), phase: 'ending' as const, moon: 6 as const, oreAboard: false, saved: [6, 7, 11, 12, 16, 18, 9] }
+    const home = said(ending({ ...at6, ending: 'home' }, CALL))
+    expect(home).toMatch(/^MINER, m06n \| Go\. We'll hold it until you're through\. \| CARD \| The numbers said go home\. You stayed\./)
+    expect(home).toContain('with 70 people aboard. Your boat came out on the road to Earth with 9 more.')
+    expect(home).toContain('you risked 70 lives at one in five to bring out 9.')
+    const empty = said(ending({ ...at6, saved: [6, 7, 11, 12, 16, 18, 0], ending: 'home' }, CALL))
+    expect(empty).toContain('MINER, m06n | You came. Nobody else did.')
+    expect(empty).toContain('Your boat came out on the road to Earth empty.')
+    expect(empty).toContain('you risked 70 lives at one in five and brought nobody out of m06n.')
+    expect(said(ending({ ...at6, ending: 'lightThatStayed' }, CALL))).toContain(`Welcome home, ${CALL}.`)
+    expect(said(ending({ ...at6, ending: 'lightThatStayed' }, ''))).toContain('Welcome home, Captain.')
+    expect(said(ending({ ...at6, ending: 'lightboat' }, CALL))).toContain('Your boat came out on the road to Earth with 9 people. | The Lantern never arrived. 70 people were aboard it.')
+    expect(said(ending({ ...at6, saved: [6, 7, 11, 12, 16, 18, 0], ending: 'lightboat' }, CALL))).toBe('MINER, m06n | You came. Nobody else did. | CARD | Your boat came out on the road to Earth empty. | The Lantern never arrived. 70 people were aboard it. Nobody knows where it was lost, or why. | The Corp\'s inquiry is still open.')
+    expect(ending({ ...at6, ending: 'lostAtTheHeart' }, CALL).transmissions).toEqual([])
+  })
+})
+
+test('STORY-L14 a count of one or none takes the words of the script\'s table around it, wherever it stands; any other count reads as its number', () => {
+  expect(COUNT_WORDS.length).toBe(7)
+  expect(COUNT_WORDS.find(c => c.written === '[N] left on m0Xn. Logged.')!.none).toBeNull()        // never shown with nobody left
+  const one = (line: string, ...ns: number[]) => counted(line, ns).line
+  expect(one('[N] signals still on m02n.', 1)).toBe('1 signal still on m02n.')
+  expect(one('[N] more aboard. [N] signals still on m02n.', 1, 0)).toBe('1 more aboard. No signals left on m02n.')
+  expect(one('The Lantern never arrived. [N] people were aboard it.', 0)).toBe('The Lantern never arrived. Nobody was aboard it.')
+  expect(one('You brought the Lantern to Earth with [N] people and no cargo.', 0)).toBe('You brought the Lantern to Earth with nobody and no cargo.')
+  expect(one('[N] were still on the moons. [N] died in the boats.', 1, 0)).toBe('1 was still on the moons. Nobody died in the boats.')
+  expect(one('you risked [N] lives at one in five', 1)).toBe('you risked 1 life at one in five')
+  expect(one('[N] left on m0Xn. Logged.', 0)).toBe('0 left on m0Xn. Logged.')
+  expect(one('[N] aboard. Room for [N] more.', 0, 1)).toBe('0 aboard. Room for 1 more.')
+  expect(counted('[N] and [N]', [3, 4]).next).toBe(2)
 })
