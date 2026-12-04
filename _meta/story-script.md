@@ -29,7 +29,7 @@ All on 2026-12-04, in the owner's words.
 - **The two characters.** "Lanter should be 'robot-like' and 'corp', but Pilot can be more human-like, show some emotion, especially when talking to miners."
 - **The aim.** "we need to give players a reason to read story and dialogues (while keeping them relatively concise)."
 
-- **On the first draft of version 2,** of the miner's line about children asleep under the chart table: "this exactly the kind of 'poetry' I asked to not have in the v2". The exchange at `m03n` was rewritten: the miner now tells only that the night shift is on `m04n`. Three more lines of the same kind are marked in the owner's doc as suggestions, and stay here as written until the owner decides.
+- **On the first draft of version 2,** of the miner's line about children asleep under the chart table: "this exactly the kind of 'poetry' I asked to not have in the v2". The exchange at `m03n` was rewritten: the miner now tells only that the night shift is on `m04n`. Three more lines of the same kind were reworded or cut on 2026-12-05, when the owner accepted the writer's suggestions for them ("accept all four suggestions"), with a fourth that took "and made you a captain" off the commission's card.
 
 Four answers the owner gave before the draft was written:
 
@@ -65,7 +65,7 @@ Four answers the owner gave before the draft was written:
 
 The numbers: `MINER 0117, m00n`, `MINER 0842, m01n`, `MINER 1263, m02n`, `MINER 2051, m03n`.
 
-**Pilot, then Captain.** The owner's arc from version 1 stays, with the promotion at the ore choice, and nobody announces it. The owner's words on the first draft, which had the Lantern explain it: "simplify and don't tell, show", with the line "Dropping a cargo is a decision only you can make", "And afther that start referring to player as a Captain, wihtout explicitely telling them about that". So the Lantern says that line before the choice, as the last of the stakes. The Pilot gives the order as `PILOT`, the Lantern answers it with "Captain", and from then on the hero signs as `CAPTAIN`. A pilot who goes home with the ore is made a captain by the Corp, on a card.
+**Pilot, then Captain.** The owner's arc from version 1 stays, with the promotion at the ore choice, and nobody announces it. The owner's words on the first draft, which had the Lantern explain it: "simplify and don't tell, show", with the line "Dropping a cargo is a decision only you can make", "And afther that start referring to player as a Captain, wihtout explicitely telling them about that". So the Lantern says that line before the choice, as the last of the stakes. The Pilot gives the order as `PILOT`, the Lantern answers it with "Captain", and from then on the hero signs as `CAPTAIN`. A pilot who goes home with the ore is told nothing of rank either: the card says only that the commission was paid, and the manifest under it is headed `CAPTAIN [CALLSIGN]`.
 
 **The Lantern's one habit** is that it logs decisions under the Pilot's name. It says so twice: cutting the cargo into shields, and the last choice. It is what "the pilot decides, and answers for it" sounds like from a machine.
 
@@ -139,7 +139,7 @@ The last block stays last on the screen, because the choice of boat is shown und
 ### After the first trip to m00n
 
 > **MINER 0117, m00n**
-> We'd stopped watching for a ship. Thank you, pilot.
+> We thought nobody was coming. Thank you, pilot.
 
 > **PILOT**
 > You're aboard now. Sit down and get warm. Is it only m00n?
@@ -342,7 +342,7 @@ Going home with the ore is the ending [The commission](#the-commission). If the 
 > And if they stop holding it?
 
 > **MINER, NO NUMBER, m05n**
-> Then it runs free, and there are no moons left for you to fly to. They've been buying you time all night.
+> Then it runs free, and there are no moons left for you to fly to. They are holding it so there is time to get people out.
 
 > **LANTERN**
 > [N] aboard. [N] signals still on m05n.
@@ -384,7 +384,7 @@ Going home is the ending [Past the list](#past-the-list) or, with every place ta
 > Then here's a rule. Get them home. Every one of them.
 
 > **LANTERN**
-> Logged, under your name. I have copied my list to your boat. The page for m06n is empty.
+> Logged, under your name. I have copied my list to your boat.
 
 > **LANTERN**
 > Choose the boat that stays. The others go home with the ship.
@@ -522,7 +522,7 @@ The Pilot took the Lantern home after `m03n`, with the ore. Not the bad ending: 
 
 > You brought the Lantern to Earth on time, with its cargo and [N] people.
 >
-> The Corp paid your commission in full and made you a captain. Its report says you did everything the rules asked.
+> The Corp paid your commission in full. Its report says you did everything the rules asked.
 
 - *With nobody aboard,* the first sentence ends "with its cargo. Nobody came with it."
 - *If the Lantern went home because its last boat was lost,* the second paragraph is "The Corp paid your commission, less the price of three lightboats." The card says nothing of rank: the manifest under it is headed `PILOT [CALLSIGN]`. The owner's comment on the first draft's "You are still a pilot.": "show, don't tell".
@@ -655,17 +655,6 @@ It closes every story. A manifest lists what a ship carries, people and cargo, s
 3. **The Pilot decides twice without the player:** to answer the call, and to cut cargo into shields. Both happen in every story, so they are written as the Pilot's lines.
 4. **"Same commission. Same papers."** Version 1 said this of the second freighter. Version 2 says that ship "was flying out empty", so it had room without dropping anything, and says nothing of what its pilot was paid.
 5. **How much is read.** The longest road through the story is about 75 transmissions and four cards, against about 40 transmissions in version 1, and roughly twice the words. Most transmissions are one or two sentences.
-
-## Lines still open
-
-Four lines are marked in the owner's doc as suggestions and are written here as they stood, until the owner decides:
-
-| Where | As written | Suggested |
-|---|---|---|
-| `m00n`, Miner 0117 | "We'd stopped watching for a ship." | "We thought nobody was coming." |
-| `m05n`, the night shift | "They've been buying you time all night." | "They are holding it so there is time to get people out." |
-| Staying for `m06n`, the Lantern | "The page for m06n is empty." | Cut |
-| "The commission", the first card | "in full and made you a captain." | "in full." |
 
 ## Carried from version 1
 
