@@ -192,6 +192,10 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
 .bars { display: inline-flex; align-items: flex-end; gap: 2px; }
 .bars i { width: 3px; background: var(--v); opacity: 0.3; }
 .bars i:nth-child(1) { height: 4px; opacity: 1; } .bars i:nth-child(2) { height: 7px; } .bars i:nth-child(3) { height: 10px; }
+.tx.narr { border-left: 0; padding-left: 0; gap: 10px; }
+.tx.narr .ln { color: rgba(255, 255, 255, 0.86); }
+.tx.narr .ln.h { color: var(--cyan); font-size: 20px; font-weight: 700; line-height: 24px; margin-top: 10px; }
+.tx.narr .ln.h:first-child { margin-top: 0; }
 .screen .hint { color: var(--dim); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
 .holds { display: grid; gap: 10px; }
 .hold-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -319,7 +323,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
 
   <section class="panel" aria-labelledby="storyTitle">
     <div class="row between">
-      <h2 id="storyTitle">Story mode screens · a proposal</h2>
+      <h2 id="storyTitle">Story mode screens</h2>
       <div class="row">
         <button type="button" id="stopMusic" style="--c: var(--violet)" aria-pressed="false">Music of a stop</button>
         <button type="button" id="endMusic" style="--c: var(--red)" aria-pressed="false">Music of the end screen</button>
@@ -327,33 +331,70 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     </div>
     <p class="note">Not built: these are sounds to choose from. Story mode's screens are stops, so nothing here plays in flight, and arcade keeps the sounds it has. Like the v2 effects, every sound is played on the soundtrack's own instruments, on notes of the chord the music is on; with the music stopped, that is A minor. "Music of a stop" plays what the game plays between missions (the pad alone, at 90 BPM), to hear the sounds over it.</p>
 
-    <div class="screen" id="screen" role="button" tabindex="0" aria-label="The story screen. Tap to finish the transmission being typed."><span class="hint" id="screenHint">Choose a voice below</span></div>
-    <div class="row" role="group" aria-label="A transmission from">
-      <button type="button" data-voice-tx="control" style="--c: #ffffff">Control</button>
-      <button type="button" data-voice-tx="lantern" style="--c: var(--cyan)">The Lantern</button>
-      <button type="button" data-voice-tx="first" style="--c: var(--green)">The First</button>
-      <button type="button" data-voice-tx="survivor" style="--c: var(--yellow)">A survivor</button>
-      <button type="button" data-voice-tx="foreman" style="--c: #b48cff">The Foreman</button>
+    <p class="note"><b>Version 2 of the script</b> (approved on 2026-12-04) has three voices in place of five: the <span style="color:var(--cyan)">Lantern</span>, the <span style="color:var(--green)">Pilot</span>, who signs as CAPTAIN after the ore choice, and nameless <span style="color:var(--yellow)">miners</span>, one of them faint, on m06n. Control, the First and the Foreman are gone, and with them their calls. New: cards with no sender, three to open the story and one or two for each ending. The calls below were chosen by the owner on 2026-12-05, as first proposed: played by hand, the miners' call far away for m06n, no call for a speaker straight after itself, and the tick at the end kept; the hold, the landing and the manifest are as accepted for version 1. The open channel's noise under the typing is gone, on the owner's word of 2026-12-05 ("remove the 'noise'"): the lines are typed over the music alone, and a small tick still marks the end of each. On trial in its place, on the owner's word of the same day ("let's try an electronic typewriter effect for lines"): keys struck while letters are typed, none over a space, so the words can be heard going by. After the owner's next word ("lower the pitch of the 'electro typewriter' and slowdown the 'strokes'"), the keys sound an octave lower, on the same notes of the chord, with a duller click, and are struck less often than letters are typed. The owner then set the sliders to 24 strokes a second and an octave lower ("here are the settings I like"), then to 24 and 16 semitones lower and sent it to be built ("Send like this"), and last to 24 and an octave and a fifth lower ("Ok, let's make like that"), 2026-12-05: those are the settings now. Each voice types on its own pitch, the one its call is near; the Lantern's keys are all alike, the Pilot's and the miners' are struck by hand like their calls, and the miner on m06n types faintly. Cards were first typed in silence; asked by the owner why the opening has no typewriter, a card now types on it too, on its own pitch (the chord's fifth), with every key alike, and no tick at the end.</p>
+
+    <div class="screen" id="screen" role="button" tabindex="0" aria-label="The story screen. Tap to finish the transmission being typed, then tap for the next."><span class="hint" id="screenHint">Choose an exchange or a voice below</span></div>
+    <div class="row" role="group" aria-label="An exchange from the script">
+      <span class="note">An exchange from the script, tap the screen for each line:</span>
+      <button type="button" data-talk="waking" style="--c: var(--cyan)">Waking up</button>
+      <button type="button" data-talk="m00n" style="--c: var(--yellow)">After m00n</button>
+      <button type="button" data-talk="m04n" style="--c: var(--green)">At m04n</button>
+      <button type="button" data-talk="faint" style="--c: var(--yellow)">Leaving m04n</button>
+      <button type="button" data-talk="opening" style="--c: var(--text)">The opening</button>
+    </div>
+    <div class="row" role="group" aria-label="One transmission from">
+      <span class="note">One voice:</span>
+      <button type="button" data-say="lantern" style="--c: var(--cyan)">The Lantern</button>
+      <button type="button" data-say="pilot" style="--c: var(--green)">The Pilot</button>
+      <button type="button" data-say="captain" style="--c: var(--green)">The Captain</button>
+      <button type="button" data-say="miner" style="--c: var(--yellow)">A miner</button>
+      <button type="button" data-say="noNumber" style="--c: var(--yellow)">A miner, no number</button>
+      <button type="button" data-say="far" style="--c: var(--yellow)">The miner on m06n</button>
+      <button type="button" data-say="card" style="--c: var(--text)">A card</button>
       <button type="button" id="clearScreen" style="--c: var(--dim)">Clear</button>
     </div>
     <div class="row" role="group" aria-label="While the lines are typed">
       <span class="note">While the lines are typed:</span>
-      <button type="button" data-typing="carrier" style="--c: var(--cyan)" aria-pressed="true">An open channel</button>
-      <button type="button" data-typing="words" style="--c: var(--magenta)" aria-pressed="false">A tick a word</button>
-      <button type="button" data-typing="silent" style="--c: var(--text)" aria-pressed="false">Nothing</button>
+      <button type="button" data-typing="type" style="--c: var(--magenta)" aria-pressed="true">An electronic typewriter</button>
+      <button type="button" data-typing="carrier" style="--c: var(--text)" aria-pressed="false">Only the tick at the end</button>
+    </div>
+    <div class="slider">
+      <label for="keyRate"><span>Typewriter strokes</span><span id="keyRateNote">24 a second</span></label>
+      <input type="range" id="keyRate" min="4" max="30" step="1" value="24">
+    </div>
+    <div class="slider">
+      <label for="keyDrop"><span>Typewriter pitch</span><span id="keyDropNote">an octave and a fifth lower</span></label>
+      <input type="range" id="keyDrop" min="0" max="24" step="1" value="19">
+    </div>
+    <div class="row" role="group" aria-label="How the Pilot's and the miners' calls are played">
+      <span class="note">The Pilot and the miners:</span>
+      <button type="button" data-opt="hand" data-val="1" style="--c: var(--green)" aria-pressed="true">Played by hand</button>
+      <button type="button" data-opt="hand" data-val="0" style="--c: var(--cyan)" aria-pressed="false">Exact, like the Lantern</button>
+    </div>
+    <div class="row" role="group" aria-label="The call of the miner on m06n">
+      <span class="note">The miner on m06n:</span>
+      <button type="button" data-opt="faintCall" data-val="miners" style="--c: var(--yellow)" aria-pressed="true">The miners' call, far away</button>
+      <button type="button" data-opt="faintCall" data-val="foreman" style="--c: #b48cff" aria-pressed="false">The Foreman's low call</button>
+    </div>
+    <div class="row" role="group" aria-label="The sound of a card">
+      <span class="note">A card:</span>
+      <button type="button" data-opt="cardSound" data-val="keys" style="--c: var(--magenta)" aria-pressed="true">The typewriter</button>
+      <button type="button" data-opt="cardSound" data-val="none" style="--c: var(--text)" aria-pressed="false">The music alone</button>
+      <button type="button" data-opt="cardSound" data-val="year" style="--c: var(--cyan)" aria-pressed="false">A low bell for each year</button>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Voice</th><th style="text-align:left">Played on</th><th style="text-align:left">Its call, as the sender's name appears</th></tr></thead>
         <tbody>
-          <tr><td style="color:#ffffff">Control</td><td style="text-align:left">The synth lead</td><td style="text-align:left; white-space:normal">The chord's fifth, twice, evenly: by the book</td></tr>
-          <tr><td style="color:var(--cyan)">The Lantern</td><td style="text-align:left">The arpeggio</td><td style="text-align:left; white-space:normal">The root, then the same note an octave up: no major or minor in it, as the ship gives no opinion</td></tr>
-          <tr><td style="color:var(--green)">The First</td><td style="text-align:left">The bell of a crew member saved</td><td style="text-align:left; white-space:normal">The root rising to the third: a seat filled, speaking</td></tr>
-          <tr><td style="color:var(--yellow)">A survivor</td><td style="text-align:left">The piano</td><td style="text-align:left; white-space:normal">The third rising to the fifth</td></tr>
-          <tr><td style="color:#b48cff">The Foreman</td><td style="text-align:left">The piano, three octaves down</td><td style="text-align:left; white-space:normal">The first two notes of "crew left behind", low, thin and breaking up, about 7 dB under the other voices, over a louder, crackling channel</td></tr>
+          <tr><td style="color:var(--cyan)">The Lantern</td><td style="text-align:left">The arpeggio</td><td style="text-align:left; white-space:normal">Unchanged: the root, then the same note an octave up, with no major or minor in it, as the ship gives no opinion. Exactly the same every time, in time and in touch: a machine.</td></tr>
+          <tr><td style="color:var(--green)">The Pilot, the Captain</td><td style="text-align:left">The bell of a crew member saved</td><td style="text-align:left; white-space:normal">The root rising to the third, played by hand: a little late or early and a little softer or harder each time, so never twice the same. It is the call the First had in version 1, in the same green, the green of a person aboard. The name changes at the ore choice; the call does not, since the promotion is shown, not told.</td></tr>
+          <tr><td style="color:var(--yellow)">A miner</td><td style="text-align:left">The piano</td><td style="text-align:left; white-space:normal">The third rising to the fifth, played by hand: version 1's call for a survivor, in the same yellow. Numbered or not, the same call; the registry tells them apart, the sound does not.</td></tr>
+          <tr><td style="color:var(--yellow); opacity:0.6">The miner on m06n</td><td style="text-align:left">The piano, far away</td><td style="text-align:left; white-space:normal">The miners' call, thin and breaking up, about 8 dB under the other voices: a miner, drawn as one at 0.6. Or the Foreman's low call from version 1, two notes three octaves down.</td></tr>
+          <tr><td style="color:rgba(255,255,255,0.86)">A card</td><td style="text-align:left">Nothing</td><td style="text-align:left; white-space:normal">No call and no closing tick: a card is told, not sent, and nobody is on the radio. It is typed on the typewriter, on its own pitch. Or typed under the music alone, or with one low bell as each year of the opening is typed.</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">A voice that speaks again straight after itself has no call the second time: the words are typed at once. A stop can hold seven transmissions, and about 75 are read in a long story, so the call marks a new speaker rather than every line. The Pilot and the Captain count as one speaker.</p>
 
     <div class="board">
       <div class="card" style="--c: var(--text)">
@@ -466,7 +507,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
       <li>A rest: at most once every sixteen bars, in the last of them, one of the bass, drums or arpeggio drops out for one bar and comes back on the downbeat. Only a layer that has played at least sixteen bars since it came in can rest, and never the same one twice running.</li>
 <li>Start screen: silent until the note is tapped, then the whole soundtrack at 96 BPM, the tempo of 1× (it was 110). The slider under the player tries other tempos. Every layer plays there whatever its speed threshold, each waiting its turn: pad, bass and drums from bar 1, the arpeggio at bar 5, the lead at bar 9. The pad stays as bright as at 2×, and the fast hi-hats of 2.8× stay out. A run starts from it without a break: the layers leave at their chord changes as the speed drops to the run's, and every mission opens with a 1.2 s fly-in.</li>
       <li>End screen after the ship is destroyed: the music fades over 1.5 s, then the bass alone plays one long note every 6 seconds (A, F, C, G in turn) at 60 BPM, the first after 2 seconds, until the next run.</li>
-      <li>Story mode screens (proposed, not built): a call for each of five voices as its name appears, the lines starting 0.3 s later at 60 characters a second over an open channel; a 1.2 s hold with the pad swelling and four arpeggio steps; a landing without a third; the manifest's counts 0.9 s apart.</li>
+      <li>Story mode screens (built from version 1's proposal; version 2's calls proposed): a call for each voice as its name appears, none for a voice speaking again or for a card, the lines starting 0.3 s later at 60 characters a second over the music alone, with a small tick when each is done; a 1.2 s hold with the pad swelling and four arpeggio steps; a landing without a third; the manifest's counts 0.9 s apart.</li>
       <li>Slow motion: tempo down to 60%, new notes up to five semitones lower, everything muffled, back in 1.4 s.</li>
       <li>Music level: −12 dB, with a limiter at −1 dB. The sounds play at the game's own level.</li>
     </ul>
@@ -1491,30 +1532,94 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   farGate.connect(new Tone.Filter({ frequency: 900, type: 'bandpass', Q: 0.9 }).connect(wire(new Tone.Gain(STORY.far), 0.6)))
   const xFar = pianoInto(farGate)
   const typeTick = new Tone.Synth({ oscillator: { type: 'pulse', width: 0.28 }, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 }, volume: -22 }).connect(fxOut)
-  const VOICES = {
-    control: { from: 'CONTROL', color: '#ffffff', tick: 88, lines: ['You can send the boat back for them,', 'or go on to m01n while it holds.', 'Your ship, your call.'],
-      call(t) { const f = fifth(76); tone(xLead, f, 0.07, t, 0.72); tone(xLead, f, 0.07, t + 0.16, 0.72) } },
-    lantern: { from: 'LANTERN', color: '#5ff5ff', tick: 81, lines: ['Boat on the rail.', 'm01n in range.'],
-      call(t) { const r = root(69); tone(xArp, r, 0.08, t, 0.92); tone(xArp, r + 12, 0.12, t + 0.12, 0.92) } },
-    first: { from: 'SURVEYOR, m00n', color: '#5dffa0', tick: 84, lines: ['I know who works which moon.', "Give me the radio and I'll keep the names.", '4 still on m00n.'],
-      call(t) { bell.triggerAttackRelease(hz(root(69)), 0.18, t); bell.triggerAttackRelease(hz(third(74)), 0.3, t + 0.14) } },
-    survivor: { from: 'RIG HAND, m01n', color: '#ffe66b', tick: 79, lines: ['There were two rigs on our seam.', 'You came for ours.', 'The other is still out there.'],
-      call(t) { xPiano.triggerAttackRelease(hz(third(74)), 0.2, t, 0.36); xPiano.triggerAttackRelease(hz(fifth(79)), 0.5, t + 0.14, 0.33) } },
-    foreman: { from: 'FOREMAN, m06n', color: '#b48cff', tick: 64, faint: true, lines: ['Lightboat, turn back.', "We're holding the drill.", 'It goes when we go.'],
-      call(t) {
-        const lo = fifth(40), hi = ladder(lo - shift(), 1) + shift()              // F2 to E2 under A minor
-        xFar.triggerAttackRelease(hz(hi), 0.3, t, 0.8); xFar.triggerAttackRelease(hz(lo), 0.9, t + 0.22, 0.7)
-        const g = farGate.gain
-        g.cancelScheduledValues(t); g.setValueAtTime(1, t)
-        for (let x = t + 0.07; x < t + 1.4; x += 0.11) { g.setValueAtTime(0, x); g.setValueAtTime(1, x + 0.04) }
-      } },
+  // Version 2's voices. The Lantern is exact; the Pilot and the miners are played by hand: each note a little early or late, softer or harder.
+  S.hand = true; S.faintCall = 'miners'; S.cardSound = 'keys'
+  // The electronic typewriter: for each letter, a click and a short blip on the voice's own pitch. Spaces are silent.
+  const KEY = { click: -21, blip: 1, len: 0.03, rate: 24, drop: 19 }   // strokes a second at most; semitones below the voice's own pitch
+  const keyClick = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.001, decay: 0.02, sustain: 0 }, volume: KEY.click }).connect(new Tone.Filter({ frequency: 1400, type: 'bandpass', Q: 1.2 }).connect(fxOut))
+  function keystroke(v, voiceKey) {
+    const t = slot(keyClick, soon(), KEY.len)
+    const human = S.hand && voiceKey !== 'lantern' && voiceKey !== 'card'
+    const vel = (v.faint ? 0.35 : 1) * (human ? 0.7 + Math.random() * 0.3 : 0.85)
+    keyClick.triggerAttackRelease(KEY.len, t, vel)
+    typeTick.triggerAttackRelease(hz(v.tick - KEY.drop), KEY.len, t + (human ? Math.random() * 0.004 : 0), vel * KEY.blip)
   }
-  S.typeMode = 'carrier'
+  const FAR_VEL = [0.34, 0.32]
+  const by = (at, vel) => S.hand ? [at + (at ? (Math.random() - 0.5) * 0.05 : Math.random() * 0.02), vel * (0.82 + Math.random() * 0.18)] : [at, vel]
+  function play(inst, m, len, t, at, vel) { const [a, v] = by(at, vel); inst.triggerAttackRelease(hz(m), len, t + a, v) }
+  function breakUp(t) {                                                // the far piano cut into dashes, like the faint line of light
+    const g = farGate.gain
+    g.cancelScheduledValues(t); g.setValueAtTime(1, t)
+    for (let x = t + 0.07; x < t + 1.4; x += 0.11) { g.setValueAtTime(0, x); g.setValueAtTime(1, x + 0.04) }
+  }
+  const VOICES = {
+    lantern: { color: '#5ff5ff', tick: 81, call(t) { const r = root(69); tone(xArp, r, 0.08, t, 0.92); tone(xArp, r + 12, 0.12, t + 0.12, 0.92) } },
+    pilot: { color: '#5dffa0', tick: 84, call(t) { play(bell, root(69), 0.18, t, 0, 1); play(bell, third(74), 0.3, t, 0.14, 1) } },
+    miner: { color: '#ffe66b', tick: 79, call(t) { play(xPiano, third(74), 0.2, t, 0, 0.36); play(xPiano, fifth(79), 0.5, t, 0.14, 0.33) } },
+    far: { color: '#ffe66b', tick: 64, faint: true, call(t) {
+      if (S.faintCall === 'foreman') {
+        const lo = fifth(40), hi = ladder(lo - shift(), 1) + shift()          // F2 to E2 under A minor
+        xFar.triggerAttackRelease(hz(hi), 0.3, t, 0.8); xFar.triggerAttackRelease(hz(lo), 0.9, t + 0.22, 0.7)
+      } else { play(xFar, third(74), 0.2, t, 0, FAR_VEL[0]); play(xFar, fifth(79), 0.5, t, 0.14, FAR_VEL[1]) }
+      breakUp(t)
+    } },
+    card: { card: true, tick: 76 },                                      // a card types on the chord's fifth, E under A minor
+  }
+  // Lines from script version 2: [voice, sender, words]. A paragraph starting "# " is a card's year.
+  const SAY = {
+    lantern: ['lantern', 'LANTERN', 'I can count them when a boat is close. No rule covers this, Pilot. Whether we answer is your decision.'],
+    pilot: ['pilot', 'PILOT', 'People are alive on that? How many?'],
+    captain: ['pilot', 'CAPTAIN', 'Then ask them their names and write those down.'],
+    miner: ['miner', 'MINER 0842, m01n', 'There were two rigs on our seam. You came to ours. The other one is still out there.'],
+    noNumber: ['miner', 'MINER, NO NUMBER, m04n', "The Corp's books say m04n runs itself. We're what ran it."],
+    far: ['far', 'MINER, m06n', "Lightboat, turn back. We're holding the drill. When we let go, it runs free. Don't be near it."],
+    card: ['card', null, '# 2047\nThe Unified Theory is completed. It predicts a substance nobody has seen: an ore that holds light, and with it more energy than humankind has ever had. Enough, the theory says, to travel faster than light.\n# 2056\nThe first light0re is detected in the Solar system, on Io, a moon of Jupiter.\n# 2075\nThe first load of light0re is mined and delivered to Earth.'],
+  }
+  const TALKS = {
+    waking: [
+      ['lantern', 'LANTERN', 'Pilot, I woke you for a distress call. It comes from m00n, a Corp mine on our route. The moon has broken up. I am picking up signals from survival suits on the pieces.'],
+      ['pilot', 'PILOT', 'People are alive on that? How many?'],
+      SAY.lantern,
+      ['pilot', 'PILOT', 'We answer. Take us in.'],
+      ['lantern', 'LANTERN', "I can't. This ship is on a highway with a full hold. It can't stop and it can't turn. But we pass close to m00n, and while it is in range you can fly a lightboat there from this seat."],
+      ['pilot', 'PILOT', 'Me? You fly better than I do.'],
+    ],
+    m00n: [
+      ['miner', 'MINER 0117, m00n', "We'd stopped watching for a ship. Thank you, pilot."],
+      ['pilot', 'PILOT', "You're aboard now. Sit down and get warm. Is it only m00n?"],
+      ['miner', 'MINER 0117, m00n', 'No. m01n was breaking up when our radio went. Same as here.'],
+      ['lantern', 'LANTERN', '4 aboard. 2 signals still on m00n.'],
+      ['lantern', 'LANTERN', 'You can send the boat back for them, or go on while the next moon still holds. There is no rule for which. I will give you the counts. The decision is yours, Pilot.'],
+    ],
+    m04n: [
+      ['miner', 'MINER, NO NUMBER, m04n', "The Corp's books say m04n runs itself. We're what ran it. Night shift: no numbers, no contracts. m05n is the same."],
+      ['pilot', 'CAPTAIN', 'How many on m05n?'],
+      ['miner', 'MINER, NO NUMBER, m04n', 'A full shift. Nobody will be looking for them either.'],
+      ['pilot', 'CAPTAIN', 'Somebody is.'],
+      ['lantern', 'LANTERN', "I have no numbers for these people, so I can't enter them in the registry."],
+      SAY.captain,
+      ['lantern', 'LANTERN', 'The registry has no field for names. I have started a list of my own.'],
+    ],
+    faint: [
+      SAY.far,
+      ['pilot', 'CAPTAIN', 'Lantern, who is that?'],
+      ['lantern', 'LANTERN', 'A suit radio on m06n. No Corp number. The registry has nobody on m06n. The registry does not have m06n.'],
+      ['pilot', 'CAPTAIN', 'So there are people at the drill.'],
+      ['lantern', 'LANTERN', "At least one. I can't count them from here."],
+    ],
+    opening: [
+      SAY.card,
+      ['card', null, '# 3022\nThe Light0re Corp mines hundreds of moons and planets across the Milky Way. Its freighters, the Lantern class, carry the ore to Earth along the light highways.\nA ship can travel faster than light. A message can\'t. Out on a highway a ship can ask nobody what to do, and nobody learns what it did until it arrives.'],
+      ['card', null, "A Lantern flies itself, and knows every rule the Corp has written. What it can't do is decide when something happens that no rule covers.\nSo no mine runs without people, and no Lantern flies without one: the pilot. The ship advises. The pilot decides, and answers for it.\nYou are the pilot of a Lantern, on the way to Earth with a full hold. The ship has just woken you."],
+    ],
+  }
+  S.typeMode = 'type'
   const screenEl = $('screen')
-  let typing = null
+  let typing = null, queue = []
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
-  function clearScreen() { endTyping(); screenEl.textContent = ''; screenEl.append(el('span', 'hint', 'Choose a voice below')) }
-  function showTyped(n) {                                              // the first n characters, line by line
+  const hint = text => { screenEl.querySelector('.hint')?.remove(); screenEl.append(el('span', 'hint', text)) }
+  function clearScreen() { endTyping(); queue = []; screenEl.textContent = ''; screenEl.append(el('span', 'hint', 'Choose an exchange or a voice below')) }
+  function showTyped(n) {                                              // the first n characters, paragraph by paragraph
     let left = n
     typing.lines.forEach((line, i) => { const k = Math.max(0, Math.min(line.length, left)); typing.rows[i].textContent = line.slice(0, k); left -= line.length })
   }
@@ -1522,47 +1627,66 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     if (!typing) return
     clearInterval(typing.timer)
     showTyped(typing.total)
-    if (typing.mode === 'carrier') { carrier(false); burst(xHat, '64n', soon(), 0.3) }   // the channel closes with a small tick
+    if (typing.mode === 'carrier' || typing.mode === 'type') burst(xHat, '64n', soon(), 0.3)   // a small tick when the lines are done
     typing = null
-    screenEl.querySelector('.hint')?.remove()
-    screenEl.append(el('span', 'hint', screenEl.querySelectorAll('.tx').length >= 3 ? 'Tap to continue · the next voice clears the screen' : 'Tap to continue'))
+    hint(queue.length ? 'Tap for the next' : 'Tap to continue')
   }
-  async function transmit(key) {
+  async function transmit(item) {
     await Tone.start()
     endTyping()
-    if (screenEl.querySelectorAll('.tx').length >= 3) screenEl.textContent = ''
+    const [key, from, text] = item, v = VOICES[key]
+    const onScreen = [...screenEl.querySelectorAll('.tx')]
+    if (v.card || onScreen.at(-1)?.classList.contains('narr') || onScreen.length >= 7) screenEl.textContent = ''   // a card stands on its own screen
     screenEl.querySelector('.hint')?.remove()
-    const v = VOICES[key], box = el('div', 'tx' + (v.faint ? ' faint' : ''))
-    box.style.setProperty('--v', v.color)
-    const from = el('div', 'from', v.from)
-    if (v.faint) { const bars = el('span', 'bars'); bars.append(el('i'), el('i'), el('i')); from.append(bars) }
-    const rows = v.lines.map(() => el('div', 'ln'))
-    box.append(from, ...rows); screenEl.append(box)
-    screenEl.append(el('span', 'hint', 'Tap here to finish the one being typed'))
-    v.call(soon())
-    const mode = S.typeMode
-    if (mode === 'carrier') carrier(true, v.faint)
-    const starts = new Set(); let at = 0
-    for (const line of v.lines) { for (const m of line.matchAll(/\S+/g)) starts.add(at + m.index); at += line.length }
-    typing = { v, mode, rows, lines: v.lines, total: at, shown: 0, starts, t0: performance.now() + STORY.lead * 1000 }
+    const who = key === 'pilot' ? 'pilot' : from ?? ''
+    const again = !v.card && [...screenEl.querySelectorAll('.tx')].at(-1)?.dataset.who === who   // the same speaker again: no call
+    const box = el('div', 'tx' + (v.faint ? ' faint' : '') + (v.card ? ' narr' : ''))
+    box.dataset.who = who
+    if (!v.card) {
+      box.style.setProperty('--v', v.color)
+      const f = el('div', 'from', from)
+      if (v.faint) { const bars = el('span', 'bars'); bars.append(el('i'), el('i'), el('i')); f.append(bars) }
+      box.append(f)
+    }
+    const paras = text.split('\n').map(p => p.startsWith('# ') ? { h: true, s: p.slice(2) } : { h: false, s: p })
+    const rows = paras.map(p => el('div', 'ln' + (p.h ? ' h' : '')))
+    box.append(...rows); screenEl.append(box)
+    hint('Tap here to finish the one being typed')
+    if (!v.card && !again) v.call(soon())
+    const mode = v.card ? (S.cardSound === 'keys' && S.typeMode === 'type' ? 'cardKeys' : 'card') : S.typeMode
+    // No noise while typing (the owner, 2026-12-05: "remove the 'noise'"); the tick at the end stays.
+    const lines = paras.map(p => p.s), starts = new Set(), heads = new Set(); let at = 0
+    paras.forEach(p => { if (p.h) heads.add(at); for (const m of p.s.matchAll(/\S+/g)) starts.add(at + m.index); at += p.s.length })
+    typing = { v, key, mode, rows, lines, text: lines.join(''), keyed: 0, struck: 0, total: at, shown: 0, seen: 0, starts, heads, again, t0: performance.now() + (v.card || again ? 0 : STORY.lead * 1000) }
     typing.timer = setInterval(() => {
       if (!typing) return
       const n = Math.max(0, Math.min(typing.total, Math.floor((performance.now() - typing.t0) / 1000 * STORY.cps)))
-      if (n > typing.shown) {
-        let word = false
-        for (let i = typing.shown; i < n; i++) if (typing.starts.has(i)) word = true
-        if (word && typing.mode === 'words') typeTick.triggerAttackRelease(hz(typing.v.tick), 0.02, slot(typeTick, soon(), 0.02), typing.v.faint ? 0.4 : 1)
-        typing.shown = n; showTyped(n)
-      }
+      let word = false, year = false, letter = false
+      for (; typing.seen <= Math.min(n, typing.total - 1); typing.seen++) { if (typing.starts.has(typing.seen)) word = true; if (typing.heads.has(typing.seen)) year = true }
+      for (; typing.keyed < n; typing.keyed++) if (typing.text[typing.keyed] !== ' ') letter = true
+      if (letter && (typing.mode === 'type' || typing.mode === 'cardKeys') && performance.now() - typing.struck >= 1000 / KEY.rate) { keystroke(typing.v, typing.key); typing.struck = performance.now() }
+      if (word && typing.mode === 'words') typeTick.triggerAttackRelease(hz(typing.v.tick), 0.02, slot(typeTick, soon(), 0.02), typing.v.faint ? 0.4 : 1)
+      if (year && S.cardSound === 'year') bell.triggerAttackRelease(hz(root(57)), 0.6, soon(), 0.9)   // a year of the opening, as it is typed
+      if (n > typing.shown) { typing.shown = n; showTyped(n) }
       if (n >= typing.total) endTyping()
     }, 16)
   }
-  document.querySelectorAll('[data-voice-tx]').forEach(b => b.addEventListener('click', () => transmit(b.dataset.voiceTx)))
+  document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { queue = []; transmit(SAY[b.dataset.say]) }))
+  document.querySelectorAll('[data-talk]').forEach(b => b.addEventListener('click', () => { endTyping(); screenEl.textContent = ''; queue = TALKS[b.dataset.talk].slice(); transmit(queue.shift()) }))
   $('clearScreen').addEventListener('click', clearScreen)
-  screenEl.addEventListener('click', endTyping)
-  screenEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); endTyping() } })
+  const tapScreen = () => { if (typing) endTyping(); else if (queue.length) transmit(queue.shift()) }
+  screenEl.addEventListener('click', tapScreen)
+  screenEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapScreen() } })
   const typingBtns = [...document.querySelectorAll('[data-typing]')]
   typingBtns.forEach(b => b.addEventListener('click', () => { S.typeMode = b.dataset.typing; typingBtns.forEach(x => setAttr(x, 'aria-pressed', String(x === b))) }))
+  const DROP_NAMES = { 0: 'as first tried', 5: 'a fourth lower', 7: 'a fifth lower', 12: 'an octave lower', 17: 'an octave and a fourth lower', 19: 'an octave and a fifth lower', 24: 'two octaves lower' }
+  $('keyRate').addEventListener('input', e => { KEY.rate = +e.target.value; $('keyRateNote').textContent = KEY.rate + ' a second' })
+  $('keyDrop').addEventListener('input', e => { KEY.drop = +e.target.value; $('keyDropNote').textContent = DROP_NAMES[KEY.drop] ?? KEY.drop + ' semitones lower' })
+  const optBtns = [...document.querySelectorAll('[data-opt]')]
+  optBtns.forEach(b => b.addEventListener('click', () => {
+    S[b.dataset.opt] = b.dataset.opt === 'hand' ? b.dataset.val === '1' : b.dataset.val
+    optBtns.filter(x => x.dataset.opt === b.dataset.opt).forEach(x => setAttr(x, 'aria-pressed', String(x === b)))
+  }))
 
   // Holding a side to choose: the pad swells and the arpeggio climbs while the ring fills.
   const ringLP = wire(new Tone.Filter({ frequency: 300, type: 'lowpass', rolloff: -24, Q: 1 }), 0.3)
@@ -1668,7 +1792,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   document.addEventListener('click', () => render())
 
   // test hook: levels in dB per layer, and the state
-  window.__sketch = { S, VOICES, carrierGain, bpm: () => T.bpm.value, transport: () => T.state, tempoEvents: () => T.bpm._param?._events?.length, layerOut: user, chordOut, fxOut, endBass, echoes: () => beatEchoes.map(e => [e.beats, +e.node.delayTime.value.toFixed(3)]) }
+  window.__sketch = { S, KEY, VOICES, SAY, TALKS, transmit, carrierGain, FAR_VEL, bpm: () => T.bpm.value, transport: () => T.state, tempoEvents: () => T.bpm._param?._events?.length, layerOut: user, chordOut, fxOut, endBass, echoes: () => beatEchoes.map(e => [e.beats, +e.node.delayTime.value.toFixed(3)]) }
 
   render()
   function setText(el, text) { if (el.textContent !== text) el.textContent = text }
