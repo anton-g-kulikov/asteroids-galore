@@ -3,7 +3,7 @@
 // page: main.ts feeds it time, taps, holds and the end of each flight, and draws the views it
 // gives back. Story chance uses `rand`, never the run's seeded numbers.
 
-import { ENDING_NAMES, OPENING_CARDS, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, opening, oreChoice, oreDropped, stayed, stop, txLength, type Screen, type Tx } from './lines'
+import { ENDING_NAMES, OPENING_CARDS, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, opening, oreChoice, oreDropped, stayed, stop, txLength, typedText, type Screen, type Tx } from './lines'
 import { manifestFor } from './manifest'
 import { boatSeats } from './numbers'
 import { loadLamps, loadStory, saveLamps, saveStory, clearStory, type Store } from './progress'
@@ -15,6 +15,8 @@ import type { ChoiceView, LanternView, ManifestView, PickerView, StoryFlightView
 
 /** How the screens feel: the owner wants both tried on a phone (the dev control changes them). */
 export const FEEL = { typingPerSecond: 60, holdSeconds: 1.2, callDelay: 0.3, countGap: 0.9 }
+/** The typewriter (the owner, 2026-12-05: "Send like this"): at most 24 keys a second, one only once a letter that is not a space has been typed since the last. */
+export const KEYS_PER_SECOND = 24
 
 type Choice = 'backOrOn' | 'ore' | 'lantern'
 type Kind = 'opening' | 'briefing' | 'afterTrip' | 'stop' | 'lastBoatLost' | 'leaving' | 'ore' | 'oreDropped' | 'lantern' | 'stayed' | 'ending'
@@ -28,6 +30,9 @@ interface ScreenState {
   choice: Choice | null
   /** On the opening: which of its cards, 0 to 2. */
   card: number
+  /** The typewriter: seconds since the last key, and letters (not spaces) typed since it. */
+  sinceKey: number
+  unkeyed: number
 }
 
 /** What happened, for the sounds. */
@@ -36,6 +41,8 @@ export type StoryEvent =
   | { kind: 'call'; voice: Voice; faint: boolean }
   /** A transmission (not a card) is typed out. */
   | { kind: 'typingDone' }
+  /** A key of the typewriter, while a transmission or a card types (a card has no voice of its own). */
+  | { kind: 'key'; voice: Voice | 'card'; faint: boolean }
   | { kind: 'holdStart' }
   | { kind: 'holdCancel' }
   | { kind: 'chosen'; heavy: boolean }
@@ -47,6 +54,8 @@ export type Mode = 'screen' | 'flight' | 'picker' | 'manifest' | 'done'
 
 const chars = txLength
 const call = (t: Tx | undefined): StoryEvent[] => t && t.sender !== null ? [{ kind: 'call', voice: t.voice, faint: t.faint }] : []
+/** Who is speaking, for a speaker who follows itself: the Pilot and the Captain are one, two miners are two; a card is nobody. */
+const speaker = (t: Tx | undefined): string | null => !t || t.sender === null ? null : t.voice === 'pilot' ? 'PILOT' : t.sender
 const typed = (t: Tx): StoryEvent[] => t.sender !== null ? [{ kind: 'typingDone' }] : []
 
 export interface StoryController {
@@ -90,7 +99,7 @@ export function createStoryController(opts: {
   const save = () => { if (!opts.dev) saveStory(store, s) }
   const show = (kind: Kind, sc: Screen, choice: Choice | null = null, card = 0) => {
     s = heard(s, sc.heard)
-    screen = { kind, txs: sc.transmissions, shown: sc.transmissions.length ? 1 : 0, typed: 0, sinceCall: 0, choice, card }
+    screen = { kind, txs: sc.transmissions, shown: sc.transmissions.length ? 1 : 0, typed: 0, sinceCall: 0, choice, card, sinceKey: Infinity, unkeyed: 0 }
     events.push(...call(screen.txs[0]))
     mode = 'screen'
     save()
@@ -170,6 +179,13 @@ export function createStoryController(opts: {
           screen.sinceCall += dt
           const before = screen.typed
           if (screen.sinceCall > FEEL.callDelay) screen.typed = Math.min(chars(cur), screen.typed + FEEL.typingPerSecond * dt)
+          // the typewriter: a key for letters typed, none over spaces, no faster than 24 a second
+          screen.unkeyed += typedText(cur).slice(Math.floor(before), Math.floor(screen.typed)).replace(/\s/g, '').length
+          screen.sinceKey += dt
+          if (screen.unkeyed > 0 && screen.sinceKey >= 1 / KEYS_PER_SECOND) {
+            events.push({ kind: 'key', voice: cur.sender === null ? 'card' : cur.voice, faint: cur.faint })
+            screen.unkeyed = 0; screen.sinceKey = 0
+          }
           if (before < chars(cur) && screen.typed >= chars(cur)) events.push(...typed(cur))
         }
       }
@@ -200,8 +216,16 @@ export function createStoryController(opts: {
       if (mode === 'manifest') { if (manifest.lampLit) mode = 'done'; return }
       if (mode !== 'screen' || !screen) return
       const cur = screen.txs[screen.shown - 1]
-      if (cur && screen.typed < chars(cur)) { screen.typed = chars(cur); screen.sinceCall = FEEL.callDelay; events.push(...typed(cur)); return }
-      if (screen.shown < screen.txs.length) { screen.shown++; screen.typed = 0; screen.sinceCall = 0; events.push(...call(screen.txs[screen.shown - 1])); return }
+      if (cur && screen.typed < chars(cur)) { screen.typed = chars(cur); screen.sinceCall = FEEL.callDelay; screen.unkeyed = 0; events.push(...typed(cur)); return }   // no keys for the rest
+      if (screen.shown < screen.txs.length) {
+        const prev = screen.txs[screen.shown - 1], next = screen.txs[screen.shown]
+        screen.shown++; screen.typed = 0; screen.sinceKey = Infinity; screen.unkeyed = 0
+        // the same speaker straight after itself: no call, and the typing starts at once (the owner, 2026-12-05: "Skip it")
+        const again = speaker(next) !== null && speaker(next) === speaker(prev)
+        screen.sinceCall = again ? FEEL.callDelay : 0
+        if (!again) events.push(...call(next))
+        return
+      }
       if (!screen.choice) next()
     },
     hold(side) {

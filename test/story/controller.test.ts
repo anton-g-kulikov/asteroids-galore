@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { FEEL, createStoryController, savedMoon, type StoryController } from '../../src/story/controller'
+import { FEEL, KEYS_PER_SECOND, createStoryController, savedMoon, type StoryController } from '../../src/story/controller'
 import { LAMPS_KEY, STORY_KEY } from '../../src/story/progress'
 
 function store(init: Record<string, string> = {}) {
@@ -166,4 +166,55 @@ test('STORY-C07 the moon\'s people stand under its name on every screen of a moo
   expect(d.screenView()!.people).toEqual({ aboard: 18, still: 0, lost: 0 })  // the choice at m05n
   holdFor(d, 'left')
   expect([d.screenView()!.title, d.screenView()!.people]).toEqual(['A FULL SHIP', null])   // an ending: no moon, no row
+})
+
+test('STORY-C08 the typewriter: keys while a transmission or a card types, none over spaces, no faster than 24 a second; a tap that finishes the typing stops them', () => {
+  const { c } = make()
+  c.takeEvents()
+  const keys = () => c.takeEvents().filter(e => e.kind === 'key')
+  tick(c, FEEL.callDelay)                                                    // nothing typed before the call's delay
+  expect(keys()).toEqual([])
+  tick(c, 1)
+  const card = keys()
+  expect(card.length).toBeGreaterThanOrEqual(15); expect(card.length).toBeLessThanOrEqual(KEYS_PER_SECOND)   // a key every third frame at 60 a second: 20
+  expect(card[0]).toEqual({ kind: 'key', voice: 'card', faint: false })
+  c.tap()                                                                    // the rest of the card at once: no keys for it
+  tick(c, 1)
+  expect(keys()).toEqual([])
+  pastOpening(c)
+  c.takeEvents()
+  tick(c, FEEL.callDelay + 0.5)
+  expect(keys()[0]).toEqual({ kind: 'key', voice: 'lantern', faint: false })
+  // over spaces no key: a transmission of words and spaces strikes fewer keys than it types characters
+  const st = store()
+  st.setItem(STORY_KEY, JSON.stringify({ ...c.state, phase: 'leaving', moon: 4, oreAboard: false, saved: [6, 7, 11, 12, 16, 0, 0], named: [0, 1, 2, 3, 4, 5, 6] }))
+  const d = make(st).c
+  d.tap(); d.tap(); d.takeEvents()                                          // past the Lantern's stand-in to the faint voice from m06n
+  expect([d.screenView()!.transmissions.at(-1)!.faint, d.screenView()!.transmissions.at(-1)!.typed]).toEqual([true, 0])
+  tick(d, 0.5)
+  const faint = d.takeEvents().filter(e => e.kind === 'key')
+  expect(faint[0]).toEqual({ kind: 'key', voice: 'miner', faint: true })
+  const typedChars = d.screenView()!.transmissions.at(-1)!.typed
+  const letters = d.screenView()!.transmissions.at(-1)!.lines.join('').slice(0, typedChars).replace(/\s/g, '').length
+  expect(faint.length).toBeLessThanOrEqual(letters)
+})
+
+test('STORY-C09 the same speaker straight after itself has no call and no wait: its typing (and keys) start at once; another speaker, or a new screen, calls again', () => {
+  const { c } = make()
+  pastOpening(c)
+  const shown = () => c.screenView()!.transmissions
+  while (shown().length < 7 || shown()[6].typed < shown()[6].lines.join('').length) c.tap()   // the briefing to its seventh, the Lantern, typed
+  c.takeEvents()
+  c.tap()                                                                    // the eighth: the Lantern again
+  expect([shown().length, shown()[7].sender]).toEqual([8, 'LANTERN'])
+  expect(c.takeEvents()).toEqual([])
+  c.tick(1 / 60)
+  expect(shown()[7].typed).toBeGreaterThan(0)                                // no 0.3 s wait
+  expect(c.takeEvents()).toContainEqual({ kind: 'key', voice: 'lantern', faint: false })
+  const { c: d } = make()
+  pastOpening(d)
+  d.tap(); d.takeEvents(); d.tap()                                           // the Lantern, then the Pilot: a call
+  expect(d.takeEvents()).toEqual([{ kind: 'call', voice: 'pilot', faint: false }])
+  d.tick(1 / 60)
+  expect(d.screenView()!.transmissions[1].typed).toBe(0)                     // and the wait before typing
 })

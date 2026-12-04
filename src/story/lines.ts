@@ -20,8 +20,9 @@ export const SCRIPT_TEXT: string = scriptText
 export interface Tx { sender: string | null; voice: Voice; faint: boolean; lines: string[] }
 export interface Screen { transmissions: Tx[]; heard: Heard }
 
-/** The characters a transmission types, all paragraphs together; a card's heading mark is not typed (as `transmissionLength` draws it). */
-export const txLength = (t: Pick<Tx, 'lines'>): number => t.lines.reduce((n, l) => n + (l.startsWith(HEADING) ? l.length - HEADING.length : l.length), 0)
+/** The characters a transmission types, all paragraphs together, in order; a card's heading mark is not typed (as `transmissionLength` draws it). */
+export const typedText = (t: Pick<Tx, 'lines'>): string => t.lines.map(l => l.startsWith(HEADING) ? l.slice(HEADING.length) : l).join('')
+export const txLength = (t: Pick<Tx, 'lines'>): number => typedText(t).length
 
 export const moonName = (m: number): string => `m0${m}n`
 /** A lost boat is named by its seats: "Lightboat-4 is lost." (the owner, 2026-11-22). */

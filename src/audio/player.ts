@@ -1,4 +1,4 @@
-import { callPlan, channelClosePlan, chosenPlan, countPlan, lampPlan, ringRoot, ringSteps } from './storyScored'
+import { callPlan, channelClosePlan, chosenPlan, countPlan, keyPlan, lampPlan, ringRoot, ringSteps } from './storyScored'
 import type { StoryEvent } from '../story/controller'
 import type { SoundEvent } from '../game/events'
 import { timeScale } from '../game/timeScale'
@@ -23,8 +23,6 @@ export interface Audio {
 export interface EffectsOut {
   play(plan: FxPlan): void
   stopAll(): void
-  /** Story screens: the open channel while a transmission types (a faint one breaks up). */
-  channel?(open: boolean, faint: boolean): void
   /** Story screens: the ring filling, a swell on `root` and the arpeggio climbing over `seconds`; null lets go. */
   ring?(start: { root: number; steps: { midi: number; share: number; vel: number }[]; seconds: number } | null): void
 }
@@ -150,8 +148,9 @@ export function createSoundPlayer(deps: PlayerDeps): SoundPlayer {
       if (!fx || !audio || muted) return
       const chord = chordNow()
       switch (e.kind) {
-        case 'call': fx.play(callPlan(e.voice, chord, e.faint)); fx.channel?.(true, e.faint); break
-        case 'typingDone': fx.channel?.(false, false); fx.play(channelClosePlan()); break
+        case 'call': fx.play(callPlan(e.voice, chord, e.faint)); break
+        case 'key': fx.play(keyPlan(e.voice, e.faint)); break
+        case 'typingDone': fx.play(channelClosePlan()); break   // no noise while typing (the owner, 2026-12-05: "remove the 'noise'"); the tick stays
         case 'holdStart': fx.ring?.({ root: ringRoot(chord), steps: ringSteps(chord), seconds: holdSeconds }); break
         case 'holdCancel': fx.ring?.(null); break
         case 'chosen': fx.ring?.(null); fx.play(chosenPlan(e.heavy, chord)); break

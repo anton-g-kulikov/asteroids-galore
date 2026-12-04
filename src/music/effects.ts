@@ -48,16 +48,17 @@ export function createEffects(context: AudioContext): EffectsOut {
     new Tone.PolySynth(Tone.FMSynth, INSTRUMENTS.pianoHammer as unknown as Partial<Tone.FMSynthOptions>).connect(pianoOut),
   ]
 
-  // Story screens. The Foreman's call: the piano again, thin and far, cut into dashes like his line of light.
+  // Story screens. The faint miner on m06n: the piano again, thin and far, cut into dashes like the faint line of light.
   const farGate = new Tone.Gain(1)
   farGate.connect(new Tone.Filter({ frequency: 900, type: 'bandpass', Q: 0.9 }).connect(wire(new Tone.Gain(0.35), 0.6)))
   const far = [
     new Tone.PolySynth(Tone.Synth, INSTRUMENTS.pianoBody as unknown as Partial<Tone.SynthOptions>).connect(farGate),
     new Tone.PolySynth(Tone.FMSynth, INSTRUMENTS.pianoHammer as unknown as Partial<Tone.FMSynthOptions>).connect(farGate),
   ]
-  // The open channel: a narrow band of pink noise while the lines are typed, dry into the effects' output.
-  const channelGain = new Tone.Gain(0).connect(out)
-  const channelNoise = new Tone.Noise('pink').connect(new Tone.Filter({ frequency: 2200, type: 'bandpass', Q: 1.4 }).connect(channelGain))
+  // The typewriter's key: a click of band-passed pink noise and a short pulse blip, both dry.
+  const keyClick = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.001, decay: 0.02, sustain: 0 }, volume: -21 })
+    .connect(new Tone.Filter({ frequency: 1400, type: 'bandpass', Q: 1.2 }).connect(out))
+  const keyBlip = new Tone.Synth({ oscillator: { type: 'pulse', width: 0.28 } as Partial<Tone.OmniOscillatorOptions>, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 }, volume: -22 }).connect(out)
   // The ring filling: the pad's oscillator swelling through a low-pass that opens over the hold.
   const ringLP = wire(new Tone.Filter({ frequency: 300, type: 'lowpass', rolloff: -24, Q: 1 }), 0.3)
   const ringPad = new Tone.PolySynth(Tone.Synth, {
@@ -78,7 +79,7 @@ export function createEffects(context: AudioContext): EffectsOut {
         break
       case 'far':
         for (const p of far) p.triggerAttackRelease(n.midi.map(hz), n.len, t, n.vel)
-        if (n.at === 0) {                                          // the gate cuts to silence for 40 ms every 110 ms, for 1.4 s
+        if (n.gate) {                                              // the gate cuts to silence for 40 ms every 110 ms, for 1.4 s
           const g = farGate.gain
           g.cancelScheduledValues(t); g.setValueAtTime(1, t)
           for (let x = t + 0.07; x < t + 1.4; x += 0.11) { g.setValueAtTime(0, x); g.setValueAtTime(1, x + 0.04) }
@@ -89,6 +90,8 @@ export function createEffects(context: AudioContext): EffectsOut {
       case 'kick':
         kick.envelope.decay = n.decay ?? 0.32                     // set for every trigger, so a long kick never carries over
         kick.triggerAttackRelease(hz(n.midi[0]), n.len, t, n.vel); break
+      case 'keyClick': keyClick.triggerAttackRelease(n.len, t, n.vel); break
+      case 'keyBlip': keyBlip.triggerAttackRelease(hz(n.midi[0]), n.len, t, n.vel); break
       case 'snare': case 'hat': {
         const syn = n.voice === 'snare' ? snare : hat
         if (n.voice === 'snare') snare.envelope.decay = n.decay ?? 0.16
@@ -105,7 +108,7 @@ export function createEffects(context: AudioContext): EffectsOut {
   function stopAll() {
     const now = Tone.now()
     bell.releaseAll(now); pad.releaseAll(now); for (const p of piano) p.releaseAll(now)
-    for (const syn of [bass, arp, lead, kick, snare, hat]) syn.triggerRelease(now)
+    for (const syn of [bass, arp, lead, kick, snare, hat, keyClick, keyBlip]) syn.triggerRelease(now)
   }
 
   function ringOff() {
@@ -122,16 +125,7 @@ export function createEffects(context: AudioContext): EffectsOut {
       if (p.cut) stopAll()
       for (const n of p.notes) play(n, now)
     },
-    stopAll() { stopAll(); ringOff(); channelGain.gain.cancelScheduledValues(Tone.now()); channelGain.gain.rampTo(0, 0.05) },
-    channel(open, faint) {
-      if (channelNoise.state !== 'started') channelNoise.start()
-      const g = channelGain.gain, t = Tone.now()
-      g.cancelScheduledValues(t)
-      if (!open) { g.rampTo(0, 0.05, t); return }
-      const level = 0.3 * (faint ? 2 : 1)
-      g.rampTo(level, 0.03, t)
-      if (faint) for (let x = t + 0.1; x < t + 4; x += 0.06 + Math.random() * 0.22) g.setValueAtTime(Math.random() < 0.5 ? level * 0.25 : level, x)   // a faint signal breaks up
-    },
+    stopAll() { stopAll(); ringOff() },
     ring(start) {
       ringOff()
       if (!start) return
