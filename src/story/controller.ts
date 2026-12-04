@@ -232,7 +232,8 @@ export function createStoryController(opts: {
         title: isEnding ? ENDING_NAMES[s.ending as Ending] : moonName(s.moon),
         ending: isEnding,
         transmissions: sc.txs.slice(0, sc.shown).map((t, i) => ({ ...t, typed: i < sc.shown - 1 ? chars(t) : Math.min(chars(t), Math.floor(sc.typed)) })),
-        people: isStop ? { aboard: s.saved[s.moon], still: still(s), lost: s.dead[s.moon] } : null,
+        // the moon's people under its name on every screen of a moon, the picker's too (the owner, 2026-12-04)
+        people: isEnding ? null : { aboard: s.saved[s.moon], still: still(s), lost: s.dead[s.moon] },
         lantern: isStop || big ? lanternView() : null,
         counts: isStop ? { lantern: lanternAboard(s), room: lanternRoom(s), moon: moonName(s.moon), still: still(s), lost: s.dead[s.moon] } : null,
         choice: choiceView(),

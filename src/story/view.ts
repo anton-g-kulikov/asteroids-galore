@@ -62,7 +62,7 @@ export interface StoryScreenView {
   ending: boolean
   /** Shown so far, in order; the last may still be typing. */
   transmissions: TransmissionView[]
-  /** The moon's people as one mark each, on the stop after a trip; null where the screen has no row. */
+  /** The moon's people as one mark each (brought out, still there, lost, those in wrecked boats included): on every screen of a moon; null on an ending. */
   people: { aboard: number; still: number; lost: number } | null
   /** The *Lantern* and its counts, on the stop and on the two choices that can end the story; null elsewhere. */
   lantern: LanternView | null

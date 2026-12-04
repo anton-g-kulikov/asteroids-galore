@@ -53,7 +53,7 @@ test('STORY-C02 after a trip: the story\'s lines, then the stop with the choice;
   expect(c.takeEvents().map(e => e.kind)).toEqual(['holdStart', 'holdCancel'])
   holdFor(c, 'left')
   expect(c.mode).toBe('flight')
-  expect(c.takeTrip()).toMatchObject({ isReturn: true, people: 2, shields: 2 })
+  expect(c.takeTrip()).toMatchObject({ isReturn: true, people: 2, shields: 3 })   // recharged at the Lantern
   expect(c.takeEvents()).toContainEqual({ kind: 'chosen', heavy: false })
 })
 
@@ -119,7 +119,7 @@ test('STORY-C06 under the boat picker only the last transmission of the screen b
   expect(under.transmissions.map(t => t.lines[0])).toEqual(['Choose the boat that stays.'])
   expect([under.choice, under.tapToContinue]).toEqual([null, false])
   expect(d.pickerView()!.captainAboard).toBe(true)
-  // going back after a lost boat: the picker over the stop screen shows no Lantern, people or counts
+  // going back after a lost boat: the picker over the stop screen shows no Lantern or counts, but the moon's people under its name
   const { c: e } = make()
   readAll(e); e.tap(); e.tap(); e.tap(); readAll(e); e.tap(); holdFor(e, 3)
   e.tripEnded({ picked: 0, destroyed: true, shieldsLeft: 0 })
@@ -127,5 +127,23 @@ test('STORY-C06 under the boat picker only the last transmission of the screen b
   expect(e.screenView()!.lantern).not.toBeNull()                      // the stop itself shows the Lantern
   holdFor(e, 'left')
   expect(e.mode).toBe('picker')
-  expect([e.screenView()!.lantern, e.screenView()!.people, e.screenView()!.counts]).toEqual([null, null, null])
+  expect([e.screenView()!.lantern, e.screenView()!.counts]).toEqual([null, null])
+  expect(e.screenView()!.people).toEqual({ aboard: 0, still: 6, lost: 0 })   // nobody was aboard the wrecked boat
+})
+
+test('STORY-C07 the moon\'s people stand under its name on every screen of a moon, those lost in wrecked boats included; not on an ending', () => {
+  const { c } = make()
+  expect(c.screenView()!.people).toEqual({ aboard: 0, still: 6, lost: 0 })   // the briefing at m00n: everyone still there
+  toFirstFlight(c)
+  c.tripEnded({ picked: 3, destroyed: true, shieldsLeft: 0 })                 // three aboard a wrecked boat
+  expect(c.screenView()!.people).toEqual({ aboard: 0, still: 3, lost: 3 })   // the lines after the trip, before the stop
+  readAll(c); c.tap()
+  expect(c.screenView()!.people).toEqual({ aboard: 0, still: 3, lost: 3 })   // the stop
+  const st = store()
+  st.setItem(STORY_KEY, JSON.stringify({ ...make().c.state, phase: 'lanternChoice', moon: 5, oreAboard: false, saved: [6, 7, 11, 12, 16, 18, 0], named: [0, 1, 2, 3, 4, 5, 6], first: 0 }))
+  const d = make(st).c
+  readAll(d)
+  expect(d.screenView()!.people).toEqual({ aboard: 18, still: 0, lost: 0 })  // the choice at m05n
+  holdFor(d, 'left')
+  expect([d.screenView()!.title, d.screenView()!.people]).toEqual(['A FULL SHIP', null])   // an ending: no moon, no row
 })

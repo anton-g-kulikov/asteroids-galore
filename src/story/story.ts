@@ -117,7 +117,8 @@ export function tripSetup(s: StoryState) {
   const level = s.moon + 1, isReturn = s.trips > 0
   return {
     level, boat: s.boat, seats: boatSeats(s.boat), people: still(s), isReturn,
-    shields: isReturn ? s.shields : Math.max(s.shields, SHIELDS),
+    /** Shields recharge at the Lantern: every flight, a flight back too, starts with at least a full set (the owner, 2026-12-04). */
+    shields: Math.max(s.shields, SHIELDS),
     /** Every flight starts at the mission's starting speed: going back to the Lantern resets it (the owner). */
     startSpeed: storyStartSpeed(level), target: storyTarget(level),
     captainAboard: s.moon === 6,

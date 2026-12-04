@@ -1223,7 +1223,7 @@ What is built, from the owner's decisions:
 - **A lap is the mission's own target,** the length arcade's bar shows: m00n 500 pc up to m05n 3,000, m06n 2,000.
 - **The wormhole comes once a lap, at its end,** after arcade's least time of 20 s. Steering past it is staying for another lap. The next wormhole then comes at the next lap's end.
 - **Speed rises with the distance flown,** as a mission's does, and keeps rising while the boat stays. **A flight back starts at the moon's starting speed** ("going to lantern and returning to orbit resets the speed").
-- **Shield drops as built:** on the moon's first flight, none on a flight back. A flight back keeps the shields left.
+- **Shield drops as built:** on the moon's first flight, none on a flight back. A flight back kept the shields left until 2026-12-04; since then shields recharge at the *Lantern* (see below).
 - **Mission 06** keeps its way out when the boat is full, as built, as well as its lap's wormhole.
 - **All three boats are ready from m00n,** and a lost one is gone ("all boats are ready always").
 - **Closing the app in mid-flight** restarts that flight, as built.
@@ -1286,6 +1286,38 @@ What changed with arcade's crew:
 - **Stories run 22 to 25 minutes of flight** for good pilots, at most about 47.
 
 Levers within the rules the game already has, none of them built: missions 04 and 05 already start at 1×. The lap is the target because that is the bar, so a shorter target in story is the one number that would ease the full boat's wait. In my parked check, half-target laps put 9% out.
+
+#### After the owner's first play test (2026-12-04): shields recharged, a gentler speed ramp
+
+**Built behind `?dev` for the next play test, not yet committed.** Two changes, from the owner's notes (see "The owner's first play test" above):
+- **Shields recharge at the *Lantern*** (the owner's word). Every flight starts with at least a full set, a flight back too. This replaces "a flight back keeps the shields left" in the list above. A flight back still has no shield drops.
+- **Story's speed gain is 0.65 a lap, half of arcade's 1.3.** **My proposal, not yet confirmed by the owner.** The number is `STORY_SPEED.gain` in `src/game/tuning.ts`. Arcade keeps 1.3, and its golden traces match in every simulation column. Speed still rises while the boat stays and goes back to the moon's starting speed on a flight back, as the owner set. A lap's seconds at speed *v* to *v + g* are target ÷ (10 *g*) × ln((*v + g*) ÷ *v*). With 0.65 the first lap of each moon is about 20% longer, the second about 50% and the third about 60%. After three laps a boat is at 3× instead of 4.9×. At m00n the laps run 39, 26 and 19 s, against 32, 17 and 12.
+
+**What the owner's play test showed** (six story flights saved in `flights`, under the old rules, dev on, invincibility off): a steady 60 frames a second. Laps of 17 to 35 s at m00n and m01n. Four of six boats lost, one of them 14 s into a flight back that went out with the shields left from the flight before.
+
+**The headless check** (`ORBIT_RULES` in `sim/story/orbit.sim.ts`; same pilots and harness as above, 100 stories per pilot, the biggest ready boat). The pilot now goes back when the next flight would have 2 shields or more, so with recharge it always goes back while people are left. "Seconds a lap" is the seconds flown divided by the laps flown, on flights that came home.
+
+| Average captain: out of boats / on the *Lantern* of 70 / dead / seconds a lap / minutes of flight | Stays a lap when it can | Takes every wormhole |
+|---|---|---|
+| As play tested: gain 1.3, shields kept | 73% / 26 / 13.8 / 83 / 15.5 | 65% / 34 / 13.3 / 83 / 17.9 |
+| Recharge, gain 1.3 | 87% / 27 / 13.1 / 72 / 16.7 | 80% / 36 / 14.8 / 78 / 20.7 |
+| Recharge, gain 0.9 | 61% / 44 / 13.7 / 97 / 27.4 | 39% / 51 / 13.2 / 97 / 28.5 |
+| **Recharge, gain 0.65 (built)** | **46% / 49 / 13.4 / 111 / 31.8** | **33% / 56 / 11.1 / 112 / 31.4** |
+
+| Built (recharge, 0.65) against as play tested | Stays a lap when it can | Takes every wormhole |
+|---|---|---|
+| Strong: out of boats | 2% (was 13%) | 0% (was 1%) |
+| Strong: *Lantern* full | 70% (was 3%) | 70% (was 22%) |
+| Expert: out of boats | 0% (was 0%) | 0% (was 0%) |
+| Expert: *Lantern* full | 98% (was 9%) | 96% (was 70%) |
+| Expert: moons m00n to m03n emptied in one flight, of 4 | 3.4 (was 1.6) | 1.7 (was 1.5) |
+| Minutes of flight, expert / strong (longest) | 26.1 / 29.0 (59) | 27.3 / 28.9 (41) |
+
+What it shows:
+- **Recharge alone makes it harder for average captains** (73% to 87% out of boats). With full shields every time, the pilot always goes back, so it flies more flights at today's speed and loses more boats. It pays only with the gentler ramp.
+- **With 0.65, laps last about 110 s instead of about 85,** and a story takes about 30 minutes of flight for every pilot instead of 15 to 25.
+- **Average captains still run out of boats a third to half the time** (33% to 46%, from 65% to 73%), and save about 50 of 70. Gentler than that is the difficulty question the owner raised. Nothing is built for it.
+- **Staying a lap no longer costs good pilots:** an expert who stays fills the *Lantern* in 98% of stories.
 
 ### The Engineer's proposal for the numbers (2026-11-22)
 

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { createGame } from '../../src/game/game'
 import { createRecords } from '../../src/game/records'
 import { orbitAt, startStoryTrip, storyTripResult, update } from '../../src/game/simulation'
-import { DILEMMA_EVERY, SPEED_GAIN, STEP, shieldDrops } from '../../src/game/tuning'
+import { DILEMMA_EVERY, SPEED_GAIN, STEP, STORY_SPEED, shieldDrops } from '../../src/game/tuning'
 import type { Game } from '../../src/game/types'
 
 const records = () => { const r = createRecords(null); let saves = 0; return { r: Object.assign(r, { saveBest: () => { saves++; return false } }), saves: () => saves } }
@@ -71,13 +71,14 @@ test('STORY-F5 a flight back starts a lap at the mission\'s starting speed, with
   expect([g.levelScore, g.speed, g.dropCount]).toEqual([0, 1, shieldDrops(1)])
 })
 
-test('STORY-F6 missions 04 and 05 start at mission 03\'s speed in story; the speed keeps rising lap after lap', () => {
+test('STORY-F6 missions 04 and 05 start at mission 03\'s speed in story; the speed keeps rising lap after lap, at half arcade\'s rate', () => {
   const { g } = trip({ level: 5, startSpeed: 1, target: 2500, people: 0 })
   fly(g, 1.5)
   expect(g.speed).toBeLessThan(1.1)
   g.levelScore = 2500 * 1.5
   update(g, STEP, 0)
-  expect(g.speed).toBeCloseTo(1 + 1.5 * SPEED_GAIN, 1)
+  expect(g.speed).toBeCloseTo(1 + 1.5 * STORY_SPEED.gain, 1)
+  expect(STORY_SPEED.gain).toBe(SPEED_GAIN / 2)                       // half of arcade's: a gentler ramp (the owner)
 })
 
 test('STORY-F7 the wormhole comes once a lap, at the lap\'s end; steered past, the next comes at the next lap\'s end; mission 06 also opens one when full', () => {

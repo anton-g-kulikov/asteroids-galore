@@ -8,6 +8,12 @@ export const STEP = 1 / 60           // seconds per simulation step, on every de
 export const LAUNCH_TIME = 1.2       // seconds the ship takes to fly in from below the field when a run starts
 
 export const SPEED_GAIN = 1.3        // speed multiplier gained over a level's parsec target, whatever its length
+/**
+ * Story flights: the speed multiplier gained over each lap of the orbit. Half of arcade's, so a lap lasts
+ * longer and the orbit gets fast later (the owner, 2026-12-04: "the curve is too steep, the levels are too
+ * short because of it"). An object so the headless check can fly other values; the game never changes it.
+ */
+export const STORY_SPEED = { gain: 0.65 }
 
 export const LEVEL_MIN_TIME = 20     // seconds of dodging before a level can end
 export const LAST_LEVEL = 7          // the wormhole of this level is the way home

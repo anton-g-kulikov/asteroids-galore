@@ -127,7 +127,7 @@ export function drawDevPanel(ctx: CanvasRenderingContext2D, g: Game, v: DevPanel
   const { W, H, U } = g
   const { controls, words } = devLayout(g, v)
   ctx.save()
-  ctx.fillStyle = 'rgba(0,0,0,.92)'
+  ctx.fillStyle = '#000000'                    // opaque: the screen behind (GO BACK, GO ON) must not show through (the owner)
   ctx.fillRect(0, 0, W, H)
   ctx.strokeStyle = DEV; ctx.lineWidth = 1.3 * U; ctx.setLineDash([4 * U, 4 * U])
   ctx.beginPath(); ctx.roundRect(8 * U, 8 * U, W - 16 * U, H - 16 * U, 14 * U); ctx.stroke()

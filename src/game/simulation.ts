@@ -8,7 +8,7 @@ import { spawnAsteroid, spawnChoice, spawnDilemma, spawnDrop, spawnRescue } from
 import {
   CHOICE_EVERY, DILEMMA_EVERY, LAUNCH_TIME, DROPS_WITHIN, FIRST_RESCUE, GRACE, LAST_LEVEL, LEVEL_MIN_TIME, MAX_SHIELDS, SEAT_WAIT, SHIELDS,
   SLOW_TIME, WELL_PULL, WELL_TIME, WORM_WAITS,
-  SPEED_GAIN, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
+  STORY_SPEED, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
 } from './tuning'
 import type { Asteroid, Game, StoryFlight } from './types'
 
@@ -272,7 +272,7 @@ export function startStoryTrip(g: Game, t: {
 }
 
 // Speed rises with the distance flown, as a mission's does, and keeps rising while the boat stays on the orbit.
-const storySpeed = (g: Game, s: StoryFlight): number => s.startSpeed + g.levelScore / s.target * SPEED_GAIN
+const storySpeed = (g: Game, s: StoryFlight): number => s.startSpeed + g.levelScore / s.target * STORY_SPEED.gain
 
 /** Where a story flight is on its lap (0 to 1) and how many laps it has flown. */
 export const orbitAt = (g: Game): { at: number; laps: number } => {

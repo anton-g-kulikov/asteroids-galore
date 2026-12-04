@@ -22,13 +22,13 @@ describe('story rules', () => {
     expect(still(s)).toBe(6)
   })
 
-  test('STORY-02 a trip saves people to the Lantern; going back flies a return for those still there, with the shields left', () => {
+  test('STORY-02 a trip saves people to the Lantern; going back flies a return for those still there, its shields recharged at the Lantern', () => {
     let s = begin()
     expect(tripSetup(s)).toMatchObject({ level: 1, boat: 1, people: 6, isReturn: false, shields: 3 })
     s = trip(s, 4, false, 1)
     expect([s.phase, still(s), lanternAboard(s), s.first]).toEqual(['stop', 2, 4, 0])
     s = goBack(s)
-    expect(tripSetup(s)).toMatchObject({ level: 1, boat: 1, people: 2, isReturn: true, shields: 1, startSpeed: storyStartSpeed(1) })   // the same boat; speed starts again
+    expect(tripSetup(s)).toMatchObject({ level: 1, boat: 1, people: 2, isReturn: true, shields: 3, startSpeed: storyStartSpeed(1) })   // the same boat; speed starts again, shields recharged at the Lantern
     s = trip(s, 2)
     expect([still(s), lanternAboard(s)]).toEqual([0, 6])
     expect(() => goBack(s)).toThrow()                                 // nobody left: no going back

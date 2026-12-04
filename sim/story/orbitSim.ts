@@ -5,12 +5,12 @@
 // - which boat: the biggest ready, or the four while it lasts;
 // - in flight: stay for another lap (steer past the wormhole) while the boat has seats, people are on
 //   the orbit and it has `stayAtShields` shields; or take every wormhole;
-// - at the stop: go back while people are left and it has `stayAtShields` shields (or a new boat).
+// - at the stop: go back while people are left and the next flight would have `stayAtShields` shields (or a new boat).
 // The ore is always dropped and the captain always stays for mission 06.
 import { createGame, seats } from '../../src/game/game'
 import { seedRandom } from '../../src/game/random'
-import { startStoryTrip, storyTripResult, update } from '../../src/game/simulation'
-import { STEP } from '../../src/game/tuning'
+import { orbitAt, startStoryTrip, storyTripResult, update } from '../../src/game/simulation'
+import { STEP, STORY_SPEED } from '../../src/game/tuning'
 import type { Game } from '../../src/game/types'
 import {
   afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
@@ -20,6 +20,10 @@ import { decide, records, type Skill } from './storySim'
 
 export interface Pilot { takeEvery: boolean; stayAtShields: number; boat: 'biggest' | 'four' }
 export const STAYS: Pilot = { takeEvery: false, stayAtShields: 2, boat: 'biggest' }
+
+/** The rules flown: the speed gained a lap, and whether a flight back starts with full shields (built) or keeps those left (as play tested 2026-11-22). */
+export interface Rules { gain: number; recharge: boolean }
+export const BUILT: Rules = { gain: STORY_SPEED.gain, recharge: true }
 
 function prng(seed: number) {
   let rs = seed >>> 0
@@ -51,25 +55,37 @@ function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: numb
     if (had && !g.wormhole && g.state === 'play' && !leaving) stays++
     frame++
   }
-  return { result: storyTripResult(g), seconds: g.time, stays }
+  return { result: storyTripResult(g), seconds: g.time, stays, laps: orbitAt(g).laps }
 }
 
 /** A whole story, under the built rules. */
-export function flyBuiltStory(seed: number, sk: Skill, p: Pilot) {
+export function flyBuiltStory(seed: number, sk: Skill, p: Pilot, rules: Rules = BUILT) {
+  const built = STORY_SPEED.gain
+  STORY_SPEED.gain = rules.gain
+  try { return fly(seed, sk, p, rules) } finally { STORY_SPEED.gain = built }
+}
+
+/** The shields the next flight would go out with: what the stop shows the pilot. */
+const nextShields = (s: StoryState, rules: Rules) => rules.recharge ? tripSetup({ ...s, phase: 'flying' }).shields : s.shields
+
+function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
   const rand = prng(seed * 7919 + 13)
   let s: StoryState = startFlying(newStory())
-  let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0
+  let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0, lapSeconds = 0, laps = 0
   for (let guard = 0; guard < 300 && s.phase !== 'ending'; guard++) {
     if (s.phase === 'picker') {
       const ready = readyBoats(s)
       s = pickBoat(s, (p.boat === 'four' && ready.includes(1) ? 1 : ready[ready.length - 1]) as Boat)
     } else if (s.phase === 'flying') {
-      const f = flight(tripSetup(s), sk, p, (seed * 104729 + (n++) * 7907) >>> 0)
+      const t = tripSetup(s)
+      if (!rules.recharge && t.isReturn) t.shields = s.shields       // as play tested: a flight back keeps the shields left
+      const f = flight(t, sk, p, (seed * 104729 + (n++) * 7907) >>> 0)
       seconds += f.seconds; flights++; stays += f.stays
+      if (!f.result.destroyed && f.laps > 0) { lapSeconds += f.seconds; laps += f.laps }
       s = endTrip(s, f.result, rand)
     } else if (s.phase === 'stop') {
       if (s.trips === 1 && still(s) === 0 && s.moon <= 3) oneFlight++
-      const back = still(s) > 0 && (s.lastTrip!.destroyed || s.shields >= p.stayAtShields)
+      const back = still(s) > 0 && (s.lastTrip!.destroyed || nextShields(s, rules) >= p.stayAtShields)
       s = back ? goBack(s) : afterLeaving(goOn(s))
     } else if (s.phase === 'oreChoice') s = chooseOre(s, 'drop', rand)
     else if (s.phase === 'lanternChoice') s = chooseLantern(s, 'stay')
@@ -79,5 +95,6 @@ export function flyBuiltStory(seed: number, sk: Skill, p: Pilot) {
     lantern: lanternAboard(s), dead: s.dead.reduce((a, b) => a + b, 0), left,
     home06: s.ending === 'home' || s.ending === 'lightThatStayed' || s.ending === 'lightboat' ? s.saved[6] : 0,
     out: s.moon < 6, boatsLost: s.boatsLost, full: lanternAboard(s) >= 70, flights, stays, minutes: seconds / 60, oneFlight,
+    lapSeconds, laps,
   }
 }
