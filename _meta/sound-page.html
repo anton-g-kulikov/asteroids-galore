@@ -518,6 +518,10 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
 <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
 <script>
 (() => {
+  // The arpeggio's narrow pulse (width 0.28) as a wave the browser plays itself, as in the game (commit 3894269):
+  // the same harmonics, 10.2 dB louder to give back the browser's scaling. Tone's 'pulse' never stops, which kept
+  // the echo and reverbs working on silence.
+  const PULSE = { oscillator: { type: 'custom', partials: Array.from({ length: 48 }, (_, i) => Math.sin((i + 1) * Math.PI * 0.36) / (i + 1)) }, boost: 10.2 }
   const $ = id => document.getElementById(id)
 
   // ---- The game's numbers (src/game/tuning.ts as of 0.4.7) ----
@@ -847,9 +851,9 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const arpDelay = new Tone.FeedbackDelay({ delayTime: 0.47, feedback: 0.32, wet: 0.28 }).connect(gate.arp)
   const arpFilter = new Tone.Filter(3200, 'lowpass').connect(arpDelay)
   const arp = new Tone.Synth({
-    oscillator: { type: 'pulse', width: 0.28 },
+    oscillator: PULSE.oscillator,
     envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 },
-    volume: -21,
+    volume: -21 + PULSE.boost,
   }).connect(arpFilter)
 
   const depth = () => (1 - timeScale(S.slowmo)) / (1 - SLOW_SCALE)
@@ -1048,7 +1052,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const xSnare = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 }, volume: -15 }).connect(wire(new Tone.Filter(1200, 'highpass'), 0.15))
   const xHat = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.045, sustain: 0 }, volume: -20 }).connect(wire(new Tone.Filter(7500, 'highpass'), 0.05))
   const xArpEcho = wire(new Tone.FeedbackDelay({ delayTime: 0.19, feedback: 0.3, wet: 0.25 }), 0.3)
-  const xArp = new Tone.Synth({ oscillator: { type: 'pulse', width: 0.28 }, envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 }, volume: -15 })
+  const xArp = new Tone.Synth({ oscillator: PULSE.oscillator, envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 }, volume: -15 + PULSE.boost })
     .connect(new Tone.Filter(3200, 'lowpass').connect(xArpEcho))
   const xLead = new Tone.MonoSynth({ ...LEAD_OPTS, envelope: { attack: 0.02, decay: 0.3, sustain: 0.8, release: 0.4 }, volume: -6 })
     .connect(new Tone.Filter({ frequency: 2600, type: 'lowpass', rolloff: -12 }).connect(wire(new Tone.Vibrato({ frequency: 5, depth: 0.08 }), 0.3)))
@@ -1531,7 +1535,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const farGate = new Tone.Gain(1)
   farGate.connect(new Tone.Filter({ frequency: 900, type: 'bandpass', Q: 0.9 }).connect(wire(new Tone.Gain(STORY.far), 0.6)))
   const xFar = pianoInto(farGate)
-  const typeTick = new Tone.Synth({ oscillator: { type: 'pulse', width: 0.28 }, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 }, volume: -22 }).connect(fxOut)
+  const typeTick = new Tone.Synth({ oscillator: PULSE.oscillator, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 }, volume: -22 + PULSE.boost }).connect(fxOut)
   // Version 2's voices. The Lantern is exact; the Pilot and the miners are played by hand: each note a little early or late, softer or harder.
   S.hand = true; S.faintCall = 'miners'; S.cardSound = 'keys'
   // The electronic typewriter: for each letter, a click and a short blip on the voice's own pitch. Spaces are silent.
@@ -1546,7 +1550,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   }
   const FAR_VEL = [0.34, 0.32]
   const by = (at, vel) => S.hand ? [at + (at ? (Math.random() - 0.5) * 0.05 : Math.random() * 0.02), vel * (0.82 + Math.random() * 0.18)] : [at, vel]
-  function play(inst, m, len, t, at, vel) { const [a, v] = by(at, vel); inst.triggerAttackRelease(hz(m), len, t + a, v) }
+  function strike(inst, m, len, t, at, vel) { const [a, v] = by(at, vel); inst.triggerAttackRelease(hz(m), len, t + a, v) }
   function breakUp(t) {                                                // the far piano cut into dashes, like the faint line of light
     const g = farGate.gain
     g.cancelScheduledValues(t); g.setValueAtTime(1, t)
@@ -1554,13 +1558,13 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   }
   const VOICES = {
     lantern: { color: '#5ff5ff', tick: 81, call(t) { const r = root(69); tone(xArp, r, 0.08, t, 0.92); tone(xArp, r + 12, 0.12, t + 0.12, 0.92) } },
-    pilot: { color: '#5dffa0', tick: 84, call(t) { play(bell, root(69), 0.18, t, 0, 1); play(bell, third(74), 0.3, t, 0.14, 1) } },
-    miner: { color: '#ffe66b', tick: 79, call(t) { play(xPiano, third(74), 0.2, t, 0, 0.36); play(xPiano, fifth(79), 0.5, t, 0.14, 0.33) } },
+    pilot: { color: '#5dffa0', tick: 84, call(t) { strike(bell, root(69), 0.18, t, 0, 1); strike(bell, third(74), 0.3, t, 0.14, 1) } },
+    miner: { color: '#ffe66b', tick: 79, call(t) { strike(xPiano, third(74), 0.2, t, 0, 0.36); strike(xPiano, fifth(79), 0.5, t, 0.14, 0.33) } },
     far: { color: '#ffe66b', tick: 64, faint: true, call(t) {
       if (S.faintCall === 'foreman') {
         const lo = fifth(40), hi = ladder(lo - shift(), 1) + shift()          // F2 to E2 under A minor
         xFar.triggerAttackRelease(hz(hi), 0.3, t, 0.8); xFar.triggerAttackRelease(hz(lo), 0.9, t + 0.22, 0.7)
-      } else { play(xFar, third(74), 0.2, t, 0, FAR_VEL[0]); play(xFar, fifth(79), 0.5, t, 0.14, FAR_VEL[1]) }
+      } else { strike(xFar, third(74), 0.2, t, 0, FAR_VEL[0]); strike(xFar, fifth(79), 0.5, t, 0.14, FAR_VEL[1]) }
       breakUp(t)
     } },
     card: { card: true, tick: 76 },                                      // a card types on the chord's fifth, E under A minor
