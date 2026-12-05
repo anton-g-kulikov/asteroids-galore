@@ -31,6 +31,8 @@ All on 2026-12-04, in the owner's words.
 
 - **On the first draft of version 2,** of the miner's line about children asleep under the chart table: "this exactly the kind of 'poetry' I asked to not have in the v2". The exchange at `m03n` was rewritten: the miner now tells only that the night shift is on `m04n`. Three more lines of the same kind were reworded or cut on 2026-12-05, when the owner accepted the writer's suggestions for them ("accept all four suggestions"), with a fourth that took "and made you a captain" off the commission's card.
 
+- **On 2026-12-05, who makes the wormholes.** "light0re is used to create and sustain wormholes". Asked whether the Lantern or the drill makes them, the owner chose "Lantern makes all". Until then the script called them roads and had the drill open them; the exchange that said so, leaving `m02n`, is cut, and "road" is "wormhole" wherever a boat's way back or way home is meant. The Lantern makes `m06n`'s too: it leaves one there that leads to Earth, because the ship will be gone when the boat comes through. "Leave" is the writer's word for that.
+
 Four answers the owner gave before the draft was written:
 
 | Question | The owner's answer |
@@ -115,24 +117,26 @@ The moon of Jupiter is the writer's choice: the owner left it blank. "No mine ru
 > I can count them when a boat is close. No rule covers this, Pilot. Whether we answer is your decision.
 
 > **PILOT**
-> We answer. Take us in.
+> We answer. Send a boat.
 
 > **LANTERN**
-> I can't. This ship is on a highway with a full hold. It can't stop and it can't turn. But we pass close to m00n, and while it is in range you can fly a lightboat there from this seat.
+> m00n is in range. You will have to fly the boat yourself, Pilot, by remote.
 
 > **PILOT**
-> Me? You fly better than I do.
+> Me? You fly them every shift change.
 
 > **LANTERN**
-> On a highway. Nobody has flown through a moon in pieces, so there is nothing to teach me. You will have to work it out as you go. I can't do that.
+> A shift change is a route I know. Nobody has flown through a moon in pieces. Someone has to decide where to turn in there, and whom to pick up when there are more people than seats. I can't decide that. You can.
 
 > **LANTERN**
-> Two things I can tell you. A road back to this ship opens once every orbit. And every orbit you stay out, the boat flies faster.
+> Two things I can tell you. I open a wormhole back to this ship once every orbit. And every orbit you stay out, the boat flies faster.
 
 > **LANTERN**
-> There are three lightboats, with 4, 8 and 12 seats. More seats make a bigger boat to get through the rocks. A boat that is lost is not replaced.
+> All three lightboats are ready: 4, 8 and 12 seats. More seats make a bigger boat to get through the rocks. A boat that is lost is not replaced.
 
 The last block stays last on the screen, because the choice of boat is shown under it. The block before it is the owner's remark on the orbit, in the place the owner chose for it, and still says "orbit". "We answer." is the one decision the Pilot makes that the player did not: it is what starting a story means.
+
+**Nobody explains the lightboats to the Pilot.** The owner, on 2026-12-05: "We don't need to explain pilot directly that he can deploy them – it's the usual way to offload new crew and pick up the shift from moons. Pilot know that they are fly on remote control. We only need to tell him to remote them because Lantern can't make decisions (and there might come moments when he would have to decide whom to pick up)." So the Pilot asks for a boat himself, and the Lantern says only what is new: this time the Pilot flies it. That the ship flies the boats on a shift change is the writer's reading, and the Pilot says it, not the ship. The last block is a report that the boats are ready, with the seats the player needs for the choice under it. The briefing no longer says that the Lantern cannot stop: the Pilot knows, and the player hears it leaving `m05n`.
 
 ## m00n
 
@@ -153,7 +157,7 @@ The last block stays last on the screen, because the choice of boat is shown und
 > **LANTERN**
 > You can send the boat back for them, or go on while the next moon still holds. There is no rule for which. I will give you the counts. The decision is yours, Pilot.
 
-The Pilot chooses, here and after every trip: back for the people still there, or on (see [The three choices](#the-three-choices)). The Lantern explains the choice only this once.
+The Pilot chooses, here and after a second trip: back for the people still there, or on (see [The three choices](#the-three-choices)). After a third trip there is no choice (see [After a third trip](#after-a-third-trip)). The Lantern explains the choice only this once.
 
 - *If nobody is left on the moon,* the count is "[N] aboard. No signals left on m00n." No choice is put: the story goes on to the screen for leaving.
 - **The Lantern's last block is shown at the first stop where the choice is put,** which is the first stop with people still on the moon. It names no moon, so it fits wherever that is.
@@ -221,13 +225,7 @@ The Pilot chooses, here and after every trip: back for the people still there, o
 ### Leaving m02n
 
 > **PILOT**
-> If that drill is tearing the moons apart, why do the roads back to you still open?
-
-> **LANTERN**
-> The drill opens them. They were built to haul ore out, one every orbit. The drill is still running, so they still open.
-
-> **PILOT**
-> And every moon from here is closer to it. What can you give the boat?
+> Every moon from here is closer to that drill. What can you give the boat?
 
 > **LANTERN**
 > Light0re stops rock. I can cut cargo into shields and send them in with the boat. Each shield costs more than the boat does. Cutting cargo needs a pilot's order.
@@ -284,7 +282,9 @@ Going home with the ore is the ending [The commission](#the-commission). If the 
 > Open the hold.
 
 > **LANTERN**
-> Hold open. Light0re away. It will drift in ahead of the boat. m04n is in range, Captain.
+> Hold open. Cargo away. It will drift in ahead of the boat. I have kept the light0re I need to open wormholes for the boat and to reach Earth. The rest of the hold has room and air for [N] people. m04n is in range, Captain.
+
+`[N]` is the room the drop opens: the Lantern's places after the drop, less the places on its crew deck. Today that is 34. The line follows two decisions of the owner's on 2026-12-05. The ship is drawn as a large hold with a small crew deck: "By default there should be some room to transfer crew on and off mines. But it shouldn't take half of the freighter capacity." And not all the ore can go: "Let's keep un-droppable amount of ore, which is needed for Lantern to actually make home travel. There could be other limits to crew capacity: air, water&food." The same day the owner said what the kept ore is for: "light0re is used to create and sustain wormholes – that's another justification for keeping minimal amount of ore on board", and gave the line as "I have kept the light0re needed to create local wormwholes and reach the Earth". "For the boat" is the writer's plain word for "local". So what is dropped is the cargo, the ore kept is for the wormholes and the way home, and a full ship has no space to spare. "Dropping the cargo" in the block above and "no cargo" on the ending cards stay true: the ore that is kept is not cargo.
 
 ## m04n
 
@@ -336,7 +336,7 @@ Going home with the ore is the ending [The commission](#the-commission). If the 
 ### After the first trip to m05n
 
 > **MINER, NO NUMBER, m05n**
-> We were on m06n when it started. Our foreman put our shift on the last road out and stayed with the rest. Somebody has to hold the drill.
+> We were on m06n when it started. Our foreman put our shift on the last boat out and stayed with the rest. Somebody has to hold the drill.
 
 > **CAPTAIN**
 > And if they stop holding it?
@@ -352,7 +352,7 @@ Going home with the ore is the ending [The commission](#the-commission). If the 
 The second turn. The story's screen first:
 
 > **LANTERN**
-> m05n is the last moon this ship passes. m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. And m06n has one road out. It leads to Earth, not back to this ship.
+> m05n is the last moon this ship passes. m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. And the only wormhole I can leave at m06n leads to Earth, not back to this ship.
 
 > **MINER, m06n** *(faint)*
 > Lightboat. There are more of us than you have seats. And the longer you stay here, the faster it runs. Don't come.
@@ -399,7 +399,7 @@ Unchanged from version 1. A tap only reads on; a choice is made by holding one s
 
 | Choice | Left | Right |
 |---|---|---|
-| After a trip, while people are still on the moon | `GO BACK` / `FOR [N]` | `GO ON` / `TO m0Xn`, or `LEAVE` / `m0Xn` |
+| After a first or second trip, while people are still on the moon | `GO BACK` / `FOR [N]` | `GO ON` / `TO m0Xn`, or `LEAVE` / `m0Xn` |
 | Leaving `m03n` | `GO HOME` / `WITH THE ORE` | `DROP` / `THE ORE` |
 | Leaving `m05n` | `GO HOME WITH` / `THE LANTERN` | `STAY WITH` / `THE LAST BOAT` |
 
@@ -436,7 +436,28 @@ The Pilot chooses again. When nobody is left:
 > **LANTERN**
 > [N] more aboard. No signals left on m0Xn.
 
-Going back is not limited: the owner's decision of 2026-11-22 ("Don't limit; it's a risk assessment decision from a captain/pilot").
+**A moon is flown to three times at most:** the first trip and two trips back. The owner's decision of 2026-12-05, which replaces "Don't limit" of 2026-11-22: "Lantern can sustain wormholes only at a certain distance from any moon (it travels on the highway and can create wormwholes only at a certain radius from current position). That means that we need to limit the amount of re-runs on each moon to two and a halft". A run is "A trip to the moon", and the count starts again at each moon. The third trip is the half: it has one wormhole, at the end of its first orbit. The Pilot is warned in two steps, as the owner asked: "Hint before second run ('time's running out', or something) and tell before the third run (I can't sustain a wormwhole much longer)".
+
+### Before a second trip
+
+The hint. Shown after the count at the stop after a first trip, when people are still on the moon, and before the Lantern's explanation of the choice where that is shown.
+
+> **LANTERN**
+> This ship does not stop. m0Xn will not stay in range for long.
+
+### Before a third trip
+
+The warning. Shown after the count at the stop after a second trip, when people are still on the moon.
+
+> **LANTERN**
+> m0Xn is almost out of range. I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back.
+
+### After a third trip
+
+No choice is put: there is no fourth trip. Shown after the count when people are still on the moon, and "[N] left on m0Xn. Logged." follows.
+
+> **LANTERN**
+> m0Xn is out of range. The boat can't go back.
 
 ### Going on with people still there
 
@@ -461,6 +482,25 @@ The Pilot is on the Lantern. The people aboard the boat die, and the boat is gon
 - *The ship names the boat:* "Lightboat-4", "Lightboat-8" or "Lightboat-12", the owner's wording of 2026-11-22, and counts what is left: "Two boats left." or "One boat left."
 - *If nobody was aboard,* the first block reads "Lightboat-8 is lost. Nobody aboard. Two boats left.", the Pilot says nothing, and the last block is the count alone.
 - *After a second boat is lost,* the Pilot's line is "Not again." and the Lantern's begins "I have marked them too."
+
+### When a boat is stuck on the orbit
+
+On a third trip the boat missed its one wormhole. The Pilot is on the Lantern. The people in the boat are alive and out of reach, and the boat is gone for the rest of the story. The story goes on with the boats that are left.
+
+> **LANTERN**
+> Lightboat-8 missed the wormhole, with [N] people aboard. m0Xn is out of range. I can't open another.
+
+> **PILOT**
+> They're alive in there. How long do they have?
+
+> **LANTERN**
+> Until the boat's light0re runs out. I can't reach them. Two boats left.
+
+- *The ship names the boat and counts what is left,* as when a boat is destroyed: "Two boats left." or "One boat left."
+- *If nobody was aboard,* the first block reads "Lightboat-8 missed the wormhole, with nobody aboard. m0Xn is out of range. I can't open another.", the Pilot says nothing, and the last block is the count of boats alone.
+- *If it was the last boat,* the count is "No boats left." and the two closing blocks of "When the last boat is lost" follow.
+- **This is not an ending.** The owner called it a "'hidden' ending" at first: "if pilot goes on the 3d run and misses the first wormhole – they stuck on the orbit forever, until their lightboat runs out of ore." Asked who is in the boat, since the Pilot flies by remote, the owner chose "Only the rescued; story goes on" (2026-12-05). So there is no card and no lamp for it.
+- **On the manifest the people in a stuck boat are counted with the dead,** so "[N] died in the boats" on the ending cards stays true. The writer's proposal, accepted with the block.
 
 ### When the last boat is lost
 
@@ -511,7 +551,7 @@ The rules behind them, all the owner's:
 - **A Lantern that the hero takes home always arrives.** A Lantern sent home alone arrives 8 times in 10.
 - **Mission 06 is flown once in a story:** "m06n has to be one-and-done run, no redos". However it ends, seeing another of its endings means a new story from `m00n`.
 - **Every story is told the same way from the start:** "no "second" playthroughs, each story starts as a new one".
-- **With the ore dropped, the Lantern has room for everyone on `m00n` to `m05n`.** It is full only when nobody on those six moons was left behind and nobody died in a lost boat. The two best endings ask for that.
+- **With the cargo dropped, the Lantern has room for everyone on `m00n` to `m05n` and no more.** It keeps the ore it needs to get home (2026-12-05). It is full only when nobody on those six moons was left behind and nobody died in a lost boat. The two best endings ask for that.
 - **The story is in the first person:** "if the protagonist dies, they won't know how the whole story unfolded." So nothing is told that the hero could not have learned.
 
 The cards tell only what the hero lived to learn. In six endings the last voice before the cards is the faint one from `m06n`, as in version 1.
@@ -585,18 +625,18 @@ The Captain dropped the ore, went on, and lost the last of the three boats befor
 
 ### Home
 
-The Captain stayed, flew mission 06 and came out by the road to Earth.
+The Captain stayed, flew mission 06 and came through the wormhole to Earth.
 
 > **MINER, m06n** *(faint, as the boat leaves)*
 > Go. We'll hold it until you're through.
 
 > The numbers said go home. You stayed.
 >
-> The Lantern reached Earth without you, with [N] people aboard. Your boat came out on the road to Earth with [N] more.
+> The Lantern reached Earth without you, with [N] people aboard. Your boat came through the wormhole to Earth with [N] more.
 >
 > The Corp's inquiry found that you risked [N] lives at one in five to bring out [N]. It did not say you were wrong. It did not say you were right.
 
-*If the boat comes through with nobody aboard,* the faint block is "You came. Nobody else did.", the second paragraph ends "Your boat came out on the road to Earth empty.", and the inquiry "found that you risked [N] lives at one in five and brought nobody out of m06n."
+*If the boat comes through with nobody aboard,* the faint block is "You came. Nobody else did.", the second paragraph ends "Your boat came through the wormhole to Earth empty.", and the inquiry "found that you risked [N] lives at one in five and brought nobody out of m06n."
 
 ### The light that stayed
 
@@ -612,13 +652,13 @@ As "Home", when the Lantern left full and every seat of the last boat is full to
 
 Rare: 2 times in 10 for a Captain who stays and comes through, picked by chance. The Lantern, sent home alone, never arrived. The faint block is the same as in "Home".
 
-> Your boat came out on the road to Earth with [N] people.
+> Your boat came through the wormhole to Earth with [N] people.
 >
 > The Lantern never arrived. [N] people were aboard it. Nobody knows where it was lost, or why.
 >
 > The Corp's inquiry is still open.
 
-*If the boat comes through with nobody aboard,* the faint block is "You came. Nobody else did." and the first paragraph is "Your boat came out on the road to Earth empty."
+*If the boat comes through with nobody aboard,* the faint block is "You came. Nobody else did." and the first paragraph is "Your boat came through the wormhole to Earth empty."
 
 Nobody says the Captain was told the odds. The player knows.
 
@@ -634,7 +674,7 @@ It closes every story. A manifest lists what a ship carries, people and cargo, s
 |---|---|
 | Heading | `THE MANIFEST`, and under it `CAPTAIN [CALLSIGN]`; or `PILOT [CALLSIGN]` when the story ended before the ore choice. With no callsign, the one word alone |
 | Rows | The moons' names, lower case: `m00n` to `m06n`. Only moons the hero was told about have a row. The one exception is "The commission", where `m04n`, `m05n` and `m06n` always have rows (the owner: "Yes, show the rows"): they read as the other ship's report |
-| The three counts | `ON EARTH`, `LEFT BEHIND`, `DEAD` |
+| The three counts | `ON EARTH`, `LEFT BEHIND`, `DEAD`. The people in a boat stuck on the orbit are under `DEAD` |
 | After "Lost at the Heart" | The people on the Lantern under `ON THEIR WAY`, not `ON EARTH` |
 | After "Lightboat" | The people on the Lantern under `MISSING`: nobody knows that they are dead |
 | After "The commission", when the second freighter went in | The people it brought out under `BY ANOTHER SHIP`, apart from `ON EARTH` |
@@ -660,7 +700,7 @@ It closes every story. A manifest lists what a ship carries, people and cargo, s
 
 Decisions of the owner's that the lines rest on and that no note above records. All are of 2026-11-22 unless dated.
 
-- **The Lantern cannot stop:** "In fact, the Lantern is on it's way to Earth, we can't stop it. This is why the only way is to use lightboats".
+- **The Lantern cannot stop:** "In fact, the Lantern is on it's way to Earth, we can't stop it. This is why the only way is to use lightboats". Since 2026-12-05 the briefing does not say it; the Lantern says it leaving `m05n`.
 - **It has no crew:** "Lantern has no crew, only the captain".
 - **All three boats are ready from the start:** "in story mode – all boats are ready always (they are on the ship)". So the choice of boat comes before the first flight, under the Lantern's last block of the briefing.
 - **The orbit is told before the first flight:** "Add a remark in the script, that each orbit run increases the speed, so the pilot needs to be cognizant of the risk", "it should come before the first orbit run, it sets the premise and explains the rules", and the word is "orbit" ("use orbit"). That a flight from the ship starts slow again is not said: "don't need that line".
