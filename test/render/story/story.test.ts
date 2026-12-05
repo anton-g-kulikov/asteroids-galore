@@ -159,19 +159,20 @@ test('STORY-R09 the ring of a choice is drawn only on the side held, and grows w
   expect(Number(full[0].args[4])).toBeGreaterThan(Number(half[0].args[4]))
 })
 
-test('STORY-R10 the Lantern is mostly hold: 36 places on the crew deck and a hold of ore; once it is dropped, 70 places and the ore kept for home', () => {
+test('STORY-R10 the Lantern is mostly hold: 36 places on the crew deck and a capsule of ore; once it is dropped, 70 places and the ore kept for home', () => {
   const g = game()
   const count = (v: LanternView) => {
     const r = recorder(); drawLantern(r.ctx, g, v, 200, 156)
     // a place is a circle 3.4 across when taken, 2.6 when empty
     const places = r.calls.filter(c => c.name === 'arc' && (c.args[2] === 3.4 || c.args[2] === 2.6)).length
-    const ore = r.calls.filter(c => c.name === 'rect').map(c => c.args[3])
-    return { green: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length, places, ore }
+    const ore = r.calls.filter(c => c.name === 'fill' && c.fillStyle === 'rgba(127,220,255,.22)').length
+    // the ore kept for home: a block across the foot of the capsule
+    const kept = r.calls.some(c => c.name === 'rect' && c.args[1] === 142)
+    return { green: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length, places, ore, kept }
   }
-  // the whole hold of ore (88 tall), then the ore that cannot be dropped (42), with no room to spare
-  expect(count(lantern)).toEqual({ green: 18, places: 36, ore: [88] })
-  expect(count({ ...lantern, aboard: 0 })).toEqual({ green: 0, places: 36, ore: [88] })
-  expect(count({ ...lantern, aboard: 40, room: 70, oreAboard: false })).toEqual({ green: 40, places: 70, ore: [42] })
+  expect(count(lantern)).toEqual({ green: 18, places: 36, ore: 1, kept: false })
+  expect(count({ ...lantern, aboard: 0 })).toEqual({ green: 0, places: 36, ore: 1, kept: false })
+  expect(count({ ...lantern, aboard: 40, room: 70, oreAboard: false })).toEqual({ green: 40, places: 70, ore: 1, kept: true })
 })
 
 test('STORY-R11 the cockpit glass is the ship\'s blue unless told, and a lost boat is only a broken outline', () => {
