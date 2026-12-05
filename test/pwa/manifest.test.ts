@@ -49,7 +49,9 @@ test('PWA-03 index.html links a home-screen icon for iOS and a favicon', () => {
 })
 
 test('PWA-04 Hosting never caches the service worker or the manifest', () => {
-  const hosting = JSON.parse(readFileSync(new URL('firebase.json', root), 'utf8')).hosting
+  // two hosting sites since the website (getlightboat.web.app): the game's is the target named game
+  const hosting = (JSON.parse(readFileSync(new URL('firebase.json', root), 'utf8')).hosting as { target: string; headers: { source: string; headers: { key: string; value: string }[] }[] }[])
+    .find(h => h.target === 'game')!
   // Firebase Hosting globs: ** crosses folders, * does not, @(a|b) is one of a list.
   const glob = (source: string) => new RegExp('^' + source
     .replace(/[.]/g, '\\.')

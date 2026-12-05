@@ -6,7 +6,8 @@
   "description": "A small top-down space dodger for phones",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --config vite.website.config.ts",
+    "dev:website": "vite --config vite.website.config.ts",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "test:watch": "vitest",

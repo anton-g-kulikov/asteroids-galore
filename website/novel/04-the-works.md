@@ -1,0 +1,145 @@
+# The Works
+
+m02n was where the Corp kept its workshops. I learned that afterwards; the people who came off it called it the Works, and said that every drill on the chain had been built there or mended there. On the screen it was one more spill of grey rock, wider than the last. What I saw first was the lines.
+
+The screen had always been ruled, faintly, in squares, like the paper we were given for rough working in the examination hall. I had taken no more notice of the one than of the other. At m00n the lines were straight, and at m01n I suppose they were nearly so. At m02n they sagged. Here and there across the field, round the largest pieces, the squares were drawn down into a hollow, as a sheet is where something heavy has been set on it; and the whole ruling leaned, as the rocks leaned, the one way.
+
+The twelve came out slow. It was half as wide again as the eight, as the ship had told me, and I felt the width in my wrists before I was past the first rock: a gap that the eight would have gone through without a thought was now a thing to be lined up for. And it did not hold its line. Both grips together, and the boat goes straight. That was the first thing they taught us, and the last thing in that afternoon that I would have thought to doubt. Near the hollows it was not true. The boat slid. It went down the slope of the lines toward whatever sat in the middle of them, gently, like a cup on a tilted tray, and I had to hold a little against it all the time, and harder the nearer I came.
+
+The first rock I met in that way cost me an arc. I had gone by it with room to spare, and when I got there the room was gone.
+
+Shift crews, 0842 had said. The registry had eleven people on m02n, and they had been at their benches in twos and threes when the floor went, and each crew had stayed together on whatever piece of the floor it was left with. So the rings there beat double and triple. A ring was worth more, and there were fewer of them, and each lay where its piece had been drawn to. The first was a double, in the open, and I took it. The second beat triple and lay a little way down one of the hollows. I went in after it holding hard to the left, and took the three, and came out sideways with my shoulders up round my ears. Five dots in a block of twelve. The white ring came up and slowed the world, and I let it go by, and this time I can say that I decided it.
+
+I flew that boat well. I want to be exact about it, because of what follows. I had been frightened at m00n and hurried at m01n, and at m02n I was neither. Something had gone out of me at the end of the last orbit, down the left of the screen, and what remained was a pair of hands and a sum. I did not think about the man on the red ground. I did not think about the word. I looked at the lines and went where they let me, and when the second arc went, to a small fast rock falling down a slope that I was climbing, I noted it as one notes a wrong answer and went on to the next. The third ring was a triple. Eight.
+
+One arc, eight people, the block two-thirds full. Of the last ring I had seen nothing at all. The white ring came round a second time and I put the twelve into it.
+
+I did not go aft. I had gone at m00n to see what four dots were, and at m01n because I thought it was owed. This time I stayed where I was and listened to the ship telling eight new people where the water was. I told myself there was not time. There was time. There were twelve people in that room who had heard what I was called, and I did not want to walk in on them.
+
+So it was the room that came to me. I heard a step on the plating, and a woman was standing behind the seat.
+
+She was the first of them to come forward of the crew deck, and until that moment I had not known that I thought of the place as mine. She was forty-five, perhaps: short and square, with grey hair cut close, and a suit that was not grey with rock dust, as the others had been, but black to the elbows with what had once been oil. 1263. She did not look at me. She looked at the big screen, where the field of m02n was sliding by with its ruling pulled out of true, and she looked for some time, like someone who has been shown a piece of work and asked to pass it.
+
+"It's the drill on m06n," she said. "That's what is doing this."
+
+I had not asked what else was out here. I had made up my mind, coming away from m01n, not to ask it again. It made no difference.
+
+"m06n? The ship says six mines. That would make seven."
+
+"It won't be in your ship's books. They drilled m06n to the core for the last of the light0re, and the drill never shut down. Now it's pulling every moon in towards it."
+
+She said it without heat. She might have been telling me which valve was stuck.
+
+"m06n is not in the registry," the ship said. "I have added it to the chart."
+
+The chart was a strip along the foot of the small screen, under the boats, and I had hardly looked at it: six marks in a row, like beads on a wire, and the ship's own mark creeping along beneath them. There were seven now. The seventh stood at the far end, and the ship had drawn it no differently from the rest. It had watched the pieces fall inward since before it woke me, and had no name for where they fell to. A woman in a dirty suit had given it one, and it had put a moon on the chart in the time it took to say so.
+
+"How do you know?" I said.
+
+"We built the head for it. Three years back." She tipped her chin aft, at the eight, or at what had been under their feet twelve hours before. "The crates went out marked m06n. I asked where that was, and I was told to crate it. A head that size isn't for taking ore off a seam. It's for going down. They've a rating, those drills, for how deep a moon will stand. Somebody signed for more."
+
+"And these lines."
+
+"That's it pulling. You'll have felt it in the boat."
+
+"The boat slides."
+
+"It would." She looked a little longer. "It'll be worse at the next one, and worse again after. You're going towards it."
+
+So that was the answer. *I can't tell you why*, the ship had said, when I asked it why a boat should fly faster each time round. It had never occurred to me that there was a why, in the sense of a thing somebody had done. I had taken it for the nature of the place, like the cold.
+
+"Twenty aboard," the ship said. "Three signals still on m02n."
+
+"C shift," the woman said, to the screen. "They were on the far line. That'd be them."
+
+I waited. I had been in that seat long enough to know what came after the count: a name, and then a face turned toward me. She gave no name. She went on looking at the lines.
+
+"This ship does not stop," the ship said. "m02n will not stay in range for long."
+
+"Aren't you going to ask me?" I said.
+
+"Ask you what?"
+
+"To go back for them."
+
+She looked at me then, for the first time. She had a plain, tired face, and there was no hostility in it, and nothing that I could have taken for a plea.
+
+"You know they're there," she said. "You know what that does to a boat better than I do. What would I be asking for? I came up to tell you what you're flying in. I'd want to be told."
+
+Then she went aft, and I heard her step go down the length of the crew deck.
+
+I have often thought about that woman. Everyone else aboard wanted something of me, and had every right to. The old man wanted to arrive. 0842 wanted his brother. She told me the largest thing I learned out there, and wanted nothing for it but that I should know. I have sometimes wished that she had asked. Then I could say that I went back for the three because of her.
+
+As it is, I can't say that. Nobody asked. Nobody was standing in front of me. I went back for three people because, an hour earlier, I had not gone left for one.
+
+"Which boat do you want to send?"
+
+The figures were on the screen. One arc on the twelve. Two on the eight. Three on the four. Thirty-five lots.
+
+I have been asked why not the four: at the inquiry, and since then by people with a better right to ask. Three signals, and a boat with four seats, the narrowest on the rail, with its arcs untouched. It is a fair question, and the answer is a small one. I had flown the eight five times. I had never flown the four. I knew to a hand's breadth what the eight would go through, and with that ruling dragging at every line I held, I wanted the boat my hands already knew. I may have been right. I have no means of finding out.
+
+"The eight. Recharge it."
+
+Thirty-four. Three arcs. I put that down because it was asked as well, and it is the one question about that flight that I can answer without stopping to think. The boat went out with everything the ship could give it.
+
+They were where she had said, on the far line: far round the orbit, and far down. The piece was blue-green and long, like a length of bench. It lay at the bottom of the deepest hollow on the field, hard under the flank of a great grey rock, where the squares were drawn so tight that they were squares no longer. Its ring beat triple.
+
+I saw it late in the first orbit, and I did not go in. I went by above it, holding off, to see how the lines ran: where the slope began, and how steep it was, and what else was going down it. Small rocks were. They came in from every side, slowly at the lip and quickly lower down, and went round the great rock, and some went into it. The white ring came up with the boat empty and three arcs on its nose, and I looked at it for the length of the slowing and let it go.
+
+The second time round everything was faster. I had my way planned: in from the upper side, where the lines were least crowded; across the ring; out by the left, under the great rock, where there was a gap. I went down the slope with both grips eased, letting it take me, which is as near as I have ever come to falling. The ring came up. The dots filled, all three together, in the block of eight.
+
+Three people. I had not known, until they were dots, how sure I had been that I would not get them.
+
+Then out. The plan had been made by someone looking down from above. From inside, the gap on the left was shut; a rock had come down into it while I was coming down to the ring. I went right, the long way, round under the great rock and up, with the slope behind me pulling like a hand on a coat. Everything on that side was falling toward me. I lost the first arc to a rock that I saw and could not get clear of, because clear was up, and up was slow. I lost the second to one that I did not see.
+
+One arc. Three people. I came over the lip of the hollow, and the lines opened out into something like squares again, and at the top of the screen, on the left, the white ring came into view.
+
+The world slowed.
+
+Of all the long looks this was the worst, because for as long as it lasted I believed that I was through. The ring was there. Between it and the boat lay open space, with the ruling nearly straight, and one small hollow off to the right with a banded piece at the bottom of it, and nothing in my way at all. I remember that I breathed out. I remember thinking of the lock opening, and of who would be standing at it.
+
+The rock came out of the small hollow. It had gone down one side and round the bottom, and it came up the other like a stone leaving a sling: across the open space, across the squares, faster than I had seen anything move on that screen. I had both grips hard over before the look was finished. The arc went out.
+
+There was a second rock behind the first. I have seen the record, which the ship kept and the inquiry played, and it is there: smaller, on the same line, a boat's length back. I did not see it then, and I do not see it when I remember. I saw the lines of light that made the boat, the hull and the nose and the block of eight with three of its dots filled. Then I saw the screen without them.
+
+It made no noise. In the trainer, a boat that was lost was put back at the head of the lane, and a voice gave you your score.
+
+The big screen showed the field for a moment longer, with nothing at the foot of it. Then it showed the rail. There were two boats on the rail, and a space between them.
+
+"Lightboat-8 is lost," the ship said. "Three aboard. None recovered. Two boats left."
+
+It said this to the whole ship, as it said every count. I heard the crew deck stop.
+
+"I had them," I said. "They were in the boat."
+
+I do not know what I meant by it. I have tried to hear it as grief, and I can't. It was nearer to what a child says who holds up the right answer after the papers have been collected. I had them: look at the block, three filled. I had done the thing that was set. I believe I expected the ship to check its figures.
+
+"I have entered them in the manifest as dead," the ship said. "No signals left on m02n."
+
+It had said that last sentence to me once before. At m00n it had meant that everyone was aboard, and I had gone aft glad.
+
+The manifest has them on one line. I have it here: three numbers, the moon, the boat, and the ship's word. 1261. 1262. 1264. I did not know those numbers then. They were three dots and the letter of a shift. I read them a long while afterwards, with the copy on my own table, and I did what anyone would do who had learned how the Corp numbers its people. I looked for the gap.
+
+She had stood in a line with them one morning, two of them in front of her and one behind. She had come forward to the seat and told me what the lines were, and heard the count, and said "That'd be them," and gone aft asking nothing. She did not come forward again. Nobody did.
+
+I took my hands off the grips. I remember doing it, and looking at them afterwards as if they were someone else's.
+
+I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its arcs, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out twelve. I had gone left after all, an hour late and for strangers, and it had come out as I had told myself it would for Robin. If there was a rule in the two together, it was that whichever I chose I ought to have chosen the other. I did not want to be taught a third thing.
+
+And I could hear the old man's sum as clearly as if he had come forward to say it. Twenty aboard. Two boats. Thirty-four lots, and thirty-eight days. It was a good sum. It came out at home.
+
+"m03n is in range," the ship said. "The registry lists twelve people there."
+
+I knew what was being put to me. I knew, too, what the ship would answer if I asked what became of it should I only sit, because I had asked that once already, when I still thought there might be a door. Twelve people. They had not been in the boat. They did not know that there had been a boat, or a man on red ground, or what the pilot had been called on account of him. They knew that they were on the pieces of a moon and that their suits were sending. Nothing I had learned in three hours was of any use to them, and none of it was a reason I could have given them.
+
+That is all there was to it. I did not find any courage. I looked for a reason to stop that I could have said aloud to twelve people in suits, and what I had was that I was tired, and afraid of the screen, and wanted to go home.
+
+"Which boat do you want to send?"
+
+One arc on the twelve. Three on the four, which I had still not touched.
+
+"The twelve. Recharge it."
+
+Thirty-three.
+
+Before the grips went live I looked at the chart. Seven marks on a wire, and the ship's own mark creeping beneath them, coming up on the fourth. The seventh stood at the far end, where the registry had nothing. The rocks leaned toward it, and the lines, and any boat I sent would slide toward it a little further at every moon; and the ship, which does not stop, was going there.

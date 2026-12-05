@@ -11,6 +11,7 @@ npm-debug.log*
 
 # Build outputs
 dist/
+dist-website/
 dist-ssr/
 *.local
 .env

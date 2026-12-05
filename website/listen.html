@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Listen — Lightboat</title>
+<meta name="description" content="Lightboat's soundtrack: one loop that builds with the speed of the boat. Play it, take parts out, and play the game's sounds over it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lightboat — Listen">
+<meta property="og:description" content="The soundtrack: one loop that builds with the speed of the boat.">
+<meta property="og:url" content="https://getlightboat.web.app/listen">
+<meta property="og:image" content="https://getlightboat.web.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://getlightboat.web.app/listen">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/listen.css">
+</head>
+<body>
+<main class="listen-page">
+  <a class="back" href="/">← BACK</a>
+  <h1>LISTEN</h1>
+  <p class="lede">The soundtrack is one loop. It gets faster as the boat does, and new parts come in. The game's sounds play in key with it.</p>
+
+  <button class="button listen big" id="play" type="button">PLAY</button>
+
+  <div class="readout" aria-live="off">
+    <div class="bpm"><b id="bpm">96</b><span>BPM</span></div>
+    <ol class="chords" id="chords" aria-label="Chords"></ol>
+  </div>
+
+  <div class="speed">
+    <label for="speed"><span>SPEED</span><b id="speedValue">1.00×</b></label>
+    <input type="range" id="speed" min="1" max="4.5" step="0.01" value="1">
+    <button class="chip" id="auto" type="button" aria-pressed="true">RISING BY ITSELF</button>
+  </div>
+
+  <ul class="layers" id="layers" aria-label="Parts"></ul>
+
+  <h2>WHAT HAPPENS</h2>
+  <div class="moments">
+    <button class="chip" id="slow" type="button">SLOW MOTION</button>
+    <button class="chip" id="wormhole" type="button">WORMHOLE</button>
+    <button class="chip" id="crash" type="button">CRASH</button>
+    <button class="chip" id="homeTrip" type="button">HOME</button>
+  </div>
+  <p class="status" id="status" aria-live="polite">Press play.</p>
+  <button class="chip again" id="again" type="button" hidden>FLY AGAIN</button>
+
+  <h2>FLIGHT SOUNDS</h2>
+  <div class="pads" id="flightSamples"></div>
+
+  <h2>STORY SOUNDS</h2>
+  <div class="pads" id="storySamples"></div>
+</main>
+<script type="module" src="/listen.ts"></script>
+</body>
+</html>

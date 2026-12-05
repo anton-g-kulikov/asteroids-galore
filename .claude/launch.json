@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5183", "--strictPort"], "port": 5183 },
-    { "name": "website", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4190", "--bind", "127.0.0.1", "-d", "website"], "port": 4190 },
+    { "name": "website", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:website", "--", "--port", "4190", "--strictPort"], "port": 4190 },
     { "name": "preview","runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4183", "--strictPort"], "port": 4183 }
   ]
 }

@@ -1,0 +1,37 @@
+# Epilogue: Cards
+
+The cards began in the first year, in the week of the day the Lantern came in.
+
+I had not expected them. Nobody had said anything about cards at the port; people had gone off across that white bay to wherever they were going, and I had gone home to cut up food very small. Then, a year on, there was one on the mat from Ines Morrow, with twelve names written on the back of it in twelve hands, and the next morning there were five more.
+
+There were forty-one that year. I counted them, because I count things; I have not been able to leave off. They say very little. A card is not a place in which a person can say it. *Thank you. We are well. The boy is at school.* Several have only a name on them, a whole name, written out large. From the night shift I understand that perfectly.
+
+The second year there were thirty-three. Then twenty-six. Then fewer.
+
+I do not mind that. Robin thought at first that I did, and used to get to the mat before me. A card is a thing one sends while one still thinks of something every day; and a person who has been taken off a piece of a moon ought, in time, to stop thinking of it every day. Each card that does not come is somebody who got up one morning in that week with other things to do. I should like that for all fifty-eight of them. I do not expect to get it.
+
+Some have never stopped.
+
+2051 writes every year. It is nearly the same card each time, and under her name there is a line in another hand. He has a number now. He put it on the card the year he was given it, and then crossed it through and wrote *Jonah*.
+
+0842 sent a card for two years with his number on it and nothing else. The third year there was a name beside the number, and it was not his own. It is the name I said I would not put down here. I still have not. He has, and has every year since.
+
+The old man never wrote, as I have said. His daughter does. She began in the second year, and I do not know whether he knew of it. The year he died she told me so, on the same kind of card, in four lines, and she has gone on writing.
+
+The small girl is eleven, and does her own, in pencil. She does not remember any of it, and says so. She writes because her father does. She tells me about a dog.
+
+Ines Morrow sends the roll. Every year she writes out the names of her shift, those she has heard from, and puts at the end, in a bracket, the four.
+
+Tobias Wren sends a picture of wherever he happens to be. On the back he writes: *Still home.*
+
+1263 has never sent anything. I did not think she would. She told me what I needed to know and wanted nothing for it, and I do not see why that should have changed.
+
+There are letters too, which are a different thing. Somebody's sister wrote to ask which three. A man wrote who had grown up beside a pump house. I answer all of those, with what I have, which is never what they want.
+
+The cards are from the fifty-eight. I keep them in a box. The manifest I keep on the table, and that is for the other thirty-two, who do not write.
+
+The child brings the post in now, that week, and has done so since it could reach the mat. It counts them before I do. It knows me. That took rather more than the week Robin gave it, and I can no longer find the place where it happened; one year there was a child who would take a cup from me and not a spoon, and another year there was one who wanted to know what a lot was, and how many days.
+
+It asks, every year, whether that is fewer than last time. I say that it is. It asks whether I mind, and I tell it what I have written here.
+
+This year there were six.

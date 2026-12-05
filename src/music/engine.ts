@@ -20,6 +20,8 @@ export function createMusicEngine(context: AudioContext): MusicEngine & {
   duckBass(time: number, hold: number): void
   /** The sound still starves without the reverb (on): the pad goes light from the next chord, for the run; off: the full pad again. */
   lightPad(on: boolean): void
+  /** Held out (true): the part plays no new notes until let back in. The game never calls it; the website's Listen page does. */
+  mute(id: LayerId, muted: boolean): void
 } {
   useGameContext(context)
   const T = Tone.getTransport()
@@ -113,6 +115,7 @@ export function createMusicEngine(context: AudioContext): MusicEngine & {
 
   const fadeOf = (id: LayerId, on: boolean) => { const l = LAYERS.find(x => x.id === id)!; return on ? l.fadeIn : l.fadeOut }
   const fadedAt = {} as Record<LayerId, number>   // when each layer's last fade-out ends; its notes are not played after
+  const muted = {} as Partial<Record<LayerId, boolean>>   // parts held out by hand (mute): their notes are not played
   const rampGate = (id: LayerId, on: boolean, time: number, over = fadeOf(id, on)) => {
     if (!on) fadedAt[id] = time + over
     for (const g of gatesOf(id)) {
@@ -163,7 +166,7 @@ export function createMusicEngine(context: AudioContext): MusicEngine & {
     const st = seq.step(step++, at)
     for (const g of st.gates) rampGate(g.id, g.on, time)
     for (const f of st.fades) rampGate(f.id, false, time, f.bars * 4 * 60 / T.bpm.value)   // bars at the current tempo
-    for (const n of st.notes) if (heard(seq.gates[LAYER_OF[n.voice]], time, fadedAt[LAYER_OF[n.voice]] ?? 0)) play(n, time)
+    for (const n of st.notes) if (!muted[LAYER_OF[n.voice]] && heard(seq.gates[LAYER_OF[n.voice]], time, fadedAt[LAYER_OF[n.voice]] ?? 0)) play(n, time)
     if (st.duck) { duck(padPump.gain, time); duck(bassPump.gain, time) }
   }, '16n', 0)
 
@@ -243,6 +246,10 @@ export function createMusicEngine(context: AudioContext): MusicEngine & {
       if (on) return                              // from the next chord
       clearTimeout(cutChorus); cutChorus = undefined
       if (chorusCut) { chorus.connect(padFilter); chorus.start(); chorusCut = false }   // a new run: the full pad and its chorus
+    },
+    mute(id, on) {
+      muted[id] = on
+      if (on && id === 'pad') { pad.releaseAll(); padLight.releaseAll() }   // a pad chord lasts two bars: let it go now
     },
     duckBass(time, hold) {
       const d = I.bassUnderFx, g = bassUnder.gain

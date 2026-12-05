@@ -1,9 +1,10 @@
-/* Lightboat website: the title and two buttons. The colours are the game's own:
-   the title's cyan, STORY's green for reading, ARCADE's blue for playing. */
+/* Lightboat website. The colours are the game's own: the title's cyan, STORY's green for reading,
+   the wormhole's violet for listening, ARCADE's blue for playing. */
 :root {
   --cyan: #5ff5ff;
   --green: #5dffa0;
   --blue: #7fdcff;
+  --violet: #b48cff;
   --grid: rgba(150, 140, 255, 0.07);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
 }
@@ -33,11 +34,11 @@ main { text-align: center; padding: 24px; }
   filter: drop-shadow(0 0 6px rgba(95, 245, 255, 0.75)) drop-shadow(0 0 18px rgba(95, 245, 255, 0.35));
 }
 
-.buttons { display: flex; gap: clamp(16px, 5vw, 40px); justify-content: center; }
+.buttons { display: flex; flex-direction: column; align-items: center; gap: 20px; }
 
 .button {
   box-sizing: border-box;
-  width: clamp(120px, 38vw, 200px);
+  width: 220px;
   font: 700 22px var(--mono);
   letter-spacing: 0.1em;
   text-decoration: none;
@@ -49,7 +50,14 @@ main { text-align: center; padding: 24px; }
 .button:focus-visible { outline: 2px solid #ffd166; outline-offset: 4px; }
 .read { color: var(--green); box-shadow: 0 0 12px rgba(93, 255, 160, 0.45), inset 0 0 12px rgba(93, 255, 160, 0.2); }
 .read:hover { background: rgba(93, 255, 160, 0.1); }
+.listen { color: var(--violet); box-shadow: 0 0 12px rgba(180, 140, 255, 0.45), inset 0 0 12px rgba(180, 140, 255, 0.2); }
+.listen:hover { background: rgba(180, 140, 255, 0.1); }
 .play { color: var(--blue); box-shadow: 0 0 12px rgba(127, 220, 255, 0.45), inset 0 0 12px rgba(127, 220, 255, 0.2); }
 .play:hover { background: rgba(127, 220, 255, 0.1); }
+
+@media (min-width: 720px) {
+  .buttons { flex-direction: row; justify-content: center; gap: 32px; }
+  .button { width: 200px; }
+}
 
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
