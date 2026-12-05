@@ -1128,7 +1128,7 @@ Why the *Lantern* is not on the orbit, in the owner's words, added the same day:
 
 - **The *Lantern* never stops at a moon.** It is under way to Earth the whole story. The lightboats go out to each moon and the wormholes bring them back to it.
 - **The script, checked by the Writer the same day:** one spoken line changed. In the briefing Control now says "Your ship can't stop. Fly a boat from it." in place of "Your ship can't go in." Going home after mission 03 or 05 reads as sending no more boats, and the words of those choices did not change.
-- **Going back without limit while the ship cannot wait** was the Producer's question and was not put to the owner. The Writer's assumption, said in no line: the haul roads carry the boat out and back wherever the ship is, and the story keeps no clock.
+- ~~**Going back without limit while the ship cannot wait** was the Producer's question and was not put to the owner. The Writer's assumption, said in no line: the haul roads carry the boat out and back wherever the ship is, and the story keeps no clock.~~ Replaced on 2026-12-05: the *Lantern* makes the wormholes, only within range, so a moon allows three trips (see "Three trips to a moon, and stuck on the orbit").
 
 Open, for the Engineer to propose and fly in the headless check:
 
@@ -1190,6 +1190,55 @@ What follows, the Producer's reading and not the owner's words:
 | 1. A lap | **Half the mission's story target:** m00n 250 pc, m01n 375, m02n 625, m03n 1,000, m04n 1,250, m05n 1,500, m06n 1,000. **The first lap has a wormhole**, as every lap does. Each flight is at least one lap, and a lap is at least 20 s (arcade's least time before a wormhole) | Once a lap means a full boat flies on to the end of its lap. With a whole target per lap, that wait made stories 22 minutes long and put 45% of average captains out of boats. A half lap is what makes "once a lap" fair to a full boat |
 | 2. Where the wormhole comes | **At the lap's end,** where the Designer draws the ring. It drifts past once, as arcade's does. Steering past it is staying for another lap; nothing else opens a way out | The owner's "once a lap". A flight always leaves at the ring, so a flight back always starts a lap |
 | 3. Speed | The first lap ramps as arcade's mission does over its whole target: from the story's starting speed up by 1.3×. **Each lap after that adds 0.3×**, with no ceiling. The orbit keeps its speed between flights: the laps flown at a moon set the speed, whether in one flight or several | This is the risk of staying, and the captain weighs it. With no gain, staying is nearly free: no average captain ran out of boats. With arcade's full 1.3× a lap, 39% did (measured with the extra wormhole when full, which made it kinder) |
+### The *Lantern*'s hold (2026-12-05)
+
+- **The picture and the script disagreed.** The script says the *Lantern* flies "with a full hold". But the picture of the ship showed 36 places for people and 34 of ore, so half the ship was room for people. The owner: "There is a line in the script that 'we are full with ore', but the game shows that we only 50% loaded. We need to reconcile that. By default there should be some room to transfer crew on and off mines. But it shouldn't take half of the freighter capacity."
+- **Decided: redraw, keep the numbers.** Asked to choose between this and a small crew deck of one shift that would move the ore choice to after mission 01, the owner chose to redraw and keep the numbers. The *Lantern* is drawn as mostly hold:
+  - a small crew deck, for moving miners to and from the mines, with 36 places;
+  - a large ore hold, full of light0re until the ore is dropped.
+- ~~**What dropping the ore does.** It opens the hold. Air and life support limit the ship to 70 people, so the room for everyone on `m00n` to `m05n` and no more stays as decided.~~ Replaced the same day, below.
+- **Some ore can't be dropped.** The first redraw showed the opened hold as 34 places in a large, mostly empty space. The owner turned it down, through the Game Designer: "No. Tell producer that 'empty' space removes the reason to send Pilot on the last lightboat to mo6n. Let's keep un-droppable amount of ore, which is needed for Lantern to actually make home travel. There could be other limits to crew capacity: air, water&food." So:
+  - Dropping the ore drops most of it, not all. The *Lantern* keeps the ore it needs to get home, and that ore can't be dropped.
+  - What is dropped makes room for exactly 34 more people. With 70 aboard the ship is full, with no space to spare, so the Pilot still has a reason to fly the last lightboat to `m06n`.
+  - Air, water and food can limit the 70 as well as space.
+- **Nothing in the rules changes:** 36 places with the ore, 70 after the drop, and the ore choice after mission 03. The Designer redrew the opened hold (61b5626): the 34 places in the forward part of the hold behind the bulkhead, and the ore kept for the way home as a smaller block at the stern by the engines, about half the hold.
+- **The line when the hold opens.** The owner accepted it the same day, through the Writer: "Hold open. Cargo away. It will drift in ahead of the boat. I have kept the light0re the engines need to reach Earth. The rest of the hold has room and air for [N] people. m04n is in range, Captain." The owner then asked for "I have kept the light0re needed to create local wormwholes and reach the Earth". After the owner decided who makes the wormholes (below), the line accepted on 2026-12-05 is "I have kept the light0re I need to open wormholes for the boat and to reach Earth."
+- **Light0re also makes the wormholes** (the owner, 2026-12-05): "light0re is used to create and sustain wormholes – that's another justification for keeping minimal amount of ore on board". So the ore that is kept serves the engines and the wormholes.
+- **The *Lantern* makes every wormhole** (the owner, 2026-12-05). The Producer asked who makes them: since 2026-11-22 they had been the mine's haul roads, opened by the drill, which the exchange leaving `m02n` says, and `m06n`'s road out was the one the ore left by. The owner chose "Lantern makes all", over two kinds (the *Lantern*'s local ones back to the ship and the drill's road to Earth) and over the drill making all. This replaces the haul-road premise. The *Lantern* makes `m06n`'s one way out, to Earth, as well. The script says `m06n` is out of the ship's range, so the Writer now needs a reason it can open that one.
+
+### Three trips to a moon, and stuck on the orbit (2026-12-05)
+
+**The owner's decision.** The owner's words:
+
+> "Lantern can sustain wormholes only at a certain distance from any moon (it travels on the highway and can create wormwholes only at a certain radius from current position). That means that we need to limit the amount of re-runs on each moon to two and a halft, and we also need a 'hidden' ending: if pilot goes on the 3d run and misses the first wormhole – they stuck on the orbit forever, until their lightboat runs out of ore."
+
+The Producer asked three questions, and the owner answered:
+
+- **A "run" is a trip to the moon,** not a lap. A moon can be flown to at most three times: the first trip and two trips back for more people.
+  - On the first two trips, laps work as they do now. The wormhole comes at the end of every lap, and steering past it stays for another lap.
+  - **The third trip has only one wormhole**, the one at the end of its first lap. That trip is the "half".
+- **Each flight starts again.** The limit is on the number of trips, and it does not count laps across trips. Speed still resets on each flight back, as decided.
+- **The pilot is warned in two steps.** The owner: "Hint before second run ('time's running out', or something) and tell before the third run (I can't sustain a wormwhole much longer)". So there is a hint before the second trip and a plain warning before the third. The Writer writes both lines.
+- ~~**The hidden ending: stuck on the orbit.** A pilot on the third trip who misses its only wormhole stays on the orbit "until their lightboat runs out of ore".~~ Changed the same day: **a stuck boat is lost, and there is no hidden ending.** The Writer's briefing, accepted by the owner that day, has the Pilot fly the boats by remote from the *Lantern*, and aboard only on the one flight to `m06n`. So the Pilot is never in a boat on a third trip. The Producer asked what missing that wormhole should mean, and the owner chose "Boat and people lost": like a wrecked boat, the boat and everyone in it are lost, and the story goes on with one boat fewer.
+
+What follows is the Producer's reading, not the owner's words, and is for the sessions to propose:
+
+- **After the third trip there is no fourth.** At the stop after it, `GO BACK` is not offered, and the only way on is to the next moon or home.
+- **Mission 06 is one flight already,** so the limit does not reach it.
+- **The stuck flight, in play.** Once the last wormhole is missed, the flight goes on with none, and then the boat is counted as lost. When that happens (at once, after a lap, or when the boat is destroyed) is the Engineer's to propose. Its people count as lost, as in a wreck. Whether the screen after it reads differently from a wreck is the Writer's.
+- **This overturns an assumption of the Writer's** from 2026-11-22, written in no line, that "the story keeps no clock". It now keeps one, counted in trips.
+
+**Built by the Engineer (2026-12-05), not committed.** The Writer's lines, accepted by the owner ("Accept all ten"), replace the placeholders. The owner also told the Writer "Only the rescued; story goes on", which agrees with the decision above. What the Engineer chose:
+
+- **The limit:** `MAX_TRIPS` 3 on `m00n` to `m05n`. A trip whose boat was destroyed counts.
+- **After a third trip:** the stop offers no `GO BACK`.
+- **A missed last wormhole:** the boat flies on with no way out for 5 s (`STUCK_SECONDS`), and rocks still hit it. Then the boat is lost.
+- **Who counts as dead:** those aboard a stuck boat are counted with the dead in lost boats. The owner accepted it with the Writer's lines ("Accept all ten", 2026-12-05).
+- **Losing the last boat this way** leads to "The empty rail" or "The commission", as now.
+- **Endings, lamps, the dev panel and mission 06** are unchanged.
+
+The Engineer's tests are STORY-09, STORY-F12 and STORY-D05. The headless figures for how often pilots get stuck are still being flown.
+
 | 4. Where people sit | **At fixed places round the lap, from the start:** groups spaced evenly from about 0.15 to 0.9 of the lap (1 person each on m00n; 2 each elsewhere, with a last group of 3 on m01n and m02n). **A group missed stays at its place,** as many as were left on it, and comes round there on the next lap. A full boat is sent no group; the groups it passes are still there next lap | The arc can mark them only if they have places. Even spacing matches arcade's gaps between planetoids |
 | 5. Shields | **Arcade's drops on the first lap only, none on later laps** | One drop a lap changed little: average captains out of boats 9% to 4%, the dead 8.8 to 8.0. Staying should cost something |
 | 6. A flight back | **Joins the orbit at the ring where the boat left, at the speed reached there, with the shields left** (no top-up). The groups are where they were. It replaces the old return (a third of the target). The stop's hold still confirms leaving for good | It is the same orbit, flown on. Going back and staying cost the same speed; going back also empties the seats |
