@@ -106,6 +106,10 @@ button[aria-pressed="true"] { background: color-mix(in srgb, currentColor 18%, t
 .steps i.now { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
 .missions { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .missions button { --c: var(--cyan); padding: 8px 0; }
+.lowend { border-top: 1px solid var(--edge); margin-top: 14px; padding-top: 12px; display: grid; gap: 10px; }
+.lowend h3 { margin: 0; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.lowend ul { margin: 0; padding-left: 18px; }
+#peakAll.over { color: var(--red); }
 .progress { display: grid; gap: 6px; }
 .bar { height: 6px; border: 1px solid var(--edge); border-radius: 1px; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
@@ -267,6 +271,25 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     </div>
     <p class="note">"Live game" is what the deployed game plays. "v1" keeps those sounds and tunes the pitched ones to the music's chord. "v2" plays every event on the soundtrack's own instruments (pad, bass, drums, arpeggio, lead), on notes of the chord the music is on <span id="chordNowNote"></span>; with the music stopped, that is A minor. A save, a miss and a hit never wait for the beat.</p>
     <label class="check"><input type="checkbox" id="onBeat"> Slower sounds wait for the next eighth note: ship full, shield, wormhole, entering, home</label>
+    <div class="lowend" aria-labelledby="lowTitle">
+      <h3 id="lowTitle">The bass and the low sounds</h3>
+      <p class="note">You heard the bass and the low sounds, like an asteroid, clash and strain (2026-12-05). A big rock's bass starts on the music's own bass note (A1 in A minor) and slides down to E1, about 41 Hz, which a phone speaker can hardly play. Three fixes to try, alone or together, in v2 with the music playing. You chose the duck and the sub cut (“Duck and cut the sub”), so those two start on; switch them off to hear the game before them.</p>
+      <div class="row" role="group" aria-label="Fixes for the low end">
+        <button type="button" data-low="duck" style="--c: var(--cyan)" aria-pressed="true">Duck the music's bass</button>
+        <button type="button" data-low="sub" style="--c: var(--green)" aria-pressed="true">Cut the effects' sub</button>
+        <button type="button" data-low="limit" style="--c: var(--magenta)" aria-pressed="false">Limiter over everything</button>
+      </div>
+      <ul class="note">
+        <li>Duck: under a hit, the wormhole's pulse and the ship destroyed, the music's bass drops to the level below and comes back over 0.3 s after the sound.</li>
+        <li>Cut the sub: a high-pass at 70 Hz on the effects' bass and pad, 24 dB an octave, so little below what a phone can play is left.</li>
+        <li>Limiter: one limiter at −1 dB on the music, the effects and their reverbs together. Today only the music has one.</li>
+      </ul>
+      <div class="slider">
+        <label for="duckTo"><span>The music's bass under a low sound</span><span id="duckNote">25%</span></label>
+        <input type="range" id="duckTo" min="0" max="100" step="5" value="25">
+      </div>
+      <p class="note">Loudest peak of everything together, before that limiter, over the last 2 s: <b id="peakAll">silent</b>. Above 0 dB it clips unless the limiter is on.</p>
+    </div>
     <div class="board" id="board">
       <div class="card" style="--c: var(--green)">
         <div class="card-head"><b>Crew saved</b><span class="tag tune" data-tag="save"></span></div>
@@ -771,7 +794,8 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   }).connect(chorus)
 
   // Bass: a plucked saw on every eighth note.
-  const bassPump = new Tone.Gain(1).connect(gate.bass)
+  const bassDuck = new Tone.Gain(1).connect(gate.bass)               // the music's bass under the low sound effects, when that fix is on
+  const bassPump = new Tone.Gain(1).connect(bassDuck)
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'sawtooth' },
     filter: { Q: 3, type: 'lowpass', rolloff: -24 },
@@ -1050,15 +1074,18 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const fxOut = new Tone.Gain(0.5).toDestination()            // the game's sound level, apart from the music
   const fxVerb = new Tone.Reverb({ decay: 2.2, preDelay: 0.02, wet: 1 }).connect(fxOut)
   const wire = (node, send = 0.2) => { node.connect(fxOut); node.connect(new Tone.Gain(send).connect(fxVerb)); return node }
+  // the effects' sub cut, when that fix is on: a high-pass at 70 Hz; off, at 10 Hz, below anything played
+  const SUB_CUT = 70
+  const subCut = { pad: new Tone.Filter({ frequency: 10, type: 'highpass', rolloff: -24 }), bass: new Tone.Filter({ frequency: 10, type: 'highpass', rolloff: -24 }) }
   const xPad = new Tone.PolySynth(Tone.Synth, {               // the pad, with a quick attack
     oscillator: { type: 'fatsawtooth', count: 3, spread: 26 },
     envelope: { attack: 0.03, decay: 0.5, sustain: 0.7, release: 1.2 }, volume: -17,
-  }).connect(wire(new Tone.Filter({ frequency: 2400, type: 'lowpass', rolloff: -24, Q: 0.8 }), 0.35))
+  }).connect(subCut.pad.connect(wire(new Tone.Filter({ frequency: 2400, type: 'lowpass', rolloff: -24, Q: 0.8 }), 0.35)))
   const xBass = new Tone.MonoSynth({
     oscillator: { type: 'sawtooth' }, filter: { Q: 3, type: 'lowpass', rolloff: -24 },
     envelope: { attack: 0.004, decay: 0.3, sustain: 0.35, release: 0.2 },
     filterEnvelope: { attack: 0.003, decay: 0.2, sustain: 0.15, release: 0.2, baseFrequency: 110, octaves: 3.2 }, volume: -5,
-  }).connect(wire(new Tone.Gain(1), 0.05))
+  }).connect(subCut.bass.connect(wire(new Tone.Gain(1), 0.05)))
   const xKick = new Tone.MembraneSynth({ pitchDecay: 0.035, octaves: 7, envelope: { attack: 0.001, decay: 0.32, sustain: 0, release: 0.05 }, volume: -8 }).connect(wire(new Tone.Gain(1), 0.08))
   const xSnare = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 }, volume: -15 }).connect(wire(new Tone.Filter(1200, 'highpass'), 0.15))
   const xHat = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.045, sustain: 0 }, volume: -20 }).connect(wire(new Tone.Filter(7500, 'highpass'), 0.05))
@@ -1103,6 +1130,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     // The shield cracking is the arpeggio's voice zipping down two octaves.
     hit(big, last, long = false) {
       const t = soon(), r = root(big ? 45 : 52), len = long ? 0.9 : big ? 0.45 : 0.2, vel = big ? 1 : 0.7
+      duckBass(t, long ? 1.1 : len)
       xPad.triggerAttackRelease([r, r + 7, r + 12].map(hz), len, t, vel)
       slide(xBass, r - 12, r - 12 - (long ? 12 : 5), long ? 1.1 : len, t, big ? 0.8 : 0.5)
       if (!long) slide(xArp, root(93), root(93) - 24, 0.09, t + 0.02, 0.7)
@@ -1111,7 +1139,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     // The arpeggio runs up the chord: root, fifth, root.
     shield() { const r = root(69), t = onBeat(); [r, r + 7, r + 12].forEach((m, i) => tone(xArp, m, 0.1, t + i * 0.06)) },
     // The bass on the chord's root, an octave above the bass line, with a soft kick under it.
-    pulse(gain = 1) { const t = onBeat(), r = root(45); slide(xBass, r, r, 0.35, t, gain); tone(xKick, 28, 0.2, t, gain * 0.5) },
+    pulse(gain = 1) { const t = onBeat(), r = root(45); duckBass(t, 0.35); slide(xBass, r, r, 0.35, t, gain); tone(xKick, 28, 0.2, t, gain * 0.5) },
     // The arpeggio races up three octaves of the chord while the lead slides up two.
     enter() {
       const t = onBeat(), r = root(57)
@@ -1417,6 +1445,42 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   }
   $('drone').addEventListener('click', toMenu)
   $('menuBpm').addEventListener('input', e => { S.menuBpm = +e.target.value; $('menuBpmNote').textContent = `${e.target.value} BPM` })
+  // ---- The bass and the low sounds: three fixes to compare (the owner, 2026-12-05) ----
+  const LOW = { duck: true, sub: true, limit: false, duckTo: 0.25, back: 0.3 }   // the owner chose the duck and the sub cut
+  for (const f of Object.values(subCut)) f.frequency.value = SUB_CUT
+  function duckBass(t, len) {
+    if (!LOW.duck) return
+    const g = bassDuck.gain
+    g.cancelAndHoldAtTime(t)
+    g.linearRampToValueAtTime(LOW.duckTo, t + 0.02)
+    g.setValueAtTime(LOW.duckTo, t + len)
+    g.linearRampToValueAtTime(1, t + len + LOW.back)
+  }
+  const busLimiter = new Tone.Limiter(-1)
+  const sumTap = new Tone.Gain(1)
+  const sumWave = new Tone.Waveform(1024)
+  sumTap.connect(sumWave)
+  const routeSum = () => LOW.limit ? Tone.getDestination().chain(sumTap, busLimiter) : Tone.getDestination().chain(sumTap)
+  routeSum()
+  document.querySelectorAll('[data-low]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.low
+    LOW[k] = !LOW[k]
+    b.setAttribute('aria-pressed', String(LOW[k]))
+    if (k === 'sub') for (const f of Object.values(subCut)) f.frequency.rampTo(LOW.sub ? SUB_CUT : 10, 0.05)
+    if (k === 'limit') routeSum()
+    if (k === 'duck' && !LOW.duck) { const g = bassDuck.gain; g.cancelScheduledValues(0); g.rampTo(1, 0.05) }
+  }))
+  $('duckTo').addEventListener('input', e => { LOW.duckTo = +e.target.value / 100; $('duckNote').textContent = `${e.target.value}%` })
+  const peaks = []
+  setInterval(() => {
+    let pk = 0
+    for (const x of sumWave.getValue()) pk = Math.max(pk, Math.abs(x))
+    peaks.push(pk); if (peaks.length > 20) peaks.shift()
+    const top = Math.max(...peaks), el = $('peakAll')
+    const text = top < 1e-4 ? 'silent' : `${(20 * Math.log10(top)).toFixed(1)} dB`
+    if (el.textContent !== text) el.textContent = text
+    el.classList.toggle('over', top > 1)
+  }, 100)
   $('speedSlider').addEventListener('input', e => { S.auto = false; S.speed = +e.target.value })
   document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => {
     S.story = b.dataset.game === 'story'
@@ -1815,7 +1879,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   document.addEventListener('click', () => render())
 
   // test hook: levels in dB per layer, and the state
-  window.__sketch = { S, KEY, VOICES, SAY, TALKS, transmit, carrierGain, FAR_VEL, bpm: () => T.bpm.value, transport: () => T.state, tempoEvents: () => T.bpm._param?._events?.length, layerOut: user, chordOut, fxOut, endBass, echoes: () => beatEchoes.map(e => [e.beats, +e.node.delayTime.value.toFixed(3)]) }
+  window.__sketch = { S, LOW, bassDuck, subCut, sumWave, scored, KEY, VOICES, SAY, TALKS, transmit, carrierGain, FAR_VEL, bpm: () => T.bpm.value, transport: () => T.state, tempoEvents: () => T.bpm._param?._events?.length, layerOut: user, chordOut, fxOut, endBass, echoes: () => beatEchoes.map(e => [e.beats, +e.node.delayTime.value.toFixed(3)]) }
 
   render()
   function setText(el, text) { if (el.textContent !== text) el.textContent = text }
