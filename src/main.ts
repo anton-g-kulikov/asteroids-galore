@@ -55,6 +55,7 @@ const canPlaySound = hasWebAudio()
 const music = createConductor(store)
 let musicLoading = false
 let room: Room | null = null                 // the reverb the music and the effects share, once loaded
+let lightPad: ((on: boolean) => void) | null = null   // the music's pad for a phone still starving without the reverb
 function loadMusic() {
   const context = sound.context
   if (musicLoading || !context) return
@@ -63,8 +64,9 @@ function loadMusic() {
     .then(([m, fx, r]) => {
       const engine = m.createMusicEngine(context)
       room = r.sharedRoom()
+      lightPad = on => engine.lightPad(on)
       music.attach(engine)
-      if (import.meta.env.DEV) Object.assign(window, { __music: engine.inspect, __roomDown: () => room?.steppedDown })   // for checking by hand
+      if (import.meta.env.DEV) Object.assign(window, { __music: engine.inspect, __roomDown: () => room?.steppedDown, __starveStage: () => starveWatch.stage })   // for checking by hand
       sound.attachEffects(fx.createEffects(context, (t, hold) => engine.duckBass(t, hold)), () => music.chord())   // the sound effects follow the music's chord
     })
     .catch(error => console.warn('Music unavailable', error))
@@ -174,7 +176,7 @@ cloud?.callsign().then(c => { if (c) callsign = c })
 const storyMode = createStoryMode({
   game, store: storyStore, search: window.location?.search ?? '', callsign: () => callsign, onArcade: () => tryStart(game),
   flights: {
-    started() { flightFrames.start(); flightSound.start(); flightSeconds = 0; starveWatch.reset(); room?.restore() },   // a story flight: the reverb back, judged afresh
+    started() { flightFrames.start(); flightSound.start(); flightSeconds = 0; starveWatch.reset(); room?.restore(); lightPad?.(false) },   // a story flight: the whole sound back, judged afresh
     ended(f) {
       void cloud?.submitFlight({ ...f, durationSeconds: Math.round(flightSeconds * 10) / 10, ...flightFrames.result(), ...flightSound.result() })
     },
@@ -191,12 +193,14 @@ window.addEventListener('pointerdown', e => {
   sound.unlock()
   loadMusic()
   fullscreen.tap()
-  // the music switch: only a switch, not a start or a choice
-  if (onMusicButton(game, (e.clientX - view.x) / view.scale, (e.clientY - view.y) / view.scale, canPlaySound)) { music.press(game); return }
+  // the music switch: only a switch, not a start or a choice; on a story screen too, where it only toggles.
+  // Under a story flight or the dev panel there are no switches, so nothing there is taken for one.
+  const onStory = storyMode.screenWithSwitches, switchesHere = onStory || !storyMode.active
+  if (switchesHere && onMusicButton(game, (e.clientX - view.x) / view.scale, (e.clientY - view.y) / view.scale, canPlaySound, onStory)) { if (onStory) music.toggle(); else music.press(game); return }
   // the frame-rate switch: only a switch, not a start
   if (onFpsButton(game, (e.clientX - view.x) / view.scale, (e.clientY - view.y) / view.scale)) { fps.toggle(); return }
   // only a mute: not a start, a steer, a choice of ship or a move on
-  if (onMuteButton(game, (e.clientX - view.x) / view.scale, (e.clientY - view.y) / view.scale, canPlaySound)) { sound.toggleMute(); return }
+  if (switchesHere && onMuteButton(game, (e.clientX - view.x) / view.scale, (e.clientY - view.y) / view.scale, canPlaySound, onStory)) { sound.toggleMute(); return }
   // the start screen's two entries, and every tap and hold on a story screen
   if (storyMode.pointerDown((e.clientX - view.x) / view.scale, (e.clientY - view.y) / view.scale)) return
   if (closeBoard()) return
@@ -273,7 +277,8 @@ function frame(now: number) {
     runFrames.frame(raw, game.state === 'launch' || game.state === 'play')
     runSound.frame(raw)
     starveWatch.frame(raw, soundSource.stats())
-    if (starveWatch.starving) room?.stepDown()   // a device whose sound keeps breaking loses the reverb for this run
+    if (starveWatch.stage >= 1) room?.stepDown()   // a device whose sound keeps breaking loses the reverb for this run…
+    if (starveWatch.stage >= 2) lightPad?.(true)   // …and, if it still breaks, the pad's chorus and two of its saws
     if (storyMode.flying) {                      // a story flight in the air: its own count
       flightFrames.frame(raw, game.state === 'launch' || game.state === 'play')
       flightSound.frame(raw)
@@ -291,7 +296,7 @@ function frame(now: number) {
   storyMode.afterSteps()
   if (game.state === 'launch' && lastState !== 'launch' && game.level === 1) {   // a run's first fly-in
     runFrames.start(); runSound.start()
-    starveWatch.reset(); room?.restore()        // the reverb back, judged afresh: the phone may have cooled
+    starveWatch.reset(); room?.restore(); lightPad?.(false)   // the whole sound back, judged afresh: the phone may have cooled
   }
   lastState = game.state
   game.shareNote = Math.max(0, game.shareNote - dt)
@@ -303,8 +308,10 @@ function frame(now: number) {
     render(ctx, game, { start: storyMode.startView(), flight: storyMode.flightView(), orbit: storyMode.orbitView() })
     storyMode.overlay(ctx)
   }
-  if (!storyScreen && showsMute(game, canPlaySound)) drawMuteButton(ctx, game, sound.muted)
-  if (!storyScreen && showsMusicButton(game, canPlaySound)) drawMusicButton(ctx, game, music.on)
+  // the two switches, on every story screen that is not a flight too (the owner, 2026-12-05)
+  const switches = storyMode.screenWithSwitches, switchesHere = switches || !storyMode.active
+  if (switchesHere && showsMute(game, canPlaySound, switches)) drawMuteButton(ctx, game, sound.muted, switches)
+  if (switchesHere && showsMusicButton(game, canPlaySound, switches)) drawMusicButton(ctx, game, music.on, switches)
   if (!storyScreen && showsFpsButton(game)) drawFpsButton(ctx, game, fps.on)
   if (fps.on) drawFpsReading(ctx, game, frames.reading())   // on every screen: it sits alone in the bottom left corner
   requestAnimationFrame(frame)

@@ -1,6 +1,7 @@
 import type { Game } from '../game/types'
 import { drawHud, type StoryHud } from './hud'
-import { drawAsteroid, drawCastaway, drawDrop, drawFlame, drawGrid, drawShip, drawWormhole } from './sprites'
+import { LAUNCH_TIME } from '../game/tuning'
+import { drawAsteroid, drawCastaway, drawDrop, drawGrid, drawOre, drawShip, drawStartWormhole, drawWormhole, startWormholeAt } from './sprites'
 import { text } from './text'
 
 /**
@@ -44,7 +45,7 @@ export function render(ctx: CanvasRenderingContext2D, g: Game, story: StoryHud =
 
   if (g.wormhole) drawWormhole(ctx, g, g.wormhole)
   for (const a of g.asteroids) drawAsteroid(ctx, g, a)
-  for (const d of g.drops) drawDrop(ctx, g, d)
+  for (const d of g.drops) if (g.story) drawOre(ctx, g, d); else drawDrop(ctx, g, d)   // in story a shield in flight is a piece of light0re
   for (const c of g.castaways) drawCastaway(ctx, g, c)
   for (const p of g.particles) {
     ctx.globalAlpha = Math.max(0, p.life / p.max)
@@ -56,8 +57,10 @@ export function render(ctx: CanvasRenderingContext2D, g: Game, story: StoryHud =
     text(ctx, f.str, f.x, f.y, 20 * U, '#5dffa0', 'center', 800)
   }
   ctx.globalAlpha = 1
-  if (g.state === 'launch') drawFlame(ctx, g)
-  if (g.state !== 'over' && shipAlpha(g) > 0) drawShip(ctx, g, shipAlpha(g), story.flight?.captainAboard ? { glass: '#5dffa0' } : {})
+  // a mission's start: the ship grows out of a wormhole at its place, which closes behind it
+  const start = g.state === 'launch' ? Math.min(1, g.stateTime / LAUNCH_TIME) : 1
+  if (g.state === 'launch') drawStartWormhole(ctx, g, start)
+  if (g.state !== 'over' && shipAlpha(g) > 0) drawShip(ctx, g, shipAlpha(g), story.flight?.captainAboard ? { glass: '#5dffa0' } : {}, startWormholeAt(start).ship)
   ctx.restore()
 
   if (g.flash > 0) {

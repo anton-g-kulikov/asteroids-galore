@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { COUNT_WORDS, SCRIPT, SCRIPT_TEXT, STAND_INS, briefing, counted, ending, lanternChoice, lastBoatLost, leaving, opening, oreChoice, oreDropped, stayed, stop, txLength, type Screen } from '../../src/story/lines'
+import { COUNT_WORDS, SCRIPT, SCRIPT_TEXT, STAND_INS, briefing, counted, ending, lanternChoice, lastBoatLost, leaving, opening, oreChoice, oreDropped, pickerLine, stayed, stop, txLength, type Screen } from '../../src/story/lines'
 import { afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, newStory, pickBoat, readyBoats, startFlying, still, type StoryState } from '../../src/story/story'
 // All three boats are ready: each moon's picker takes the boat a story without losses would have flown before the orbit (the four, then the eight from m02n, the twelve from m04n).
 const go = (s: StoryState, boat?: 1 | 2 | 3) => {
@@ -36,12 +36,13 @@ describe('the script as data', () => {
     expect(SCRIPT.filter(b => b.section === 'The opening').map(b => [b.sender, b.lines[0].slice(0, 6)])).toEqual([[null, '# 2047'], [null, '# 3022'], [null, 'A Lant']])
     expect(opening(0).lines.filter(l => l.startsWith('# '))).toEqual(['# 2047', '# 2056', '# 2075'])
     expect(txLength({ lines: ['# 2047', 'abc'] })).toBe(7)                           // the heading's mark is not typed
-    expect(STAND_INS.map(l => l?.slice(0, 22) ?? null)).toEqual(['New signals from m01n.', 'New signals from m02n.', 'Something is pulling t', null, 'Suit signals on m05n t', null])
+    expect(STAND_INS.map(l => l?.slice(0, 22) ?? null)).toEqual(['New signals from m01n.', 'New signals from m02n.', 'Something is pulling t', null, '[N] suit signals on m0', null])
   })
 
   test('STORY-L02 every line the game varies is the script\'s own words', () => {
-    for (const words of ['Not again.', 'I have marked them too.', 'Lightboat-8 is lost. Nobody aboard. Two boats left.', 'Full. Every place aboard is taken.', 'One boat is left. It stays with you.',
-      'with its cargo. Nobody came with it.', 'The Corp paid your commission, less the price of three lightboats.', 'You came. Nobody else did.',
+    for (const words of ['Not again.', 'I have entered them too.', 'Lightboat-8 is lost. Nobody aboard. Two boats left.', 'Full. Every place aboard is taken.', 'One boat is left. It stays with you.',
+      'with its cargo. Nobody came with it.', 'The Corp paid your commission, less the price of three lightboats.', 'One boat left.', 'I have no light0re to spare for its shields.',
+      'The Corp paid your commission, less the light0re spent on shields.', 'The Corp paid your commission, less the price of three lightboats and the light0re spent on shields.', 'You came. Nobody else did.',
       'Your boat came through the wormhole to Earth empty.', 'and brought nobody out of m06n.', 'No signals left on m00n.']) {
       expect(SCRIPT_TEXT, words).toContain(words)
     }
@@ -101,12 +102,12 @@ describe('what each screen says', () => {
   test('STORY-L07 a boat lost: the Lantern names it and counts the boats left; the Pilot speaks only if people died, "Not again." the second time', () => {
     let s = show(trip(begin(), 3), stop).s
     let r = show(trip(go(goBack(s)), 1, true), stop)
-    expect(said(r.sc)).toContain('Lightboat-4 is lost. 1 aboard. None recovered. Two boats left. | PILOT | I had them. They were in the boat. | LANTERN | I have marked them. 2 signals still on m00n.')
+    expect(said(r.sc)).toContain('Lightboat-4 is lost. 1 aboard. None recovered. Two boats left. | PILOT | I had them. They were in the boat. | LANTERN | I have entered them in the manifest as dead. 2 signals still on m00n.')
     s = r.s
     r = show(trip(go(goBack(s), 2), 0, true), stop)                  // the eight, with nobody aboard
     expect(said(r.sc)).toBe('LANTERN | Lightboat-8 is lost. Nobody aboard. One boat left. | LANTERN | 2 signals still on m00n. | LANTERN | m00n is out of range. The boat can\'t go back.')   // the third trip: no fourth
     r = show(trip(go(goBack(s), 2), 2, true), stop)                  // the eight, with the last two aboard
-    expect(said(r.sc)).toContain('PILOT | Not again. | LANTERN | I have marked them too. No signals left on m00n.')
+    expect(said(r.sc)).toContain('PILOT | Not again. | LANTERN | I have entered them too. No signals left on m00n.')
   })
 
   test('STORY-L15 a boat stuck on the orbit: the Lantern names it, the Pilot asks, the boats left; with nobody aboard the report and the count alone; the last boat closes as when it is lost', () => {
@@ -123,10 +124,11 @@ describe('what each screen says', () => {
 
   test('STORY-L08 the turns: m03n the same whether or not its miner spoke; the ore\'s stakes, the order as PILOT answered as Captain, then CAPTAIN', () => {
     const s = toOreChoice()
-    expect(said(oreChoice(s, CALL))).toContain('36 aboard, and a hold full of light0re.')
+    expect(said(oreChoice(s, CALL))).toContain('36 aboard. The hold is for cargo, not for people.')
     expect(said(oreChoice(s, CALL))).toContain('Dropping the cargo is a decision only you can make.')
     const dropped = chooseOre(s, 'drop', never)
-    expect(said(oreDropped(dropped, CALL))).toBe('PILOT | Open the hold. | LANTERN | Hold open. Cargo away. It will drift in ahead of the boat. I have kept the light0re I need to open wormholes for the boat and to reach Earth. The rest of the hold has room and air for 34 people. m04n is in range, Captain.')
+    expect(said(oreDropped(dropped, CALL))).toBe('PILOT | Open the hold. | LANTERN | Hold open. Cargo away. I have kept the light0re I need to open wormholes for the boat and to reach Earth. The rest of the hold has room and air for 34 people. '
+      + '| LANTERN | I can\'t recharge the boat\'s shields now. If it finds light0re among a moon\'s debris, it can use that. m04n is in range, Captain.')
     const lost = show(trip(go(dropped, 3), 2, true), stop)           // a shared block after the ore choice signs CAPTAIN
     expect(senders(lost.sc)).toContain('CAPTAIN')
     const quiet = toOreChoice(t => t.moon === 3 ? 0 : still(t))      // nobody brought out of m03n: the turn is unchanged
@@ -144,6 +146,25 @@ describe('what each screen says', () => {
     expect(said(stayed(chooseLantern(full, 'stay'), CALL))).toMatch(/Choose the boat that stays\. The others go home with the ship\.$/)
     const one = { ...full, boats: ['lost', 'lost', 'ready'] as StoryState['boats'] }
     expect(said(stayed(chooseLantern(one, 'stay'), CALL))).toMatch(/LANTERN \| One boat is left\. It stays with you\.$/)
+  })
+
+  test('STORY-L16 each moon\'s people are counted before a boat goes there: the registry for m00n to m03n, suit signals for m04n, a miner or the Lantern for m05n, m06n\'s own voice', () => {
+    expect(said(show(newStory(), briefing).sc)).toContain('The registry lists 6. No rule covers this, Pilot.')
+    let s = begin()
+    const leave = (x: StoryState) => said(leaving(x, CALL))
+    const counts: string[] = []
+    for (let m = 0; m < 3; m++) { s = show(trip(s, still(s)), stop).s; s = goOn(s); counts.push(leave(s)); s = go(afterLeaving(show(s, leaving).s)) }
+    expect(counts[0]).toContain('m01n is in range. The registry lists 7 people there: rig crews')
+    expect(counts[1]).toContain('It lists 11 people on m02n.')
+    expect(counts[2]).toContain('m03n is in range. The registry lists 12 people there.')
+    expect(leave(toOreChoice())).toContain('I am picking up 16 suit signals on m04n.')
+    const m04n = go(chooseOre(toOreChoice(), 'drop', never), 3)
+    expect(said(show(trip(m04n, still(m04n)), stop).sc)).toContain('18. A full shift. Nobody will be looking for them either.')
+    expect(leave(goOn(show(trip(m04n, 0), stop).s))).toContain('LANTERN | 18 suit signals on m05n too. No Corp numbers.')   // the miner never spoke: the Lantern stands in
+    let m05n = goOn(show(trip(m04n, still(m04n)), stop).s)
+    m05n = go(afterLeaving(show(m05n, leaving).s))
+    expect(leave(goOn(show(trip(m05n, still(m05n)), stop).s))).toContain('Lightboat. There are 20 of us, more than you have seats.')
+    expect(said(show(newStory(), briefing).sc) + counts.join()).not.toMatch(/\b0 (people|suit)|lists 0/)
   })
 
   test('STORY-L10 the last boat lost before m06n: the Lantern\'s report and the Pilot', () => {
@@ -166,6 +187,19 @@ describe('the endings, on cards', () => {
     expect(said(nobody)).toContain('You brought the Lantern to Earth on time, with its cargo. Nobody came with it.')
     const noBoats = ending({ ...chooseOre(s, 'home', never), boats: ['lost', 'lost', 'lost'] }, CALL)
     expect(said(noBoats)).toContain('| The Corp paid your commission, less the price of three lightboats. | CARD')
+  })
+
+  test('STORY-L17 the picker: the Lantern asks which boat and says a recharge takes light0re; "One boat left." with one; no ore to spare said so; the commission less the light0re spent on shields', () => {
+    const s: StoryState = { ...begin(), phase: 'picker' }
+    expect(said({ transmissions: [pickerLine(s, CALL)], heard: {} })).toBe('LANTERN | Which boat do you want to send? I can recharge its shields first. Each recharge takes light0re from the cargo.')
+    const one: StoryState = { ...s, boats: ['lost', 'lost', 'ready'] }
+    expect(pickerLine(one, CALL).lines).toEqual(['One boat left. I can recharge its shields first. Each recharge takes light0re from the cargo.'])
+    const none: StoryState = { ...s, oreAboard: false, ore: 4 }
+    expect(pickerLine(none, CALL).lines).toEqual(['Which boat do you want to send? I have no light0re to spare for its shields.'])
+    expect(pickerLine({ ...one, ore: 4 }, CALL).lines).toEqual(['One boat left. I have no light0re to spare for its shields.'])   // down to what is kept, before the drop too
+    const spent = { ...chooseOre(toOreChoice(() => 2), 'home', never), oreSpent: 3 }
+    expect(said(ending(spent, CALL))).toContain('| The Corp paid your commission, less the light0re spent on shields. Its report says you did everything the rules asked. | CARD')
+    expect(said(ending({ ...spent, boats: ['lost', 'lost', 'lost'] }, CALL))).toContain('| The Corp paid your commission, less the price of three lightboats and the light0re spent on shields. | CARD')
   })
 
   test('STORY-L12 past the list, a full ship and the empty rail: the faint voice from m06n (on the rail only if it was heard), then the card', () => {

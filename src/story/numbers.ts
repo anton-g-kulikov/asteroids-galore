@@ -29,6 +29,18 @@ export const RETURN_SHARE = 1 / 3
 /** Mission 06's target, in parsecs; its way out also opens as soon as the boat is full (the Engineer's proposal). */
 export const M06_TARGET = 2000
 
+/**
+ * The Lantern's light0re, in recharges (the owner, 2026-12-05: "1 ore per recharge", and "much more than 8 ore at
+ * the start (probably an amount of max crew we can potentially pick up + minimum to get to earth)"): it starts with
+ * the 34 places the drop opens and the 4 it keeps to reach Earth. A recharge costs 1 while it has more than it keeps,
+ * and fills a boat to SHIELDS; the drop takes it to ORE_KEPT, and no recharge comes after. With three trips to each
+ * of four moons there are at most 12 recharges before the drop, so the cargo never runs out.
+ */
+export const ORE_START = 38
+export const ORE_KEPT = 4
+/** After the drop the only shields are pieces of light0re in flight: this many on every flight back, and on m06n (the Engineer's, agreed for the play test). */
+export const ORE_PIECES_AFTER_DROP = 2
+
 /** Seats of the four, the eight and the twelve. */
 export const boatSeats = (boat: number): number => shipSeats(boat)
 

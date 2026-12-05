@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import { showsMute } from '../src/audio/muteButton'
 import { showsFpsButton } from '../src/fps/fpsButton'
 import { createGame, shipHome } from '../src/game/game'
+import { startWormholeAt } from '../src/render/sprites'
 import { createRecords } from '../src/game/records'
 import { startGame, tryStart, update } from '../src/game/simulation'
 import { LAUNCH_TIME, STEP } from '../src/game/tuning'
@@ -13,33 +14,36 @@ const fresh = (seed = 12345): Game => { const g = createGame(createRecords(null)
 const step = (g: Game, steer = 0) => update(g, STEP, steer)
 const launchSteps = Math.ceil(LAUNCH_TIME / STEP) + 1
 
-test('LAUNCH-01 a start flies the ship in from below, then the run is in play', () => {
+test('LAUNCH-01 a start brings the ship out of a wormhole at its place, then the run is in play', () => {
   const g = fresh()
   tryStart(g)
   expect(g.state).toBe('launch')
   const home = shipHome(g)
-  expect(g.ship.y).toBeGreaterThan(g.H + g.ship.r)        // below the field
-  expect(g.ship.x).toBe(g.W / 2)
-  const ys: number[] = []
+  let steps = 0
   for (let i = 0; i < launchSteps && g.state === 'launch'; i++) {
+    expect([g.ship.x, g.ship.y]).toEqual([g.W / 2, home])  // at its place all through: the wormhole opens there
     step(g, 1)                                            // steering is ignored
     tryStart(g)                                           // and so are taps
     if (g.state !== 'launch') break
-    ys.push(g.ship.y)
-    expect(g.ship.x).toBe(g.W / 2)
+    steps++
     expect(g.asteroids).toHaveLength(0)
     expect(g.distance).toBe(0)
   }
   expect(g.state).toBe('play')
   expect(g.ship.y).toBe(home)
-  expect(ys.length * STEP).toBeCloseTo(LAUNCH_TIME, 1)
-  // rising all the way, and slowing as it arrives
-  for (let i = 1; i < ys.length; i++) expect(ys[i]).toBeLessThan(ys[i - 1])
-  const first = ys[0] - ys[1], last = ys[ys.length - 2] - ys[ys.length - 1]
-  expect(last).toBeLessThan(first / 4)
-  expect(ys[ys.length - 1]).toBeGreaterThanOrEqual(home)
-  expect(ys[ys.length - 1]).toBeLessThan(home + 1)
+  expect(LAUNCH_TIME).toBe(0.6)
+  expect(steps * STEP).toBeCloseTo(LAUNCH_TIME, 1)
   expect(g.stateTime).toBeLessThan(STEP * 2)              // play has only just begun
+})
+
+test('LAUNCH-05 the start wormhole opens, the ship grows out of it to full size, and it closes behind', () => {
+  const at = [0, 0.1, 0.3, 0.5, 0.7, 0.9, 1].map(startWormholeAt)
+  expect(at[0].r).toBe(0)
+  expect(Math.max(...at.map(a => a.r))).toBeCloseTo(1, 1)
+  expect(at[6].r).toBe(0)
+  for (let i = 1; i < at.length; i++) expect(at[i].ship).toBeGreaterThanOrEqual(at[i - 1].ship)
+  expect(at[0].ship).toBeLessThan(0.5)
+  expect(at[6].ship).toBe(1)
 })
 
 test('LAUNCH-01 a restart from an end screen also flies in', () => {
@@ -121,7 +125,7 @@ test('LAUNCH-04 every mission starts with the fly-in, and plays as it did withou
   g.stateTime = 1
   tryStart(g)
   expect([g.state, g.level]).toEqual(['launch', 2])
-  expect(g.ship.y).toBeGreaterThan(g.H + g.ship.r)
+  expect(g.ship.y).toBe(shipHome(g))                         // at its place, coming out of the wormhole
   const flown = structuredClone({ ...g, records: null })
   let steps = 0
   while (g.stateTime < LAUNCH_TIME - 1e-9) { step(g, -1); tryStart(g); steps++ }   // steering and taps are ignored

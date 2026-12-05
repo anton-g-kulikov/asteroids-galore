@@ -5,7 +5,7 @@ import type { StoryFlightEnd } from './story/flightRecord'
 import { setState } from './game/game'
 import { orbitAt, startStoryTrip, storyTripResult } from './game/simulation'
 import type { Game } from './game/types'
-import { choiceSideAt, devControlAt, drawBackdrop, drawDevPanel, drawDevPill, drawManifest, drawStoryPicker, drawStoryScreen, onDevPill, startEntryAt, storyCardAt, type DevControlId } from './render/story'
+import { choiceSideAt, devControlAt, drawBackdrop, drawDevPanel, drawDevPill, drawManifest, drawStoryPicker, drawStoryScreen, onDevPill, startEntryAt, storyCardAt, storyRechargeAt, type DevControlId } from './render/story'
 import { FEEL, createStoryController, savedMoon, type StoryController, type StoryEvent } from './story/controller'
 import { defaultsFor, endingState, jumpState, placesAt, roomOf, type DevSet } from './story/dev'
 import { ENDING_NAMES } from './story/lines'
@@ -41,6 +41,8 @@ export interface StoryMode {
   readonly flying: boolean
   /** The game waits: a story screen, or the dev panel open. */
   readonly holdsGame: boolean
+  /** A story screen that is not a flight, with the dev panel shut: the music and sound switches show on it, top right. */
+  readonly screenWithSwitches: boolean
   pointerDown(x: number, y: number): boolean
   pointerUp(): void
   key(key: string, down: boolean, repeat: boolean): boolean
@@ -142,12 +144,18 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
     get active() { return !!story },
     get flying() { return story?.mode === 'flight' },
     get holdsGame() { return !!story && (story.mode !== 'flight' || !!panel) },
+    get screenWithSwitches() { return isScreen() && !panel },
     pointerDown(x, y) {
       if (story) {
         if (panel) { const id = devControlAt(g, panelView(), x, y); if (id) devControl(id); return true }
         if (enabled && onDevPill(g, x, y)) { panel = { inFlight: story.mode === 'flight' }; story.release(); return true }   // the game stops; in flight, not a steer
         if (story.mode === 'flight') return false
-        if (story.mode === 'picker') { const v = story.pickerView()!; const b = storyCardAt(g, v, x); if (b) story.hold(b); return true }
+        if (story.mode === 'picker') {
+          const v = story.pickerView()!, r = storyRechargeAt(g, v, x, y)   // the recharge above a boat, or else the boat
+          if (r) story.holdRecharge(r)
+          else { const b = storyCardAt(g, v, x); if (b) story.hold(b) }
+          return true
+        }
         const v = story.screenView()
         if (story.mode === 'screen' && v?.choice) story.hold(choiceSideAt(g, x))
         else story.tap()
@@ -231,7 +239,8 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
     orbitView() {
       if (story?.mode !== 'flight' || !g.story) return null
       const { at, laps } = orbitAt(g)
-      return { at, laps, captainAboard: story.state.moon === 6 }   // nobody knows in advance where people are (the owner)
+      return { at, laps, captainAboard: story.state.moon === 6, sinceLap: g.levelTime - g.story.lapAt,
+        sincePassed: g.story.passedAt === null ? null : g.levelTime - g.story.passedAt, lapParsecs: g.story.target }   // nobody knows in advance where people are (the owner)
     },
     musicMode() {
       if (!story || story.mode === 'flight') return null

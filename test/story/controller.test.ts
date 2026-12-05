@@ -70,9 +70,21 @@ test('STORY-C02 after a trip: the story\'s lines, then the stop with the choice;
   expect(c.screenView()!.choice!.held).toBeNull()
   expect(c.takeEvents().map(e => e.kind)).toEqual(['holdStart', 'holdCancel'])
   holdFor(c, 'left')
-  expect(c.mode).toBe('flight')
-  expect(c.takeTrip()).toMatchObject({ isReturn: true, people: 2, shields: 3 })   // recharged at the Lantern
+  expect(c.mode).toBe('picker')                                            // the picker before every flight, a flight back too
   expect(c.takeEvents()).toContainEqual({ kind: 'chosen', heavy: false })
+  expect(c.screenView()!.transmissions.map(t => [t.sender, t.lines])).toEqual([['LANTERN', ['Which boat do you want to send? I can recharge its shields first. Each recharge takes light0re from the cargo.']]])
+  expect(c.pickerView()).toMatchObject({ boats: [{ ship: 1, shields: 2, recharge: 'offered' }, { ship: 2, shields: 3, recharge: null }, { ship: 3, shields: 3, recharge: null }], ore: { load: 38, kept: 4 }, held: null, recharging: null })
+  c.holdRecharge(2)                                                        // full: nothing to hold
+  expect(c.pickerView()!.recharging).toBeNull()
+  c.holdRecharge(1); tick(c, 0.6)
+  expect(c.pickerView()).toMatchObject({ recharging: 1, held: null, progress: expect.closeTo(0.5, 1) })
+  c.release()
+  expect(c.state.ore).toBe(38)                                              // let go early: nothing spent
+  c.holdRecharge(1); tick(c, FEEL.holdSeconds + 0.05)
+  expect([c.mode, c.state.ore, c.state.oreSpent, c.pickerView()!.boats[0]]).toEqual(['picker', 37, 1, { ship: 1, lost: false, shields: 3, recharge: null }])
+  holdFor(c, 1)
+  expect(c.mode).toBe('flight')
+  expect(c.takeTrip()).toMatchObject({ isReturn: true, people: 2, shields: 3 })   // recharged, for 1 light0re
 })
 
 test('STORY-C03 the story is kept on the device between screens and resumed where it was; the start screen shows its moon', () => {

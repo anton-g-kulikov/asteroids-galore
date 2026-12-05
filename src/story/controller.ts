@@ -3,12 +3,13 @@
 // page: main.ts feeds it time, taps, holds and the end of each flight, and draws the views it
 // gives back. Story chance uses `rand`, never the run's seeded numbers.
 
-import { ENDING_NAMES, OPENING_CARDS, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, opening, oreChoice, oreDropped, stayed, stop, txLength, typedText, type Screen, type Tx } from './lines'
+import { ENDING_NAMES, OPENING_CARDS, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, opening, oreChoice, oreDropped, pickerLine, stayed, stop, txLength, typedText, type Screen, type Tx } from './lines'
 import { manifestFor } from './manifest'
-import { MOON_PEOPLE, boatSeats } from './numbers'
+import { MOON_PEOPLE, ORE_KEPT, boatSeats } from './numbers'
 import { loadLamps, loadStory, saveLamps, saveStory, clearStory, type Store } from './progress'
 import {
-  afterLeaving, canGoBack, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, lanternAboard, lanternRoom, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
+  afterLeaving, canGoBack, canRecharge, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, lanternAboard, lanternRoom, newStory, oreToSpare, pickBoat, readyBoats, recharge,
+  startFlying, still, tripSetup,
   type Boat, type Ending, type StoryState,
 } from './story'
 import type { ChoiceView, LanternView, ManifestView, MoonOutcome, PickerView, StoryFlightView, StoryScreenView, Voice } from './view'
@@ -70,6 +71,8 @@ export interface StoryController {
   tap(): void
   /** A side (or a boat in the picker) is pressed or let go. */
   hold(side: 'left' | 'right' | Boat): void
+  /** In the picker: a boat's recharge is pressed (let go with `release`). Held to the end, it costs 1 light0re and fills the boat's shields. */
+  holdRecharge(boat: Boat): void
   release(): void
   tripEnded(result: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean }): void
   screenView(): StoryScreenView | null
@@ -95,7 +98,7 @@ export function createStoryController(opts: {
   let mode: Mode = 'screen'
   let screen: ScreenState | null = null
   let trip: ReturnType<typeof tripSetup> | null = null
-  let holding: { side: 'left' | 'right' | Boat; time: number } | null = null
+  let holding: { side: 'left' | 'right' | Boat; time: number; recharge?: boolean } | null = null
   let manifest = { countsShown: 0, time: 0, lampLit: false, lamps: loadLamps(store) }
   const events: StoryEvent[] = []
 
@@ -195,9 +198,10 @@ export function createStoryController(opts: {
       if (holding) {
         holding.time += dt
         if (holding.time >= FEEL.holdSeconds) {
-          const side = holding.side
+          const side = holding.side, wasRecharge = holding.recharge
           holding = null
-          if (mode === 'picker' && typeof side === 'number') { events.push({ kind: 'chosen', heavy: false }); s = pickBoat(s, side); fly() }
+          if (mode === 'picker' && typeof side === 'number' && wasRecharge) { if (canRecharge(s, side)) { events.push({ kind: 'chosen', heavy: false }); s = recharge(s, side); save() } }
+          else if (mode === 'picker' && typeof side === 'number') { events.push({ kind: 'chosen', heavy: false }); s = pickBoat(s, side); fly() }
           else if (mode === 'screen' && typeof side === 'string') choose(side)
         }
       }
@@ -235,6 +239,9 @@ export function createStoryController(opts: {
       if (mode === 'picker' && typeof side === 'number' && s.boats[side - 1] === 'ready') { holding = { side, time: 0 }; events.push({ kind: 'holdStart' }) }
       else if (mode === 'screen' && typeof side === 'string' && screen?.choice && allShown()) { holding = { side, time: 0 }; events.push({ kind: 'holdStart' }) }
     },
+    holdRecharge(boat) {
+      if (mode === 'picker' && !holding && canRecharge(s, boat)) { holding = { side: boat, time: 0, recharge: true }; events.push({ kind: 'holdStart' }) }
+    },
     release() { if (holding) { holding = null; events.push({ kind: 'holdCancel' }) } },
     tripEnded(result) {
       if (mode !== 'flight') return
@@ -247,8 +254,10 @@ export function createStoryController(opts: {
     },
     screenView() {
       if ((mode !== 'screen' && mode !== 'picker') || !screen) return null
-      // under the picker: only the last transmission of the screen before it, all shown (the boat cards stand where the rest would be)
-      const sc = mode === 'picker' ? { ...screen, choice: null, txs: screen.txs.slice(-1), shown: Math.min(1, screen.txs.length), typed: Infinity } : screen
+      // under the picker one transmission, all shown (the boat cards stand where the rest would be): the Lantern asking which boat
+      // (the owner, 2026-12-05); before the first flight the briefing's last block, after m05n the boat that stays
+      const own = screen.kind === 'briefing' || screen.kind === 'stayed'
+      const sc = mode === 'picker' ? { ...screen, choice: null, txs: own ? screen.txs.slice(-1) : [pickerLine(s, callsign())], shown: own ? Math.min(1, screen.txs.length) : 1, typed: Infinity } : screen
       // under the picker only the chain, the title and that one transmission: the boat cards stand where the Lantern and counts would
       const isStop = sc.kind === 'stop' && mode !== 'picker', big = (sc.kind === 'ore' || sc.kind === 'lantern') && mode !== 'picker'
       const choiceView = (): ChoiceView | null => {
@@ -280,9 +289,15 @@ export function createStoryController(opts: {
     pickerView() {
       if (mode !== 'picker') return null
       const h = holding && typeof holding.side === 'number' ? holding : null
+      const spare = oreToSpare(s)
       return {
-        boats: ([1, 2, 3] as Boat[]).map(b => ({ ship: b, lost: s.boats[b - 1] === 'lost' })),
-        held: h ? h.side as Boat : null, progress: h ? Math.min(1, h.time / FEEL.holdSeconds) : 0,
+        boats: ([1, 2, 3] as Boat[]).map(b => {
+          const lost = s.boats[b - 1] === 'lost', shields = s.boatShields[b - 1]
+          return { ship: b, lost, shields, recharge: lost || shields >= 3 ? null : spare ? 'offered' as const : 'noOre' as const }
+        }),
+        held: h && !h.recharge ? h.side as Boat : null, recharging: h?.recharge ? h.side as Boat : null,
+        progress: h ? Math.min(1, h.time / FEEL.holdSeconds) : 0,
+        ore: { load: s.ore, kept: ORE_KEPT },
         captainAboard: s.m06Committed,
       }
     },

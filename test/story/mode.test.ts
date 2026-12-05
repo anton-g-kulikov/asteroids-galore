@@ -47,6 +47,8 @@ test('STORY-P01 going back after a flight starts the next flight: a choice held 
   readOn(); press(' '); readOn()
   expect(scr()!.choice!.left).toEqual(['GO BACK', 'FOR 4'])
   hold('ArrowLeft')                                                   // GO BACK
+  expect(sm.debug.mode()).toBe('picker')                              // the picker before every flight
+  hold('ArrowLeft')                                                   // the four again
   frames(1.5)                                                         // past the fly-in
   expect([sm.debug.mode(), g.state, st().saved[0], st().trips]).toEqual(['flight', 'play', 2, 1])
 })
@@ -78,6 +80,7 @@ test('STORY-P03 each flight is reported as it takes off and as it ends, once eac
   expect(flights).toEqual(['started', { moon: 0, boat: 1, isReturn: false, picked: 2, destroyed: false, laps: 0, dev: false }])
   readOn(); press(' '); readOn()
   hold('ArrowLeft')                                                   // GO BACK
+  hold('ArrowLeft')                                                   // the four again, on the picker
   frames(3)
   g.shields = 0; g.grace = 0; g.invincible = false
   g.asteroids.push({ x: g.ship.x, y: g.ship.y, r: 20, shape: [1], craters: [], vx: 0, vy: 0, rot: 0, spin: 0, shade: 0, gy: 0, people: 0 })
@@ -97,4 +100,18 @@ test('STORY-P04 story is for every player: with the dev switch off the start scr
   sm.key('ArrowLeft', true, false)
   expect(sm.active).toBe(true)
   expect(createStoryMode({ game: createGame(createRecords(null)), store: store(), search: '?dev', callsign: () => '', onArcade: () => {} }).enabled).toBe(true)
+})
+
+test('STORY-P05 the music and sound switches show on a story screen, not on the start screen\'s story side, in a story flight or under the dev panel', () => {
+  const { g, sm, frames, press, hold, readOn } = page()
+  expect(sm.screenWithSwitches).toBe(false)                           // the start screen: arcade's own switches
+  press('ArrowLeft'); readOn()
+  expect(sm.screenWithSwitches).toBe(true)                            // a story screen (the picker)
+  hold('ArrowLeft'); frames(1)
+  expect([sm.flying, sm.screenWithSwitches]).toEqual([true, false])   // in flight a tap steers
+  const dev = createStoryMode({ game: createGame(createRecords(null)), store: store(), search: '?dev', callsign: () => '', onArcade: () => {} })
+  dev.key('ArrowLeft', true, false); dev.key('ArrowLeft', false, false)
+  expect(dev.screenWithSwitches).toBe(true)
+  dev.pointerDown(g.W / 2, 18 * g.U)                                  // the DEV pill: the panel opens over the screen
+  expect(dev.screenWithSwitches).toBe(false)
 })

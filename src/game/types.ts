@@ -187,10 +187,16 @@ export interface StoryFlight {
   startSpeed: number
   /** Mission 06: the way out also opens as soon as the boat is full. */
   wayOutWhenFull: boolean
+  /** When the lap in progress began, in the flight's seconds (`levelTime`): the moment its wormhole opened above the field, if one did. */
+  lapAt: number
+  /** When a wormhole last went by untaken (left the foot of the field), in the flight's seconds; null until one has. */
+  passedAt: number | null
   /** Laps whose wormhole has come. */
   gates: number
   /** A moon's third trip: one wormhole only, at the end of the first lap (the owner, 2026-12-05). */
   oneWormhole: boolean
   /** Seconds since that one wormhole was missed: the boat is on the orbit with no way out; null until then. */
   stranded: number | null
+  /** The shield drops this flight brings, spread as a mission's are: the mission's own on a first flight, none on a flight back unless set. */
+  drops: number
 }

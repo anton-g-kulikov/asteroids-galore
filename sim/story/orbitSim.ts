@@ -10,10 +10,11 @@
 import { createGame, seats } from '../../src/game/game'
 import { seedRandom } from '../../src/game/random'
 import { orbitAt, startStoryTrip, storyTripResult, update } from '../../src/game/simulation'
-import { STEP, STORY_SPEED } from '../../src/game/tuning'
+import { SHIELDS, STEP, STORY_SPEED, shieldDrops } from '../../src/game/tuning'
+import { ORE_KEPT } from '../../src/story/numbers'
 import type { Game } from '../../src/game/types'
 import {
-  afterLeaving, canGoBack, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
+  afterLeaving, canGoBack, canRecharge, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, recharge, startFlying, still, tripSetup,
   type Boat, type StoryState,
 } from '../../src/story/story'
 import { decide, records, type Skill } from './storySim'
@@ -21,9 +22,13 @@ import { decide, records, type Skill } from './storySim'
 export interface Pilot { takeEvery: boolean; stayAtShields: number; boat: 'biggest' | 'four' }
 export const STAYS: Pilot = { takeEvery: false, stayAtShields: 2, boat: 'biggest' }
 
-/** The rules flown: the speed gained a lap, and whether a flight back starts with full shields (built) or keeps those left (as play tested 2026-11-22). */
-export interface Rules { gain: number; recharge: boolean }
-export const BUILT: Rules = { gain: STORY_SPEED.gain, recharge: true }
+/**
+ * The rules flown: the speed gained a lap, and the shields. `ore`: the rules as built (2026-12-05, shields cost ore; src/story), with the
+ * pilot recharging whenever it can ('always') or only a boat at 1 shield or none ('low'). Without it, the rules before: a flight back
+ * starts with full shields (0.6.1, `recharge`) or keeps those left (as play tested 2026-11-22).
+ */
+export interface Rules { gain: number; recharge: boolean; ore?: 'always' | 'low' }
+export const BUILT: Rules = { gain: STORY_SPEED.gain, recharge: false, ore: 'always' }
 
 function prng(seed: number) {
   let rs = seed >>> 0
@@ -66,31 +71,46 @@ export function flyBuiltStory(seed: number, sk: Skill, p: Pilot, rules: Rules = 
   try { return fly(seed, sk, p, rules) } finally { STORY_SPEED.gain = built }
 }
 
-/** The shields the next flight would go out with: what the stop shows the pilot. */
-const nextShields = (s: StoryState, rules: Rules) => rules.recharge ? tripSetup({ ...s, phase: 'flying' }).shields : s.shields
-
 function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
   const rand = prng(seed * 7919 + 13)
   let s: StoryState = startFlying(newStory())
-  let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0, lapSeconds = 0, laps = 0, lastTrips = 0, stuckBoats = 0, stuckAboard = 0
+  let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0, lapSeconds = 0, laps = 0, lastTrips = 0, stuckBoats = 0, stuckAboard = 0, oreAtDrop = -1
+  // the rules before shields cost ore: one count of shields left, kept for a flight back, full again at a new moon or a new boat
+  let kept = SHIELDS
+  const pickFrom = (ready: Boat[]) => (p.boat === 'four' && ready.includes(1) ? 1 : ready[ready.length - 1]) as Boat
+  const wouldRecharge = (x: StoryState, b: Boat) => !!rules.ore && canRecharge({ ...x, phase: 'picker' }, b) && (rules.ore === 'always' || x.boatShields[b - 1] <= 1)
+  /** The shields the next flight would go out with: what the stop shows the pilot. */
+  const nextShields = (x: StoryState) => {
+    if (!rules.ore) return rules.recharge ? SHIELDS : kept
+    const b = pickFrom(readyBoats(x))
+    return wouldRecharge(x, b) ? SHIELDS : x.boatShields[b - 1]
+  }
   for (let guard = 0; guard < 300 && s.phase !== 'ending'; guard++) {
     if (s.phase === 'picker') {
-      const ready = readyBoats(s)
-      s = pickBoat(s, (p.boat === 'four' && ready.includes(1) ? 1 : ready[ready.length - 1]) as Boat)
+      const b = pickFrom(readyBoats(s))
+      if (wouldRecharge(s, b)) s = recharge(s, b)
+      s = pickBoat(s, b)
     } else if (s.phase === 'flying') {
       const t = tripSetup(s)
-      if (!rules.recharge && t.isReturn) t.shields = s.shields       // as play tested: a flight back keeps the shields left
+      if (!rules.ore) {                                              // the free recharge (0.6.1), or as play tested: a flight back keeps the shields left
+        t.shields = rules.recharge ? Math.max(kept, SHIELDS) : t.isReturn ? kept : SHIELDS
+        t.drops = t.isReturn ? 0 : shieldDrops(t.level)
+      }
       if (t.oneWormhole) lastTrips++
       const f = flight(t, sk, p, (seed * 104729 + (n++) * 7907) >>> 0)
       seconds += f.seconds; flights++; stays += f.stays
       if (!f.result.destroyed && f.laps > 0) { lapSeconds += f.seconds; laps += f.laps }
+      const moon = s.moon
       s = endTrip(s, f.result, rand)
+      kept = f.result.destroyed || f.result.stuck ? SHIELDS : f.result.shieldsLeft
+      if (s.moon !== moon) kept = SHIELDS
       if (s.lastTrip?.stuck) { stuckBoats++; stuckAboard += s.lastTrip.picked }
     } else if (s.phase === 'stop') {
       if (s.trips === 1 && still(s) === 0 && s.moon <= 3) oneFlight++
-      const back = canGoBack(s) && (s.lastTrip!.destroyed || nextShields(s, rules) >= p.stayAtShields)
+      const back = canGoBack(s) && (s.lastTrip!.destroyed || nextShields(s) >= p.stayAtShields)
+      if (!back) kept = SHIELDS
       s = back ? goBack(s) : afterLeaving(goOn(s))
-    } else if (s.phase === 'oreChoice') s = chooseOre(s, 'drop', rand)
+    } else if (s.phase === 'oreChoice') { oreAtDrop = s.ore; s = chooseOre(s, 'drop', rand) }
     else if (s.phase === 'lanternChoice') s = chooseLantern(s, 'stay')
   }
   const left = [0, 1, 2, 3, 4, 5].reduce((a, m) => a + still(s, m), 0)
@@ -99,5 +119,6 @@ function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
     home06: s.ending === 'home' || s.ending === 'lightThatStayed' || s.ending === 'lightboat' ? s.saved[6] : 0,
     out: s.moon < 6, boatsLost: s.boatsLost, full: lanternAboard(s) >= 70, flights, stays, minutes: seconds / 60, oneFlight,
     lapSeconds, laps, lastTrips, stuckBoats, stuckAboard,
+    recharges: s.oreSpent, oreAtDrop, reachedDrop: oreAtDrop >= 0, nothingToDrop: !!rules.ore && oreAtDrop >= 0 && oreAtDrop <= ORE_KEPT,
   }
 }

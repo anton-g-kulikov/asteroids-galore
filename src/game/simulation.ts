@@ -31,20 +31,15 @@ export function startGame(g: Game): void {
 
 /**
  * A run as the player starts it: the run is set up from its seed as `startGame`
- * does, then the ship flies in from below the field for LAUNCH_TIME, and only
- * then is it in play. Every later mission starts with the same fly-in (see `nextLevel`). The fly-in draws nothing from the seed, so the run that
- * follows is the one `startGame` deals. It is also the time the music takes to load.
+ * does, then the ship comes out of a wormhole at its place for LAUNCH_TIME, and only
+ * then is it in play. Every later mission starts the same way (see `nextLevel`): the owner,
+ * 2026-12-05, "each mission should start by flying ship from a wormhole", arcade too. The start
+ * draws nothing from the seed, so the run that follows is the one `startGame` deals.
  */
 function launch(g: Game, fresh = true): void {
   if (fresh) startGame(g)
-  g.ship.y = launchY(g, 0)
+  g.ship.y = shipHome(g)
   setState(g, 'launch')
-}
-
-/** The ship's height `t` seconds into the fly-in: from below the field, slowing as it arrives. */
-function launchY(g: Game, t: number): number {
-  const k = 1 - Math.min(1, t / LAUNCH_TIME)
-  return shipHome(g) + (g.H - shipHome(g) + g.ship.r * 3) * k ** 3
 }
 
 
@@ -109,11 +104,10 @@ function nextLevel(g: Game, ship: number): void {
   g.spawnTimer = Math.max(g.spawnTimer, 1.2)    // short breather
   g.rescueTimer = 4
   buzz([40, 60, 40])
-  // the ship flies in from below, as at the start of a run: at the centre and straight, nothing kept from the last mission
-  g.ship.x = g.W / 2; g.ship.vx = 0
+  // the ship comes out of a wormhole, as at the start of a run: at the centre and straight, nothing kept from the last mission
+  g.ship.x = g.W / 2; g.ship.vx = 0; g.ship.y = shipHome(g)
   g.wells = [newWell(g, g.ship.x)]
   setState(g, 'launch')
-  g.ship.y = launchY(g, 0)
 }
 
 // Flying into the wormhole ends the level: the crew on board are delivered and
@@ -221,7 +215,7 @@ const isFull = (g: Game): boolean => g.onboard >= seats(g)
 // A shield arc flown through: one more shield, up to what a ship can hold.
 function takeDrop(g: Game, d: { x: number; y: number; r: number }): void {
   g.shields = Math.min(MAX_SHIELDS, g.shields + 1)
-  emit(g, { kind: 'shield' })
+  emit(g, g.story ? { kind: 'shield', ore: true } : { kind: 'shield' })   // in story every shield in flight is a piece of light0re
   for (let i = 0; i < 12; i++) {
     const a = rand(0, 6.283), v = rand(40, 160) * g.U
     g.particles.push({ x: d.x, y: d.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(0.2, 0.5), max: 0.5, size: rand(1.5, 3) * g.U, color: '#7fdcff' })
@@ -262,13 +256,13 @@ export const targetOf = (g: Game): number => g.story?.target ?? levelTarget(g.le
  */
 export function startStoryTrip(g: Game, t: {
   level: number; boat: number; people: number; isReturn: boolean; shields: number
-  startSpeed: number; target: number; captainAboard: boolean; oneWormhole?: boolean
+  startSpeed: number; target: number; captainAboard: boolean; oneWormhole?: boolean; drops?: number
 }): void {
   g.seed = newSeed()
   startGame(g)
   g.level = t.level; g.shipType = t.boat; g.pick = t.boat; g.ship.r = shipRadius(t.boat); g.shields = t.shields
-  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, waiting: 0, lap: 0, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null }
-  if (t.isReturn) g.dropCount = shieldDrops(t.level)            // no shield drops on a flight back
+  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, waiting: 0, lap: 0, lapAt: 0, passedAt: null, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null,
+    drops: t.drops ?? (t.isReturn ? 0 : shieldDrops(t.level)) }  // no shield drops on a flight back, unless set
   if (t.level > 1) g.rescueTimer = 4                            // the first crew comes as it does on arriving at a mission in arcade
   g.speed = storySpeed(g, g.story)
   launch(g, false)
@@ -319,7 +313,7 @@ function dealStory(g: Game, s: StoryFlight): void {
  */
 function storyGate(g: Game, s: StoryFlight, dt: number): void {
   const lap = Math.floor(g.levelScore / s.target)
-  if (lap > s.lap) { s.lap = lap; s.onMoon += s.waiting; s.waiting = 0 }   // the lap has ended: those left behind in it are on the moon again
+  if (lap > s.lap) { s.lap = lap; s.lapAt = g.levelTime; s.onMoon += s.waiting; s.waiting = 0 }   // the lap has ended: those left behind in it are on the moon again
   if (s.stranded !== null) { s.stranded += dt; if (s.stranded >= STUCK_SECONDS) setState(g, 'between'); return }
   if (g.wormhole || (s.oneWormhole && s.gates >= 1)) return
   if (lap > s.gates && g.levelTime >= LEVEL_MIN_TIME) { s.gates = lap; openWormhole(g); return }
@@ -340,7 +334,6 @@ export function update(g: Game, dt: number, steer: number): void {
     if (s.y > 1) { s.y -= 1; s.x = Math.random() }   // scenery: not dealt from the seed
   }
 
-  if (g.state === 'launch') ship.y = launchY(g, g.stateTime)
   if (g.state === 'play') playerAndSpawns(g, dt, steer, scroll)
 
   for (let i = g.wells.length - 1; i >= 0; i--) {
@@ -472,6 +465,7 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
     } else if (g.wormhole.y - g.wormhole.r > H + 10) {
       g.wormhole = null
       g.wormTimer = nextWormWait(g)
+      if (g.story) g.story.passedAt = g.levelTime
       if (g.story?.oneWormhole) g.story.stranded = 0
     }
   }
@@ -513,7 +507,7 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
 
   // Shield drops: a fixed number per level, evenly spaced by distance, so
   // everyone is offered the same. Every few arrive as a choice against crew.
-  const drops = shieldDrops(g.level)
+  const drops = g.story?.drops ?? shieldDrops(g.level)
   if (g.dropCount < drops && g.levelScore >= targetOf(g) * DROPS_WITHIN * (g.dropCount + 1) / drops) {
     g.dropCount++
     // a full ship has no use for crew: its choice arrives as a plain shield
@@ -526,8 +520,10 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
   if (g.level === 1 && g.distance < FIRST_RESCUE) return
   // A full ship is sent no crew: the sky empties, which says "full, take them
   // home" without a word. When a seat opens the next planetoid follows after
-  // a short wait.
-  if (isFull(g)) { g.rescueTimer = SEAT_WAIT; return }
+  // a short wait. Not in story: the moon's people still come past a full boat,
+  // to be seen and left for the next lap (the owner, 2026-12-05: "I should see
+  // them and fly by them, as I can't pick up them").
+  if (isFull(g) && !g.story) { g.rescueTimer = SEAT_WAIT; return }
   g.rescueTimer -= dt
   if (g.rescueTimer <= 0) {
     g.rescueCount++

@@ -90,3 +90,19 @@ test('MUTE-05 the speaker, the note and the gauge light up the same way when on'
   expect(look(ctx => drawFpsButton(ctx, g, true))).toEqual(on)
   expect(look(ctx => drawFpsButton(ctx, g, false))).toEqual(off)
 })
+
+test('MUTE-06 on a story screen that is not a flight both switches show top right, whatever the game behind it is doing, and only there are taps taken', async () => {
+  const { musicButtonRect, onMusicButton, showsMusicButton } = await import('../../src/music/musicButton')
+  for (const state of ['menu', 'between', 'over', 'won'] as const) {
+    const g = game(state), r = muteButtonRect(g, true), m = musicButtonRect(g, true)
+    expect(showsMute(g, true, true)).toBe(true)
+    expect(showsMusicButton(g, true, true)).toBe(true)
+    expect(showsMute(g, false, true)).toBe(false)                             // no Web Audio: none
+    expect(r.y + r.h).toBeLessThan(g.H * 0.17 - 30)                           // top right, even where arcade's end screens put it at the foot
+    expect(m.x + m.w).toBeLessThanOrEqual(r.x - 4)
+    // the chain of moons (seven at most, 24 apart, centred) ends left of the note
+    expect(g.W / 2 + 3 * 24 * g.U + 6 * g.U).toBeLessThan(m.x + 12 * g.U)
+    expect(onMuteButton(g, r.x + r.w / 2, r.y + r.h / 2, true, true)).toBe(true)
+    expect(onMusicButton(g, m.x + m.w / 2, m.y + m.h / 2, true, true)).toBe(true)
+  }
+})

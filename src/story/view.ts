@@ -86,11 +86,19 @@ export interface StoryScreenView {
 
 /** The boat picker: arcade's, with lost boats as broken outlines and a hold bar under the one held. */
 export interface PickerView {
-  /** The boats in order, 1 to 3, as arcade's ship numbers: on offer, or lost (kept in place, cannot be chosen). Stowed boats are not shown. */
-  boats: { ship: 1 | 2 | 3; lost: boolean }[]
-  /** The boat being held, and how far its bar has filled, 0 to 1. */
+  /**
+   * The boats in order, 1 to 3, as arcade's ship numbers: on offer, or lost (kept in place, cannot be chosen). Stowed boats are not shown.
+   * `shields`: the boat's own, drawn as in flight (up to 5). `recharge`, above a ready boat with fewer than 3: `offered` while the
+   * Lantern has ore to spare, `noOre` once it has none (NO ORE TO SPARE); null above a boat with 3 or more, or a lost one.
+   */
+  boats: { ship: 1 | 2 | 3; lost: boolean; shields: number; recharge: 'offered' | 'noOre' | null }[]
+  /** The boat being held to choose it, and how far its bar has filled, 0 to 1. */
   held: 1 | 2 | 3 | null
+  /** The boat whose recharge is being held (its own small bar fills with `progress`); a recharge and a choice are never held at once. */
+  recharging: 1 | 2 | 3 | null
   progress: number
+  /** The Lantern's light0re, in recharges, and the least it keeps for Earth: `ORE 38 · 4 KEPT FOR HOME`. A recharge costs 1. */
+  ore: { load: number; kept: number }
   /** Leaving m05n: the boat held turns its glass green (it is the one the captain flies). */
   captainAboard: boolean
 }

@@ -2,6 +2,7 @@
 // and which of the eight endings have been reached (the manifest's lamps, the one thing kept
 // between stories). Nothing goes to the cloud.
 
+import { ORE_KEPT } from './numbers'
 import { ENDINGS, newStory, type Ending, type StoryState } from './story'
 
 export type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -26,6 +27,14 @@ export function loadStory(store: Store | null): StoryState | null {
     const v1 = s as { foremanHeard?: boolean }
     if (!('m06nHeard' in s)) s.m06nHeard = v1.foremanHeard ?? (s.moon ?? 0) >= 5
     s.boats = (s.boats as string[]).map(b => b === 'lost' ? 'lost' : 'ready') as StoryState['boats']
+    // saved before shields cost ore: every boat full, the ore whole while it is aboard, nothing spent
+    const old = s as { shields?: number }
+    if (!('boatShields' in s)) {
+      s.boatShields = [fresh.boatShields[0], fresh.boatShields[1], fresh.boatShields[2]]
+      s.ore = s.oreAboard === false ? ORE_KEPT : fresh.ore
+      s.oreSpent = 0
+      delete old.shields
+    }
     if (Object.keys(fresh).some(k => !(k in s)) || s.phase === 'ending') return null
     return s as StoryState
   } catch { return null }

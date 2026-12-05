@@ -11,7 +11,7 @@ export type SoundEvent =
   | { kind: 'full' }                                // the ship has just filled
   | { kind: 'missed'; count: number }               // crew left behind, or thrown off by a hit
   | { kind: 'hit'; size: number; shieldsLeft: number }   // a hit that burned a shield: the rock's radius (field units) and the shields left
-  | { kind: 'shield' }                              // a shield arc taken
+  | { kind: 'shield'; ore?: boolean }               // a shield arc taken; in story, a piece of light0re (a shield all the same)
   | { kind: 'wormhole' }                            // a wormhole has appeared
   | { kind: 'enter' }                               // flown into a wormhole, on to the results
   | { kind: 'home' }                                // the last wormhole: the run is home

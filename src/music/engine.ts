@@ -15,7 +15,12 @@ import {
 /** For checking the music by hand: is it playing, at what tempo, and how many tempo changes Tone.js is holding. */
 export interface MusicInspector { transport: string; bpm: number; tempoEvents: number; context: string }
 
-export function createMusicEngine(context: AudioContext): MusicEngine & { inspect(): MusicInspector; duckBass(time: number, hold: number): void } {
+export function createMusicEngine(context: AudioContext): MusicEngine & {
+  inspect(): MusicInspector
+  duckBass(time: number, hold: number): void
+  /** The sound still starves without the reverb (on): the pad goes light from the next chord, for the run; off: the full pad again. */
+  lightPad(on: boolean): void
+} {
   useGameContext(context)
   const T = Tone.getTransport()
 
@@ -48,6 +53,10 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
   const padFilter = new Tone.Filter(I.padFilter as Partial<Tone.FilterOptions>).connect(padPump)
   const chorus = new Tone.Chorus(I.chorus).connect(padFilter).start()
   const pad = new Tone.PolySynth(Tone.Synth, I.pad as Partial<Tone.SynthOptions>).connect(chorus)
+  // The light pad, for a phone whose sound still starves once the reverb has stepped down: built now, idle until
+  // needed. It takes over at the next chord; the full pad's last chord rings out, then the chorus stops and is cut off.
+  const padLight = new Tone.PolySynth(Tone.Synth, { ...I.pad, ...I.padLight } as Partial<Tone.SynthOptions>).connect(padFilter)
+  let light = false, chorusCut = false, cutChorus: ReturnType<typeof setTimeout> | undefined
   // Bass: a plucked saw on every eighth note.
   const bassUnder = new Tone.Gain(1).connect(gate.bass)          // steps back under the effects' bass (duckBass)
   const bassPump = new Tone.Gain(1).connect(bassUnder)
@@ -120,7 +129,12 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
 
   function play(n: Note, time: number) {
     switch (n.voice) {
-      case 'pad': pad.triggerAttackRelease(n.notes.map(x => hz(x, n.semis)), Tone.Time('2m').toSeconds() * I.padLength, time, n.vel); break
+      case 'pad':
+        (light ? padLight : pad).triggerAttackRelease(n.notes.map(x => hz(x, n.semis)), Tone.Time('2m').toSeconds() * I.padLength, time, n.vel)
+        if (light && !chorusCut && cutChorus === undefined) {        // the full pad's last chord has been let go by now: its release, then the chorus goes
+          cutChorus = setTimeout(() => { if (light) { chorus.stop(); chorus.disconnect(); chorusCut = true } cutChorus = undefined }, (time - Tone.now() + I.pad.envelope.release + 0.1) * 1000)
+        }
+        break
       case 'bass': bass.triggerAttackRelease(hz(n.notes[0], n.semis), n.dur, time, n.vel); break
       case 'kick': kick.triggerAttackRelease(hz(n.notes[0], n.semis), n.dur, time); break
       case 'snare': snare.triggerAttackRelease(n.dur, time, n.vel); break
@@ -206,14 +220,14 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
       for (const g of fades) { g.cancelScheduledValues(t); g.rampTo(0, over, t) }
       playing = false
       ending = false
-      setTimeout(() => { if (!playing) { T.stop(); pad.releaseAll() } }, over * 1000 + 80)
+      setTimeout(() => { if (!playing) { T.stop(); pad.releaseAll(); padLight.releaseAll() } }, over * 1000 + 80)
     },
     gameOver() {
       if (!playing) return
       const t = Tone.now()
       buildEndBass()
       for (const g of fades) { g.cancelScheduledValues(t); g.rampTo(0, MUSIC.over.fade, t) }   // the loop fades out under the destroyed sound...
-      pad.releaseAll(t)
+      pad.releaseAll(t); padLight.releaseAll(t)
       apply(tracker.gameOver(t))                  // ...as the tempo ramps down: one ramp
       ending = true; overStep = 0
     },
@@ -223,6 +237,13 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
       seq.drop(ids)
     },
     setOn,
+    lightPad(on) {
+      if (on === light) return
+      light = on
+      if (on) return                              // from the next chord
+      clearTimeout(cutChorus); cutChorus = undefined
+      if (chorusCut) { chorus.connect(padFilter); chorus.start(); chorusCut = false }   // a new run: the full pad and its chorus
+    },
     duckBass(time, hold) {
       const d = I.bassUnderFx, g = bassUnder.gain
       g.cancelAndHoldAtTime(time)                 // a new one while ducked holds where it is, never jumping back up

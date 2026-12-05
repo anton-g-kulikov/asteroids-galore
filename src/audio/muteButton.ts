@@ -1,9 +1,9 @@
 import type { Game } from '../game/types'
 
 // The mute control: a small speaker in the top right corner of the start
-// screen and of the results screens between missions, and in the bottom right
-// corner of the end screens (their top corners hold the leaderboard and share
-// buttons), with no word. Drawn here rather than with the rest of the screen,
+// screen, of the results screens between missions and of every story screen
+// that is not a flight, and in the bottom right corner of the end screens
+// (their top corners hold the leaderboard and share buttons), with no word. Drawn here rather than with the rest of the screen,
 // so the drawing code does not need to know about sound. `M` on a keyboard
 // toggles it anywhere.
 
@@ -16,37 +16,39 @@ export function iconStyle(ctx: CanvasRenderingContext2D, on: boolean): void {
   ctx.strokeStyle = ctx.fillStyle = on ? '#7fdcff' : '#ffffff'
 }
 
-/** Where the icon is, in play-field units; a tap anywhere in it toggles sound. */
-export function muteButtonRect(g: Game): { x: number; y: number; w: number; h: number } {
+/** Where the icon is, in play-field units; a tap anywhere in it toggles sound. On a story screen (`story`), always top right. */
+export function muteButtonRect(g: Game, story = false): { x: number; y: number; w: number; h: number } {
   const { W, U } = g
   const size = Math.max(40, 44 * U)
-  const y = isEnd(g) ? g.H - 14 - size : 44 * U + 8 - size / 2
+  const y = isEnd(g) && !story ? g.H - 14 - size : 44 * U + 8 - size / 2
   return { x: W - 14 - size, y, w: size, h: size }
 }
 
 const isEnd = (g: Game): boolean => g.state === 'over' || g.state === 'won'
 
 /**
- * On every screen that waits for a tap: the start screen, between missions and
- * the end screens (not over the leaderboard). Not in flight or the fly-in,
- * where a tap steers. Only where the browser can play sound.
+ * On every screen that waits for a tap: the start screen, between missions,
+ * the end screens (not over the leaderboard), and every story screen that is
+ * not a flight (`story`: the owner, 2026-12-05, "We need music/sfx controls on
+ * each non-flight screen"). Not in flight or the fly-in, where a tap steers.
+ * Only where the browser can play sound.
  */
-export const showsMute = (g: Game, audio: boolean): boolean =>
-  audio && (g.state === 'menu' || g.state === 'between' || (isEnd(g) && !g.boardOpen))
+export const showsMute = (g: Game, audio: boolean, story = false): boolean =>
+  audio && (story || g.state === 'menu' || g.state === 'between' || (isEnd(g) && !g.boardOpen))
 
 /**
  * True when a tap at (x, y), in play-field units, lands on the icon. Such a tap
  * is only a mute: it must not also start a run, choose a ship or move on.
  */
-export function onMuteButton(g: Game, x: number, y: number, audio: boolean): boolean {
-  if (!showsMute(g, audio)) return false
-  const r = muteButtonRect(g)
+export function onMuteButton(g: Game, x: number, y: number, audio: boolean, story = false): boolean {
+  if (!showsMute(g, audio, story)) return false
+  const r = muteButtonRect(g, story)
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h
 }
 
-export function drawMuteButton(ctx: CanvasRenderingContext2D, g: Game, muted: boolean): void {
+export function drawMuteButton(ctx: CanvasRenderingContext2D, g: Game, muted: boolean, story = false): void {
   const { U } = g
-  const r = muteButtonRect(g), cx = r.x + r.w / 2, cy = r.y + r.h / 2, s = 7 * U
+  const r = muteButtonRect(g, story), cx = r.x + r.w / 2, cy = r.y + r.h / 2, s = 7 * U
   ctx.save()
   iconStyle(ctx, !muted)
   ctx.lineWidth = 1.6 * U

@@ -371,6 +371,31 @@ Each step ends with a three-minute flight on both Pixels, on the cable, before t
 
 - **What is left on a hot 4a is the music without the room:** the pad and its chorus, playing nearly alone at the speeds flown. A cool 4a has no gaps.
 
+**The pad's second stage, measured (hot 4a, status 2, the room off, three passes; starved in flight / seconds after the crash):**
+
+| Pad | Flight | After the crash |
+|---|---|---|
+| As built (three saws, chorus) | 0%, 9%, 0% | clean, clean, 70% and 24% |
+| Without the chorus | 14%, 0%, 0% | clean all three |
+| One saw, with the chorus | 7%, 10%, 16% | up to 74% for 4 s; up to 20%; clean |
+| **One saw, without the chorus** | **0%, 0%, 0%** | **clean all three** |
+| Off (for reference) | 0%, 6%, 0% | clean all three |
+
+- **One plain saw without the chorus was as clean as no pad at all,** every time. One saw with the chorus was the worst: the chorus is the heavier half.
+- Levels matched by the Composer: one plain saw without the chorus at −20.9 (−4.9 dB). The sound page (version 49) has the four to compare by ear.
+
+**Built: the pad as the second stage (the owner, 2026-12-05, through the Composer: "Yes, ship it").** If the sound still starves 1.5 s after the room has stepped down, new chords play on one plain saw (`padLight` in `src/music/score.ts`); once the last full chord has released, the chorus is stopped and cut off. A new run or story flight brings back both. Test SFX-15.
+- **Checked on the hot 4a (status 2), four runs of 70 s, starved by second:**
+
+| Run | Before stage 1 | Stage 1 (the room) | Stage 2 (the pad) | Rest of the flight |
+|---|---|---|---|---|
+| 1 | clean 3 s | 40%, 100% | 80% in its first second | clean but one 56% second at ×1.43 |
+| 2 | clean 4 s | 62%, 102% | 32% | clean |
+| 3 | 24% | 96%, then 8% | not needed | clean |
+| 4 | clean 5 s | 66%, 100% | 30% | clean |
+
+- End screens clean, but for one 14% and one 8% second. Before the stages a hot 4a was starved 59–90% through a flight; now about two broken seconds early in each run, then little or nothing.
+
 - **So on a hot 4a the sound in flight is what is still too much,** not the crash. It fits on a cool phone, and with heat the phone's cores slow until it no longer does. Next levers: a somewhat larger audio buffer, now that the work fits in real time and only bursts are left (the largest was useless only when the work itself did not fit); or finding what is still heavy in the music in flight.
 
 

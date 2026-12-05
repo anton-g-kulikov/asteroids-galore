@@ -37,10 +37,7 @@ test('STORY-F2 crew come as arcade sends them, but only the moon\'s own people: 
   }
   expect([g.saved + g.onboard <= 5, g.story!.onMoon + g.asteroids.reduce((a, x) => a + (x.planet ? x.people : 0), 0) >= 0]).toEqual([true, true])
   expect(dealt).toBeGreaterThanOrEqual(5)                            // all five came, some more than once if they drifted past
-  const full = trip()
-  let any = 0
-  for (let i = 0; i < 60 * 60 && orbitAt(full.g).laps < 1; i++) { full.g.shields = 9; full.g.grace = 9; full.g.onboard = 4; full.g.wormhole = null; update(full.g, STEP, 0); any += planetoidPeople(full.g, new Set()) }
-  expect([any, full.g.story!.onMoon]).toEqual([0, 7])                // a full boat is sent no crew, as in arcade
+  // a full boat is still sent the moon's people (STORY-F14), unlike arcade
 })
 
 test('STORY-F3 a hit costs a shield and nothing else: nobody is thrown off', () => {
@@ -219,4 +216,44 @@ test('STORY-F13 nobody comes twice in a lap: a moon of two, never picked up, sen
   const empty = trip({ people: 0 })
   for (let i = 0; i < 80 * 60 && empty.g.rescueCount < DILEMMA_EVERY; i++) { empty.g.shields = 9; empty.g.grace = 9; empty.g.wormhole = null; update(empty.g, STEP, 0) }
   expect([empty.g.rescueCount, empty.g.slowWatch]).toEqual([DILEMMA_EVERY, null])
+})
+
+test('STORY-F14 a full boat still sees the moon\'s people: their planetoids come past it, nobody gets aboard, and they wait for the next lap', () => {
+  const { g } = trip({ people: 10 })
+  const seen = new Set<object>()
+  let dealt = 0, most = 0
+  for (let i = 0; i < 60 * 60 && orbitAt(g).laps < 1; i++) {
+    g.shields = 9; g.grace = 9; g.wormhole = null; g.onboard = 4; calm(g)   // the four-seater, full
+    update(g, STEP, 0)
+    dealt += planetoidPeople(g, seen)
+    most = Math.max(most, g.onboard)
+  }
+  expect(dealt).toBeGreaterThan(0)                                     // they come, as they would to a boat with room
+  expect(most).toBe(4)                                                 // nobody gets aboard a full boat
+  expect(g.story!.onMoon + g.story!.waiting + g.asteroids.reduce((a, x) => a + (x.planet ? x.people : 0), 0)).toBe(10)   // nobody is lost: on the moon, waiting or in sight
+})
+
+test('STORY-F15 a story flight brings the drops it is given, each a piece of light0re: taken, it is a shield (up to 5) and says it is ore; the lap\'s start is kept for the orbit view', () => {
+  const { g } = trip({ level: 5, drops: 2, isReturn: true, shields: 1 })
+  expect(g.story!.drops).toBe(2)
+  const none = trip({ level: 5, isReturn: true }).g
+  expect(none.story!.drops).toBe(0)                                     // a flight back with nothing set: none
+  expect(trip({ level: 5 }).g.story!.drops).toBe(shieldDrops(5))        // a first flight: the mission's own
+  fly(g, 1)
+  g.drops.push({ x: g.ship.x, y: g.ship.y, r: 16, fall: 0 })
+  g.events.length = 0
+  update(g, STEP, 0)
+  expect(g.shields).toBe(2)
+  expect(g.events).toContainEqual({ kind: 'shield', ore: true })
+  expect(g.story!.lapAt).toBe(0)
+  while (g.story!.lap < 1 && g.state === 'play') { untouched(g); calm(g); update(g, STEP, 0) }
+  expect(g.story!.lap).toBe(1)
+  expect(g.story!.lapAt).toBeCloseTo(g.levelTime, 1)                   // the lap turns as its wormhole opens above the field
+  expect(g.story!.passedAt).toBeNull()
+  const w = g.wormhole!
+  expect(w).not.toBeNull()
+  g.ship.x = w.x < g.W / 2 ? g.W - 20 : 20                              // well clear of it
+  while (g.wormhole && g.state === 'play') { untouched(g); calm(g); g.ship.x = w.x < g.W / 2 ? g.W - 20 : 20; update(g, STEP, 0) }
+  expect(g.story!.passedAt).toBeCloseTo(g.levelTime, 1)                 // gone by untaken: the moment is kept
+  expect(g.levelTime - g.story!.lapAt).toBeGreaterThan(1)               // seconds after the lap turned                   // the new lap began just now
 })

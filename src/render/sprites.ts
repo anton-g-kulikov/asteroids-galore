@@ -1,5 +1,5 @@
 import { curvature, ringRadius, shipMass } from '../game/game'
-import { GRACE, LAUNCH_TIME, shipGrid, shipSeats } from '../game/tuning'
+import { GRACE, shipGrid, shipSeats } from '../game/tuning'
 import type { Asteroid, Castaway, Drop, Game, Wormhole } from '../game/types'
 import { glow, text } from './text'
 
@@ -161,6 +161,60 @@ export function drawWormhole(ctx: CanvasRenderingContext2D, g: Game, w: Wormhole
   ctx.restore()
 }
 
+/** A level's first wormhole is as big as the one that ends it, in field units. */
+export const START_WORMHOLE_R = 34
+const clamp01 = (k: number): number => Math.max(0, Math.min(1, k))
+const easeOut = (k: number): number => 1 - (1 - k) * (1 - k)
+
+/**
+ * Where a level's start stands, `p` from 0 to 1 through it (the owner, 2026-12-05: "each mission should start by flying
+ * ship from a wormhole", and arcade's too): the wormhole opens over the first 0.3, the ship comes out of it from 0.2
+ * to 0.7, and the wormhole closes behind it from 0.65. `r`: the wormhole's share of its full size. `ship`: the ship's
+ * scale, which is also how far it is out: nothing before the wormhole opens, a quarter once it is open, then whole.
+ */
+export function startWormholeAt(p: number): { r: number; ship: number } {
+  const open = easeOut(clamp01(p / 0.3)), close = easeOut(clamp01((p - 0.65) / 0.35)), out = easeOut(clamp01((p - 0.2) / 0.5))
+  return { r: open * (1 - close), ship: open * (0.25 + 0.75 * out) }   // no ship before there is a wormhole
+}
+
+/** The wormhole a level starts from, where the ship stands, drawn as every wormhole is; nothing once it has closed. */
+export function drawStartWormhole(ctx: CanvasRenderingContext2D, g: Game, p: number): void {
+  const { r } = startWormholeAt(p)
+  if (r > 0.01) drawWormhole(ctx, g, { x: g.ship.x, y: g.ship.y, r: START_WORMHOLE_R * g.U * r })
+}
+
+/**
+ * A piece of light0re to pick up, in a story flight: in the Engineer's proposal every shield pickup in story becomes
+ * one, and flying through it gives the boat a shield there and then. A faceted crystal in the ore's blue, with the
+ * grain and the glint of the *Lantern*'s hold, so it reads as the same stuff and not as a rock or a person; it turns
+ * slowly and its halo breathes as a shield's does, so it reads as something to take.
+ */
+export function drawOre(ctx: CanvasRenderingContext2D, g: Game, d: { x: number; y: number; r: number }): void {
+  const { U, clock } = g, r = d.r
+  const P: [number, number][] = [[0, -1], [0.55, -0.35], [0.45, 0.6], [0, 1], [-0.45, 0.6], [-0.55, -0.35]]
+  ctx.save()
+  ctx.translate(d.x, d.y)
+  ctx.globalAlpha = 0.14 + 0.07 * Math.sin(clock * 6)
+  ctx.fillStyle = SHIELD_COLOR
+  ctx.beginPath(); ctx.arc(0, 0, r * 1.35, 0, Math.PI * 2); ctx.fill()
+  ctx.globalAlpha = 1
+  ctx.rotate(Math.sin(clock * 0.8) * 0.4)
+  ctx.lineJoin = 'round'
+  ctx.beginPath(); P.forEach(([a, b], i) => { if (i) ctx.lineTo(a * r, b * r); else ctx.moveTo(a * r, b * r) }); ctx.closePath()
+  ctx.fillStyle = 'rgba(127,220,255,.22)'; ctx.fill()
+  ctx.strokeStyle = SHIELD_COLOR; ctx.lineWidth = Math.max(1, r * 0.12); glow(ctx, SHIELD_COLOR, 10 * U); ctx.stroke(); glow(ctx)
+  // the facets, meeting a little off the middle
+  ctx.strokeStyle = 'rgba(127,220,255,.55)'; ctx.lineWidth = Math.max(0.7, r * 0.06); ctx.beginPath()
+  ctx.moveTo(0, -r); ctx.lineTo(0.1 * r, 0.1 * r); ctx.lineTo(0, r)
+  ctx.moveTo(-0.55 * r, -0.35 * r); ctx.lineTo(0.1 * r, 0.1 * r); ctx.lineTo(0.45 * r, 0.6 * r)
+  ctx.moveTo(0.55 * r, -0.35 * r); ctx.lineTo(0.1 * r, 0.1 * r); ctx.lineTo(-0.45 * r, 0.6 * r)
+  ctx.stroke()
+  // the glint
+  ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.85
+  ctx.beginPath(); ctx.arc(-0.18 * r, -0.45 * r, Math.max(0.8, r * 0.09), 0, Math.PI * 2); ctx.fill()
+  ctx.restore()
+}
+
 /** Shields look the same ahead of the ship, in the HUD and drifting down the field. */
 export const SHIELD_COLOR = '#7fdcff'
 export const SHIELD_SPREAD = 0.8   // half-width of a shield arc, in radians
@@ -284,35 +338,32 @@ export function drawHull(ctx: CanvasRenderingContext2D, r: number, type: number,
 }
 
 /**
- * The flame under the ship as it flies in at the start of a run, in the
- * exhaust's colours, flickering and shrinking as the ship slows into place.
+ * Shield `n` (from 0, nearest the nose) of a ship drawn at size `r` around the origin: one arc ahead of the nose, in the
+ * stroke style already set. The ship in flight and the boats on the story's picker draw their shields with it, so they
+ * look the same (the owner, 2026-12-05: "Shields on the ship selection screen should look exactly how they look in flight mode").
  */
-export function drawFlame(ctx: CanvasRenderingContext2D, g: Game): void {
-  const { ship, clock } = g
-  const r = ship.r, power = Math.max(0, 1 - g.stateTime / LAUNCH_TIME) ** 0.7
-  if (power <= 0) return
-  const len = r * (1.2 + 2.6 * power) * (0.85 + 0.15 * Math.sin(clock * 47))
+export function drawShieldArc(ctx: CanvasRenderingContext2D, r: number, n: number): void {
+  ctx.lineWidth = r * 0.14
+  ctx.beginPath()
+  ctx.arc(0, -r * 0.2, r * (1.75 + n * 0.34), -Math.PI / 2 - SHIELD_SPREAD, -Math.PI / 2 + SHIELD_SPREAD)
+  ctx.stroke()
+}
+
+/** A ship's shields as in flight, all lit: `count` arcs ahead of the nose of a ship drawn at size `r` around the origin. */
+export function drawShields(ctx: CanvasRenderingContext2D, r: number, count: number): void {
   ctx.save()
-  ctx.translate(ship.x, ship.y + r * 0.9)
-  ctx.lineJoin = 'round'
-  ctx.lineWidth = r * 0.12
-  ctx.globalAlpha = 0.5 + 0.5 * power
-  for (const [color, w, k] of [['#ffd166', 0.5, 1], ['#7fdcff', 0.28, 0.6]] as const) {
-    ctx.strokeStyle = color
-    glow(ctx, color, r * 0.6)
-    ctx.beginPath()
-    ctx.moveTo(-r * w, 0); ctx.lineTo(0, len * k); ctx.lineTo(r * w, 0)
-    ctx.stroke()
-  }
+  ctx.lineCap = 'round'; ctx.strokeStyle = SHIELD_COLOR; glow(ctx, SHIELD_COLOR, r * 0.5)
+  for (let n = 0; n < count; n++) drawShieldArc(ctx, r, n)
   ctx.restore()
 }
 
-/** The ship with its shields; `alpha` fades all of it, and `look` changes its glass. */
-export function drawShip(ctx: CanvasRenderingContext2D, g: Game, alpha = 1, look: HullLook = {}): void {
+/** The ship with its shields; `alpha` fades all of it, `look` changes its glass, and `scale` grows it out of a level's first wormhole. */
+export function drawShip(ctx: CanvasRenderingContext2D, g: Game, alpha = 1, look: HullLook = {}, scale = 1): void {
   const { ship, W, clock } = g
   const r = ship.r
   ctx.save()
   ctx.translate(ship.x, ship.y)
+  if (scale !== 1) ctx.scale(scale, scale)
   ctx.rotate(Math.max(-0.45, Math.min(0.45, ship.vx / (W * 1.4) * 0.45)))
   ctx.globalAlpha = alpha
   drawHull(ctx, r, g.shipType, g.onboard, true, look)
@@ -326,10 +377,7 @@ export function drawShip(ctx: CanvasRenderingContext2D, g: Game, alpha = 1, look
   const blink = safe ? (Math.sin(clock * 28) > 0 ? 0.95 : 0.25) : 1
   for (let n = 0; n < g.shields + (safe ? 1 : 0); n++) {
     ctx.globalAlpha = alpha * (n < g.shields ? blink : blink * 0.6 * Math.min(1, g.grace / GRACE * 1.5))
-    ctx.lineWidth = r * 0.14
-    ctx.beginPath()
-    ctx.arc(0, -r * 0.2, r * (1.75 + n * 0.34), -Math.PI / 2 - SHIELD_SPREAD, -Math.PI / 2 + SHIELD_SPREAD)
-    ctx.stroke()
+    drawShieldArc(ctx, r, n)
   }
   ctx.restore()
 }

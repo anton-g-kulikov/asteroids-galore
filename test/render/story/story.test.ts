@@ -8,9 +8,10 @@ import { devControlAt, devLayout, devPillRect, drawDevPanel, onDevPill } from '.
 import { drawLantern, drawMark } from '../../../src/render/story/lantern'
 import { groupedXs } from '../../../src/render/story/look'
 import { drawManifest } from '../../../src/render/story/manifest'
-import { drawOrbit, orbitBoatAt, orbitPoint, orbitWormholeAt, ORBIT_RISE } from '../../../src/render/story/orbit'
+import { drawOrbit, orbitBoatAt, orbitPoint, orbitStartAt, orbitTicks, orbitWormholeAt, ORBIT_RISE, LAP_END, RESET, wormholeLight } from '../../../src/render/story/orbit'
 import type { OrbitView } from '../../../src/render/story/orbit'
-import { drawStoryPicker, storyCardAt, storyCards } from '../../../src/render/story/picker'
+import { shipRadius } from '../../../src/game/tuning'
+import { drawStoryPicker, PICKER_SCALE, rechargeRect, storyCardAt, storyCards, storyRechargeAt } from '../../../src/render/story/picker'
 import { choiceSideAt, drawChain, drawStoryScreen, drawTransmission, LINE_CHARS, transmissionLength, wrapLine } from '../../../src/render/story/screen'
 import { startEntryAt, startEntryRects } from '../../../src/render/story/start'
 import type { DevPanelView, LanternView, ManifestView, MoonOutcome, PickerView, StoryScreenView, TransmissionView } from '../../../src/story/view'
@@ -202,7 +203,7 @@ test('STORY-R11 the cockpit glass is the ship\'s blue unless told, and a lost bo
 
 test('STORY-R12 the picker keeps a lost boat in its place, where it cannot be held', () => {
   const g = game()
-  const v: PickerView = { boats: [{ ship: 1, lost: true }, { ship: 2, lost: false }, { ship: 3, lost: false }], held: 3, progress: 0.5, captainAboard: true }
+  const v: PickerView = { boats: [{ ship: 1, lost: true, shields: 3, recharge: null }, { ship: 2, lost: false, shields: 1, recharge: 'noOre' }, { ship: 3, lost: false, shields: 3, recharge: null }], held: 3, recharging: null, progress: 0.5, ore: { load: 4, kept: 4 }, captainAboard: true }
   const cards = storyCards(g, v)
   expect(cards.map(c => c.ship)).toEqual([1, 2, 3])
   expect(cards[0].x + cards[0].w).toBeLessThanOrEqual(cards[1].x)
@@ -210,8 +211,39 @@ test('STORY-R12 the picker keeps a lost boat in its place, where it cannot be he
   expect(storyCardAt(g, v, cards[1].x + 5)).toBe(2)
   expect(storyCardAt(g, v, g.W - 1)).toBe(3)
   const r = recorder(); drawStoryPicker(r.ctx, g, v)
-  expect(r.texts()).toEqual(['HOLD TO CHOOSE'])
+  expect(r.texts()).toContain('HOLD TO CHOOSE')
   expect(r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0')).toHaveLength(1)   // the held boat's glass
+})
+
+test('STORY-R30 the picker shows each boat\'s shields as in flight, a held recharge above a boat with fewer than 3, and the ore over them', () => {
+  const g = game()
+  const v: PickerView = {
+    boats: [{ ship: 1, lost: false, shields: 1, recharge: 'offered' }, { ship: 2, lost: false, shields: 3, recharge: null }, { ship: 3, lost: true, shields: 0, recharge: null }],
+    held: null, recharging: 1, progress: 0.6, ore: { load: 38, kept: 4 }, captainAboard: false,
+  }
+  const r = recorder(); drawStoryPicker(r.ctx, g, v)
+  expect(r.texts()).toEqual(['ORE 38', ' · 4 KEPT FOR HOME', 'RECHARGE · 1 ORE', 'HOLD TO CHOOSE'])
+  // the shields: 1 + 3 arcs, drawn as the ship's in flight (STORY-R29); the lost boat has none
+  const shield = r.calls.filter(c => c.name === 'arc' && Math.abs((c.args[4] as number) - (c.args[3] as number) - 1.6) < 1e-9)
+  expect(shield).toHaveLength(4)
+  // the recharge being held fills from its left, 60% across
+  const cards = storyCards(g, v), rr = rechargeRect(g, cards[0])
+  expect(rr.y + rr.h).toBeLessThan(cards[0].y)
+  expect(r.calls.some(c => c.name === 'fillRect' && c.args[0] === rr.x && Math.abs((c.args[2] as number) - rr.w * 0.6) < 1e-9)).toBe(true)
+  // a touch on an offered recharge holds the recharge; elsewhere it is the boat as before
+  expect(storyRechargeAt(g, v, rr.x + rr.w / 2, rr.y + rr.h / 2)).toBe(1)
+  expect(storyRechargeAt(g, v, rr.x + rr.w / 2, cards[0].y + 40)).toBeNull()
+  const over2 = rechargeRect(g, cards[1])
+  expect(storyRechargeAt(g, v, over2.x + 5, over2.y + 5)).toBeNull()   // nothing offered above a boat with 3
+  // with no ore to spare the words stand there, and cannot be held
+  const none: PickerView = { ...v, boats: [{ ...v.boats[0], recharge: 'noOre' }, v.boats[1], v.boats[2]], recharging: null, ore: { load: 4, kept: 4 } }
+  const n = recorder(); drawStoryPicker(n.ctx, g, none)
+  expect(n.texts()).toContain('NO ORE TO SPARE')
+  expect(n.texts()).not.toContain('RECHARGE · 1 ORE')
+  expect(storyRechargeAt(g, none, rr.x + rr.w / 2, rr.y + rr.h / 2)).toBeNull()
+  // five shields fit inside the biggest boat's card: the fifth arc's top, at its line's outer edge, is below the card's top
+  const r3 = shipRadius(3) * PICKER_SCALE, centre = cards[2].y + cards[2].h - 14 - r3 * 0.95
+  expect(centre - r3 * 0.2 - r3 * (1.75 + 4 * 0.34) - r3 * 0.07).toBeGreaterThan(cards[2].y)
 })
 
 const manifest: ManifestView = {
@@ -293,7 +325,7 @@ test('STORY-R16 the DEV pill sits top centre and takes a thumb', () => {
   expect(onDevPill(g, g.W / 2, 120)).toBe(false)
 })
 
-const orbit = (extra: Partial<OrbitView> = {}): OrbitView => ({ at: 0.4, laps: 0, captainAboard: false, ...extra })
+const orbit = (extra: Partial<OrbitView> = {}): OrbitView => ({ at: 0.4, laps: 0, captainAboard: false, sinceLap: 10, sincePassed: null, lapParsecs: 500, ...extra })
 const discs = (calls: Call[], colour: string, r: number): Call[] => calls.filter((c, i) => c.name === 'arc' && c.args[2] === r && calls[i + 1]?.name === 'fill' && calls[i + 1].fillStyle === colour)
 
 test('STORY-R17 the orbit is a slight arc: its ends sit where the straight bar does and its middle stands 18 above them', () => {
@@ -310,7 +342,14 @@ test('STORY-R18 the orbit marks one pip per lap flown, and a wormhole only while
   const violet = (calls: Call[]) => calls.filter(c => c.name === 'stroke' && c.strokeStyle === '#b48cff').length
   const a = recorder(); drawOrbit(a.ctx, g, orbit({ laps: 2 }))
   expect(discs(a.calls, '#7fdcff', 2.4)).toHaveLength(2)
-  expect(violet(a.calls)).toBe(0)                       // no wormhole at the start
+  expect(violet(a.calls)).toBe(0)                       // no wormhole once past the first lap's start
+  const s0 = recorder(); drawOrbit(s0.ctx, g, orbit({ at: 0, laps: 0, sinceLap: 0 }))
+  expect(violet(s0.calls)).toBe(1)                      // the ring the flight began from, at the left end
+  expect(orbitStartAt({ laps: 0, sinceLap: 0 })).toBe(1)
+  expect(orbitStartAt({ laps: 0, sinceLap: 1 })).toBeGreaterThan(0)
+  expect(orbitStartAt({ laps: 0, sinceLap: 1 })).toBeLessThan(1)
+  expect(orbitStartAt({ laps: 0, sinceLap: 5 })).toBe(0)
+  expect(orbitStartAt({ laps: 1, sinceLap: 0 })).toBe(0)   // a later lap starts from the missed wormhole, not a ring
   g.wormhole = { x: 200, y: 100, r: 34 }
   const b = recorder(); drawOrbit(b.ctx, g, orbit({ laps: 1 }))
   expect(violet(b.calls)).toBe(1)
@@ -319,8 +358,8 @@ test('STORY-R18 the orbit marks one pip per lap flown, and a wormhole only while
 
 test('STORY-R19 the boat on the orbit is an open ">" at its mark, unfilled, in the line of light, and green when the captain is aboard', () => {
   const g = game()
-  const a = recorder(); drawOrbit(a.ctx, g, orbit({ laps: 1 }))
-  const p = orbitPoint(g, 0.5)
+  const a = recorder(); drawOrbit(a.ctx, g, orbit({ laps: 0 }))
+  const p = orbitPoint(g, 0.4 * LAP_END)
   const at = a.calls.findIndex(c => c.name === 'translate' && c.args[0] === p.x && c.args[1] === p.y)
   expect(at).toBeGreaterThan(-1)
   const boat = a.calls.slice(at)
@@ -331,11 +370,17 @@ test('STORY-R19 the boat on the orbit is an open ">" at its mark, unfilled, in t
   expect(b.calls.filter(c => c.name === 'stroke').pop()?.strokeStyle).toBe('#5dffa0')
 })
 
-test('STORY-R22 the orbit shows flying in circles: the mark eases to the top in the first lap and stays; a wormhole comes over the far end, meets the mark at the boat and fades behind it', () => {
-  expect(orbitBoatAt({ at: 0, laps: 0 })).toBe(0)
-  expect(orbitBoatAt({ at: 0.5, laps: 0 })).toBeCloseTo(0.375)
-  expect(orbitBoatAt({ at: 1, laps: 0 })).toBeCloseTo(0.5)
-  expect(orbitBoatAt({ at: 0.1, laps: 3 })).toBe(0.5)
+test('STORY-R22 the arc fills over each lap, waits near the end for the lap\'s wormhole, and goes back to the left in 0.4 s when it goes by untaken; a wormhole comes over the far end, meets the mark at the boat and fades behind it', () => {
+  const m = (at: number, laps: number, sinceLap: number, sincePassed: number | null) => orbitBoatAt({ at, laps, sinceLap, sincePassed })
+  expect(m(0, 0, 0, null)).toBe(0)
+  expect(m(0.5, 0, 20, null)).toBeCloseTo(0.5 * LAP_END)   // as far towards the lap's end as the boat is round the lap
+  expect(m(0.02, 1, 1, null)).toBe(LAP_END)                // the lap has turned: waiting for its wormhole
+  expect(m(0.05, 1, 3, 4)).toBe(LAP_END)                   // a wormhole went by before this lap turned: still waiting
+  expect(m(0.05, 1, 3, 0)).toBe(LAP_END)                   // this lap's wormhole goes by untaken
+  const back = [0.1, 0.2, 0.3].map(t => m(0.05, 1, 3 + t, t))
+  expect(back[0]).toBeGreaterThan(back[1]); expect(back[1]).toBeGreaterThan(back[2])   // going back
+  expect(m(0.06, 1, 3.4, RESET)).toBeCloseTo(0.06 * LAP_END)   // back, and growing again from where the boat is
+  expect(m(0.5, 2, 20, 17)).toBeCloseTo(0.5 * LAP_END)
   const g = game()
   const w = (y: number) => { g.wormhole = { x: 200, y, r: 34 }; return orbitWormholeAt(g, 0.5)! }
   expect(orbitWormholeAt(g, 0.5)).toBeNull()
@@ -347,6 +392,30 @@ test('STORY-R22 the orbit shows flying in circles: the mark eases to the top in 
   expect(behind.alpha).toBeGreaterThan(0); expect(behind.alpha).toBeLessThan(1)
   expect(0.5 - behind.t).toBeCloseTo(w(g.ship.y - 80).t - 0.5)
   expect(w(g.H + 10 + 34).alpha).toBeCloseTo(0)   // gone below the field: gone from the arc
+  expect(wormholeLight(1, 1)).toBe(1)             // at the right end, meeting the mark where a lap ends: in full view
+  expect(wormholeLight(1, 0.5)).toBe(0)           // at the right end, far from the mark: over the horizon
+  expect(wormholeLight(0.5, 0.2)).toBe(1)
+})
+
+test('STORY-R31 under the arc a ruler of the lap: a tick every 100 parsecs, a longer one every 500, closer on a longer orbit and sliding left by the parsecs flown', () => {
+  const short = orbitTicks({ at: 0, laps: 0, lapParsecs: 600 }), long = orbitTicks({ at: 0, laps: 0, lapParsecs: 1500 })
+  const gap = (ts: { t: number }[]) => ts[1].t - ts[0].t
+  expect(gap(short)).toBeCloseTo(100 / 600)
+  expect(gap(long)).toBeCloseTo(100 / 1500)                   // a lap is the arc, so a longer lap's ticks stand closer
+  expect(short.filter(k => k.long).map(k => k.t)).toEqual([0, expect.closeTo(500 / 600)])
+  const later = orbitTicks({ at: 0.05, laps: 0, lapParsecs: 600 })   // 30 parsecs on: every tick 30 pc to the left
+  expect(later[0].t).toBeCloseTo(100 / 600 - 0.05)
+  const ts = (ks: { t: number }[]) => ks.map(k => k.t)
+  expect(ts(orbitTicks({ at: 0.25, laps: 3, lapParsecs: 600 }))).toEqual(ts(orbitTicks({ at: 0.25, laps: 0, lapParsecs: 600 })))   // one arc a lap
+  expect(orbitTicks({ at: 0.25, laps: 1, lapParsecs: 600 }).filter(k => k.long).map(k => k.t)).toEqual([expect.closeTo((1000 - 750) / 600)])   // the long ticks count real parsecs: 1,000 pc
+  const huge = orbitTicks({ at: 0, laps: 0, lapParsecs: 6000 })     // 100 pc would be 6 apart: only the 500s
+  expect(huge.every(k => k.long)).toBe(true)
+  expect(gap(huge)).toBeCloseTo(500 / 6000)
+  const g = game()
+  const a = recorder(); drawOrbit(a.ctx, g, orbit({ at: 0, lapParsecs: 600 }))
+  const ticks = a.calls.filter(c => c.name === 'stroke' && (c.strokeStyle === 'rgba(143,196,204,.8)' || c.strokeStyle === 'rgba(143,196,204,.4)'))
+  expect(ticks).toHaveLength(short.length)
+  expect(a.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(false)   // the broken moon's edge has gone
 })
 
 test('STORY-R20 a story flight with an orbit draws it in place of the straight bar; without one the bar stays', () => {
@@ -470,4 +539,31 @@ test('STORY-R27 people in a row are counted in threes: under a moon\'s name, on 
   expect(Math.max(...xs) + 4 * g.U).toBeLessThan(g.W - 14 * g.U)
   const mixed = recorder(); drawManifest(mixed.ctx, g, { ...manifest, rows: [{ moon: 6, marks: ['earth', 'left', 'dead', ...Array(17).fill('missing')] }] })
   expect(Math.max(...mixed.calls.filter(c => c.name === 'arc').map(c => c.args[0] as number)) + 4 * g.U).toBeLessThan(g.W - 14 * g.U)
+})
+
+test('STORY-R28 a piece of light0re is a faceted crystal in the ore\'s blue with a glint, not a shield\'s arc', async () => {
+  const { drawDrop, drawOre } = await import('../../../src/render/sprites')
+  const g = game()
+  const ore = recorder(); drawOre(ore.ctx, g, { x: 120, y: 300, r: 9 })
+  const shield = recorder(); drawDrop(shield.ctx, g, { x: 120, y: 300, r: 9, fall: 1 })
+  expect(ore.calls.filter(c => c.name === 'lineTo').length).toBeGreaterThanOrEqual(5)    // its six sides and its facets
+  expect(ore.calls.some(c => c.name === 'closePath')).toBe(true)
+  expect(ore.calls.some(c => c.name === 'fill' && c.fillStyle === 'rgba(127,220,255,.22)')).toBe(true)   // the hold's ore fill
+  expect(ore.calls.some(c => c.name === 'fill' && c.fillStyle === '#ffffff')).toBe(true)                // the glint
+  expect(shield.calls.some(c => c.name === 'lineTo')).toBe(false)                                       // a shield is arcs only
+  expect(ore.texts()).toEqual([])
+})
+
+test('STORY-R29 shields off the field are drawn with the flight\'s own arcs: one per shield, the same sizes as on the ship', async () => {
+  const { drawShields, drawShip } = await import('../../../src/render/sprites')
+  const g = game({ state: 'play', shields: 3 } as Partial<Game>)
+  const arcsOf = (calls: { name: string; args: unknown[] }[]) => calls.filter(c => c.name === 'arc' && c.args[4] !== undefined && Math.abs((c.args[3] as number) + Math.PI / 2 + 0.8) < 1e-9).map(c => c.args[2])
+  const ship = recorder(); drawShip(ship.ctx, g)
+  const picker = recorder(); drawShields(picker.ctx, g.ship.r, 3)
+  expect(arcsOf(picker.calls)).toHaveLength(3)
+  expect(arcsOf(picker.calls)).toEqual(arcsOf(ship.calls))
+  const five = recorder(); drawShields(five.ctx, 20, 5)
+  expect(arcsOf(five.calls)).toHaveLength(5)
+  const none = recorder(); drawShields(none.ctx, 20, 0)
+  expect(arcsOf(none.calls)).toEqual([])
 })

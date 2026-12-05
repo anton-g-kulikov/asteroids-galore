@@ -99,6 +99,9 @@ export const INSTRUMENTS = {
   padFilter: { frequency: 600, type: 'lowpass', rolloff: -24, Q: 0.8 },
   chorus: { frequency: 0.5, delayTime: 3.5, depth: 0.6, wet: 0.5 },
   pad: { oscillator: { type: 'fatsawtooth', count: 3, spread: 26 }, envelope: { attack: 0.9, decay: 0.5, sustain: 0.75, release: 2.2 }, volume: -16 },
+  // the pad on a phone whose sound still starves without the reverb: one plain saw, no chorus, as loud by meter
+  // (the Composer; the owner, 2026-12-05: "Yes, ship it")
+  padLight: { oscillator: { type: 'sawtooth' }, volume: -20.9 },
   bass: {
     oscillator: { type: 'sawtooth' },
     filter: { Q: 3, type: 'lowpass', rolloff: -24 },
