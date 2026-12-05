@@ -219,7 +219,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   <header>
     <div class="eyebrow">Asteroids Galore · sound</div>
     <h1>Music and sound</h1>
-    <p class="lede">The game's music and every sound effect on one page. The music is one synthwave loop written with Tone.js: its tempo follows the ship's speed, and four more layers come in over the pad as a mission speeds up, a slow lead melody last. Press Play and mission 1 flies by itself at the game's real speed; play any sound effect on its own or over the music. The sounds proposed for story mode's screens have a panel of their own.</p>
+    <p class="lede">The game's music and every sound effect on one page. The music is one synthwave loop written with Tone.js: its tempo follows the ship's speed, and four more layers come in over the pad as a mission speeds up, a slow lead melody last. Press Play and mission 1 flies by itself at the game's real speed; choose Story to fly the story's moons on its slower ramp, with the music building per lap as the game plays it; play any sound effect on its own or over the music. The sounds proposed for story mode's screens have a panel of their own.</p>
   </header>
 
   <p class="error" id="error" hidden>The sound library did not load. Check the connection and reload the page.</p>
@@ -233,8 +233,13 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
       <div class="speed" id="speed">1.00×</div>
       <div class="stat"><b id="bpm">96</b><span>BPM</span></div>
       <div class="stat"><b id="chord">Am</b><span id="barLabel">Bar 1 / 8</span></div>
+      <div class="stat" id="musicStat" hidden><b id="musicSpeed">1.00×</b><span>The music hears</span></div>
     </div>
     <div class="steps" id="steps" aria-hidden="true"></div>
+    <div class="row" role="group" aria-label="Arcade or story">
+      <button type="button" data-game="arcade" style="--c: var(--cyan)" aria-pressed="true">Arcade</button>
+      <button type="button" data-game="story" style="--c: var(--green)" aria-pressed="false">Story</button>
+    </div>
     <div class="missions" id="missions" role="group" aria-label="Mission"></div>
     <div class="progress">
       <div class="bar" id="bar"><i></i></div>
@@ -480,7 +485,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
 
   <section class="panel" aria-labelledby="whenTitle">
     <h2 id="whenTitle">When the layers come in</h2>
-    <p class="note">Time from the start of each mission at the game's speed (start speed plus 1.3× over the target, src/game/tuning.ts), without slow motion. The lead then waits for the arpeggio and for the start of an eight-bar half, so it comes in up to about 20 seconds after its time here.</p>
+    <p class="note">Time from the start of each mission at the game's speed (start speed plus 1.3× over the target, src/game/tuning.ts), without slow motion. The lead then waits for the arpeggio and for the start of an eight-bar half, so it comes in up to about 20 seconds after its time here. With Story chosen in the player, the table shows the story's moons: the ship gains 0.65× a lap (STORY_SPEED in tuning.ts), and the music hears the arcade ramp at the same share of the lap (src/music/conductor.ts), so each lap builds as an arcade mission does; “At target” is the end of the first lap, where its wormhole opens.</p>
     <div class="table-wrap"><table id="when"></table></div>
   </section>
 
@@ -527,6 +532,9 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   // ---- The game's numbers (src/game/tuning.ts as of 0.4.7) ----
   const MISSIONS = [[1, 500], [1, 750], [1, 1250], [1, 2000], [1.4, 2500], [1.8, 3000], [2.2, 3500]]   // start speed, target parsecs
   const SPEED_GAIN = 1.3, SLOW_TIME = 1.4, SLOW_SCALE = 0.3
+  // Story flights (src/story/numbers.ts): m04n and m05n start at mission 3's speed, m06n flies 2,000 pc; the ship gains
+  // STORY_SPEED.gain a lap, and the music hears start + SPEED_GAIN × laps flown, the arcade ramp (src/music/conductor.ts).
+  const ORBIT = { gain: 0.65, missions: [[1, 500], [1, 750], [1, 1250], [1, 2000], [1, 2500], [1, 3000], [2.2, 2000]], names: ['m00n', 'm01n', 'm02n', 'm03n', 'm04n', 'm05n', 'm06n'] }
   const timeScale = slowmo => slowmo <= 0 ? 1 : 1 - (1 - SLOW_SCALE) * Math.min(1, (SLOW_TIME - slowmo) / 0.2, slowmo / 0.45)
 
   // ---- The music's numbers: a first guess, to tune by ear ----
@@ -617,15 +625,18 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   // ---- The table of when layers come in (needs no sound) ----
   const clock = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`
   // speed grows with distance, and distance with speed: v(t) = v0 · e^(13 t / target), so t = target / 13 · ln(v / v0)
-  const timeTo = (v, [v0, target]) => target / (10 * SPEED_GAIN) * Math.log(v / v0)
-  ;(() => {
+  // In story the ship gains `g` a lap while the music hears SPEED_GAIN a lap, so the music's v is the ship's v0 + (v - v0) · g / SPEED_GAIN.
+  const timeTo = (v, [v0, target], g = SPEED_GAIN) => target / (10 * g) * Math.log((v0 + (v - v0) * g / SPEED_GAIN) / v0)
+  function buildWhen(story) {
+    const g = story ? ORBIT.gain : SPEED_GAIN
     const head = `<tr><th>Mission</th><th>Target</th><th>Bass ${TUNE.from.bass}×</th><th>Drums ${TUNE.from.drums}×</th><th>Arpeggio ${TUNE.from.arp}×</th><th>Lead ${TUNE.from.lead}×</th><th>At target</th></tr>`
-    const rows = MISSIONS.map((m, i) => {
-      const cell = v => v <= m[0] ? '<td class="start">from the start</td>' : `<td>${clock(timeTo(v, m))}</td>`
-      return `<tr><td>${i + 1}</td><td>${m[1].toLocaleString('en')} pc</td>${i + 1 >= TUNE.bassFromMission ? '<td class="start">from the start</td>' : cell(TUNE.from.bass)}${cell(TUNE.from.drums)}${cell(TUNE.from.arp)}${cell(TUNE.from.lead)}<td>${clock(timeTo(m[0] + SPEED_GAIN, m))}</td></tr>`
+    const rows = (story ? ORBIT.missions : MISSIONS).map((m, i) => {
+      const cell = v => v <= m[0] ? '<td class="start">from the start</td>' : `<td>${clock(timeTo(v, m, g))}</td>`
+      return `<tr><td>${story ? ORBIT.names[i] : i + 1}</td><td>${m[1].toLocaleString('en')} pc</td>${i + 1 >= TUNE.bassFromMission ? '<td class="start">from the start</td>' : cell(TUNE.from.bass)}${cell(TUNE.from.drums)}${cell(TUNE.from.arp)}${cell(TUNE.from.lead)}<td>${clock(timeTo(m[0] + SPEED_GAIN, m, g))}</td></tr>`
     })
     $('when').innerHTML = head + rows.join('')
-  })()
+  }
+  buildWhen(false)
 
   // ---- Page parts ----
   const steps = $('steps')
@@ -653,7 +664,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
 
   // ---- State ----
   const S = {
-    playing: false, state: 'stopped', mission: 1, distance: 0, speed: 1, auto: true, slowmo: 0, seat: 0,
+    playing: false, state: 'stopped', story: false, mission: 1, distance: 0, speed: 1, auto: true, slowmo: 0, seat: 0,
     sfxMode: 'v2', shipSeats: 12, rest: null, restShown: null, lastRest: null, since: {}, arpWas: false, menuBpm: 96, leadVoice: 'hall', leadEntries: 0, leadEntry: 0, leadPass: 0, leadPassNext: 0, overFrom: 0, launch: 0, leadSince: 0, leadRestUntil: 0, stepNow: 0,
     gate: { pad: false, bass: false, drums: false, arp: false },
     muted: { pad: false, bass: false, drums: false, arp: false },
@@ -859,7 +870,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const depth = () => (1 - timeScale(S.slowmo)) / (1 - SLOW_SCALE)
   const slowSemis = () => Math.round(TUNE.slow.semis * depth())
 
-  const musicSpeed = () => S.state === 'menu' ? TUNE.menuSpeed : S.speed
+  const musicSpeed = () => S.state === 'menu' ? TUNE.menuSpeed : S.story ? mission()[0] + (S.speed - mission()[0]) * SPEED_GAIN / ORBIT.gain : S.speed   // story: the arcade ramp at the same share of the lap
   const inFlight = () => S.state === 'flying' || S.state === 'menu'
   const forced = id => S.force[id] === 'on'
   function wanted(id) {
@@ -1288,7 +1299,8 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   }
 
   // ---- Flight and control ----
-  const mission = () => MISSIONS[S.mission - 1]
+  const mission = () => (S.story ? ORBIT.missions : MISSIONS)[S.mission - 1]
+  const gain = () => S.story ? ORBIT.gain : SPEED_GAIN
   function resetFlight() { S.distance = 0; S.speed = mission()[0]; S.auto = true; S.slowmo = 0; S.launch = 1.2 }   // every mission starts with a 1.2 s fly-in
 
   // Tone keeps every tempo change it is given for the whole session (its tempo
@@ -1334,9 +1346,9 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     fade.gain.cancelScheduledValues(0); fade.gain.value = 1
     masterLP.frequency.value = 18000
     padPump.gain.value = 1; bassPump.gain.value = 1
-    T.bpm.value = bpmFor(S.speed)
+    T.bpm.value = bpmFor(musicSpeed())
     T.position = 0; step = 0
-    applied.bpm = S.speed && bpmFor(S.speed); applied.cut = 0
+    applied.bpm = bpmFor(musicSpeed()); applied.cut = 0
     T.start(Tone.now() + 0.08)
   }
   // The lead alone, looping both halves, from the half on screen.
@@ -1406,9 +1418,16 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   $('drone').addEventListener('click', toMenu)
   $('menuBpm').addEventListener('input', e => { S.menuBpm = +e.target.value; $('menuBpmNote').textContent = `${e.target.value} BPM` })
   $('speedSlider').addEventListener('input', e => { S.auto = false; S.speed = +e.target.value })
+  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => {
+    S.story = b.dataset.game === 'story'
+    missionBtns.forEach((m, i) => { m.textContent = S.story ? ORBIT.names[i] : String(i + 1); m.setAttribute('aria-label', S.story ? ORBIT.names[i] : `Mission ${i + 1}`) })
+    buildWhen(S.story)
+    chooseMission(S.mission)
+    render()
+  }))
   $('resume').addEventListener('click', () => {
     const [v0, target] = mission()
-    S.distance = Math.max(0, (S.speed - v0) / SPEED_GAIN * target)
+    S.distance = Math.max(0, (S.speed - v0) / gain() * target)
     S.auto = true
   })
   $('evSlow').addEventListener('click', slowMotion)
@@ -1786,7 +1805,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     else if (S.playing && S.state === 'flying' && S.auto) {
       const [v0, target] = mission()
       S.distance += dt * timeScale(S.slowmo) * S.speed * 10
-      S.speed = v0 + SPEED_GAIN * S.distance / target
+      S.speed = v0 + gain() * S.distance / target
     }
     control()
   }, 50)
@@ -1816,18 +1835,24 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     document.querySelectorAll('[data-mode]').forEach(b => setAttr(b, 'aria-pressed', String(b.dataset.mode === S.sfxMode)))
     setText($('seatNote'), S.seat >= S.shipSeats ? `Ship full: ${S.shipSeats} of ${S.shipSeats}. A full ship is sent no crew.` : `${S.seat} of ${S.shipSeats} seats taken.`)
     for (const n of [4, 8, 12]) setAttr(document.querySelector(`[data-ev="seats${n}"]`), 'aria-pressed', String(S.shipSeats === n))
-    setText($('speed'), S.state === 'menu' ? 'START' : `${musicSpeed().toFixed(2)}×`)
+    setText($('speed'), S.state === 'menu' ? 'START' : `${(S.story ? S.speed : musicSpeed()).toFixed(2)}×`)
+    document.querySelectorAll('[data-game]').forEach(b => setAttr(b, 'aria-pressed', String((b.dataset.game === 'story') === S.story)))
+    $('musicStat').hidden = !S.story || S.state === 'menu'
+    setText($('musicSpeed'), `${musicSpeed().toFixed(2)}×`)
     if (window.Tone && S.playing) setText($('bpm'), String(Math.round(Tone.getTransport().bpm.value)))
     else setText($('bpm'), String(Math.round(bpmFor(musicSpeed()))))
     missionBtns.forEach((b, i) => setAttr(b, 'aria-pressed', String(i + 1 === S.mission)))
-    const [, target] = MISSIONS[S.mission - 1]
-    const past = S.distance > target
-    $('bar').classList.toggle('past', past)
-    const w = `${Math.min(100, S.distance / target * 100).toFixed(1)}%`
+    const [, target] = mission()
+    const past = S.distance > target, lap = Math.floor(S.distance / target)
+    const name = S.story ? ORBIT.names[S.mission - 1] : `Mission ${S.mission}`
+    $('bar').classList.toggle('past', past && !S.story)
+    const w = `${(S.story ? (S.distance - lap * target) / target * 100 : Math.min(100, S.distance / target * 100)).toFixed(1)}%`
     if ($('bar').firstElementChild.style.width !== w) $('bar').firstElementChild.style.width = w
-    setText($('dist'), past
-      ? `Mission ${S.mission} · ${Math.round(S.distance).toLocaleString('en')} pc · staying on`
-      : `Mission ${S.mission} · ${Math.round(S.distance).toLocaleString('en')} / ${target.toLocaleString('en')} pc`)
+    setText($('dist'), S.story
+      ? `${name} · lap ${lap + 1} · ${Math.round(S.distance - lap * target).toLocaleString('en')} / ${target.toLocaleString('en')} pc`
+      : past
+      ? `${name} · ${Math.round(S.distance).toLocaleString('en')} pc · staying on`
+      : `${name} · ${Math.round(S.distance).toLocaleString('en')} / ${target.toLocaleString('en')} pc`)
     setText($('mode'), S.auto ? 'Flying by itself' : 'Speed set by hand')
     $('resume').hidden = S.auto
     setText($('sliderNote'), S.auto ? 'drag to take over' : 'by hand')
