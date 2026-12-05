@@ -1190,15 +1190,6 @@ What follows, the Producer's reading and not the owner's words:
 - **Difficulty levels,** a thought and not a request: "I'm actually thinking about introducing the difficulty levels". Nothing is built for it.
 - **Asked and answered:** the dev panel's `TYPE` is the typing speed of transmissions in characters per second (60 by default), and `HOLD` the seconds a choice is held (1.2). In the owner's screenshot the panel let the stop screen show through; sent to the Engineer.
 
-### The Engineer's proposal for the orbit (2026-11-22)
-
-**A proposal for the owner to decide on. Nothing is built: story mode as built still flies a first trip and shorter returns.** Flown in the headless check, which is described below the table. Nothing has been played.
-
-| Question | Proposal | Why |
-|---|---|---|
-| 1. A lap | **Half the mission's story target:** m00n 250 pc, m01n 375, m02n 625, m03n 1,000, m04n 1,250, m05n 1,500, m06n 1,000. **The first lap has a wormhole**, as every lap does. Each flight is at least one lap, and a lap is at least 20 s (arcade's least time before a wormhole) | Once a lap means a full boat flies on to the end of its lap. With a whole target per lap, that wait made stories 22 minutes long and put 45% of average captains out of boats. A half lap is what makes "once a lap" fair to a full boat |
-| 2. Where the wormhole comes | **At the lap's end,** where the Designer draws the ring. It drifts past once, as arcade's does. Steering past it is staying for another lap; nothing else opens a way out | The owner's "once a lap". A flight always leaves at the ring, so a flight back always starts a lap |
-| 3. Speed | The first lap ramps as arcade's mission does over its whole target: from the story's starting speed up by 1.3×. **Each lap after that adds 0.3×**, with no ceiling. The orbit keeps its speed between flights: the laps flown at a moon set the speed, whether in one flight or several | This is the risk of staying, and the captain weighs it. With no gain, staying is nearly free: no average captain ran out of boats. With arcade's full 1.3× a lap, 39% did (measured with the extra wormhole when full, which made it kinder) |
 ### The *Lantern*'s hold (2026-12-05)
 
 - **The picture and the script disagreed.** The script says the *Lantern* flies "with a full hold". But the picture of the ship showed 36 places for people and 34 of ore, so half the ship was room for people. The owner: "There is a line in the script that 'we are full with ore', but the game shows that we only 50% loaded. We need to reconcile that. By default there should be some room to transfer crew on and off mines. But it shouldn't take half of the freighter capacity."
@@ -1248,6 +1239,15 @@ What follows is the Producer's reading, not the owner's words, and is for the se
 
 The Engineer's tests are STORY-09, STORY-F12 and STORY-D05. The headless figures for how often pilots get stuck are still being flown.
 
+### The Engineer's proposal for the orbit (2026-11-22)
+
+**A proposal for the owner to decide on. Nothing is built: story mode as built still flies a first trip and shorter returns.** Flown in the headless check, which is described below the table. Nothing has been played.
+
+| Question | Proposal | Why |
+|---|---|---|
+| 1. A lap | **Half the mission's story target:** m00n 250 pc, m01n 375, m02n 625, m03n 1,000, m04n 1,250, m05n 1,500, m06n 1,000. **The first lap has a wormhole**, as every lap does. Each flight is at least one lap, and a lap is at least 20 s (arcade's least time before a wormhole) | Once a lap means a full boat flies on to the end of its lap. With a whole target per lap, that wait made stories 22 minutes long and put 45% of average captains out of boats. A half lap is what makes "once a lap" fair to a full boat |
+| 2. Where the wormhole comes | **At the lap's end,** where the Designer draws the ring. It drifts past once, as arcade's does. Steering past it is staying for another lap; nothing else opens a way out | The owner's "once a lap". A flight always leaves at the ring, so a flight back always starts a lap |
+| 3. Speed | The first lap ramps as arcade's mission does over its whole target: from the story's starting speed up by 1.3×. **Each lap after that adds 0.3×**, with no ceiling. The orbit keeps its speed between flights: the laps flown at a moon set the speed, whether in one flight or several | This is the risk of staying, and the captain weighs it. With no gain, staying is nearly free: no average captain ran out of boats. With arcade's full 1.3× a lap, 39% did (measured with the extra wormhole when full, which made it kinder) |
 | 4. Where people sit | **At fixed places round the lap, from the start:** groups spaced evenly from about 0.15 to 0.9 of the lap (1 person each on m00n; 2 each elsewhere, with a last group of 3 on m01n and m02n). **A group missed stays at its place,** as many as were left on it, and comes round there on the next lap. A full boat is sent no group; the groups it passes are still there next lap | The arc can mark them only if they have places. Even spacing matches arcade's gaps between planetoids |
 | 5. Shields | **Arcade's drops on the first lap only, none on later laps** | One drop a lap changed little: average captains out of boats 9% to 4%, the dead 8.8 to 8.0. Staying should cost something |
 | 6. A flight back | **Joins the orbit at the ring where the boat left, at the speed reached there, with the shields left** (no top-up). The groups are where they were. It replaces the old return (a third of the target). The stop's hold still confirms leaving for good | It is the same orbit, flown on. Going back and staying cost the same speed; going back also empties the seats |
