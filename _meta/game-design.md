@@ -1239,6 +1239,15 @@ What follows is the Producer's reading, not the owner's words, and is for the se
 
 The Engineer's tests are STORY-09, STORY-F12 and STORY-D05. The headless figures for how often pilots get stuck are still being flown.
 
+### Someone left behind waits for the next lap (2026-12-05)
+
+**The owner's decision, after playing 0.6.0. Not built.**
+
+- **What the owner hit at `m01n`.** The owner: "I collected 4 crew (3, 1) – then there was a choice between two crews – I got 2 people, 1 was left behind – I continue flying but there were NO wormwholes – I collected the another one – and wormwhole came only after that. … I though that as I left at least one crew memember behind (and used the first wormwhole) I would need to go back for them."
+- **It was the rules as built, not a bug.** The Engineer checked 6,000 seeded first flights at `m01n`, and the wormhole always opened at the lap's end, 57.8 s. The person not taken from the pair went back to the moon at once, and the next planetoid, 15 to 20 s later, brought them again in the same lap. So the choice at the pair cost nothing. That also departed from the orbit as the owner decided it ("people not picked up stay on the orbit and come round again on a later lap").
+- **Decided.** Asked "Should someone left behind wait for the next lap?", the owner answered "Yes, next lap". Someone not picked up in a lap cannot come again until that lap's wormhole has passed. Leaving someone then costs a lap at higher speed or a trip, and a moon allows three.
+- **Open:** whether the pilot can read the lap's end and the moon's count in flight. The owner flew as if "left behind" meant gone until the next trip. The arc at the foot of the field shows the boat's place on the lap. Whether it reads clearly enough is the Designer's question, and has not been put to the owner.
+
 ### The Engineer's proposal for the orbit (2026-11-22)
 
 **A proposal for the owner to decide on. Nothing is built: story mode as built still flies a first trip and shorter returns.** Flown in the headless check, which is described below the table. Nothing has been played.
