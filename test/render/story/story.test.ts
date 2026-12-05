@@ -48,18 +48,20 @@ test('STORY-R01 with story mode in, the start screen has two entries and neither
   const story = recorder(); drawHud(story.ctx, g, { start: { storyLabel: 'STORY · m02n' } })
   expect(story.texts()).toContain('ARCADE')
   expect(story.texts()).toContain('STORY · m02n')
+  expect(story.texts()).toContain('EXPLORE ALL OUTCOMES')   // the line under each entry, the same with a story under way
+  expect(story.texts()).toContain('SET A HIGH SCORE')
   expect(story.texts()).not.toContain('TAP TO START')
   expect(story.texts()).not.toContain('BEST 1,200')
   expect(story.texts()).toContain('LIGHTB AT')   // the title (its zero drawn by itself) and the hold hints stay
   expect(story.texts()).toContain('hold left')
 })
 
-test('STORY-R02 arcade is on the left and story on the right, big enough to tap, and a tap that misses both is nothing', () => {
+test('STORY-R02 story is on the left and arcade on the right, big enough to tap, and a tap that misses both is nothing', () => {
   const g = game({ state: 'menu' })
   const r = startEntryRects(g)
-  expect(r.arcade.x + r.arcade.w).toBeLessThan(r.story.x)
-  expect(r.arcade.x).toBeGreaterThanOrEqual(0)
-  expect(r.story.x + r.story.w).toBeLessThanOrEqual(g.W)
+  expect(r.story.x + r.story.w).toBeLessThan(r.arcade.x)
+  expect(r.story.x).toBeGreaterThanOrEqual(0)
+  expect(r.arcade.x + r.arcade.w).toBeLessThanOrEqual(g.W)
   expect(Math.min(r.arcade.h, r.story.h)).toBeGreaterThanOrEqual(44)
   expect(startEntryAt(g, r.arcade.x + 10, r.arcade.y + 10)).toBe('arcade')
   expect(startEntryAt(g, r.story.x + 10, r.story.y + 10)).toBe('story')
@@ -157,18 +159,19 @@ test('STORY-R09 the ring of a choice is drawn only on the side held, and grows w
   expect(Number(full[0].args[4])).toBeGreaterThan(Number(half[0].args[4]))
 })
 
-test('STORY-R10 the Lantern has a green place for each person aboard, and ore only while it is aboard', () => {
+test('STORY-R10 the Lantern is mostly hold: 36 places on the crew deck and a hold of ore; once it is dropped, 70 places and the ore kept for home', () => {
   const g = game()
   const count = (v: LanternView) => {
     const r = recorder(); drawLantern(r.ctx, g, v, 200, 156)
-    return {
-      green: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length,
-      ore: r.calls.filter(c => c.name === 'fillRect').length,
-    }
+    // a place is a circle 3.4 across when taken, 2.6 when empty
+    const places = r.calls.filter(c => c.name === 'arc' && (c.args[2] === 3.4 || c.args[2] === 2.6)).length
+    const ore = r.calls.filter(c => c.name === 'rect').map(c => c.args[3])
+    return { green: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length, places, ore }
   }
-  expect(count(lantern)).toEqual({ green: 18, ore: 34 })
-  expect(count({ ...lantern, aboard: 40, room: 70, oreAboard: false })).toEqual({ green: 40, ore: 0 })
-  expect(count({ ...lantern, aboard: 0 })).toEqual({ green: 0, ore: 34 })
+  // the whole hold of ore (88 tall), then the ore that cannot be dropped (42), with no room to spare
+  expect(count(lantern)).toEqual({ green: 18, places: 36, ore: [88] })
+  expect(count({ ...lantern, aboard: 0 })).toEqual({ green: 0, places: 36, ore: [88] })
+  expect(count({ ...lantern, aboard: 40, room: 70, oreAboard: false })).toEqual({ green: 40, places: 70, ore: [42] })
 })
 
 test('STORY-R11 the cockpit glass is the ship\'s blue unless told, and a lost boat is only a broken outline', () => {

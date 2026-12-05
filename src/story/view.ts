@@ -49,7 +49,7 @@ export interface LanternView {
   aboard: number
   /** 36 with the ore, 70 without. */
   room: number
-  /** While the ore is aboard, the places past the room are blue diamonds of light0re. */
+  /** While the ore is aboard, the hold is drawn as one block of light0re and only the crew deck's 36 places show; once it is dropped, 34 more places stand in the hold beside the ore kept for the way home. */
   oreAboard: boolean
   /** The three boats on the rail, the four, the eight and the twelve: present or lost (a broken outline). */
   boats: [BoatState, BoatState, BoatState]
