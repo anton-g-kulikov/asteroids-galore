@@ -1,138 +1,55 @@
-/* Lightboat website. The colours are the game's own: the title's cyan, STORY's green, ARCADE's blue, the gold of crew. */
+/* Lightboat website: the title and two buttons. The colours are the game's own:
+   the title's cyan, STORY's green for reading, ARCADE's blue for playing. */
 :root {
-  --bg: #000000;
-  --grid: rgba(150, 140, 255, 0.07);
-  --text: #e8eef0;
-  --dim: #93a6b8;
   --cyan: #5ff5ff;
   --green: #5dffa0;
   --blue: #7fdcff;
-  --gold: #ffd166;
+  --grid: rgba(150, 140, 255, 0.07);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --wide: 1040px;
 }
 
-* { box-sizing: border-box; }
-
-html { background: var(--bg); color-scheme: dark; }
+html { background: #000; color-scheme: dark; }
 
 body {
   margin: 0;
-  color: var(--text);
-  font: 17px/1.55 var(--sans);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
-    var(--bg);
-  -webkit-text-size-adjust: 100%;
+    #000;
 }
 
-a { color: var(--blue); }
-a:focus-visible, .play:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+main { text-align: center; padding: 24px; }
 
-.wrap { max-width: var(--wide); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-
-/* Top bar */
-.bar { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
-.bar .mark { font: 700 15px var(--mono); letter-spacing: 0.12em; color: var(--cyan); text-decoration: none; }
-.bar .mark img { width: 28px; height: 28px; vertical-align: middle; margin-right: 10px; border-radius: 7px; }
-.bar nav a { font: 700 14px var(--mono); letter-spacing: 0.08em; color: var(--dim); text-decoration: none; margin-left: 20px; }
-.bar nav a:hover { color: var(--text); }
-
-/* Hero */
-.hero { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; padding-top: 24px; padding-bottom: 72px; }
 .title {
-  margin: 0;
-  font: 700 clamp(48px, 13vw, 92px)/1 var(--mono);
+  margin: 0 0 clamp(48px, 10vh, 88px);
+  font: 700 clamp(44px, 13vw, 112px)/1 var(--mono);
   letter-spacing: 0.02em;
   color: transparent;
   -webkit-text-stroke: 2px var(--cyan);
   filter: drop-shadow(0 0 6px rgba(95, 245, 255, 0.75)) drop-shadow(0 0 18px rgba(95, 245, 255, 0.35));
 }
-.lede { font-size: 20px; max-width: 34em; margin: 28px 0 32px; }
-.play {
-  display: inline-block;
-  font: 700 20px var(--mono);
-  letter-spacing: 0.1em;
-  color: var(--cyan);
-  text-decoration: none;
-  padding: 16px 40px;
-  border: 2px solid var(--cyan);
-  border-radius: 999px;
-  box-shadow: 0 0 12px rgba(95, 245, 255, 0.45), inset 0 0 12px rgba(95, 245, 255, 0.25);
-  text-shadow: 0 0 8px rgba(95, 245, 255, 0.6);
-  transition: background-color 0.15s;
-}
-.play:hover { background: rgba(95, 245, 255, 0.1); }
-.note { margin: 16px 0 0; font: 14px var(--mono); color: var(--dim); }
 
-/* Phone-shaped frames around screenshots, the game's 5:9 field */
-.phone {
-  margin: 0;
-  width: min(300px, 78vw);
-  aspect-ratio: 5 / 9;
-  border: 2px solid #26313a;
-  border-radius: 28px;
-  overflow: hidden;
-  background: #000;
-  box-shadow: 0 0 0 6px #0b0f13, 0 20px 60px rgba(0, 0, 0, 0.8);
-}
-.phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero .phone { justify-self: center; }
+.buttons { display: flex; gap: clamp(16px, 5vw, 40px); justify-content: center; }
 
-/* Sections */
-section { padding-top: 64px; padding-bottom: 64px; border-top: 1px solid #141b22; }
-h2 { font: 700 15px var(--mono); letter-spacing: 0.14em; color: var(--dim); margin: 0 0 28px; }
-p { margin: 0 0 16px; }
-
-/* Controls */
-.controls { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
-.arrows { display: flex; gap: 28px; justify-content: center; }
-.arrow { text-align: center; font: 700 15px var(--mono); color: #d8dde0; }
-.arrow svg { display: block; width: 88px; height: 88px; margin: 0 auto 10px; }
-.controls .copy p:last-child { color: var(--dim); }
-
-/* Two ways to play */
-.modes { display: grid; grid-template-columns: 1fr; gap: 56px; }
-.mode h3 {
-  display: inline-block;
-  margin: 0 0 6px;
+.button {
+  box-sizing: border-box;
+  width: clamp(120px, 38vw, 200px);
   font: 700 22px var(--mono);
-  letter-spacing: 0.06em;
-  padding: 8px 28px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 16px 0;
   border: 2px solid currentColor;
   border-radius: 999px;
+  transition: background-color 0.15s;
 }
-.mode .sub { display: block; font: 700 13px var(--mono); letter-spacing: 0.1em; margin: 6px 0 20px 4px; }
-.mode.story h3, .mode.story .sub { color: var(--green); }
-.mode.story h3 { box-shadow: 0 0 10px rgba(93, 255, 160, 0.4); }
-.mode.arcade h3, .mode.arcade .sub { color: var(--blue); }
-.mode.arcade h3 { box-shadow: 0 0 10px rgba(127, 220, 255, 0.4); }
-.mode .facts { font: 14px/1.6 var(--mono); color: var(--dim); }
-.shots { display: flex; gap: 16px; margin-top: 28px; }
-.shots .phone { width: min(240px, 62vw); border-radius: 22px; }
+.button:focus-visible { outline: 2px solid #ffd166; outline-offset: 4px; }
+.read { color: var(--green); box-shadow: 0 0 12px rgba(93, 255, 160, 0.45), inset 0 0 12px rgba(93, 255, 160, 0.2); }
+.read:hover { background: rgba(93, 255, 160, 0.1); }
+.play { color: var(--blue); box-shadow: 0 0 12px rgba(127, 220, 255, 0.45), inset 0 0 12px rgba(127, 220, 255, 0.2); }
+.play:hover { background: rgba(127, 220, 255, 0.1); }
 
-/* Home screen */
-.install ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
-.install li { border: 1px solid #1d2731; border-radius: 14px; padding: 18px 20px; background: rgba(0, 0, 0, 0.6); }
-.install b { display: block; font: 700 14px var(--mono); letter-spacing: 0.08em; color: var(--gold); margin-bottom: 4px; }
-
-/* Plain text pages */
-.page { max-width: 40em; padding-top: 24px; padding-bottom: 72px; }
-.page h1 { font: 700 28px var(--mono); letter-spacing: 0.06em; color: var(--cyan); margin: 0 0 28px; }
-.page h2 { margin-top: 40px; }
-
-footer { border-top: 1px solid #141b22; padding-top: 28px; padding-bottom: 48px; font: 14px var(--mono); color: var(--dim); }
-footer a { color: var(--dim); margin-right: 20px; }
-
-@media (min-width: 760px) {
-  .hero { grid-template-columns: 1.2fr 1fr; padding-top: 48px; padding-bottom: 96px; }
-  .controls { grid-template-columns: 1fr 1.3fr; }
-  .modes { grid-template-columns: 1fr 1fr; }
-  .install ul { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .play { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }

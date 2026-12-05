@@ -91,15 +91,6 @@
           ]
         },
         {
-          "source": "/@(privacy)",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
           "source": "**/*.@(css|svg|jpg|png)",
           "headers": [
             {
