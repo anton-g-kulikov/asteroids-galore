@@ -126,13 +126,19 @@ export const INSTRUMENTS = {
     envelope: { attack: 0.001, decay: 0.35, sustain: 0, release: 0.3 },
     modulationEnvelope: { attack: 0.001, decay: 0.12, sustain: 0, release: 0.1 }, volume: -10,
   },
-  // its two sets of effects, by turn: an echo into a reverb, then a level so both are as loud on average
+  // its two sets of effects, by turn: an echo into the shared room (src/music/room.ts), then a level so both
+  // are as loud on average. `room` is how much goes into the room, mixed as a reverb's wet control mixes:
+  // they were reverbs of their own (7 s at 0.38, 3 s at 0.22) until the lighter sound for slower phones
+  // (performance audit, step 2, 2026-12-05).
   leadFx: {
     // echoes of `beats` beats, set from the tempo (the owner liked them pulsing with it); room for 2.5 s
-    hall: { beats: 0.75, delay: { delayTime: 0.47, maxDelay: 2.5, feedback: 0.45, wet: 0.3 }, reverb: { decay: 7, preDelay: 0.03, wet: 0.38 }, trim: 0 },
-    echo: { beats: 1.5, delay: { delayTime: 0.94, maxDelay: 2.5, feedback: 0.6, wet: 0.42 }, reverb: { decay: 3, preDelay: 0.02, wet: 0.22 }, trim: 1 },
+    hall: { beats: 0.75, delay: { delayTime: 0.47, maxDelay: 2.5, feedback: 0.45, wet: 0.3 }, room: 0.38, trim: 0 },
+    echo: { beats: 1.5, delay: { delayTime: 0.94, maxDelay: 2.5, feedback: 0.6, wet: 0.42 }, room: 0.22, trim: 1 },
   },
   duck: { to: 0.45, back: 0.24 },              // pad and bass under the kick: down to 45%, back in 0.24 s
+  // the bass under the effects' own bass (a hit, the pulse, the ship destroyed): down to 25% in 0.02 s, held
+  // for that note, back in 0.3 s, so the two basses never sound at once (the owner, 2026-12-05: "Duck and cut the sub")
+  bassUnderFx: { to: 0.25, down: 0.02, back: 0.3 },
   padLength: 0.92,                             // a pad chord lasts this share of its two bars
   // the game-over screen's bass: its own voice, on the music's output after the fade
   endBass: {

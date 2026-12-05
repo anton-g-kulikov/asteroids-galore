@@ -106,6 +106,8 @@ button[aria-pressed="true"] { background: color-mix(in srgb, currentColor 18%, t
 .steps i.now { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
 .missions { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .missions button { --c: var(--cyan); padding: 8px 0; }
+.hot { border-top: 1px solid var(--edge); margin-top: 14px; padding-top: 12px; display: grid; gap: 10px; }
+.hot h3 { margin: 0; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
 .lowend { border-top: 1px solid var(--edge); margin-top: 14px; padding-top: 12px; display: grid; gap: 10px; }
 .lowend h3 { margin: 0; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
 .lowend ul { margin: 0; padding-left: 18px; }
@@ -258,6 +260,16 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
       <label for="menuBpm"><span>Start screen tempo</span><span id="menuBpmNote">96 BPM</span></label>
       <input type="range" id="menuBpm" min="70" max="125" step="1" value="96">
     </div>
+    <div class="hot" aria-labelledby="hotTitle">
+      <h3 id="hotTitle">The pad on a hot phone</h3>
+      <p class="note">A lighter pad for when a hot phone still can't keep up after the reverb has stepped down (you said yes on 2026-12-05). It would play for the rest of that run; a new run starts full. Each choice takes over at the next chord, and the last chord rings out as it was. Levels are matched by meter.</p>
+      <div class="row" role="group" aria-label="The pad on a hot phone">
+        <button type="button" data-padhot="full" style="--c: var(--cyan)" aria-pressed="true">Full, as now</button>
+        <button type="button" data-padhot="noChorus" style="--c: var(--violet)" aria-pressed="false">No chorus</button>
+        <button type="button" data-padhot="oneSaw" style="--c: var(--violet)" aria-pressed="false">One saw</button>
+        <button type="button" data-padhot="both" style="--c: var(--violet)" aria-pressed="false">One saw, no chorus</button>
+      </div>
+    </div>
   </section>
 
   <section class="panel" aria-labelledby="sfxTitle">
@@ -279,10 +291,12 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
         <button type="button" data-low="sub" style="--c: var(--green)" aria-pressed="true">Cut the effects' sub</button>
         <button type="button" data-low="limit" style="--c: var(--magenta)" aria-pressed="false">Limiter over everything</button>
       </div>
+      <div class="row"><button type="button" id="lighter" style="--c: var(--violet)" aria-pressed="false">Lighter crash and hit</button></div>
       <ul class="note">
         <li>Duck: under a hit, the wormhole's pulse and the ship destroyed, the music's bass drops to the level below and comes back over 0.3 s after the sound.</li>
         <li>Cut the sub: a high-pass at 70 Hz on the effects' bass and pad, 24 dB an octave, so little below what a phone can play is left.</li>
         <li>Limiter: one limiter at −1 dB on the music, the effects and their reverbs together. Today only the music has one.</li>
+        <li>Lighter crash and hit, for a warm Pixel 4a that breaks up at a crash (you asked, 2026-12-05): the effects' pad plays two saws a note instead of three, a hit's and the crash's chord is root and fifth without the octave, and the crash's chord is held 0.6 s instead of 0.9. At a crash that is 4 of the pad's oscillators instead of 9. Ship full, home and the story's counts keep their notes on the lighter pad.</li>
       </ul>
       <div class="slider">
         <label for="duckTo"><span>The music's bass under a low sound</span><span id="duckNote">25%</span></label>
@@ -687,7 +701,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
 
   // ---- State ----
   const S = {
-    playing: false, state: 'stopped', story: false, mission: 1, distance: 0, speed: 1, auto: true, slowmo: 0, seat: 0,
+    playing: false, state: 'stopped', story: false, padHot: 'full', mission: 1, distance: 0, speed: 1, auto: true, slowmo: 0, seat: 0,
     sfxMode: 'v2', shipSeats: 12, rest: null, restShown: null, lastRest: null, since: {}, arpWas: false, menuBpm: 96, leadVoice: 'hall', leadEntries: 0, leadEntry: 0, leadPass: 0, leadPassNext: 0, overFrom: 0, launch: 0, leadSince: 0, leadRestUntil: 0, stepNow: 0,
     gate: { pad: false, bass: false, drums: false, arp: false },
     muted: { pad: false, bass: false, drums: false, arp: false },
@@ -792,6 +806,18 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     envelope: { attack: 0.9, decay: 0.5, sustain: 0.75, release: 2.2 },
     volume: -16,
   }).connect(chorus)
+  // The pad on a hot phone (the owner, 2026-12-05: "Yes, with the Composer"): a lighter pad for when the sound still
+  // starves after the reverb has stepped down. Each takes over at the next chord, so the last chord rings out as it was.
+  // Volumes matched by meter to the full pad (one plain saw is louder than three detuned ones, which partly cancel).
+  const PAD_HOT = { noChorus: { saw: false, chorus: false, db: -0.9 }, oneSaw: { saw: true, chorus: true, db: -4.3 }, both: { saw: true, chorus: false, db: -4.9 } }
+  const padHot = { full: pad }
+  for (const [k, v] of Object.entries(PAD_HOT)) padHot[k] = new Tone.PolySynth(Tone.Synth, {
+    oscillator: v.saw ? { type: 'sawtooth' } : { type: 'fatsawtooth', count: 3, spread: 26 },
+    envelope: { attack: 0.9, decay: 0.5, sustain: 0.75, release: 2.2 },
+    volume: -16 + v.db,
+  }).connect(v.chorus ? chorus : padFilter)
+  const padNow = () => padHot[S.padHot] || pad
+  const releasePads = t => { for (const p of Object.values(padHot)) p.releaseAll(t) }
 
   // Bass: a plucked saw on every eighth note.
   const bassDuck = new Tone.Gain(1).connect(gate.bass)               // the music's bass under the low sound effects, when that fix is on
@@ -933,7 +959,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
       if (id === 'lead') S.leadSince = s
       if (id === 'pad' && s % 32 !== 0) {                    // the pad's chord is struck every two bars: strike it now for what is left of it
         const left = 32 - s % 32, chord = CHORDS[(Math.floor(s / 16) % 8) >> 1]
-        pad.triggerAttackRelease(chord.pad.map(n => Tone.Frequency(n).transpose(slowSemis()).toFrequency()), left * 15 / T.bpm.value * 0.92, time, 0.8)
+        padNow().triggerAttackRelease(chord.pad.map(n => Tone.Frequency(n).transpose(slowSemis()).toFrequency()), left * 15 / T.bpm.value * 0.92, time, 0.8)
       }
     }
     if (S.state === 'over') {                                // only the slow bass: A, F, C, G, one note at a time
@@ -985,7 +1011,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     const sh = slowSemis()
     const f = (n, semis = 0) => Tone.Frequency(n).transpose(semis + sh).toFrequency()
     const hits = []
-    if (chordStart) { pad.triggerAttackRelease(ch.pad.map(n => f(n)), Tone.Time('2m').toSeconds() * 0.92, time, 0.8); hits.push('pad') }
+    if (chordStart) { padNow().triggerAttackRelease(ch.pad.map(n => f(n)), Tone.Time('2m').toSeconds() * 0.92, time, 0.8); hits.push('pad') }
     if (s16 % 2 === 0 && !rests('bass')) { const i = s16 / 2; bass.triggerAttackRelease(f(ch.bass, BASS[i]), '16n', time, i % 2 ? 0.7 : 1); hits.push('bass') }
     if (s16 % 4 === 0 && !rests('drums')) {
       kick.triggerAttackRelease(f('C1'), '8n', time); hits.push('drums')
@@ -1080,7 +1106,17 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const xPad = new Tone.PolySynth(Tone.Synth, {               // the pad, with a quick attack
     oscillator: { type: 'fatsawtooth', count: 3, spread: 26 },
     envelope: { attack: 0.03, decay: 0.5, sustain: 0.7, release: 1.2 }, volume: -17,
-  }).connect(subCut.pad.connect(wire(new Tone.Filter({ frequency: 2400, type: 'lowpass', rolloff: -24, Q: 0.8 }), 0.35)))
+  }).connect(subCut.pad)
+  subCut.pad.connect(wire(new Tone.Filter({ frequency: 2400, type: 'lowpass', rolloff: -24, Q: 0.8 }), 0.35))
+  // Lighter for slower phones (the owner, 2026-12-05: "Yes, ask the Composer"): two saws a note instead of three, and the
+  // hit's and the crash's chords on root and fifth without the octave; the crash's chord held 0.6 s, not 0.9.
+  // Matched by meter: +2 dB makes up the third saw, and the two-note chords play 1.2 times harder for the missing octave.
+  const LIGHT = { on: false, count: 2, gainDb: 2, chordVel: 1.2, crashLen: 0.6 }
+  const xPadLite = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'fatsawtooth', count: LIGHT.count, spread: 26 },
+    envelope: { attack: 0.03, decay: 0.5, sustain: 0.7, release: 1.2 }, volume: -17 + LIGHT.gainDb,
+  }).connect(subCut.pad)
+  const fxPad = () => LIGHT.on ? xPadLite : xPad
   const xBass = new Tone.MonoSynth({
     oscillator: { type: 'sawtooth' }, filter: { Q: 3, type: 'lowpass', rolloff: -24 },
     envelope: { attack: 0.004, decay: 0.3, sustain: 0.35, release: 0.2 },
@@ -1114,7 +1150,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     // The pad swells the chord and the lead holds its root on top.
     full() {
       const t = $('onBeat').checked ? onBeat() : Math.max(soon(), lastBell) + 0.12
-      xPad.triggerAttackRelease(chordNow().pad.map(n => hz(midi(n) + 12 + shift())), 0.5, t, 0.9)
+      fxPad().triggerAttackRelease(chordNow().pad.map(n => hz(midi(n) + 12 + shift())), 0.5, t, 0.9)
       tone(xLead, root(81), 0.6, t + 0.05, 0.6)
     },
     // The lead sighs: from the chord's fifth down to its root.
@@ -1129,9 +1165,9 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     // Lower, longer and louder for a bigger rock. No drums, so it cannot be taken for the beat, and no lead.
     // The shield cracking is the arpeggio's voice zipping down two octaves.
     hit(big, last, long = false) {
-      const t = soon(), r = root(big ? 45 : 52), len = long ? 0.9 : big ? 0.45 : 0.2, vel = big ? 1 : 0.7
+      const t = soon(), r = root(big ? 45 : 52), len = long ? (LIGHT.on ? LIGHT.crashLen : 0.9) : big ? 0.45 : 0.2, vel = big ? 1 : 0.7
       duckBass(t, long ? 1.1 : len)
-      xPad.triggerAttackRelease([r, r + 7, r + 12].map(hz), len, t, vel)
+      fxPad().triggerAttackRelease((LIGHT.on ? [r, r + 7] : [r, r + 7, r + 12]).map(hz), len, t, LIGHT.on ? vel * LIGHT.chordVel : vel)
       slide(xBass, r - 12, r - 12 - (long ? 12 : 5), long ? 1.1 : len, t, big ? 0.8 : 0.5)
       if (!long) slide(xArp, root(93), root(93) - 24, 0.09, t + 0.02, 0.7)
       if (last) { const f = fifth(76); tone(xArp, f, 0.09, t + 0.12); tone(xArp, f - 7, 0.16, t + 0.24) }   // two warning notes on the arpeggio, falling a fifth
@@ -1149,7 +1185,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     // The whole band lands on A major: pad chord, bass A, lead on the high A, and a roll up the arpeggio.
     home() {
       const t = onBeat()
-      xPad.triggerAttackRelease(['A3', 'C#4', 'E4', 'A4'], 1.6, t)
+      fxPad().triggerAttackRelease(['A3', 'C#4', 'E4', 'A4'], 1.6, t)
       slide(xBass, 33, 33, 1.2, t, 0.65)
       ;[69, 73, 76, 81].forEach((m, i) => tone(xArp, m, 0.12, t + i * 0.07))
       tone(xLead, 81, 1.4, t + 0.3, 0.5)
@@ -1384,7 +1420,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     await Tone.start()
     ensureSfx()
     if (T.state === 'started') T.stop()
-    pad.releaseAll()
+    releasePads()
     S.playing = true; S.state = 'melody'; S.slowmo = 0; S.rest = null; S.restShown = null
     for (const id of IDS) { S.gate[id] = id === 'lead'; gate[id].gain.cancelScheduledValues(0); gate[id].gain.value = id === 'lead' ? 1 : 0 }
     fade.gain.cancelScheduledValues(0); fade.gain.value = 1
@@ -1400,7 +1436,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     fade.gain.cancelScheduledValues(t)
     fade.gain.rampTo(0, fadeTime, t)
     S.playing = false; S.state = state; S.slowmo = 0; S.restShown = null
-    setTimeout(() => { if (!S.playing) { T.stop(); pad.releaseAll() } }, fadeTime * 1000 + 80)
+    setTimeout(() => { if (!S.playing) { T.stop(); releasePads() } }, fadeTime * 1000 + 80)
   }
 
   function chooseMission(n) {
@@ -1470,6 +1506,11 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     if (k === 'limit') routeSum()
     if (k === 'duck' && !LOW.duck) { const g = bassDuck.gain; g.cancelScheduledValues(0); g.rampTo(1, 0.05) }
   }))
+  document.querySelectorAll('[data-padhot]').forEach(b => b.addEventListener('click', () => {
+    S.padHot = b.dataset.padhot
+    document.querySelectorAll('[data-padhot]').forEach(x => x.setAttribute('aria-pressed', String(x === b)))
+  }))
+  $('lighter').addEventListener('click', e => { LIGHT.on = !LIGHT.on; e.currentTarget.setAttribute('aria-pressed', String(LIGHT.on)) })
   $('duckTo').addEventListener('input', e => { LOW.duckTo = +e.target.value / 100; $('duckNote').textContent = `${e.target.value}%` })
   const peaks = []
   setInterval(() => {
@@ -1510,7 +1551,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     playEvent('destroyed')
     const t = Tone.now()
     for (const id of IDS) setGate(id, false, t, TUNE.over.fade)
-    pad.releaseAll(t)
+    releasePads(t)
     S.state = 'over'; S.slowmo = 0; S.rest = null; S.restShown = null; S.overFrom = step
     T.bpm.rampTo(TUNE.over.bpm, TUNE.over.fade, t); applied.bpm = TUNE.over.bpm
   })
@@ -1808,7 +1849,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     hold = null; clearInterval(h.timer); ringOff()
     const t = soon(), r = h.root
     bell.triggerAttackRelease([r + 24, r + 31, r + 36].map(hz), h.heavy ? 1.2 : 0.5, t, 0.7)
-    xPad.triggerAttackRelease([r + 12, r + 19, r + 24].map(hz), h.heavy ? 1.8 : 0.35, t, 0.5)
+    fxPad().triggerAttackRelease([r + 12, r + 19, r + 24].map(hz), h.heavy ? 1.8 : 0.35, t, 0.5)
     tone(xArp, r + 36, 0.12, t, 0.6)
     if (h.heavy) slide(xBass, r - 12, r - 12, 2.4, t, 0.45)
     h.btn.dataset.done = 'true'
@@ -1827,7 +1868,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   const COUNT_SOUND = {
     earth(t) { bell.triggerAttackRelease(chordNow().pad.map(n => hz(midi(n) + 12 + shift())), 0.7, t) },
     left(t) { xPiano.triggerAttackRelease(hz(midi('F5') + shift()), 0.2, t, 0.85); xPiano.triggerAttackRelease(hz(midi('E5') + shift()), 0.7, t + 0.16, 0.65) },
-    dead(t) { const r = root(45); xPad.triggerAttackRelease([r, r + 7, r + 12].map(hz), 0.6, t, 0.5); slide(xBass, r - 12, r - 17, 0.6, t, 0.35) },
+    dead(t) { const r = root(45); fxPad().triggerAttackRelease([r, r + 7, r + 12].map(hz), 0.6, t, 0.5); slide(xBass, r - 12, r - 17, 0.6, t, 0.35) },
     another(t) { bell.triggerAttackRelease(chordNow().pad.map(n => hz(midi(n) + shift())), 0.7, t) },   // brought out by another ship: the same chord, an octave lower
     missing() {},                                                        // nobody knows: its turn passes in silence
   }
@@ -1854,7 +1895,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
     if (!S.playing) await play()
     const t = Tone.now()
     for (const id of IDS) if (kind === 'over' || id !== 'pad') setGate(id, false, t, 0.3)
-    if (kind === 'over') { pad.releaseAll(t); S.overFrom = step; S.rest = null; S.restShown = null }
+    if (kind === 'over') { releasePads(t); S.overFrom = step; S.rest = null; S.restShown = null }
     S.state = kind; S.slowmo = 0; S.launch = 0
   }
   $('stopMusic').addEventListener('click', () => storyMusic('results'))
@@ -1879,7 +1920,7 @@ textarea { width: 100%; font: 12px/1.5 var(--mono); color: var(--text); backgrou
   document.addEventListener('click', () => render())
 
   // test hook: levels in dB per layer, and the state
-  window.__sketch = { S, LOW, bassDuck, subCut, sumWave, scored, KEY, VOICES, SAY, TALKS, transmit, carrierGain, FAR_VEL, bpm: () => T.bpm.value, transport: () => T.state, tempoEvents: () => T.bpm._param?._events?.length, layerOut: user, chordOut, fxOut, endBass, echoes: () => beatEchoes.map(e => [e.beats, +e.node.delayTime.value.toFixed(3)]) }
+  window.__sketch = { S, padHot, LIGHT, xPadLite, LOW, bassDuck, subCut, sumWave, scored, KEY, VOICES, SAY, TALKS, transmit, carrierGain, FAR_VEL, bpm: () => T.bpm.value, transport: () => T.state, tempoEvents: () => T.bpm._param?._events?.length, layerOut: user, chordOut, fxOut, endBass, echoes: () => beatEchoes.map(e => [e.beats, +e.node.delayTime.value.toFixed(3)]) }
 
   render()
   function setText(el, text) { if (el.textContent !== text) el.textContent = text }

@@ -1,3 +1,4 @@
+import { SPEED_GAIN } from '../game/tuning'
 import type { Game } from '../game/types'
 import { MUSIC, slowDepth, type Mode } from './score'
 
@@ -65,6 +66,13 @@ const modeOf = (g: Game, menuMusic: boolean): Mode =>
  * only reads the game: its state, speed, slow motion and the events the
  * sound effects also hear.
  */
+/**
+ * The speed the music hears. In arcade it is the game's. On a story flight it is the speed an arcade mission would
+ * have at the same share of the lap, from the flight's own starting speed, so the layers and the tempo build over a
+ * lap as they do over a mission, whatever a story lap gains in play (the owner, 2026-12-05). Play keeps `g.speed`.
+ */
+const musicSpeed = (g: Game): number => g.story ? g.story.startSpeed + g.levelScore / g.story.target * SPEED_GAIN : g.speed
+
 export function createConductor(storage: Pick<Storage, 'getItem' | 'setItem'> | null): Conductor {
   let on = true
   try { on = storage?.getItem(MUSIC_KEY) !== '0' } catch { /* storage blocked: on */ }
@@ -108,7 +116,7 @@ export function createConductor(storage: Pick<Storage, 'getItem' | 'setItem'> | 
         if (e.kind === 'home') { engine.stop(MUSIC.stopHome); started = false }
       }
       const was = last.mode
-      last = { mode: override ?? modeOf(g, menuMusic), speed: g.speed, depth: g.state === 'play' ? slowDepth(g.slowmo) : 0, level: g.level }
+      last = { mode: override ?? modeOf(g, menuMusic), speed: musicSpeed(g), depth: g.state === 'play' ? slowDepth(g.slowmo) : 0, level: g.level }
       if (override === 'over' && was !== 'over' && engine && started) engine.gameOver()       // story's manifest: the end bass
       if (override === 'silent' && was !== 'silent' && engine && started) engine.stop(MUSIC.stopHome)   // story's silences fade out
       if (last.mode === 'silent') started = false

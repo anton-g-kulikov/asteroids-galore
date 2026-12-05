@@ -1,9 +1,15 @@
 const FONT = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace'
 
+let glowOn = true
+
+/** Switches all glow off or on: off on a device that cannot keep its frames with it (src/fps/glowWatch.ts). */
+export function setGlow(on: boolean): void { glowOn = on }
+export const glowIsOn = (): boolean => glowOn
+
 /** Makes what is drawn next glow in its own colour. `glow(ctx)` turns it off. */
 export function glow(ctx: CanvasRenderingContext2D, color = '', blur = 0): void {
   ctx.shadowColor = color || 'transparent'
-  ctx.shadowBlur = blur
+  ctx.shadowBlur = glowOn ? blur : 0
 }
 
 let plainZero: boolean | null = null

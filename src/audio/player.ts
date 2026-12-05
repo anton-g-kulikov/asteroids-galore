@@ -25,6 +25,10 @@ export interface EffectsOut {
   stopAll(): void
   /** Story screens: the ring filling, a swell on `root` and the arpeggio climbing over `seconds`; null lets go. */
   ring?(start: { root: number; steps: { midi: number; share: number; vel: number }[]; seconds: number } | null): void
+  /** Muted (false) the effects do no work at all; unmuted (true) they play again. */
+  setOn?(on: boolean): void
+  /** A story screen has made a sound: build what only story screens need, ahead of its first use. */
+  prepareStory?(): void
 }
 
 export interface PlayerDeps {
@@ -98,6 +102,7 @@ export function createSoundPlayer(deps: PlayerDeps): SoundPlayer {
     toggleMute() {
       muted = !muted
       try { deps.storage?.setItem(MUTE_KEY, muted ? '1' : '0') } catch { /* kept for this visit only */ }
+      fx?.setOn?.(!muted)
       if (!audio) return
       if (muted) { audio.synth.stopAll(); fx?.stopAll(); return }
       if (!hidden) audio.resume()   // left suspended if the page was hidden while muted
@@ -138,7 +143,7 @@ export function createSoundPlayer(deps: PlayerDeps): SoundPlayer {
         }
       } else pulseIn = 0
     },
-    attachEffects(effects, chord) { fx = effects; chordNow = chord },
+    attachEffects(effects, chord) { fx = effects; chordNow = chord; fx.setOn?.(!muted) },
     audition(what, pitch = 1) {
       if (!audio) return
       if (typeof what === 'string') audio.synth.play(what, { pitch, gain: 1, delay: 0 })
@@ -146,6 +151,7 @@ export function createSoundPlayer(deps: PlayerDeps): SoundPlayer {
     },
     story(e, holdSeconds) {
       if (!fx || !audio || muted) return
+      fx.prepareStory?.()
       const chord = chordNow()
       switch (e.kind) {
         case 'call': fx.play(callPlan(e.voice, chord, e.faint)); break

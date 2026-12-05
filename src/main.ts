@@ -4,9 +4,12 @@ import { createSoundPlayer } from './audio/player'
 import { SOUNDS } from './audio/sounds'
 import { createWebAudio, hasWebAudio } from './audio/webAudio'
 import { drawFpsButton, drawFpsReading, onFpsButton, showsFpsButton } from './fps/fpsButton'
+import { createGlowWatch } from './fps/glowWatch'
 import { createFpsSwitch, createFrameMeter } from './fps/meter'
 import { createRunFrames } from './fps/runFrames'
 import { createRunSound, type PlaybackStats } from './audio/runSound'
+import { createStarveWatch } from './audio/starveWatch'
+import type { Room } from './music/room'
 import { createConductor } from './music/conductor'
 import { drawMusicButton, onMusicButton, showsMusicButton } from './music/musicButton'
 import { startCloud } from './cloud'
@@ -24,6 +27,7 @@ import { timeScale } from './game/timeScale'
 import { STEP } from './game/tuning'
 import { boardButtonRect, hasBoard, shareButtonRect } from './render/hud'
 import { render } from './render/render'
+import { setGlow } from './render/text'
 import { browserFullscreen, createFullscreenKeeper } from './pwa/fullscreen'
 import type { Updater } from './pwa/updates'
 
@@ -50,16 +54,18 @@ const canPlaySound = hasWebAudio()
 // game plays without music. It shares the sound effects' audio context.
 const music = createConductor(store)
 let musicLoading = false
+let room: Room | null = null                 // the reverb the music and the effects share, once loaded
 function loadMusic() {
   const context = sound.context
   if (musicLoading || !context) return
   musicLoading = true
-  Promise.all([import('./music/engine'), import('./music/effects')])
-    .then(([m, fx]) => {
+  Promise.all([import('./music/engine'), import('./music/effects'), import('./music/room')])
+    .then(([m, fx, r]) => {
       const engine = m.createMusicEngine(context)
+      room = r.sharedRoom()
       music.attach(engine)
-      if (import.meta.env.DEV) (window as unknown as { __music: unknown }).__music = engine.inspect   // for checking by hand
-      sound.attachEffects(fx.createEffects(context), () => music.chord())   // the sound effects follow the music's chord
+      if (import.meta.env.DEV) Object.assign(window, { __music: engine.inspect, __roomDown: () => room?.steppedDown })   // for checking by hand
+      sound.attachEffects(fx.createEffects(context, (t, hold) => engine.duckBass(t, hold)), () => music.chord())   // the sound effects follow the music's chord
     })
     .catch(error => console.warn('Music unavailable', error))
 }
@@ -67,6 +73,7 @@ function loadMusic() {
 // The frame-rate display: off by default, switched by the gauge on the start screen.
 // It counts frames drawn, and never touches the simulation.
 const fps = createFpsSwitch(store)
+const glowWatch = createGlowWatch()
 const frames = createFrameMeter()
 const runFrames = createRunFrames()   // the frame rate each run was flown at, saved with it
 // how the sound held up over each run: the browser's count of gaps in it, and stops a tap had to undo
@@ -75,6 +82,7 @@ const soundSource = {
   restarts: () => sound.restarts,
 }
 const runSound = createRunSound(soundSource)
+const starveWatch = createStarveWatch()
 // the same for each story flight, saved as its own record (src/story/flightRecord.ts)
 const flightFrames = createRunFrames(), flightSound = createRunSound(soundSource)
 let flightSeconds = 0
@@ -166,7 +174,7 @@ cloud?.callsign().then(c => { if (c) callsign = c })
 const storyMode = createStoryMode({
   game, store: storyStore, search: window.location?.search ?? '', callsign: () => callsign, onArcade: () => tryStart(game),
   flights: {
-    started() { flightFrames.start(); flightSound.start(); flightSeconds = 0 },
+    started() { flightFrames.start(); flightSound.start(); flightSeconds = 0; starveWatch.reset(); room?.restore() },   // a story flight: the reverb back, judged afresh
     ended(f) {
       void cloud?.submitFlight({ ...f, durationSeconds: Math.round(flightSeconds * 10) / 10, ...flightFrames.result(), ...flightSound.result() })
     },
@@ -260,8 +268,12 @@ function frame(now: number) {
   const raw = (now - last) / 1000
   if (raw < 1) {                                 // a frame actually drawn; a long gap is the tab coming back, not a stutter
     frames.frame(raw)
+    glowWatch.frame(raw)
+    setGlow(glowWatch.on)                         // a device that keeps missing frames loses the glow for this visit
     runFrames.frame(raw, game.state === 'launch' || game.state === 'play')
     runSound.frame(raw)
+    starveWatch.frame(raw, soundSource.stats())
+    if (starveWatch.starving) room?.stepDown()   // a device whose sound keeps breaking loses the reverb for this run
     if (storyMode.flying) {                      // a story flight in the air: its own count
       flightFrames.frame(raw, game.state === 'launch' || game.state === 'play')
       flightSound.frame(raw)
@@ -277,7 +289,10 @@ function frame(now: number) {
   if (storyMode.holdsGame) owed = 0
   while (owed >= STEP - 1e-9) { owed -= STEP; step() }
   storyMode.afterSteps()
-  if (game.state === 'launch' && lastState !== 'launch' && game.level === 1) { runFrames.start(); runSound.start() }   // a run's first fly-in
+  if (game.state === 'launch' && lastState !== 'launch' && game.level === 1) {   // a run's first fly-in
+    runFrames.start(); runSound.start()
+    starveWatch.reset(); room?.restore()        // the reverb back, judged afresh: the phone may have cooled
+  }
   lastState = game.state
   game.shareNote = Math.max(0, game.shareNote - dt)
   updater?.tick(game.state)

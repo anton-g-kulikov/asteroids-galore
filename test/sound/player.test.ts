@@ -224,3 +224,21 @@ test('AUD-08 a tap or key finds the audio stopped by the phone and starts it aga
   expect(t.log).toContain('resume')                               // switching the sound on starts it again
   expect(t.player.restarts).toBe(1)
 })
+
+test('SFX-12 muted, the v2 effects are switched off so they cost nothing; unmuted, on again; a story sound readies the story instruments', () => {
+  const t = setup()
+  const on: boolean[] = []
+  let ready = 0
+  t.player.unlock()
+  t.player.toggleMute()                                                  // muted before Tone.js arrives
+  t.player.attachEffects({ play: () => {}, stopAll: () => {}, setOn: x => void on.push(x), prepareStory: () => void ready++ }, () => 0)
+  expect(on).toEqual([false])                                            // arrives switched off
+  t.player.story({ kind: 'lamp' }, 1)
+  expect(ready).toBe(0)                                                  // muted: nothing readied
+  t.player.toggleMute()
+  expect(on).toEqual([false, true])
+  t.player.story({ kind: 'lamp' }, 1)
+  expect(ready).toBe(1)
+  t.player.toggleMute()
+  expect(on).toEqual([false, true, false])
+})

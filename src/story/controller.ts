@@ -5,13 +5,13 @@
 
 import { ENDING_NAMES, OPENING_CARDS, briefing, ending, lanternChoice, lastBoatLost, leaving, moonName, opening, oreChoice, oreDropped, stayed, stop, txLength, typedText, type Screen, type Tx } from './lines'
 import { manifestFor } from './manifest'
-import { boatSeats } from './numbers'
+import { MOON_PEOPLE, boatSeats } from './numbers'
 import { loadLamps, loadStory, saveLamps, saveStory, clearStory, type Store } from './progress'
 import {
   afterLeaving, canGoBack, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, lanternAboard, lanternRoom, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
   type Boat, type Ending, type StoryState,
 } from './story'
-import type { ChoiceView, LanternView, ManifestView, PickerView, StoryFlightView, StoryScreenView, Voice } from './view'
+import type { ChoiceView, LanternView, ManifestView, MoonOutcome, PickerView, StoryFlightView, StoryScreenView, Voice } from './view'
 
 /** How the screens feel: the owner wants both tried on a phone (the dev control changes them). */
 export const FEEL = { typingPerSecond: 60, holdSeconds: 1.2, callDelay: 0.3, countGap: 0.9 }
@@ -57,6 +57,9 @@ const call = (t: Tx | undefined): StoryEvent[] => t && t.sender !== null ? [{ ki
 /** Who is speaking, for a speaker who follows itself: the Pilot and the Captain are one, two miners are two; a card is nobody. */
 const speaker = (t: Tx | undefined): string | null => !t || t.sender === null ? null : t.voice === 'pilot' ? 'PILOT' : t.sender
 const typed = (t: Tx): StoryEvent[] => t.sender !== null ? [{ kind: 'typingDone' }] : []
+/** The moons behind, for the chain: everyone brought out of each, or not. On an ending, the moon it ended at too. */
+const passedMoons = (s: StoryState, ended: boolean): MoonOutcome[] =>
+  s.saved.slice(0, ended ? s.moon + 1 : s.moon).map((n, m) => n >= MOON_PEOPLE[m] ? 'everyone' : 'notEveryone')
 
 export interface StoryController {
   readonly mode: Mode
@@ -262,7 +265,7 @@ export function createStoryController(opts: {
       const isEnding = sc.kind === 'ending', isOpening = sc.kind === 'opening'
       return {
         // the opening's cards stand before any moon: no chain, no title, no people
-        chain: isOpening ? null : { named: s.named, current: isEnding ? null : s.moon },
+        chain: isOpening ? null : { named: s.named, current: isEnding ? null : s.moon, passed: passedMoons(s, isEnding) },
         title: isOpening ? '' : isEnding ? ENDING_NAMES[s.ending as Ending] : moonName(s.moon),
         ending: isEnding,
         transmissions: sc.txs.slice(0, sc.shown).map((t, i) => ({ ...t, typed: i < sc.shown - 1 ? chars(t) : Math.min(chars(t), Math.floor(sc.typed)) })),

@@ -7,6 +7,7 @@ import type { StartEntriesView, StoryFlightView } from '../story/view'
 import { drawHull, drawPerson } from './sprites'
 import { drawOrbit } from './story/orbit'
 import type { OrbitView } from './story/orbit'
+import { groupedXs } from './story/look'
 import { drawStartEntries } from './story/start'
 import { outlined, text } from './text'
 
@@ -48,9 +49,10 @@ export interface StoryHud {
 function drawStoryCounters(ctx: CanvasRenderingContext2D, g: Game, top: number, v: StoryFlightView): void {
   const { W, U } = g
   text(ctx, v.moon, 14, top - 8 * U, 14 * U, 'rgba(127,220,255,.95)', 'left', 700)
+  const xs = groupedXs(Array(v.still).fill('still'), 10 * U, 4 * U)   // in threes, as under a moon's name
   for (let i = 0; i < v.still; i++) {
     ctx.save()
-    ctx.translate(19 + i * 11 * U, top + 14 * U)
+    ctx.translate(19 + xs[i], top + 14 * U)
     drawPerson(ctx, 2.7 * U, U * 0.6, i % 2 ? 0.3 : -0.3)
     ctx.restore()
   }

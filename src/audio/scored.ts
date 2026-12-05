@@ -20,6 +20,7 @@ export interface FxNote {
   decay?: number          // the kick's or snare's decay, set for this trigger
   afterBell?: boolean     // counted from the last save's bell instead of from now
   gate?: boolean          // the far piano's broken gate starts with this note
+  ducks?: boolean         // the music's bass steps back for this note's length (the owner, 2026-12-05: "Duck and cut the sub")
 }
 
 /** A whole sound. `cut` stops whatever is still playing first. */
@@ -27,6 +28,12 @@ export interface FxPlan { notes: FxNote[]; cut: boolean }
 
 /** Crew left behind (2026-11-21, the owner: "sad piano notes"): falling half and whole steps down the A-minor scale. */
 export const SIGHS: [string, string][] = [['F5', 'E5'], ['D5', 'C5'], ['B4', 'A4']]
+
+/**
+ * A hit's and the crash's chord is the root and fifth, without the octave, a little louder to make up for
+ * it: lighter for slower phones at their busiest moment (the Composer, 2026-12-05).
+ */
+export const LIGHT_CHORD_VEL = 1.2
 
 /** The rock sizes a hit scales between, as for the first sound effects. */
 export const HIT_V2 = { small: 14, big: 50 }
@@ -71,8 +78,8 @@ export function scoredFor(e: SoundEvent, chord: number, semis: number): FxPlan {
       const k = Math.max(0, Math.min(1, (e.size - HIT_V2.small) / (HIT_V2.big - HIT_V2.small)))
       const r = root(lerp(k, 52, 45)), len = ms(lerp(k, 0.2, 0.45)), c = root(93)
       const notes = [
-        note('pad', [r, r + 7, r + 12], 0, len, ms(lerp(k, 0.7, 1))),
-        note('bass', [r - 12], 0, len, ms(lerp(k, 0.5, 0.8)), { slideTo: r - 17 }),
+        note('pad', [r, r + 7], 0, len, ms(lerp(k, 0.7, 1) * LIGHT_CHORD_VEL)),
+        note('bass', [r - 12], 0, len, ms(lerp(k, 0.5, 0.8)), { slideTo: r - 17, ducks: true }),
         note('arp', [c], 0.02, 0.09, 0.7, { slideTo: c - 24 }),   // the shield cracking, over before the warning at 0.12 s
       ]
       if (e.shieldsLeft === 0) { const f = fifth(76); notes.push(note('arp', [f], 0.12, 0.09), note('arp', [f - 7], 0.24, 0.16)) }   // the last shield: a warning
@@ -102,8 +109,8 @@ export function scoredFor(e: SoundEvent, chord: number, semis: number): FxPlan {
     case 'destroyed': {                                // the biggest hit, held; the music fades out under it
       const r = root(45)
       return plan([
-        note('pad', [r, r + 7, r + 12], 0, 0.9, 1),
-        note('bass', [r - 12], 0, 1.1, 0.8, { slideTo: r - 24 }),
+        note('pad', [r, r + 7], 0, 0.6, LIGHT_CHORD_VEL),
+        note('bass', [r - 12], 0, 1.1, 0.8, { slideTo: r - 24, ducks: true }),
       ], true)
     }
     case 'choice':
@@ -123,7 +130,7 @@ export function scoredPulse(gain: number, chord: number, semis: number): FxPlan 
   return {
     cut: false,
     notes: [
-      { voice: 'bass', midi: [near(rootPc, 45) + semis], at: 0, len: 0.35, vel: gain },
+      { voice: 'bass', midi: [near(rootPc, 45) + semis], at: 0, len: 0.35, vel: gain, ducks: true },
       { voice: 'kick', midi: [28 + semis], at: 0, len: 0.2, vel: gain * 0.5, decay: 0.32 },
     ],
   }

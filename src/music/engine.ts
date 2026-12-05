@@ -1,5 +1,6 @@
 import * as Tone from 'tone'
 import type { MusicEngine } from './conductor'
+import { sharedRoom } from './room'
 import { useGameContext } from './toneContext'
 import {
   INSTRUMENTS as I, LAYERS, LAYER_OF, heard, MELODY_LENGTH, MUSIC, SEND, controlFor, createControlTracker, endBassStep, createSequencer,
@@ -14,7 +15,7 @@ import {
 /** For checking the music by hand: is it playing, at what tempo, and how many tempo changes Tone.js is holding. */
 export interface MusicInspector { transport: string; bpm: number; tempoEvents: number; context: string }
 
-export function createMusicEngine(context: AudioContext): MusicEngine & { inspect(): MusicInspector } {
+export function createMusicEngine(context: AudioContext): MusicEngine & { inspect(): MusicInspector; duckBass(time: number, hold: number): void } {
   useGameContext(context)
   const T = Tone.getTransport()
 
@@ -24,13 +25,23 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
   const masterLP = new Tone.Filter(I.masterLowpass as Partial<Tone.FilterOptions>).connect(limiter)
   const fade = new Tone.Gain(1).connect(masterLP)
   const bus = new Tone.Volume(MUSIC.level).connect(fade)
-  const reverb = new Tone.Reverb(I.reverb).connect(bus)
+  // The reverb is the room shared with the sound effects (src/music/room.ts). The sends reach it through
+  // their own level, fade, low-pass and switch, set with the ones above, and not through the limiter.
+  const room = sharedRoom()
+  const wetOut = new Tone.Gain(1).connect(room.input)
+  const wetLP = new Tone.Filter(I.masterLowpass as Partial<Tone.FilterOptions>).connect(wetOut)
+  const wetFade = new Tone.Gain(1).connect(wetLP)
+  const sends = new Tone.Volume(MUSIC.level).connect(wetFade)
+  const fades = [fade.gain, wetFade.gain], lowpasses = [masterLP.frequency, wetLP.frequency]
 
   const gate = {} as Record<LayerId, Tone.Gain>
   for (const { id } of LAYERS) {
     gate[id] = new Tone.Gain(0).connect(bus)
-    gate[id].connect(new Tone.Gain(SEND[id]).connect(reverb))
+    gate[id].connect(new Tone.Gain(SEND[id]).connect(sends))
   }
+  // the lead's own share of the room, by turn (below): it has a gate of its own, opened and closed with the lead's
+  const leadWet = new Tone.Gain(0).connect(sends)
+  const gatesOf = (id: LayerId) => id === 'lead' ? [gate.lead.gain, leadWet.gain] : [gate[id].gain]
 
   // Pad: detuned saws, a slow chorus, and a filter that opens with speed.
   const padPump = new Tone.Gain(1).connect(gate.pad)
@@ -38,7 +49,8 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
   const chorus = new Tone.Chorus(I.chorus).connect(padFilter).start()
   const pad = new Tone.PolySynth(Tone.Synth, I.pad as Partial<Tone.SynthOptions>).connect(chorus)
   // Bass: a plucked saw on every eighth note.
-  const bassPump = new Tone.Gain(1).connect(gate.bass)
+  const bassUnder = new Tone.Gain(1).connect(gate.bass)          // steps back under the effects' bass (duckBass)
+  const bassPump = new Tone.Gain(1).connect(bassUnder)
   const bass = new Tone.MonoSynth(I.bass as Partial<Tone.MonoSynthOptions>).connect(bassPump)
   // Drums, all synthesized.
   const kick = new Tone.MembraneSynth(I.kick as Partial<Tone.MembraneSynthOptions>).connect(gate.drums)
@@ -48,26 +60,39 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
   // Arpeggio: a narrow pulse with a dotted-eighth echo.
   const arpDelay = new Tone.FeedbackDelay(I.arpDelay).connect(gate.arp)
   const arp = new Tone.Synth(I.arp as Partial<Tone.SynthOptions>).connect(new Tone.Filter(I.arpLowpass, 'lowpass').connect(arpDelay))
-  // Lead: a slow melody on top, on a piano, through one of two sets of effects by turn. Both are built
-  // now, as the music loads (their reverbs take a moment to build), and both stay up, so one turn's
-  // tail rings on while the next plays.
-  const piano = {} as Record<LeadFx, { body: Tone.PolySynth; hammer: Tone.PolySynth; delay: Tone.FeedbackDelay }>
+  // Lead: a slow melody on top, on one piano, through one of two sets of effects by turn: an echo, and
+  // a share of the room. Both stay up, so one turn's echoes ring on while the next plays. The piano
+  // moves to the next turn's echo at that turn's first note, which comes after the lead's long rest,
+  // when the last note has died away.
+  const route = {} as Record<LeadFx, { in: Tone.Gain; delay: Tone.FeedbackDelay }>
   for (const fx of ['hall', 'echo'] as const) {
-    const f = I.leadFx[fx]
-    const verb = new Tone.Reverb(f.reverb).connect(new Tone.Gain(Tone.dbToGain(f.trim)).connect(gate.lead))
-    const delay = new Tone.FeedbackDelay(f.delay).connect(verb)
-    piano[fx] = {
-      body: new Tone.PolySynth(Tone.Synth, I.pianoBody as unknown as Partial<Tone.SynthOptions>).connect(delay),
-      hammer: new Tone.PolySynth(Tone.FMSynth, I.pianoHammer as unknown as Partial<Tone.FMSynthOptions>).connect(delay),
-      delay,
+    const f = I.leadFx[fx], trim = Tone.dbToGain(f.trim), share = f.room * Math.PI / 2   // as a reverb's wet control mixes
+    const delay = new Tone.FeedbackDelay(f.delay).fan(new Tone.Gain(trim * Math.cos(share)).connect(gate.lead), new Tone.Gain(trim * Math.sin(share)).connect(leadWet))
+    route[fx] = { in: new Tone.Gain(fx === 'hall' ? 1 : 0).connect(delay), delay }
+  }
+  let routed: LeadFx = 'hall'
+  const routeTo = (to: LeadFx, time: number) => {
+    if (to === routed) return
+    routed = to
+    for (const fx of ['hall', 'echo'] as const) {
+      const g = route[fx].in.gain
+      g.cancelScheduledValues(time - 0.02); g.setValueAtTime(fx === to ? 0 : 1, time - 0.02); g.linearRampToValueAtTime(fx === to ? 1 : 0, time)
     }
   }
+  const pianoIn = new Tone.Gain(1).fan(route.hall.in, route.echo.in)
+  const pianoBody = new Tone.PolySynth(Tone.Synth, I.pianoBody as unknown as Partial<Tone.SynthOptions>).connect(pianoIn)
+  const pianoHammer = new Tone.PolySynth(Tone.FMSynth, I.pianoHammer as unknown as Partial<Tone.FMSynthOptions>).connect(pianoIn)
 
-  // The game-over screen's bass: its own voice and echo, after the fade, so it plays while the
-  // loop is faded out; before the music switch, which governs it like the rest of the music.
-  const endVerb = new Tone.Reverb(I.reverb).connect(limiter)
-  const endBass = new Tone.MonoSynth(I.endBass as Partial<Tone.MonoSynthOptions>).connect(limiter)
-  endBass.connect(new Tone.Gain(I.endBassSend).connect(endVerb))
+  // The game-over screen's bass: its own voice, with its share of the room, after the fade, so it plays
+  // while the loop is faded out; before the music switch, which governs it like the rest of the music.
+  // Built when the music first starts, so nothing is built at a crash, the sound's busiest moment.
+  let endBass: Tone.MonoSynth | null = null
+  const buildEndBass = () => {
+    if (endBass) return endBass
+    endBass = new Tone.MonoSynth(I.endBass as Partial<Tone.MonoSynthOptions>).connect(limiter)
+    endBass.connect(new Tone.Gain(I.endBassSend).connect(wetOut))
+    return endBass
+  }
 
   let seq: Sequencer = createSequencer(Math.random)   // the rests: Math.random, never the run's seeded numbers
   const tracker = createControlTracker()
@@ -81,9 +106,10 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
   const fadedAt = {} as Record<LayerId, number>   // when each layer's last fade-out ends; its notes are not played after
   const rampGate = (id: LayerId, on: boolean, time: number, over = fadeOf(id, on)) => {
     if (!on) fadedAt[id] = time + over
-    const g = gate[id].gain
-    g.cancelScheduledValues(time)
-    g.rampTo(on ? 1 : 0, over, time)
+    for (const g of gatesOf(id)) {
+      g.cancelScheduledValues(time)
+      g.rampTo(on ? 1 : 0, over, time)
+    }
   }
   const duck = (param: Tone.Param<'gain'>, time: number) => {
     param.cancelScheduledValues(time)
@@ -102,8 +128,9 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
       case 'hat': hat.triggerAttackRelease(n.dur, time, n.vel); break
       case 'arp': arp.triggerAttackRelease(hz(n.notes[0], n.semis), n.dur, time, n.vel); break
       case 'lead': {
-        const p = piano[n.fx ?? 'hall'], f = hz(n.notes[0], n.semis), d = (n.len ?? 4) * 15 / T.bpm.value * MELODY_LENGTH
-        p.body.triggerAttackRelease(f, d, time, n.vel); p.hammer.triggerAttackRelease(f, d, time, n.vel); break
+        routeTo(n.fx ?? 'hall', time)
+        const f = hz(n.notes[0], n.semis), d = (n.len ?? 4) * 15 / T.bpm.value * MELODY_LENGTH
+        pianoBody.triggerAttackRelease(f, d, time, n.vel); pianoHammer.triggerAttackRelease(f, d, time, n.vel); break
       }
     }
   }
@@ -113,7 +140,7 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
     if (ending) {                                // the bass alone, from the counted steps
       const n = endBassStep(overStep++)
       if (n) {
-        endBass.triggerAttackRelease(n.note, MUSIC.over.len, time, MUSIC.over.vel)
+        buildEndBass().triggerAttackRelease(n.note, MUSIC.over.len, time, MUSIC.over.vel)
         chords.push([time, n.chord]); if (chords.length > 8) chords.shift()   // the sound effects follow its root
       }
       return
@@ -130,37 +157,53 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
     for (const r of ramps) {
       if (r.param === 'bpm') T.bpm.rampTo(r.to, r.over, r.at)
       else if (r.param === 'arpDelay') arpDelay.delayTime.rampTo(r.to, r.over, r.at)
-      else if (r.param === 'leadHall') piano.hall.delay.delayTime.rampTo(r.to, r.over, r.at)
-      else if (r.param === 'leadEcho') piano.echo.delay.delayTime.rampTo(r.to, r.over, r.at)
+      else if (r.param === 'leadHall') route.hall.delay.delayTime.rampTo(r.to, r.over, r.at)
+      else if (r.param === 'leadEcho') route.echo.delay.delayTime.rampTo(r.to, r.over, r.at)
       else if (r.param === 'padCutoff') padFilter.frequency.rampTo(r.to, r.over, r.at)
-      else masterLP.frequency.rampTo(r.to, r.over, r.at)
+      else for (const lp of lowpasses) lp.rampTo(r.to, r.over, r.at)
+    }
+  }
+
+  // Switched off, the music is cut off from the speakers and the room once it has faded, so the
+  // phone does no work for it; the room stays up for the sound effects.
+  let on = true, cut: ReturnType<typeof setTimeout> | undefined
+  function setOn(now: boolean) {
+    if (now === on) return
+    on = now
+    clearTimeout(cut)
+    if (on) {
+      out.toDestination(); wetOut.connect(room.input); room.use('music', true)
+      for (const g of [out.gain, wetOut.gain]) g.rampTo(1, 0.05)
+    } else {
+      for (const g of [out.gain, wetOut.gain]) g.rampTo(0, 0.05)
+      cut = setTimeout(() => { out.disconnect(); wetOut.disconnect(); room.use('music', false) }, 120)
     }
   }
 
   return {
     start() {
       seq = createSequencer(Math.random)
-      endBass.triggerRelease()                   // a new run cuts the game-over bass
+      buildEndBass().triggerRelease()            // a new run cuts the game-over bass
       ending = at.mode === 'over'; overStep = 0  // music arriving on the game-over screen plays its bass
-      for (const { id } of LAYERS) { gate[id].gain.cancelScheduledValues(0); gate[id].gain.value = 0; fadedAt[id] = 0 }
-      fade.gain.cancelScheduledValues(0); fade.gain.value = 1
-      masterLP.frequency.cancelScheduledValues(0); masterLP.frequency.value = 18000
+      for (const { id } of LAYERS) { for (const g of gatesOf(id)) { g.cancelScheduledValues(0); g.value = 0 } fadedAt[id] = 0 }
+      for (const g of fades) { g.cancelScheduledValues(0); g.value = 1 }
+      for (const f of lowpasses) { f.cancelScheduledValues(0); f.value = 18000 }
       padPump.gain.value = 1; bassPump.gain.value = 1
+      bassUnder.gain.cancelScheduledValues(0); bassUnder.gain.value = 1
       T.stop()
       T.bpm.cancelScheduledValues(0)
       T.bpm.value = controlFor(at.mode, at.speed, 0).bpm      // starting at the tempo of what it starts with, not ramping to it
       tracker.reset(at.speed, at.mode)
       const beat = 60 / T.bpm.value                // the echoes on the beat from the first bar
       arpDelay.delayTime.value = beat * 0.75
-      for (const fx of ['hall', 'echo'] as const) piano[fx].delay.delayTime.value = beat * I.leadFx[fx].beats
+      for (const fx of ['hall', 'echo'] as const) route[fx].delay.delayTime.value = beat * I.leadFx[fx].beats
       T.position = 0; step = 0
       T.start(Tone.now() + 0.08)
       playing = true
     },
     stop(over) {
       const t = Tone.now()
-      fade.gain.cancelScheduledValues(t)
-      fade.gain.rampTo(0, over, t)
+      for (const g of fades) { g.cancelScheduledValues(t); g.rampTo(0, over, t) }
       playing = false
       ending = false
       setTimeout(() => { if (!playing) { T.stop(); pad.releaseAll() } }, over * 1000 + 80)
@@ -168,8 +211,8 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
     gameOver() {
       if (!playing) return
       const t = Tone.now()
-      fade.gain.cancelScheduledValues(t)
-      fade.gain.rampTo(0, MUSIC.over.fade, t)     // the loop fades out under the destroyed sound...
+      buildEndBass()
+      for (const g of fades) { g.cancelScheduledValues(t); g.rampTo(0, MUSIC.over.fade, t) }   // the loop fades out under the destroyed sound...
       pad.releaseAll(t)
       apply(tracker.gameOver(t))                  // ...as the tempo ramps down: one ramp
       ending = true; overStep = 0
@@ -179,7 +222,14 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
       for (const id of ids) rampGate(id, false, t, over)
       seq.drop(ids)
     },
-    setOn(on) { out.gain.rampTo(on ? 1 : 0, 0.05) },
+    setOn,
+    duckBass(time, hold) {
+      const d = I.bassUnderFx, g = bassUnder.gain
+      g.cancelAndHoldAtTime(time)                 // a new one while ducked holds where it is, never jumping back up
+      g.linearRampToValueAtTime(d.to, time + d.down)
+      g.setValueAtTime(d.to, time + Math.max(hold, d.down))
+      g.linearRampToValueAtTime(1, time + Math.max(hold, d.down) + d.back)
+    },
     set(mode, speed, depth, level) {
       at = { mode, speed, depth, level }
       if (playing) apply(tracker.update(Tone.now(), mode, speed))

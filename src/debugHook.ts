@@ -2,6 +2,7 @@ import { scoreOf } from './game/score'
 import { skipLevel } from './game/simulation'
 import { spawnDilemma, spawnRescue } from './game/spawn'
 import type { Game } from './game/types'
+import { glowIsOn } from './render/text'
 
 /**
  * Read-only state and a few helpers on `window.__game`, used by the automated
@@ -29,6 +30,7 @@ export function createDebugHook(g: Game) {
     get slowmo() { return g.slowmo },
     get shields() { return g.shields },
     get grace() { return g.grace },
+    get glow() { return glowIsOn() },
     ship: g.ship,
     skipLevel() { skipLevel(g) },
     fill(n: number) { g.onboard = n },

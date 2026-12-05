@@ -2,7 +2,7 @@ import type { Game } from '../../game/types'
 import type { ManifestView, Mark } from '../../story/view'
 import { glow, text } from '../text'
 import { drawMark, type PersonMark } from './lantern'
-import { BLUE, GOLD, MARK } from './look'
+import { BLUE, GOLD, groupedXs, MARK } from './look'
 
 // How each fate is drawn: a disc for people who are somewhere, a ring for a place nobody filled or
 // nobody can account for, a cross for the dead.
@@ -28,7 +28,10 @@ export function drawManifest(ctx: CanvasRenderingContext2D, g: Game, v: Manifest
       y += 18 * U
     }
     text(ctx, `m0${row.moon}n`, 30 * U, y + 4.5 * U, 13 * U, 'rgba(127,220,255,.9)', 'left', 700)
-    row.marks.forEach((m, k) => drawMark(ctx, g, (92 + k * 14.4) * U, y, FORM[m]))
+    // each kind in its own threes, as under a moon's name, 13 apart unless the row needs less to end by 382
+    const gaps = groupedXs(row.marks, 0, 1).at(-1) ?? 0
+    const xs = groupedXs(row.marks, Math.min(13, (290 - gaps * 5) / Math.max(1, row.marks.length - 1)), 5)
+    row.marks.forEach((m, k) => drawMark(ctx, g, (92 + xs[k]) * U, y, FORM[m]))
     y += 30 * U
   })
 

@@ -6,13 +6,14 @@ import { drawHud } from '../../../src/render/hud'
 import { drawHull } from '../../../src/render/sprites'
 import { devControlAt, devLayout, devPillRect, drawDevPanel, onDevPill } from '../../../src/render/story/dev'
 import { drawLantern, drawMark } from '../../../src/render/story/lantern'
+import { groupedXs } from '../../../src/render/story/look'
 import { drawManifest } from '../../../src/render/story/manifest'
 import { drawOrbit, orbitBoatAt, orbitPoint, orbitWormholeAt, ORBIT_RISE } from '../../../src/render/story/orbit'
 import type { OrbitView } from '../../../src/render/story/orbit'
 import { drawStoryPicker, storyCardAt, storyCards } from '../../../src/render/story/picker'
 import { choiceSideAt, drawChain, drawStoryScreen, drawTransmission, LINE_CHARS, transmissionLength, wrapLine } from '../../../src/render/story/screen'
 import { startEntryAt, startEntryRects } from '../../../src/render/story/start'
-import type { DevPanelView, LanternView, ManifestView, PickerView, StoryScreenView, TransmissionView } from '../../../src/story/view'
+import type { DevPanelView, LanternView, ManifestView, MoonOutcome, PickerView, StoryScreenView, TransmissionView } from '../../../src/story/view'
 
 interface Call { name: string; args: unknown[]; fillStyle: unknown; strokeStyle: unknown }
 
@@ -35,7 +36,7 @@ const said = (lines: string[], typed?: number): TransmissionView =>
 const lantern: LanternView = { aboard: 18, room: 36, oreAboard: true, boats: ['lost', 'ready', 'ready'] }
 
 const screen = (extra: Partial<StoryScreenView> = {}): StoryScreenView => ({
-  chain: { named: [0, 1], current: 0 }, title: 'm00n', ending: false, transmissions: [], people: null, lantern: null, counts: null, choice: null, tapToContinue: false, ...extra,
+  chain: { named: [0, 1], current: 0, passed: [] }, title: 'm00n', ending: false, transmissions: [], people: null, lantern: null, counts: null, choice: null, tapToContinue: false, ...extra,
 })
 
 test('STORY-R01 with story mode in, the start screen has two entries and neither the prompt nor the best score', () => {
@@ -103,16 +104,29 @@ test('STORY-R05 a voice has its colour (the Lantern cyan, the Pilot green, a min
   expect(far.calls.some(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0)).toBe(true)
 })
 
-test('STORY-R06 the chain always shows m00n to m05n on one solid line, and m06n once the story has named it', () => {
+test('STORY-R06 the chain always shows m00n to m05n, and m06n once named; moons behind are filled by how they were left, moons ahead are dashed', () => {
   const g = game()
-  const chain = (named: number[], current: number) => {
-    const r = recorder(); drawChain(r.ctx, g, { named: named as never, current: current as never }, 58)
-    return { circles: r.calls.filter(c => c.name === 'arc').length, broken: r.calls.filter(c => c.name === 'setLineDash' && (c.args[0] as number[]).length > 0).length }
+  const chain = (named: number[], current: number | null, passed: MoonOutcome[]) => {
+    const r = recorder(); drawChain(r.ctx, g, { named: named as never, current: current as never, passed }, 58)
+    // walk the calls: a stroke while a dash is set, after an arc, is a dashed moon
+    let dash = false, path = '', dashed = 0
+    for (const c of r.calls) {
+      if (c.name === 'setLineDash') dash = (c.args[0] as number[]).length > 0
+      if (c.name === 'arc' || c.name === 'lineTo') path = c.name
+      if (c.name === 'stroke' && dash && path === 'arc') dashed++
+    }
+    return {
+      circles: r.calls.filter(c => c.name === 'arc').length, dashed,
+      green: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length,
+      red: r.calls.filter(c => c.name === 'fill' && c.fillStyle === '#ff7b54').length,
+    }
   }
-  expect(chain([0], 0)).toEqual({ circles: 6, broken: 0 })
-  expect(chain([0, 1, 2, 3], 2)).toEqual({ circles: 6, broken: 0 })
-  expect(chain([0, 1, 2, 3, 6], 3)).toEqual({ circles: 7, broken: 0 })
-  expect(chain([0, 1, 2, 3, 4, 5, 6], 6)).toEqual({ circles: 7, broken: 0 })
+  expect(chain([0], 0, [])).toEqual({ circles: 6, dashed: 5, green: 0, red: 0 })
+  expect(chain([0, 1, 2, 3], 2, ['everyone', 'notEveryone'])).toEqual({ circles: 6, dashed: 3, green: 1, red: 1 })
+  expect(chain([0, 1, 2, 3, 6], 3, ['everyone', 'everyone', 'notEveryone'])).toEqual({ circles: 7, dashed: 3, green: 2, red: 1 })
+  expect(chain([0, 1, 2, 3, 4, 5, 6], 6, ['notEveryone', 'everyone', 'everyone', 'everyone', 'everyone', 'notEveryone'])).toEqual({ circles: 7, dashed: 0, green: 4, red: 2 })
+  // an ending: no moon lit, the moon it ended at filled too, the rest still dashed
+  expect(chain([0, 1, 2, 3], null, ['everyone', 'everyone', 'everyone', 'notEveryone'])).toEqual({ circles: 6, dashed: 2, green: 3, red: 1 })
 })
 
 test('STORY-R07 the stop after a trip shows the counts and the choice; people on the moon are STILL there, not LEFT', () => {
@@ -370,7 +384,7 @@ test('STORY-R23 every screen of a moon shows its people under its name, one mark
   expect(marks(first).calls).toBeGreaterThan(marks({ ...first, people: null }).calls)   // nine small figures
   expect(marks(screen({ transmissions: [said(['One.'])], people }))).toMatchObject({ aboard: 2, lost: 1 })
   expect(marks(screen({ transmissions: [said(['One.'])], people, lantern: { ...lantern, aboard: 0 } }))).toMatchObject({ aboard: 2, lost: 1 })
-  const ending = screen({ ending: true, title: 'HOME', chain: { named: [0, 1, 2, 3, 4, 5, 6], current: null }, people })
+  const ending = screen({ ending: true, title: 'HOME', chain: { named: [0, 1, 2, 3, 4, 5, 6], current: null, passed: [] }, people })
   expect(marks(ending)).toMatchObject({ aboard: 0, lost: 0 })
 })
 
@@ -435,4 +449,25 @@ test('STORY-R26 a stack too long for the screen rides up so the newest row stays
   drawStoryScreen(ore.ctx, g, screen({ people: { aboard: 9, still: 0, lost: 1 }, lantern, transmissions: [{ ...said([stakes]), sender: 'LANTERN', voice: 'lantern' }], choice }))
   expect(ore.calls.some(c => c.name === 'clip')).toBe(false)
   expect(ore.texts()).toContain('LANTERN')
+})
+
+test('STORY-R27 people in a row are counted in threes: under a moon\'s name, on the manifest and in flight, a wider gap after every third', () => {
+  const g = game()
+  const gaps = (xs: number[]) => xs.slice(1).map((x, i) => Math.round((x - xs[i]) * 10) / 10)
+  // under the name: seven aboard, the green discs' centres
+  const row = recorder(); drawStoryScreen(row.ctx, g, screen({ people: { aboard: 7, still: 0, lost: 0 } }))
+  const discs = row.calls.filter(c => c.name === 'arc' && c.args[1] === 58 * g.U + 76 * g.U).map(c => c.args[0] as number)
+  const d = gaps(discs)
+  expect(discs.length).toBe(7)
+  expect([d[0], d[1], d[3], d[4]].every(x => x === d[0])).toBe(true)
+  expect(d[2]).toBeGreaterThan(d[0]); expect(d[5]).toBe(d[2])
+  // each kind in its own threes, with a gap where the kind changes
+  expect(groupedXs(['aboard', 'aboard', 'aboard', 'aboard', 'still', 'still', 'lost'], 10, 5)).toEqual([0, 10, 20, 35, 50, 60, 75])
+  // the manifest: m06n's twenty all fit inside the field, even in four kinds
+  const twenty = recorder(); drawManifest(twenty.ctx, g, { ...manifest, rows: [{ moon: 6, marks: Array(20).fill('earth') }] })
+  const xs = twenty.calls.filter(c => c.name === 'arc').map(c => c.args[0] as number).slice(0, 20)
+  expect(gaps(xs)[2]).toBeGreaterThan(gaps(xs)[0])
+  expect(Math.max(...xs) + 4 * g.U).toBeLessThan(g.W - 14 * g.U)
+  const mixed = recorder(); drawManifest(mixed.ctx, g, { ...manifest, rows: [{ moon: 6, marks: ['earth', 'left', 'dead', ...Array(17).fill('missing')] }] })
+  expect(Math.max(...mixed.calls.filter(c => c.name === 'arc').map(c => c.args[0] as number)) + 4 * g.U).toBeLessThan(g.W - 14 * g.U)
 })

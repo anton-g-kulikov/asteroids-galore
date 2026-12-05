@@ -124,7 +124,10 @@ function enterWormhole(g: Game): void {
   const saved = g.onboard
   deliver(g)
   g.results.push({ ...missionSoFar(g), saved })
-  if (g.story) for (const a of g.asteroids) if (a.planet) g.story.onMoon += a.people   // still on the moon
+  if (g.story) {                                                                     // those in sight and those left behind this lap: still on the moon
+    for (const a of g.asteroids) if (a.planet) g.story.onMoon += a.people
+    g.story.onMoon += g.story.waiting; g.story.waiting = 0
+  }
   g.asteroids = []; g.drops = []; g.wormhole = null; g.slowmo = 0; g.slowWatch = null
   if (g.level >= LAST_LEVEL) { win(g); return }
   g.pick = g.shipType
@@ -264,7 +267,7 @@ export function startStoryTrip(g: Game, t: {
   g.seed = newSeed()
   startGame(g)
   g.level = t.level; g.shipType = t.boat; g.pick = t.boat; g.ship.r = shipRadius(t.boat); g.shields = t.shields
-  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null }
+  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, waiting: 0, lap: 0, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null }
   if (t.isReturn) g.dropCount = shieldDrops(t.level)            // no shield drops on a flight back
   if (t.level > 1) g.rescueTimer = 4                            // the first crew comes as it does on arriving at a mission in arcade
   g.speed = storySpeed(g, g.story)
@@ -292,7 +295,8 @@ export function storyTripResult(g: Game): { picked: number; destroyed: boolean; 
 /**
  * Story: crew come as arcade sends them (its timer, its two-crew pairs, its shield choice rows), but
  * only the moon's own people: each new planetoid takes what the moon still has, and one the moon has
- * nobody left for is taken away.
+ * nobody left for is taken away. People left behind in a lap are not on the moon until the lap ends
+ * (the owner, 2026-12-05): nobody comes twice in a lap, so leaving someone costs a lap or a trip.
  */
 function dealStory(g: Game, s: StoryFlight): void {
   for (const a of g.asteroids) {
@@ -300,19 +304,24 @@ function dealStory(g: Game, s: StoryFlight): void {
     a.dealt = true
     a.people = Math.min(a.people, s.onMoon)
     s.onMoon -= a.people
-    if (!a.people) a.dead = true
+    if (!a.people) {
+      a.dead = true
+      if (g.slowWatch === a) g.slowWatch = null   // it never comes into view: the slow motion is not left waiting for it
+    }
   }
 }
 
 /**
- * Story: the wormhole once a lap, at the lap's end (after the least time a mission takes); mission 06 also opens one when
+ * Story: the lap's end gives the people left behind in it back to the moon, and brings the wormhole, once a lap (after the
+ * least time a mission takes); mission 06 also opens one when
  * the boat is full. On a moon's third trip only the first comes; once it is missed the boat flies on for STUCK_SECONDS
  * with no way out, and the flight ends there.
  */
 function storyGate(g: Game, s: StoryFlight, dt: number): void {
+  const lap = Math.floor(g.levelScore / s.target)
+  if (lap > s.lap) { s.lap = lap; s.onMoon += s.waiting; s.waiting = 0 }   // the lap has ended: those left behind in it are on the moon again
   if (s.stranded !== null) { s.stranded += dt; if (s.stranded >= STUCK_SECONDS) setState(g, 'between'); return }
   if (g.wormhole || (s.oneWormhole && s.gates >= 1)) return
-  const lap = Math.floor(g.levelScore / s.target)
   if (lap > s.gates && g.levelTime >= LEVEL_MIN_TIME) { s.gates = lap; openWormhole(g); return }
   if (s.wayOutWhenFull && isFull(g)) { g.wormTimer -= dt; if (g.wormTimer <= 0) openWormhole(g) }
 }
@@ -377,7 +386,7 @@ export function update(g: Game, dt: number, steer: number): void {
   g.asteroids = g.asteroids.filter(a => {
     if (a.dead) return false
     if (a.y - a.r < H + 10) return true
-    if (g.state === 'play' && g.story) { g.story.onMoon += a.people; return false }   // story: still on the moon, to be dealt again
+    if (g.state === 'play' && g.story) { g.story.waiting += a.people; return false }   // story: left behind, to come again on the next lap
     if (g.state === 'play') {
       const left = missedOn(g, a)
       g.missed += left

@@ -14,7 +14,12 @@ export interface ChainView {
   named: MoonIndex[]
   /** The moon in play, lit; null on an ending, where none is lit. */
   current: MoonIndex | null
+  /** The moons behind, from m00n in order: everyone brought out, or not. On an ending the moon it ended at is among them. */
+  passed: MoonOutcome[]
 }
+
+/** How a moon was left: everyone brought out (green), or someone left there or lost (red). */
+export type MoonOutcome = 'everyone' | 'notEveryone'
 
 /**
  * One transmission, or a card, typed out. Script version 2: lines of any length, wrapped by the drawing

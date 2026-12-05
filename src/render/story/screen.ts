@@ -1,8 +1,8 @@
 import type { Game } from '../../game/types'
 import type { ChainView, ChoiceView, StoryScreenView, TransmissionView } from '../../story/view'
 import { glow, outlined, text } from '../text'
-import { drawLantern, drawMark, LANTERN_HEIGHT } from './lantern'
-import { CARD, GREEN, LINE, ORANGE, PALE, SUIT, TAU, VOICE } from './look'
+import { drawLantern, drawMark, LANTERN_HEIGHT, type PersonMark } from './lantern'
+import { CARD, GREEN, groupedXs, LINE, ORANGE, PALE, SUIT, TAU, VOICE } from './look'
 
 /** Text of a transmission starts here; its line of light stands at `BAR_X`. */
 const TEXT_X = 30, BAR_X = 18
@@ -18,26 +18,36 @@ const HEADING = '# '
 const FADE = 36
 
 /**
- * The chain of moons, centred on `y`: m00n to m05n always, 24 apart on a solid line, and m06n once
- * the story has named it (the owner, 2026-12-04: "the moon counter should always show 6 moons, with
- * 7th shown when story introduces it"). The moon in play is lit; moons left behind are dimmer.
+ * The chain of moons, centred on `y`: m00n to m05n always, 24 apart, and m06n once the story has named
+ * it (the owner, 2026-12-04: "the moon counter should always show 6 moons, with 7th shown when story
+ * introduces it"). The moon in play is lit. The moons behind are filled by how they were left, green with
+ * everyone brought out and red with anyone left there or lost; the moons ahead, and the line to them, are
+ * dashed: not reached yet (the owner, 2026-12-05).
  */
 export function drawChain(ctx: CanvasRenderingContext2D, g: Game, v: ChainView, y: number): void {
   const { W, U } = g
   const moons = v.named.includes(6) || v.current === 6 ? 7 : 6, step = 24 * U
   const x0 = W / 2 - (moons - 1) * step / 2
+  // where the solid line ends: at the moon in play, or on an ending at the last moon passed
+  const reached = v.current ?? Math.max(0, v.passed.length - 1)
   ctx.save()
   ctx.lineWidth = U
   ctx.strokeStyle = 'rgba(143,196,204,.5)'
-  ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (moons - 1) * step, y); ctx.stroke()
+  if (reached > 0) { ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + reached * step, y); ctx.stroke() }
+  if (reached < moons - 1) {
+    ctx.setLineDash([3 * U, 3 * U])
+    ctx.beginPath(); ctx.moveTo(x0 + reached * step, y); ctx.lineTo(x0 + (moons - 1) * step, y); ctx.stroke()
+    ctx.setLineDash([])
+  }
   for (let m = 0; m < moons; m++) {
-    const lit = m === v.current, x = x0 + m * step
+    const lit = m === v.current, x = x0 + m * step, passed = lit ? undefined : v.passed[m]
     ctx.beginPath(); ctx.arc(x, y, (lit ? 6 : 4.5) * U, 0, TAU)
     ctx.fillStyle = '#000000'; ctx.fill()
     if (lit) { ctx.fillStyle = LINE; glow(ctx, LINE, 12 * U); ctx.fill(); glow(ctx) }
+    else if (passed) { const col = passed === 'everyone' ? GREEN : ORANGE; ctx.fillStyle = col; glow(ctx, col, 6 * U); ctx.fill(); glow(ctx) }
     else {
-      ctx.strokeStyle = v.current !== null && m < v.current ? 'rgba(143,196,204,.55)' : PALE
-      ctx.lineWidth = 1.3 * U; ctx.stroke()
+      ctx.strokeStyle = PALE; ctx.lineWidth = 1.3 * U
+      ctx.setLineDash([2.4 * U, 2.3 * U]); ctx.stroke(); ctx.setLineDash([])
     }
   }
   ctx.restore()
@@ -47,13 +57,15 @@ export function drawChain(ctx: CanvasRenderingContext2D, g: Game, v: ChainView, 
  * The moon's people under its name, one mark each, as the stop has always shown them: aboard the
  * *Lantern* (green disc), still on the moon (the small figure that waves from the rocks), lost with a
  * wrecked boat (orange cross). On every screen of a moon (the owner, 2026-12-04: "under the m00n title
- * should always be the counter"). Centred on `y`.
+ * should always be the counter"), each kind in its own threes (the owner, 2026-12-05). Centred on `y`.
  */
 export function drawPeopleRow(ctx: CanvasRenderingContext2D, g: Game, p: { aboard: number; still: number; lost: number }, y: number): void {
   const { W, U } = g
-  const n = p.aboard + p.still + p.lost, step = Math.min(13, 340 / Math.max(1, n)) * U
-  const x0 = W / 2 - (n - 1) * step / 2
-  for (let i = 0; i < n; i++) drawMark(ctx, g, x0 + i * step, y, i < p.aboard ? 'aboard' : i < p.aboard + p.still ? 'still' : 'lost')
+  const kinds: PersonMark[] = [...Array<PersonMark>(p.aboard).fill('aboard'), ...Array<PersonMark>(p.still).fill('still'), ...Array<PersonMark>(p.lost).fill('lost')]
+  const gap = 7 * U, gaps = groupedXs(kinds, 0, 1).at(-1) ?? 0   // how many gaps the row has
+  const step = Math.min(13 * U, (340 * U - gaps * gap) / Math.max(1, kinds.length - 1))
+  const xs = groupedXs(kinds, step, gap), x0 = W / 2 - (xs.at(-1) ?? 0) / 2
+  kinds.forEach((k, i) => drawMark(ctx, g, x0 + xs[i], y, k))
 }
 
 /**

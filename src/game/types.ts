@@ -175,8 +175,12 @@ export interface Game {
  * deals them, from the moon's people; nobody knows in advance where they are.
  */
 export interface StoryFlight {
-  /** The moon's people not on a planetoid in sight. People who drift past come back to it, to be dealt again. */
+  /** The moon's people who can still be sent this lap: not on a planetoid in sight, and not left behind in this lap. */
   onMoon: number
+  /** People left behind this lap (their planetoid drifted past): they are on the moon again when the lap ends (the owner, 2026-12-05). */
+  waiting: number
+  /** Laps flown: the count at which `waiting` was last given back to the moon. */
+  lap: number
   /** One lap, in parsecs: the mission's target (mission 06 has its own). */
   target: number
   /** The mission's starting speed (missions 04 and 05 start at mission 03's). A flight back starts at it again. */

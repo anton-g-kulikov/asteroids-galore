@@ -3,7 +3,9 @@ import { MUSIC_KEY, createConductor, type MusicEngine } from '../../src/music/co
 import { MUSIC } from '../../src/music/score'
 import { createGame } from '../../src/game/game'
 import { createRecords } from '../../src/game/records'
-import { SLOW_TIME } from '../../src/game/tuning'
+import { startStoryTrip } from '../../src/game/simulation'
+import { SHIELDS, SLOW_TIME, SPEED_GAIN, STORY_SPEED } from '../../src/game/tuning'
+import { storyStartSpeed, storyTarget } from '../../src/story/numbers'
 import type { Game } from '../../src/game/types'
 
 function fakeEngine() {
@@ -209,4 +211,30 @@ test('MUS-17 the ship destroyed hands over to the game-over bass; a new run cuts
   late.c.attach(late.e.engine)
   expect(late.e.calls).toEqual(['on true', 'start'])
   expect(late.e.last()).toBe('over 1 0')
+})
+
+test('MUS-25 on a story flight the music builds over a lap as it does over an arcade mission', () => {
+  const t = setup()
+  t.c.attach(t.e.engine)
+  const heard = () => Number(t.e.last().split(' ')[1])
+  const trip = (level: number) => {
+    startStoryTrip(t.g, { level, boat: 1, people: 6, isReturn: false, shields: SHIELDS, startSpeed: storyStartSpeed(level), target: storyTarget(level), captainAboard: level === 7 })
+    t.g.state = 'play'
+  }
+  // where the flight is on its lap, with the speed play has there
+  const at = (lap: number) => { t.g.levelScore = lap * t.g.story!.target; t.g.speed = t.g.story!.startSpeed + lap * STORY_SPEED.gain; t.frame() }
+  trip(1)
+  at(0); expect(heard()).toBe(1)                                   // a lap starts as a mission does
+  at(0.5); expect(heard()).toBeCloseTo(1 + 0.5 * SPEED_GAIN)       // 1.65: half a lap in, the bass is in and the drums are near
+  expect(t.g.speed).toBeCloseTo(1 + 0.5 * STORY_SPEED.gain)        // play keeps its own, gentler speed
+  at(1); expect(heard()).toBeCloseTo(1 + SPEED_GAIN)               // 2.3 at the lap's end, as at a mission's wormhole
+  expect(heard()).toBeGreaterThanOrEqual(MUSIC.from.lead)          // every layer has been asked for within the lap
+  at(1.5); expect(heard()).toBeCloseTo(1 + 1.5 * SPEED_GAIN)       // and it keeps rising while the boat stays on the orbit
+  // mission 06 starts where arcade's mission 7 does: no jump
+  trip(7)
+  at(0); expect(heard()).toBe(storyStartSpeed(7))
+  at(0.5); expect(heard()).toBeCloseTo(storyStartSpeed(7) + 0.5 * SPEED_GAIN)
+  // arcade hears the game's own speed
+  t.g.story = null; Object.assign(t.g, { state: 'play', speed: 1.5, levelScore: 400 }); t.frame()
+  expect(heard()).toBe(1.5)
 })

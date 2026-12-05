@@ -28,3 +28,19 @@ export interface Rect { x: number; y: number; w: number; h: number }
 export const inRect = (r: Rect, x: number, y: number): boolean => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h
 
 export const TAU = Math.PI * 2
+
+/** People in a row are counted in threes (the owner, 2026-12-05: "always group them"): a gap after every third mark. */
+export const GROUP = 3
+/**
+ * Where each mark of a row stands from the first: `step` apart, and `gap` more after every third of a kind
+ * and wherever the kind changes, so each kind is counted in its own threes (aboard, still there, lost).
+ */
+export function groupedXs(kinds: readonly unknown[], step: number, gap: number): number[] {
+  const xs: number[] = []
+  let x = 0, run = 0
+  kinds.forEach((k, i) => {
+    if (i) { run = k === kinds[i - 1] ? run + 1 : 0; x += step + (run % GROUP === 0 ? gap : 0) }
+    xs.push(x)
+  })
+  return xs
+}

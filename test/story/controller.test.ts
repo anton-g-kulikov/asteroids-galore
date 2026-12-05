@@ -168,6 +168,19 @@ test('STORY-C07 the moon\'s people stand under its name on every screen of a moo
   expect([d.screenView()!.title, d.screenView()!.people]).toEqual(['A FULL SHIP', null])   // an ending: no moon, no row
 })
 
+test('STORY-C10 the chain knows how each moon behind was left: everyone brought out or not; on an ending, the moon it ended at too', () => {
+  const { c } = make()
+  pastOpening(c)
+  expect(c.screenView()!.chain).toEqual({ named: [0], current: 0, passed: [] })   // the briefing: no moon behind yet
+  const st = store()
+  st.setItem(STORY_KEY, JSON.stringify({ ...make().c.state, phase: 'lanternChoice', moon: 5, oreAboard: false, saved: [6, 7, 9, 12, 16, 18, 0], named: [0, 1, 2, 3, 4, 5, 6], first: 0 }))
+  const d = make(st).c
+  readAll(d)
+  expect(d.screenView()!.chain!.passed).toEqual(['everyone', 'everyone', 'notEveryone', 'everyone', 'everyone'])   // two left on m02n
+  holdFor(d, 'left')
+  expect(d.screenView()!.chain).toMatchObject({ current: null, passed: ['everyone', 'everyone', 'notEveryone', 'everyone', 'everyone', 'everyone'] })
+})
+
 test('STORY-C08 the typewriter: keys while a transmission or a card types, none over spaces, no faster than 24 a second; a tap that finishes the typing stops them', () => {
   const { c } = make()
   c.takeEvents()

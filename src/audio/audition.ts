@@ -91,7 +91,7 @@ function startAudio() {
   void Promise.all([import('../music/engine'), import('../music/effects')]).then(([m, effects]) => {
     const engine = m.createMusicEngine(player.context!)
     music.attach(engine)
-    fx = effects.createEffects(player.context!)
+    fx = effects.createEffects(player.context!, (t, hold) => engine.duckBass(t, hold))
     player.attachEffects(fx, () => music.chord())   // the music section's run plays v2, as the game does
     ;(window as unknown as { __music: () => unknown }).__music = () => engine.inspect()   // for checking by hand
   })

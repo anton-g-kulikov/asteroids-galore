@@ -40,7 +40,7 @@ function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: numb
   let want = 0, lapseLeft = 0, frame = 0, stays = 0
   const queue: number[] = []
   while ((g.state === 'play' || g.state === 'launch') && frame < 60 * 60 * 20) {
-    const onOrbit = g.story!.onMoon + g.asteroids.reduce((a, x) => a + (x.planet ? x.people : 0), 0)
+    const onOrbit = g.story!.onMoon + g.story!.waiting + g.asteroids.reduce((a, x) => a + (x.planet ? x.people : 0), 0)
     const leaving = lastTrip || p.takeEvery || g.onboard >= seats(g) || onOrbit <= 0 || g.shields < p.stayAtShields
     if (lapseLeft > 0) lapseLeft -= STEP
     else if (frame % sk.react === 0) {

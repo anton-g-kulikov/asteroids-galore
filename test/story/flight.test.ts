@@ -52,18 +52,32 @@ test('STORY-F3 a hit costs a shield and nothing else: nobody is thrown off', () 
   expect([g.shields, g.onboard, g.castaways.length]).toEqual([2, 3, 0])
 })
 
-test('STORY-F4 people on a planetoid that drifts past go back to the moon, to be dealt again; so do those in sight when the boat leaves', () => {
+test('STORY-F4 people on a planetoid that drifts past wait for the next lap: they are back on the moon when the lap ends, not before; those in sight or waiting when the boat leaves are on the moon still', () => {
   const { g } = trip({ people: 3 })
+  const quiet = () => { g.shields = 9; g.grace = 9; g.rescueTimer = 99; calm(g) }   // no crew sent but those put here
   fly(g, 2)
   g.story!.onMoon = 1
   g.asteroids.push({ ...rock(g, 30, g.H + 200, 2, true), dealt: true })
   update(g, STEP, 0)
-  expect(g.story!.onMoon).toBe(3)
-  g.asteroids.push({ ...rock(g, 30, 100, 2, true), dealt: true })
-  g.story!.onMoon = 1
+  expect([g.story!.onMoon, g.story!.waiting]).toEqual([1, 2])          // left behind: not on the moon to be dealt again
+  // a planetoid that comes later in the same lap carries the one still on the moon, and neither of the two
+  const next = rock(g, 30, -50, 3, true)
+  g.asteroids.push(next)
+  quiet(); update(g, STEP, 0)
+  expect([next.people, g.story!.onMoon, g.story!.waiting]).toEqual([1, 0, 2])
+  // it drifts past too; all three wait out the lap, whatever its wormhole does (here it is too early for one)
+  next.y = g.H + 200
+  quiet(); update(g, STEP, 0)
+  expect([g.story!.onMoon, g.story!.waiting, orbitAt(g).laps]).toEqual([0, 3, 0])
+  g.levelScore = 750 - 0.01
+  quiet(); update(g, STEP, 0)
+  expect([g.story!.onMoon, g.story!.waiting, orbitAt(g).laps, g.wormhole]).toEqual([3, 0, 1, null])
+  // leaving: those in sight and those waiting are on the moon still
+  g.asteroids.push({ ...rock(g, 30, 100, 1, true), dealt: true })
+  g.story!.onMoon = 0; g.story!.waiting = 2
   g.wormhole = { x: g.ship.x, y: g.ship.y, r: 30 }
   update(g, STEP, 0)
-  expect([g.state, g.story!.onMoon]).toEqual(['between', 3])
+  expect([g.state, g.story!.onMoon, g.story!.waiting]).toEqual(['between', 3, 0])
 })
 
 test('STORY-F5 a flight back starts a lap at the mission\'s starting speed, with no shield drops', () => {
@@ -185,4 +199,24 @@ test('STORY-F12 a moon\'s third trip: one wormhole at the end of the first lap; 
   const first = run(false)
   expect(first.wormholes).toBeGreaterThan(1)                         // laps as before: another comes each lap
   expect(storyTripResult(first.g).stuck).toBe(false)
+})
+
+test('STORY-F13 nobody comes twice in a lap: a moon of two, never picked up, sends each of them once in the first lap and again in the second; a pair nobody is left for does not hold back the wormhole\'s slow motion', () => {
+  const { g } = trip({ people: 2 })
+  const seen = new Set<object>()
+  const dealt = [0, 0]
+  for (let i = 0; i < 300 * 60 && orbitAt(g).laps < 2; i++) {
+    g.shields = 9; g.grace = 9; g.ship.x = 20; g.wormhole = null; calm(g)
+    update(g, STEP, 0)
+    const fresh = g.asteroids.filter(a => a.planet && !seen.has(a))
+    fresh.forEach(a => { seen.add(a); a.x = g.W - 20; dealt[Math.min(1, orbitAt(g).laps)] += a.people })   // never reached
+  }
+  expect(g.onboard).toBe(0)
+  expect(dealt[0]).toBe(2)                                             // each came once in the first lap, and not again in it
+  expect(dealt[1]).toBeGreaterThanOrEqual(1)                           // and they come round on the second
+  expect(dealt[1]).toBeLessThanOrEqual(2)
+  // with nobody on the moon a pair is taken away as it is sent: the slow motion is free for the wormhole that follows
+  const empty = trip({ people: 0 })
+  for (let i = 0; i < 80 * 60 && empty.g.rescueCount < DILEMMA_EVERY; i++) { empty.g.shields = 9; empty.g.grace = 9; empty.g.wormhole = null; update(empty.g, STEP, 0) }
+  expect([empty.g.rescueCount, empty.g.slowWatch]).toEqual([DILEMMA_EVERY, null])
 })

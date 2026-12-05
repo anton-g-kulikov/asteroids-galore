@@ -31,7 +31,7 @@ test('SFX-01 every event on the soundtrack\'s instruments, as in the sketch', ()
   expect(scoredFor({ kind: 'shield' }, AM, 0).notes.map(n => [n.voice, n.midi[0], n.at])).toEqual([['arp', 69, 0], ['arp', 76, 0.06], ['arp', 81, 0.12]])
   // pulse: the bass on the root, a soft kick under it, by its loudness
   expect(scoredPulse(0.5, AM, 0).notes).toEqual([
-    { voice: 'bass', midi: [45], at: 0, len: 0.35, vel: 0.5 },
+    { voice: 'bass', midi: [45], at: 0, len: 0.35, vel: 0.5, ducks: true },
     { voice: 'kick', midi: [28], at: 0, len: 0.2, vel: 0.25, decay: 0.32 },
   ])
   // enter: ten chord notes climbing on the arpeggio, the lead sliding two octaves up; it cuts the rest
@@ -92,13 +92,13 @@ test('SFX-05 one instrument never starts two notes at the same instant', () => {
 test('SFX-08 a hit is a chord on the pad and a falling bass, with the shield cracking on the arpeggio', () => {
   const hit = (size: number, chord = AM, shieldsLeft = 2) => scoredFor({ kind: 'hit', size, shieldsLeft }, chord, 0).notes
   expect(hit(14)).toEqual([
-    { voice: 'pad', midi: [57, 64, 69], at: 0, len: 0.2, vel: 0.7 },             // A minor's root nearest 52 is A3
-    { voice: 'bass', midi: [45], slideTo: 40, at: 0, len: 0.2, vel: 0.5 },
+    { voice: 'pad', midi: [57, 64], at: 0, len: 0.2, vel: 0.84 },               // A minor's root nearest 52 is A3; root and fifth, ×1.2
+    { voice: 'bass', midi: [45], slideTo: 40, at: 0, len: 0.2, vel: 0.5, ducks: true },
     { voice: 'arp', midi: [93], slideTo: 69, at: 0.02, len: 0.09, vel: 0.7 },
   ])
   expect(hit(50).slice(0, 2)).toEqual([
-    { voice: 'pad', midi: [45, 52, 57], at: 0, len: 0.45, vel: 1 },
-    { voice: 'bass', midi: [33], slideTo: 28, at: 0, len: 0.45, vel: 0.8 },
+    { voice: 'pad', midi: [45, 52], at: 0, len: 0.45, vel: 1.2 },
+    { voice: 'bass', midi: [33], slideTo: 28, at: 0, len: 0.45, vel: 0.8, ducks: true },
   ])
   // between the sizes the target moves from 52 to 45 and the root is the nearest to it
   expect(by(hit(20, C), 'pad')[0].midi[0]).toBe(48)                           // target 50.8: C3 (48) over C4 (60)
@@ -116,10 +116,10 @@ test('SFX-08 a hit is a chord on the pad and a falling bass, with the shield cra
 test('SFX-09 the ship destroyed is the biggest hit, held', () => {
   const lost = scoredFor({ kind: 'destroyed' }, AM, 0)
   expect(lost).toEqual({ cut: true, notes: [
-    { voice: 'pad', midi: [45, 52, 57], at: 0, len: 0.9, vel: 1 },
-    { voice: 'bass', midi: [33], slideTo: 21, at: 0, len: 1.1, vel: 0.8 },
+    { voice: 'pad', midi: [45, 52], at: 0, len: 0.6, vel: 1.2 },
+    { voice: 'bass', midi: [33], slideTo: 21, at: 0, len: 1.1, vel: 0.8, ducks: true },
   ] })
-  expect(scoredFor({ kind: 'destroyed' }, F, 0).notes[0].midi).toEqual([41, 48, 53])
+  expect(scoredFor({ kind: 'destroyed' }, F, 0).notes[0].midi).toEqual([41, 48])
 })
 
 test('SFX-10 crew left behind: two sad piano notes each, stepping down the scale', () => {
@@ -143,4 +143,17 @@ test('SFX-10 crew left behind: two sad piano notes each, stepping down the scale
   // the piano plays chords and overlapping notes: it needs no spacing
   const slots = createSlots()
   expect([slots.start('piano', 1), slots.start('piano', 1)]).toEqual([1, 1])
+})
+
+test('SFX-13 the music\'s bass steps back under the effects\' bass in a hit, the pulse and the ship destroyed, and only there', async () => {
+  const { chosenPlan, countPlan } = await import('../../src/audio/storyScored')
+  const { INSTRUMENTS } = await import('../../src/music/score')
+  const ducking = (notes: FxNote[]) => notes.filter(n => n.ducks).map(n => `${n.voice} ${n.len}`)
+  expect(ducking(scoredFor({ kind: 'hit', size: HIT_V2.small, shieldsLeft: 2 }, AM, 0).notes)).toEqual(['bass 0.2'])
+  expect(ducking(scoredFor({ kind: 'hit', size: HIT_V2.big, shieldsLeft: 0 }, AM, 0).notes)).toEqual(['bass 0.45'])
+  expect(ducking(scoredPulse(0.5, AM, 0).notes)).toEqual(['bass 0.35'])
+  expect(ducking(scoredFor({ kind: 'destroyed' }, AM, 0).notes)).toEqual(['bass 1.1'])
+  expect(ducking(scoredFor({ kind: 'home' }, AM, 0).notes)).toEqual([])                       // home: the whole band lands together
+  expect(ducking([...chosenPlan(true, AM).notes, ...countPlan('dead', AM).notes])).toEqual([])  // story screens: no loop to duck
+  expect(INSTRUMENTS.bassUnderFx).toEqual({ to: 0.25, down: 0.02, back: 0.3 })
 })
