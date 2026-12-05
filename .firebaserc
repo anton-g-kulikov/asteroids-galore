@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "asteroids-galore"
-  }
+  },
+  "targets": {
+    "asteroids-galore": {
+      "hosting": {
+        "game": [
+          "asteroids-galore"
+        ],
+        "website": [
+          "getlightboat"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
