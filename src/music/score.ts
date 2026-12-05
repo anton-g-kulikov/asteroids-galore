@@ -79,6 +79,19 @@ const melodyAt = MELODY.map(half => new Map(half.map(([at, note, len]) => [at, {
 /** How much of each layer goes to the reverb. */
 export const SEND: Record<LayerId, number> = { pad: 0.35, lead: 0.32, bass: 0.04, drums: 0.12, arp: 0.3 }
 
+/**
+ * The arpeggio's narrow pulse (Tone.js's `pulse`, width 0.28: high for 64% of each cycle), as a wave the browser
+ * plays itself: the same harmonics in the same proportions, without the DC. Tone.js makes its pulse by squaring a
+ * sawtooth against a steady signal that never stops, so an idle arpeggio kept its echo and the reverb behind it
+ * working on silence for as long as the game ran (measured, 2026-12-05: about a fifth of the sound's work with
+ * the music silent). This one stops when its note ends. The browser scales a wave to a peak of 1, which leaves
+ * its fundamental 10.2 dB below the old pulse's; PULSE.boost gives that back.
+ */
+export const PULSE = {
+  oscillator: { type: 'custom', partials: Array.from({ length: 48 }, (_, i) => Math.sin((i + 1) * Math.PI * 0.36) / (i + 1)) },
+  boost: 10.2,
+} as const
+
 /** The instruments, as Tone.js settings. */
 export const INSTRUMENTS = {
   masterLowpass: { frequency: 18000, type: 'lowpass', rolloff: -12 },
@@ -101,7 +114,7 @@ export const INSTRUMENTS = {
   hat: { noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.045, sustain: 0 }, volume: -24 },
   arpDelay: { delayTime: 0.47, feedback: 0.32, wet: 0.28 },
   arpLowpass: 3200,
-  arp: { oscillator: { type: 'pulse', width: 0.28 }, envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 }, volume: -21 },
+  arp: { oscillator: PULSE.oscillator, envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 }, volume: -21 + PULSE.boost },
   // the lead: a synthesized piano, a string tone with eight harmonics that rings on under a short
   // bright hammer strike (the owner's choice, 2026-11-21); no glide, so notes ring over each other
   pianoBody: {
@@ -182,6 +195,17 @@ export function wanted(id: LayerId, mode: Mode, speed: number, on: boolean, leve
 }
 
 export type Voice = 'pad' | 'bass' | 'kick' | 'snare' | 'snareBody' | 'hat' | 'arp' | 'lead'
+/** The layer each voice plays in. */
+export const LAYER_OF: Record<Voice, LayerId> = { pad: 'pad', bass: 'bass', kick: 'drums', snare: 'drums', snareBody: 'drums', hat: 'drums', arp: 'arp', lead: 'lead' }
+
+/**
+ * Whether a note is played at all. The sequencer gives every layer its notes at every step, in or out, and a
+ * layer that is out was only turned down to nothing, so the phone worked out drums, bass, arpeggio and lead
+ * nobody heard, on the story screens, between missions and with the music silent (measured, 2026-12-05: the
+ * most of the music's work when silent). A layer that is out and has faded out is not played. `fadedAt` is
+ * when its last fade-out ends.
+ */
+export const heard = (layerIn: boolean, time: number, fadedAt: number): boolean => layerIn || time < fadedAt
 
 /** A note to play now. `dur` is a Tone.js length, 'pad' for a pad chord, or 'melody' for `len` sixteenths at the current tempo. */
 export interface Note { voice: Voice; notes: string[]; semis: number; dur: string; vel: number; len?: number; fx?: LeadFx }

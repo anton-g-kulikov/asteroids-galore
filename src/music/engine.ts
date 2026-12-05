@@ -2,7 +2,7 @@ import * as Tone from 'tone'
 import type { MusicEngine } from './conductor'
 import { useGameContext } from './toneContext'
 import {
-  INSTRUMENTS as I, LAYERS, MELODY_LENGTH, MUSIC, SEND, controlFor, createControlTracker, endBassStep, createSequencer,
+  INSTRUMENTS as I, LAYERS, LAYER_OF, heard, MELODY_LENGTH, MUSIC, SEND, controlFor, createControlTracker, endBassStep, createSequencer,
   type LayerId, type LeadFx, type Mode, type Note, type Ramp, type Sequencer,
 } from './score'
 
@@ -78,7 +78,9 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
   const chords: [number, number][] = []
 
   const fadeOf = (id: LayerId, on: boolean) => { const l = LAYERS.find(x => x.id === id)!; return on ? l.fadeIn : l.fadeOut }
+  const fadedAt = {} as Record<LayerId, number>   // when each layer's last fade-out ends; its notes are not played after
   const rampGate = (id: LayerId, on: boolean, time: number, over = fadeOf(id, on)) => {
+    if (!on) fadedAt[id] = time + over
     const g = gate[id].gain
     g.cancelScheduledValues(time)
     g.rampTo(on ? 1 : 0, over, time)
@@ -120,7 +122,7 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
     const st = seq.step(step++, at)
     for (const g of st.gates) rampGate(g.id, g.on, time)
     for (const f of st.fades) rampGate(f.id, false, time, f.bars * 4 * 60 / T.bpm.value)   // bars at the current tempo
-    for (const n of st.notes) play(n, time)
+    for (const n of st.notes) if (heard(seq.gates[LAYER_OF[n.voice]], time, fadedAt[LAYER_OF[n.voice]] ?? 0)) play(n, time)
     if (st.duck) { duck(padPump.gain, time); duck(bassPump.gain, time) }
   }, '16n', 0)
 
@@ -140,7 +142,7 @@ export function createMusicEngine(context: AudioContext): MusicEngine & { inspec
       seq = createSequencer(Math.random)
       endBass.triggerRelease()                   // a new run cuts the game-over bass
       ending = at.mode === 'over'; overStep = 0  // music arriving on the game-over screen plays its bass
-      for (const { id } of LAYERS) { gate[id].gain.cancelScheduledValues(0); gate[id].gain.value = 0 }
+      for (const { id } of LAYERS) { gate[id].gain.cancelScheduledValues(0); gate[id].gain.value = 0; fadedAt[id] = 0 }
       fade.gain.cancelScheduledValues(0); fade.gain.value = 1
       masterLP.frequency.cancelScheduledValues(0); masterLP.frequency.value = 18000
       padPump.gain.value = 1; bassPump.gain.value = 1

@@ -1,7 +1,7 @@
 import * as Tone from 'tone'
 import type { EffectsOut } from '../audio/player'
 import { createSlots, type FxNote, type FxPlan } from '../audio/scored'
-import { INSTRUMENTS } from './score'
+import { INSTRUMENTS, PULSE } from './score'
 import { useGameContext } from './toneContext'
 
 // The sound effects, v2, played with Tone.js: separate copies of the
@@ -30,7 +30,7 @@ export function createEffects(context: AudioContext): EffectsOut {
   const kick = new Tone.MembraneSynth({ pitchDecay: 0.035, octaves: 7, envelope: { attack: 0.001, decay: 0.32, sustain: 0, release: 0.05 }, volume: -8 }).connect(wire(new Tone.Gain(1), 0.08))
   const snare = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 }, volume: -15 }).connect(wire(new Tone.Filter(1200, 'highpass'), 0.15))
   const hat = new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.045, sustain: 0 }, volume: -20 }).connect(wire(new Tone.Filter(7500, 'highpass'), 0.05))
-  const arp = new Tone.Synth({ oscillator: { type: 'pulse', width: 0.28 } as Partial<Tone.OmniOscillatorOptions>, envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 }, volume: -15 })
+  const arp = new Tone.Synth({ oscillator: PULSE.oscillator as unknown as Partial<Tone.OmniOscillatorOptions>, envelope: { attack: 0.004, decay: 0.22, sustain: 0.18, release: 0.15 }, volume: -15 + PULSE.boost })
     .connect(new Tone.Filter(3200, 'lowpass').connect(wire(new Tone.FeedbackDelay({ delayTime: 0.19, feedback: 0.3, wet: 0.25 }), 0.3)))
   const lead = new Tone.MonoSynth({
     portamento: 0.06,
@@ -58,7 +58,7 @@ export function createEffects(context: AudioContext): EffectsOut {
   // The typewriter's key: a click of band-passed pink noise and a short pulse blip, both dry.
   const keyClick = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.001, decay: 0.02, sustain: 0 }, volume: -21 })
     .connect(new Tone.Filter({ frequency: 1400, type: 'bandpass', Q: 1.2 }).connect(out))
-  const keyBlip = new Tone.Synth({ oscillator: { type: 'pulse', width: 0.28 } as Partial<Tone.OmniOscillatorOptions>, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 }, volume: -22 }).connect(out)
+  const keyBlip = new Tone.Synth({ oscillator: PULSE.oscillator as unknown as Partial<Tone.OmniOscillatorOptions>, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 }, volume: -22 + PULSE.boost }).connect(out)
   // The ring filling: the pad's oscillator swelling through a low-pass that opens over the hold.
   const ringLP = wire(new Tone.Filter({ frequency: 300, type: 'lowpass', rolloff: -24, Q: 1 }), 0.3)
   const ringPad = new Tone.PolySynth(Tone.Synth, {

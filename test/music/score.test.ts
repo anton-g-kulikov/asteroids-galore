@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { ARP, BASS, CHORDS, INSTRUMENTS, createControlTracker, LAYERS, MELODY, MUSIC, bpmFor, controlFor, createSequencer, slowDepth, wanted, type Mode } from '../../src/music/score'
+import { ARP, BASS, CHORDS, INSTRUMENTS, LAYER_OF, PULSE, createControlTracker, LAYERS, MELODY, MUSIC, bpmFor, controlFor, createSequencer, heard, slowDepth, wanted, type Mode } from '../../src/music/score'
 import { SLOW_TIME } from '../../src/game/tuning'
 
 const plan = (mode: Mode, speed: number, steps: number, rand = () => 0.3, depth = 0) => {
@@ -395,4 +395,27 @@ test('MUS-15 the start screen: every layer at 96 BPM with the pad as bright as a
 test('MUS-20 the piano lead sits under the bass: body at -4 dB, hammer at -10', () => {
   expect([INSTRUMENTS.pianoBody.volume, INSTRUMENTS.pianoHammer.volume]).toEqual([-4, -10])
   expect([INSTRUMENTS.leadFx.hall.trim, INSTRUMENTS.leadFx.echo.trim]).toEqual([0, 1])
+})
+
+test('MUS-23 a layer that is out is not played once its fade-out has ended; every voice belongs to its layer', () => {
+  expect(heard(true, 100, 0)).toBe(true)                    // in: always played
+  expect(heard(false, 100, 101.5)).toBe(true)              // out, still fading: played, so the fade is heard
+  expect(heard(false, 101.5, 101.5)).toBe(false)           // out and faded: not played
+  expect(heard(false, 0, 0)).toBe(false)                   // never in
+  expect(LAYER_OF).toEqual({ pad: 'pad', bass: 'bass', kick: 'drums', snare: 'drums', snareBody: 'drums', hat: 'drums', arp: 'arp', lead: 'lead' })
+  // between missions only the pad is in, so only its notes are played
+  const seq = createSequencer(() => 0.3)
+  const played = Array.from({ length: 64 }, (_, s) => seq.step(s, { mode: 'results', speed: 1, depth: 0 }))
+    .flatMap(st => st.notes.filter(n => heard(seq.gates[LAYER_OF[n.voice]], 0, 0)).map(n => n.voice))
+  expect(new Set(played)).toEqual(new Set(['pad']))
+})
+
+test('MUS-24 the arpeggio\'s pulse as a wave the browser plays: the old pulse\'s harmonics, its level given back', () => {
+  // Tone.js's pulse at width 0.28 is high for 64% of a cycle; harmonic n of such a pulse is sin(n·π·0.36)/n, measured against it
+  const p = PULSE.oscillator.partials                       // magnitudes: the ear does not hear the sign
+  expect(p).toHaveLength(48)
+  expect(p[1] / p[0]).toBeCloseTo(0.49 / 1.152, 2)
+  expect(Math.abs(p[3] / p[0])).toBeCloseTo(0.313 / 1.152, 2)
+  expect(INSTRUMENTS.arp.oscillator).toBe(PULSE.oscillator)
+  expect(INSTRUMENTS.arp.volume).toBeCloseTo(-21 + 10.2)
 })
