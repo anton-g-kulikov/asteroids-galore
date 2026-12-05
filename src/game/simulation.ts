@@ -261,7 +261,7 @@ export function startStoryTrip(g: Game, t: {
   g.seed = newSeed()
   startGame(g)
   g.level = t.level; g.shipType = t.boat; g.pick = t.boat; g.ship.r = shipRadius(t.boat); g.shields = t.shields
-  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, waiting: 0, lap: 0, lapAt: 0, passedAt: null, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null,
+  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, waiting: 0, lap: 0, lapAt: 0, passedAt: null, openedAt: 0, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null,
     drops: t.drops ?? (t.isReturn ? 0 : shieldDrops(t.level)) }  // no shield drops on a flight back, unless set
   if (t.level > 1) g.rescueTimer = 4                            // the first crew comes as it does on arriving at a mission in arcade
   g.speed = storySpeed(g, g.story)
@@ -316,8 +316,8 @@ function storyGate(g: Game, s: StoryFlight, dt: number): void {
   if (lap > s.lap) { s.lap = lap; s.lapAt = g.levelTime; s.onMoon += s.waiting; s.waiting = 0 }   // the lap has ended: those left behind in it are on the moon again
   if (s.stranded !== null) { s.stranded += dt; if (s.stranded >= STUCK_SECONDS) setState(g, 'between'); return }
   if (g.wormhole || (s.oneWormhole && s.gates >= 1)) return
-  if (lap > s.gates && g.levelTime >= LEVEL_MIN_TIME) { s.gates = lap; openWormhole(g); return }
-  if (s.wayOutWhenFull && isFull(g)) { g.wormTimer -= dt; if (g.wormTimer <= 0) openWormhole(g) }
+  if (lap > s.gates && g.levelTime >= LEVEL_MIN_TIME) { s.gates = lap; s.openedAt = g.levelTime; openWormhole(g); return }
+  if (s.wayOutWhenFull && isFull(g)) { g.wormTimer -= dt; if (g.wormTimer <= 0) { s.openedAt = g.levelTime; openWormhole(g) } }
 }
 
 /** Advances the game by `dt` seconds. `steer` is -1, 0 or 1. */
@@ -465,8 +465,9 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
     } else if (g.wormhole.y - g.wormhole.r > H + 10) {
       g.wormhole = null
       g.wormTimer = nextWormWait(g)
-      if (g.story) g.story.passedAt = g.levelTime
       if (g.story?.oneWormhole) g.story.stranded = 0
+    } else if (g.story && g.wormhole.y - g.wormhole.r > ship.y && (g.story.passedAt === null || g.story.passedAt < g.story.openedAt)) {
+      g.story.passedAt = g.levelTime                     // gone by the boat untaken: the orbit's mark starts back with it (the owner)
     }
   }
 

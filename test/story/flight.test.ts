@@ -253,7 +253,12 @@ test('STORY-F15 a story flight brings the drops it is given, each a piece of lig
   const w = g.wormhole!
   expect(w).not.toBeNull()
   g.ship.x = w.x < g.W / 2 ? g.W - 20 : 20                              // well clear of it
-  while (g.wormhole && g.state === 'play') { untouched(g); calm(g); g.ship.x = w.x < g.W / 2 ? g.W - 20 : 20; update(g, STEP, 0) }
-  expect(g.story!.passedAt).toBeCloseTo(g.levelTime, 1)                 // gone by untaken: the moment is kept
+  while (g.story!.passedAt === null && g.state === 'play') { untouched(g); calm(g); g.ship.x = w.x < g.W / 2 ? g.W - 20 : 20; update(g, STEP, 0) }
+  expect(g.wormhole).not.toBeNull()                                     // still in the field
+  expect(g.wormhole!.y - g.wormhole!.r).toBeGreaterThan(g.ship.y)       // gone by the boat, untaken: the moment is kept
+  expect(g.story!.passedAt).toBeCloseTo(g.levelTime, 1)
+  const at = g.story!.passedAt
+  while (g.wormhole && g.state === 'play') { untouched(g); calm(g); update(g, STEP, 0) }
+  expect(g.story!.passedAt).toBe(at)                                    // once per wormhole
   expect(g.levelTime - g.story!.lapAt).toBeGreaterThan(1)               // seconds after the lap turned                   // the new lap began just now
 })

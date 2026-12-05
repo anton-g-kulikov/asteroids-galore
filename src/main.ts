@@ -100,7 +100,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   import('./pwa/register').then(m => { updater = m.startServiceWorker() })
 }
 
-// Installed as an app: the first tap covers the whole screen (see pwa/fullscreen.ts).
+// Installed as an app: a tap covers the whole screen whenever it is not covered (see pwa/fullscreen.ts).
 const fullscreen = createFullscreenKeeper(browserFullscreen())
 
 // ---------- Layout ----------
@@ -192,7 +192,7 @@ window.addEventListener('pointerdown', e => {
   e.preventDefault()
   sound.unlock()
   loadMusic()
-  fullscreen.tap()
+  fullscreen.pointer('down', e.pointerType)
   // the music switch: only a switch, not a start or a choice; on a story screen too, where it only toggles.
   // Under a story flight or the dev panel there are no switches, so nothing there is taken for one.
   const onStory = storyMode.screenWithSwitches, switchesHere = onStory || !storyMode.active
@@ -212,6 +212,7 @@ window.addEventListener('pointerdown', e => {
 window.addEventListener('pointermove', e => input.movePointer(e.pointerId, e.clientX, window.innerWidth))
 const release = (e: PointerEvent) => input.release(e.pointerId)
 window.addEventListener('pointerup', e => {
+  fullscreen.pointer('up', e.pointerType)
   storyMode.pointerUp()
   // Sharing happens on release: that is when browsers allow the share sheet to open.
   if (e.pointerId === sharePointer) {
