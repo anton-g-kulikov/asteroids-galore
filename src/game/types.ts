@@ -185,4 +185,8 @@ export interface StoryFlight {
   wayOutWhenFull: boolean
   /** Laps whose wormhole has come. */
   gates: number
+  /** A moon's third trip: one wormhole only, at the end of the first lap (the owner, 2026-12-05). */
+  oneWormhole: boolean
+  /** Seconds since that one wormhole was missed: the boat is on the orbit with no way out; null until then. */
+  stranded: number | null
 }

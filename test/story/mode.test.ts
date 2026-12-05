@@ -18,7 +18,7 @@ function page() {
   const g = createGame(createRecords(null))
   const flights: (StoryFlightEnd | 'started')[] = []
   const sm = createStoryMode({
-    game: g, store: store(), search: '?dev', callsign: () => 'COSMIC OTTER 42', onArcade: () => {},
+    game: g, store: store(), search: '', callsign: () => 'COSMIC OTTER 42', onArcade: () => {},
     flights: { started: () => void flights.push('started'), ended: f => void flights.push(f) },
   })
   const frame = () => { sm.beforeSteps(STEP); if (!sm.holdsGame) { g.events.length = 0; update(g, STEP, 0) } sm.afterSteps() }
@@ -34,7 +34,7 @@ function page() {
 
 test('STORY-P01 going back after a flight starts the next flight: a choice held to its end never ends a flight that has not begun', () => {
   const { g, sm, frames, press, hold, readOn, st, scr } = page()
-  press('ArrowRight')                                                 // the start screen's STORY
+  press('ArrowLeft')                                                  // the start screen's STORY
   readOn()
   expect(sm.debug.mode()).toBe('picker')
   hold('ArrowLeft')                                                   // the four
@@ -53,7 +53,7 @@ test('STORY-P01 going back after a flight starts the next flight: a choice held 
 
 test('STORY-P02 after a lost boat, the boat picked to go back flies: it is not lost in the same moment', () => {
   const { g, sm, frames, press, hold, readOn, st } = page()
-  press('ArrowRight'); readOn(); hold('ArrowLeft')
+  press('ArrowLeft'); readOn(); hold('ArrowLeft')
   frames(3)
   g.shields = 0; g.grace = 0; g.invincible = false
   g.asteroids.push({ x: g.ship.x, y: g.ship.y, r: 20, shape: [1], craters: [], vx: 0, vy: 0, rot: 0, spin: 0, shade: 0, gy: 0, people: 0 })
@@ -69,19 +69,32 @@ test('STORY-P02 after a lost boat, the boat picked to go back flies: it is not l
 
 test('STORY-P03 each flight is reported as it takes off and as it ends, once each, with how it went', () => {
   const { g, sm, frames, press, hold, readOn, flights } = page()
-  press('ArrowRight'); readOn(); hold('ArrowLeft')                    // the four, to m00n
+  press('ArrowLeft'); readOn(); hold('ArrowLeft')                    // the four, to m00n
   frames(3)
   expect(flights).toEqual(['started'])
   g.onboard = 2
   g.wormhole = { x: g.ship.x, y: g.ship.y, r: 30 }
   frames(0.5)
-  expect(flights).toEqual(['started', { moon: 0, boat: 1, isReturn: false, picked: 2, destroyed: false, laps: 0, dev: true }])
+  expect(flights).toEqual(['started', { moon: 0, boat: 1, isReturn: false, picked: 2, destroyed: false, laps: 0, dev: false }])
   readOn(); press(' '); readOn()
   hold('ArrowLeft')                                                   // GO BACK
   frames(3)
   g.shields = 0; g.grace = 0; g.invincible = false
   g.asteroids.push({ x: g.ship.x, y: g.ship.y, r: 20, shape: [1], craters: [], vx: 0, vy: 0, rot: 0, spin: 0, shade: 0, gy: 0, people: 0 })
   frames(0.5)
-  expect(flights.slice(2)).toEqual(['started', { moon: 0, boat: 1, isReturn: true, picked: 0, destroyed: true, laps: 0, dev: true }])
+  expect(flights.slice(2)).toEqual(['started', { moon: 0, boat: 1, isReturn: true, picked: 0, destroyed: true, laps: 0, dev: false }])
   expect(sm.debug.mode()).toBe('screen')
+})
+
+test('STORY-P04 story is for every player: with the dev switch off the start screen offers STORY, the left arrow starts it and the right arrow ARCADE; the dev switch shows only the dev control', () => {
+  const g = createGame(createRecords(null))
+  let arcade = 0
+  const sm = createStoryMode({ game: g, store: store(), search: '', callsign: () => '', onArcade: () => void arcade++ })
+  expect(sm.enabled).toBe(false)
+  expect(sm.startView()).toEqual({ storyLabel: 'STORY' })
+  sm.key('ArrowRight', true, false)
+  expect([arcade, sm.active]).toEqual([1, false])
+  sm.key('ArrowLeft', true, false)
+  expect(sm.active).toBe(true)
+  expect(createStoryMode({ game: createGame(createRecords(null)), store: store(), search: '?dev', callsign: () => '', onArcade: () => {} }).enabled).toBe(true)
 })

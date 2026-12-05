@@ -1,5 +1,4 @@
-// The page's side of story mode: the dev switch that hides it until the owner releases it, the
-// start screen's two entries, taps, holds and keys on story screens, starting each flight and
+// The page's side of story mode: the start screen's two entries, the dev switch for the dev control, taps, holds and keys on story screens, starting each flight and
 // catching its end, and drawing. The story itself is in src/story; the drawing in src/render/story.
 
 import type { StoryFlightEnd } from './story/flightRecord'
@@ -20,7 +19,7 @@ import type { OrbitView } from './render/story/orbit'
 
 export const DEV_KEY = 'asteroids-galore-dev'
 
-/** Story mode is shown only while the dev switch is on, until the owner releases it. `?dev` turns it on, `?dev=off` off; remembered on the device. */
+/** The dev switch: the dev control (its pill and panel) over story mode. `?dev` turns it on, `?dev=off` off; remembered on the device. Story mode itself is for every player (the owner, 2026-12-05: "move story from dev mode to root"). */
 export function readDevSwitch(store: Store | null, search: string): boolean {
   const q = new URLSearchParams(search).get('dev')
   try {
@@ -34,7 +33,7 @@ export const VERSION_HOLD = 3
 const onVersionLine = (g: Game, x: number, y: number) => y > g.H - 34 * g.U && Math.abs(x - g.W / 2) < 120
 
 export interface StoryMode {
-  /** Dev on: the start screen has two entries and story mode can be played. */
+  /** Dev on: the dev control is shown over story mode. The start screen always has both entries. */
   readonly enabled: boolean
   /** A story is being played (its screens or its flights). */
   readonly active: boolean
@@ -84,7 +83,7 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
   }
 
   /** Every end of a flight goes through here: the record of it first, then the story. */
-  const endTrip = (r: { picked: number; destroyed: boolean; shieldsLeft: number }) => {
+  const endTrip = (r: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean }) => {
     if (story?.mode !== 'flight') return
     o.flights?.ended({ moon: g.level - 1, boat: g.shipType, isReturn: !!pending?.isReturn, picked: r.picked, destroyed: r.destroyed, laps: orbitAt(g).laps, dev: enabled })
     story.tripEnded(r)
@@ -156,7 +155,6 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
       }
       if (g.state !== 'menu') return false
       if (onVersionLine(g, x, y)) { versionHeld = 0; return true }
-      if (!enabled) return false
       const entry = startEntryAt(g, x, y)
       if (entry === 'arcade') o.onArcade()
       else if (entry === 'story') start()
@@ -175,9 +173,9 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
         if (side) { if (story.screenView()?.choice) story.hold(side); return true }
         return false
       }
-      if (!enabled || g.state !== 'menu' || !down) return false
-      if (side === 'left') { if (!repeat) o.onArcade(); return true }
-      if (side === 'right') { if (!repeat) start(); return true }
+      if (g.state !== 'menu' || !down) return false
+      if (side === 'left') { if (!repeat) start(); return true }          // the keys follow the entries: STORY on the left, ARCADE on the right
+      if (side === 'right') { if (!repeat) o.onArcade(); return true }
       return key === ' ' || key === 'Enter'                                   // on the start screen with two entries, these choose neither
     },
     beforeSteps(dt) {
@@ -225,7 +223,7 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
       if (panel) drawDevPanel(ctx, g, panelView())
     },
     startView() {
-      if (!enabled || story || g.state !== 'menu') return null
+      if (story || g.state !== 'menu') return null
       const moon = savedMoon(o.store)
       return { storyLabel: moon ? `STORY · ${moon}` : 'STORY' }
     },

@@ -33,6 +33,14 @@ test('STORY-D02 the steppers set the state: the Lantern\'s people, those still o
   expect(c.screenView()!.choice).toMatchObject({ left: ['GO BACK', 'FOR 4'] })
 })
 
+test('STORY-D05 a stop after a moon\'s third trip offers no going back: TAP TO CONTINUE goes on', () => {
+  const s = { ...jumpState(2, 'stop', { lantern: 5, still: 4, lost: 2, boats: [false, true, true], oreAboard: true }), trips: 3 }
+  const c = ctl(s)
+  expect([c.screenView()!.choice, c.screenView()!.tapToContinue]).toEqual([null, true])
+  c.tap()
+  expect(c.state.phase).toBe('leaving')
+})
+
 test('STORY-D03 any of the eight endings can be shown, with its manifest, from the state as set', () => {
   for (const e of ENDINGS) {
     const s = endingState(e, 4, defaultsFor(4), 6, true)

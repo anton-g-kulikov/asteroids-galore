@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { createGame } from '../../src/game/game'
 import { createRecords } from '../../src/game/records'
 import { orbitAt, startStoryTrip, storyTripResult, update } from '../../src/game/simulation'
-import { DILEMMA_EVERY, SPEED_GAIN, STEP, STORY_SPEED, shieldDrops } from '../../src/game/tuning'
+import { DILEMMA_EVERY, SPEED_GAIN, STEP, STORY_SPEED, STUCK_SECONDS, shieldDrops } from '../../src/game/tuning'
 import type { Game } from '../../src/game/types'
 
 const records = () => { const r = createRecords(null); let saves = 0; return { r: Object.assign(r, { saveBest: () => { saves++; return false } }), saves: () => saves } }
@@ -105,13 +105,13 @@ test('STORY-F8 a story flight never touches arcade\'s bests, and its result is w
   g.onboard = 3
   g.wormhole = { x: g.ship.x, y: g.ship.y, r: 30 }
   update(g, STEP, 0)
-  expect([g.state, storyTripResult(g)]).toEqual(['between', { picked: 3, destroyed: false, shieldsLeft: 3 }])
+  expect([g.state, storyTripResult(g)]).toEqual(['between', { picked: 3, destroyed: false, shieldsLeft: 3, stuck: false }])
   const lost = trip()
   fly(lost.g, 2)
   lost.g.onboard = 2; lost.g.shields = 0; lost.g.grace = 0
   lost.g.asteroids.push(rock(lost.g, lost.g.ship.x, lost.g.ship.y))
   update(lost.g, STEP, 0)
-  expect([lost.g.state, storyTripResult(lost.g)]).toEqual(['over', { picked: 2, destroyed: true, shieldsLeft: 0 }])
+  expect([lost.g.state, storyTripResult(lost.g)]).toEqual(['over', { picked: 2, destroyed: true, shieldsLeft: 0, stuck: false }])
   expect(saves() + lost.saves()).toBe(0)
 })
 
@@ -162,4 +162,27 @@ test('STORY-F11 the dev control\'s invincibility: rocks pass through the boat, a
   g.invincible = false
   update(g, STEP, 0)
   expect(g.state).toBe('over')
+})
+
+test('STORY-F12 a moon\'s third trip: one wormhole at the end of the first lap; missed, no other comes, and the flight ends on the orbit after STUCK_SECONDS', () => {
+  const run = (oneWormhole: boolean) => {
+    const { g } = trip({ oneWormhole, target: 300 })
+    let wormholes = 0, had = false, missedAt = -1
+    for (let i = 0; i < 120 * 60 && (g.state === 'play' || g.state === 'launch'); i++) {
+      untouched(g); calm(g); g.onboard = 2
+      if (g.wormhole && !had) { wormholes++; g.wormhole.x = g.ship.x > g.W / 2 ? 0 : g.W }   // put it where the boat is not
+      had = !!g.wormhole
+      update(g, STEP, 0)
+      if (missedAt < 0 && g.story?.stranded === 0) missedAt = g.time
+    }
+    return { g, wormholes, missedAt }
+  }
+  const third = run(true)
+  expect(third.wormholes).toBe(1)
+  expect(third.g.state).toBe('between')
+  expect(third.g.time - third.missedAt).toBeCloseTo(STUCK_SECONDS, 0)
+  expect(storyTripResult(third.g)).toMatchObject({ picked: 2, destroyed: false, stuck: true })
+  const first = run(false)
+  expect(first.wormholes).toBeGreaterThan(1)                         // laps as before: another comes each lap
+  expect(storyTripResult(first.g).stuck).toBe(false)
 })

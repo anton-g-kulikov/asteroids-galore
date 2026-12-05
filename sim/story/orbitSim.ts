@@ -13,7 +13,7 @@ import { orbitAt, startStoryTrip, storyTripResult, update } from '../../src/game
 import { STEP, STORY_SPEED } from '../../src/game/tuning'
 import type { Game } from '../../src/game/types'
 import {
-  afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
+  afterLeaving, canGoBack, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
   type Boat, type StoryState,
 } from '../../src/story/story'
 import { decide, records, type Skill } from './storySim'
@@ -32,6 +32,7 @@ function prng(seed: number) {
 
 /** One flight of the built game. */
 function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: number) {
+  const lastTrip = t.oneWormhole                       // a moon's third trip: the pilot takes its one wormhole
   const g: Game = createGame(records)
   startStoryTrip(g, t)
   seedRandom(seed)                                      // the flight's own numbers, the same for every pilot
@@ -40,7 +41,7 @@ function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: numb
   const queue: number[] = []
   while ((g.state === 'play' || g.state === 'launch') && frame < 60 * 60 * 20) {
     const onOrbit = g.story!.onMoon + g.asteroids.reduce((a, x) => a + (x.planet ? x.people : 0), 0)
-    const leaving = p.takeEvery || g.onboard >= seats(g) || onOrbit <= 0 || g.shields < p.stayAtShields
+    const leaving = lastTrip || p.takeEvery || g.onboard >= seats(g) || onOrbit <= 0 || g.shields < p.stayAtShields
     if (lapseLeft > 0) lapseLeft -= STEP
     else if (frame % sk.react === 0) {
       const w = g.wormhole
@@ -71,7 +72,7 @@ const nextShields = (s: StoryState, rules: Rules) => rules.recharge ? tripSetup(
 function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
   const rand = prng(seed * 7919 + 13)
   let s: StoryState = startFlying(newStory())
-  let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0, lapSeconds = 0, laps = 0
+  let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0, lapSeconds = 0, laps = 0, lastTrips = 0, stuckBoats = 0, stuckAboard = 0
   for (let guard = 0; guard < 300 && s.phase !== 'ending'; guard++) {
     if (s.phase === 'picker') {
       const ready = readyBoats(s)
@@ -79,13 +80,15 @@ function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
     } else if (s.phase === 'flying') {
       const t = tripSetup(s)
       if (!rules.recharge && t.isReturn) t.shields = s.shields       // as play tested: a flight back keeps the shields left
+      if (t.oneWormhole) lastTrips++
       const f = flight(t, sk, p, (seed * 104729 + (n++) * 7907) >>> 0)
       seconds += f.seconds; flights++; stays += f.stays
       if (!f.result.destroyed && f.laps > 0) { lapSeconds += f.seconds; laps += f.laps }
       s = endTrip(s, f.result, rand)
+      if (s.lastTrip?.stuck) { stuckBoats++; stuckAboard += s.lastTrip.picked }
     } else if (s.phase === 'stop') {
       if (s.trips === 1 && still(s) === 0 && s.moon <= 3) oneFlight++
-      const back = still(s) > 0 && (s.lastTrip!.destroyed || nextShields(s, rules) >= p.stayAtShields)
+      const back = canGoBack(s) && (s.lastTrip!.destroyed || nextShields(s, rules) >= p.stayAtShields)
       s = back ? goBack(s) : afterLeaving(goOn(s))
     } else if (s.phase === 'oreChoice') s = chooseOre(s, 'drop', rand)
     else if (s.phase === 'lanternChoice') s = chooseLantern(s, 'stay')
@@ -95,6 +98,6 @@ function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
     lantern: lanternAboard(s), dead: s.dead.reduce((a, b) => a + b, 0), left,
     home06: s.ending === 'home' || s.ending === 'lightThatStayed' || s.ending === 'lightboat' ? s.saved[6] : 0,
     out: s.moon < 6, boatsLost: s.boatsLost, full: lanternAboard(s) >= 70, flights, stays, minutes: seconds / 60, oneFlight,
-    lapSeconds, laps,
+    lapSeconds, laps, lastTrips, stuckBoats, stuckAboard,
   }
 }

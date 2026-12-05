@@ -8,7 +8,7 @@ import { spawnAsteroid, spawnChoice, spawnDilemma, spawnDrop, spawnRescue } from
 import {
   CHOICE_EVERY, DILEMMA_EVERY, LAUNCH_TIME, DROPS_WITHIN, FIRST_RESCUE, GRACE, LAST_LEVEL, LEVEL_MIN_TIME, MAX_SHIELDS, SEAT_WAIT, SHIELDS,
   SLOW_TIME, WELL_PULL, WELL_TIME, WORM_WAITS,
-  STORY_SPEED, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
+  STORY_SPEED, STUCK_SECONDS, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
 } from './tuning'
 import type { Asteroid, Game, StoryFlight } from './types'
 
@@ -259,12 +259,12 @@ export const targetOf = (g: Game): number => g.story?.target ?? levelTarget(g.le
  */
 export function startStoryTrip(g: Game, t: {
   level: number; boat: number; people: number; isReturn: boolean; shields: number
-  startSpeed: number; target: number; captainAboard: boolean
+  startSpeed: number; target: number; captainAboard: boolean; oneWormhole?: boolean
 }): void {
   g.seed = newSeed()
   startGame(g)
   g.level = t.level; g.shipType = t.boat; g.pick = t.boat; g.ship.r = shipRadius(t.boat); g.shields = t.shields
-  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, gates: 0 }
+  g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null }
   if (t.isReturn) g.dropCount = shieldDrops(t.level)            // no shield drops on a flight back
   if (t.level > 1) g.rescueTimer = 4                            // the first crew comes as it does on arriving at a mission in arcade
   g.speed = storySpeed(g, g.story)
@@ -280,10 +280,13 @@ export const orbitAt = (g: Game): { at: number; laps: number } => {
   return { at: lap - Math.floor(lap), laps: Math.floor(lap) }
 }
 
-/** How a story flight ended: the people brought out (or aboard when the boat was lost), and the shields left. */
-export function storyTripResult(g: Game): { picked: number; destroyed: boolean; shieldsLeft: number } {
-  const destroyed = g.state === 'over'
-  return { picked: destroyed ? g.lost : g.saved, destroyed, shieldsLeft: g.shields }
+/**
+ * How a story flight ended: the people brought out (or aboard when the boat was lost, or left on the orbit), and the
+ * shields left. `stuck`: the third trip's one wormhole was missed; a boat destroyed after that is stuck all the same.
+ */
+export function storyTripResult(g: Game): { picked: number; destroyed: boolean; shieldsLeft: number; stuck: boolean } {
+  const destroyed = g.state === 'over', stuck = g.story?.stranded != null
+  return { picked: destroyed ? g.lost : stuck ? g.onboard : g.saved, destroyed, shieldsLeft: g.shields, stuck }
 }
 
 /**
@@ -301,9 +304,14 @@ function dealStory(g: Game, s: StoryFlight): void {
   }
 }
 
-/** Story: the wormhole once a lap, at the lap's end (after the least time a mission takes); mission 06 also opens one when the boat is full. */
+/**
+ * Story: the wormhole once a lap, at the lap's end (after the least time a mission takes); mission 06 also opens one when
+ * the boat is full. On a moon's third trip only the first comes; once it is missed the boat flies on for STUCK_SECONDS
+ * with no way out, and the flight ends there.
+ */
 function storyGate(g: Game, s: StoryFlight, dt: number): void {
-  if (g.wormhole) return
+  if (s.stranded !== null) { s.stranded += dt; if (s.stranded >= STUCK_SECONDS) setState(g, 'between'); return }
+  if (g.wormhole || (s.oneWormhole && s.gates >= 1)) return
   const lap = Math.floor(g.levelScore / s.target)
   if (lap > s.gates && g.levelTime >= LEVEL_MIN_TIME) { s.gates = lap; openWormhole(g); return }
   if (s.wayOutWhenFull && isFull(g)) { g.wormTimer -= dt; if (g.wormTimer <= 0) openWormhole(g) }
@@ -400,17 +408,21 @@ export function update(g: Game, dt: number, steer: number): void {
 // A wormhole appears at a random position across the middle of the field. On
 // the last level it is the way home, and every one arrives with a shield in
 // the same row on the opposite side, equally easy to reach: nobody can take
-// both. The first such offer is announced by the slow motion.
+// both. Every wormhole is announced by the slow motion as it comes into view, as
+// a two-crew pair is (the owner, 2026-12-05); one still waiting its turn for a
+// pair or a choice row already on its way waits for that one.
 function openWormhole(g: Game): void {
   const { W, U } = g
   const r = 34 * U, y = -r - 30 * U
   g.wormCount++
   emit(g, { kind: 'wormhole' })
-  if (g.level < LAST_LEVEL) { g.wormhole = { x: rand(W * 0.2, W * 0.8), y, r }; return }
-  const side = random() < 0.5 ? -1 : 1, off = rand(W * 0.2, W * 0.3)
-  g.wormhole = { x: W / 2 + side * off, y, r }
-  g.drops.push({ x: W / 2 - side * off, y, r: 16 * U, fall: 0.75 })
-  if (g.wormCount === 1) g.slowWatch = g.wormhole
+  if (g.level < LAST_LEVEL) g.wormhole = { x: rand(W * 0.2, W * 0.8), y, r }
+  else {
+    const side = random() < 0.5 ? -1 : 1, off = rand(W * 0.2, W * 0.3)
+    g.wormhole = { x: W / 2 + side * off, y, r }
+    g.drops.push({ x: W / 2 - side * off, y, r: 16 * U, fall: 0.75 })
+  }
+  g.slowWatch ??= g.wormhole
 }
 
 // A missed wormhole returns after a wait dealt from a shuffled set: nobody can
@@ -451,6 +463,7 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
     } else if (g.wormhole.y - g.wormhole.r > H + 10) {
       g.wormhole = null
       g.wormTimer = nextWormWait(g)
+      if (g.story?.oneWormhole) g.story.stranded = 0
     }
   }
 
@@ -483,8 +496,8 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
     g.spawnTimer = rand(0.4, 0.8) * (400 * U / W) / (0.75 + g.speed * 0.25)
   }
 
-  // Show, don't tell: as the first of two crews comes into view, time slows
-  // for a moment so the player can take in that a second one follows.
+  // Show, don't tell: as the first of two crews, a choice row or a wormhole comes into
+  // view, time slows for a moment so the player can take in what it is.
   if (g.slowWatch && g.slowWatch.y > 0) { g.slowmo = SLOW_TIME; g.slowWatch = null }
 
   g.grace = Math.max(0, g.grace - dt)

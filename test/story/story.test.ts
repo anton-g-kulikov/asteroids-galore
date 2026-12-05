@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { MOON_PEOPLE, ROOM, ROOM_WITH_ORE } from '../../src/story/numbers'
 import {
-  afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
+  afterLeaving, canGoBack, chooseLantern, chooseOre, endTrip, goBack, goOn, lanternAboard, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
   type Boat, type StoryState,
 } from '../../src/story/story'
 import { storyStartSpeed } from '../../src/story/numbers'
@@ -113,4 +113,28 @@ describe('story rules', () => {
     trip(s, 3); goBack(trip(s, 3)); goBack(trip(s, 2, true))
     expect(JSON.stringify(s)).toBe(copy)
   })
+
+  test('STORY-09 three trips to a moon at most: the third has one wormhole, and missing it loses the boat on the orbit', () => {
+    let s = begin(1)                                                  // m00n: 6 people, the four
+    expect(tripSetup(s).oneWormhole).toBe(false)
+    s = goBack(trip(s, 1))
+    expect(tripSetup(s).oneWormhole).toBe(false)                     // the second trip: laps as before
+    s = goBack(trip(s, 1))
+    expect(tripSetup(s).oneWormhole).toBe(true)                      // the third: one wormhole
+    const out = trip(s, 2)
+    expect([out.trips, still(out), canGoBack(out)]).toEqual([3, 2, false])
+    expect(() => goBack(out)).toThrow()                               // no fourth trip; going on is still there
+    expect(goOn(out).phase).toBe('leaving')
+    const lostThird = trip(s, 1, true)                                // a boat lost on the third trip counts as a trip too
+    expect(canGoBack(lostThird)).toBe(false)
+    // the third trip's wormhole missed with 3 aboard: a lost boat, those aboard with it, and the story goes on
+    const stuck = endTrip(s, { picked: 3, destroyed: false, shieldsLeft: 2, stuck: true }, never)
+    expect([stuck.phase, stuck.boats[0], stuck.boatsLost, stuck.dead[0], lanternAboard(stuck), still(stuck), stuck.lastTrip]).toEqual(['stop', 'lost', 1, 3, 2, 1, { picked: 3, destroyed: true, boat: 1, stuck: true }])
+    const last = endTrip({ ...s, boats: ['ready', 'lost', 'lost'] }, { picked: 3, destroyed: false, shieldsLeft: 2, stuck: true }, never)
+    expect([last.phase, last.ending]).toEqual(['ending', 'commission'])   // the last boat stuck: as when the last boat is lost
+    // mission 06 is one flight: the limit does not reach it
+    let m6 = newStory(); m6 = { ...m6, phase: 'flying', moon: 6, trips: 0 }
+    expect(tripSetup(m6).oneWormhole).toBe(false)
+  })
 })
+

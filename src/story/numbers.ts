@@ -18,6 +18,12 @@ export const SECOND_FREIGHTER_SHARE = 0.5
 /** The Lantern sent home alone is lost this often (the owner's 2 in 10). */
 export const LANTERN_LOST = 0.2
 
+/**
+ * Trips to a moon, m00n to m05n: at most three, the first and two back (the owner, 2026-12-05: the Lantern can
+ * hold a wormhole open only so far from where it is). The third has a single wormhole, at the end of its first lap.
+ */
+export const MAX_TRIPS = 3
+
 /** A return flight is the last part of the mission's target: this share of it (the Engineer's proposal). */
 export const RETURN_SHARE = 1 / 3
 /** Mission 06's target, in parsecs; its way out also opens as soon as the boat is full (the Engineer's proposal). */

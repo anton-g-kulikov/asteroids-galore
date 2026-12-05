@@ -1,4 +1,14 @@
+import { fit } from '../../src/game/game'
+import { FIELD_H, FIELD_W } from '../../src/game/tuning'
+import { startEntryRects } from '../../src/render/story/start'
+import type { Game } from '../../src/game/types'
 import type { DebugHook, Io, Scenario } from './harness'
+
+/** Where ARCADE is on the start screen, in the window's pixels. */
+function arcadeAt(width: number, height: number): [number, number] {
+  const r = startEntryRects({ W: FIELD_W, H: FIELD_H, U: 1, shared: null } as unknown as Game).arcade, v = fit(width, height)
+  return [v.x + (r.x + r.w / 2) * v.scale, v.y + (r.y + r.h / 2) * v.scale]
+}
 
 // Holds at most one arrow key, releasing the other first.
 function keys(io: Io) {
@@ -32,10 +42,12 @@ function dodge(g: DebugHook): number {
   return Math.abs(best - s.x) < 5 ? 0 : best > s.x ? 1 : -1
 }
 
-// Presses Enter now and then, which starts a run from the menu or an end screen,
-// and the right arrow a little later, which takes the bigger ship when one is on
-// offer between missions. In the fleet the arrow moves the mark and Enter chooses.
-const tapStart = (f: number, io: Io) => {
+// Presses Enter now and then, which starts a run from an end screen, and the right
+// arrow a little later, which takes the bigger ship when one is on offer between
+// missions. In the fleet the arrow moves the mark and Enter chooses. On the start
+// screen, which has STORY and ARCADE since story was released, the right arrow picks ARCADE.
+const tapStart = (f: number, g: DebugHook, io: Io) => {
+  if (g.state === 'menu') { if (f % 60 === 5) { io.keyDown('ArrowRight'); io.keyUp('ArrowRight') } return }
   if (f % 60 === 5) { io.keyDown('Enter'); io.keyUp('Enter') }
   if (f % 60 === 35) { io.keyDown('ArrowRight'); io.keyUp('ArrowRight') }
 }
@@ -45,7 +57,7 @@ function mission(): Scenario['pilot'] {
   let level = 0, since = 0
   return (f, g, io) => {
     steer ??= keys(io)
-    if (g.state !== 'play') { steer(0); if (g.state !== 'between') level = 0; tapStart(f, io); return }
+    if (g.state !== 'play') { steer(0); if (g.state !== 'between') level = 0; tapStart(f, g, io); return }
     if (g.level !== level) { level = g.level; since = 0 }
     since++
     // Level 1 is skipped quickly; later levels get long enough for a few pickups.
@@ -59,7 +71,7 @@ function crash(): Scenario['pilot'] {
   let wait = 0
   return (f, g, io) => {
     steer ??= keys(io)
-    if (g.state !== 'play') { steer(0); tapStart(f, io); return }
+    if (g.state !== 'play') { steer(0); tapStart(f, g, io); return }
     if (--wait <= 0) {
       wait = 10 + Math.floor(io.random() * 30)
       steer(Math.floor(io.random() * 3) - 1)
@@ -73,7 +85,7 @@ function pairs(): Scenario['pilot'] {
   return (f, g, io) => {
     steer ??= keys(io)
     // The stop between levels, and the fly-in after it, pass without restarting the script's clock.
-    if (g.state !== 'play') { steer(0); if (g.state !== 'between' && g.state !== 'launch') since = 0; tapStart(f, io); return }
+    if (g.state !== 'play') { steer(0); if (g.state !== 'between' && g.state !== 'launch') since = 0; tapStart(f, g, io); return }
     since++
     if (since === 30) g.skipLevel()
     if (g.level >= 2) {
@@ -88,15 +100,19 @@ function pairs(): Scenario['pilot'] {
 function touch(): Scenario['pilot'] {
   let wait = 0
   const down = new Set<number>()
-  let width = 390
+  let width = 390, height = 844
   return (f, g, io) => {
-    if (f === 600) { width = 320; io.resize(320, 700) }
-    if (f === 1200) { width = 800; io.resize(800, 600) }   // wider than the play field
+    if (f === 600) { width = 320; height = 700; io.resize(320, 700) }
+    if (f === 1200) { width = 800; height = 600; io.resize(800, 600) }   // wider than the play field
     if (f === 900) { io.blur(); down.clear() }
     if (g.state !== 'play') {
       for (const id of down) io.pointerUp(id)
       down.clear()
-      if (f % 60 === 5) { io.pointerDown(9, width * 0.5); io.pointerUp(9) }
+      if (f % 60 === 5) {
+        if (g.state === 'menu') io.pointerDown(9, ...arcadeAt(width, height))   // the start screen: a tap on ARCADE
+        else io.pointerDown(9, width * 0.5)
+        io.pointerUp(9)
+      }
       return
     }
     if (--wait > 0) return

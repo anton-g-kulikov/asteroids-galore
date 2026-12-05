@@ -30,7 +30,8 @@ export interface DebugHook {
 export interface Io {
   keyDown(key: string): void
   keyUp(key: string): void
-  pointerDown(id: number, x: number): void
+  /** A touch at clientX, and at clientY where the height matters (the start screen's entries). */
+  pointerDown(id: number, x: number, y?: number): void
   pointerMove(id: number, x: number): void
   pointerUp(id: number): void
   blur(): void
@@ -161,7 +162,7 @@ export async function runScenario(
   const io: Io = {
     keyDown: key => win.dispatch('keydown', { key }),
     keyUp: key => win.dispatch('keyup', { key }),
-    pointerDown: (pointerId, clientX) => win.dispatch('pointerdown', { pointerId, clientX }),
+    pointerDown: (pointerId, clientX, clientY) => win.dispatch('pointerdown', { pointerId, clientX, clientY }),
     pointerMove: (pointerId, clientX) => win.dispatch('pointermove', { pointerId, clientX }),
     pointerUp: pointerId => win.dispatch('pointerup', { pointerId }),
     blur: () => win.dispatch('blur'),

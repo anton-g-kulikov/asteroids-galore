@@ -158,7 +158,7 @@ function share() {
     .then(result => { if (result === 'copied') game.shareNote = 2 })
 }
 
-// Story mode: shown only while the dev switch is on, until the owner releases it (see storyMode.ts).
+// Story mode: for every player since 2026-12-05; the dev switch shows only its dev control (see storyMode.ts).
 let storyStore: Store | null = null
 try { storyStore = localStorage } catch { /* play without a saved story */ }
 let callsign = ''                               // until the cloud has signed in; with none the story says pilot or Captain

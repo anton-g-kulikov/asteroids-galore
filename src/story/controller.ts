@@ -8,7 +8,7 @@ import { manifestFor } from './manifest'
 import { boatSeats } from './numbers'
 import { loadLamps, loadStory, saveLamps, saveStory, clearStory, type Store } from './progress'
 import {
-  afterLeaving, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, lanternAboard, lanternRoom, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
+  afterLeaving, canGoBack, chooseLantern, chooseOre, endTrip, goBack, goOn, heard, lanternAboard, lanternRoom, newStory, pickBoat, readyBoats, startFlying, still, tripSetup,
   type Boat, type Ending, type StoryState,
 } from './story'
 import type { ChoiceView, LanternView, ManifestView, PickerView, StoryFlightView, StoryScreenView, Voice } from './view'
@@ -68,7 +68,7 @@ export interface StoryController {
   /** A side (or a boat in the picker) is pressed or let go. */
   hold(side: 'left' | 'right' | Boat): void
   release(): void
-  tripEnded(result: { picked: number; destroyed: boolean; shieldsLeft: number}): void
+  tripEnded(result: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean }): void
   screenView(): StoryScreenView | null
   pickerView(): PickerView | null
   manifestView(): ManifestView | null
@@ -128,7 +128,7 @@ export function createStoryController(opts: {
         fly(); break
       case 'stop':
         if (opts.afterTrip && s.lastTrip) show('afterTrip', stop(s, callsign()))
-        else show('stop', { transmissions: [], heard: {} }, still(s) > 0 ? 'backOrOn' : null)
+        else show('stop', { transmissions: [], heard: {} }, canGoBack(s) ? 'backOrOn' : null)
         break
       case 'leaving': show('leaving', leaving(s, callsign())); break
       case 'oreChoice': show('ore', oreChoice(s, callsign()), 'ore'); break
@@ -155,7 +155,7 @@ export function createStoryController(opts: {
     const k = screen!.kind
     if (k === 'opening') { if (screen!.card < OPENING_CARDS - 1) showOpening(screen!.card + 1); else show('briefing', briefing(s, callsign())) }
     else if (k === 'briefing') { s = startFlying(s); if (s.phase === 'picker') { mode = 'picker'; save() } else fly() }
-    else if (k === 'afterTrip') show('stop', { transmissions: [], heard: {} }, still(s) > 0 ? 'backOrOn' : null)
+    else if (k === 'afterTrip') show('stop', { transmissions: [], heard: {} }, canGoBack(s) ? 'backOrOn' : null)
     else if (k === 'stop') { s = goOn(s); show('leaving', leaving(s, callsign())) }
     else if (k === 'lastBoatLost') toEnding()
     else if (k === 'leaving' || k === 'oreDropped' || k === 'stayed') {
@@ -238,7 +238,7 @@ export function createStoryController(opts: {
       trip = null
       s = endTrip(s, result, rand)
       if (s.phase === 'ending') {
-        if (s.moon < 6 && result.destroyed) show('lastBoatLost', lastBoatLost(s, callsign()))
+        if (s.moon < 6 && (result.destroyed || result.stuck)) show('lastBoatLost', lastBoatLost(s, callsign()))
         else toEnding()
       } else show('afterTrip', stop(s, callsign()))
     },

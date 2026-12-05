@@ -3,7 +3,7 @@
 // Each screen also reports what it did: the moons its lines named, and who has now spoken.
 
 import scriptText from '../../_meta/story-script.md?raw'
-import { ROOM } from './numbers'
+import { MAX_TRIPS, ROOM, ROOM_WITH_ORE } from './numbers'
 import { HEADING, parseCountWords, parseScript, parseStandIns, type CountWords, type ScriptBlock } from './scriptParse'
 import { isCaptain, lanternAboard, readyBoats, still, type Ending, type Heard, type StoryState } from './story'
 import type { MoonIndex, Voice } from './view'
@@ -122,13 +122,27 @@ function lostReport(b: ScriptBlock, s: StoryState, callsign: string, left: numbe
   return fill(b, s, callsign, [lt.picked], lines)
 }
 
+/**
+ * A boat stuck on the orbit (a third trip that missed its one wormhole): the Lantern's report, the Pilot, and the
+ * boats left. With nobody aboard, the report says so, the Pilot says nothing, and the last block is the count alone.
+ */
+function stuckReport(s: StoryState, callsign: string, left: number): Tx[] {
+  const lt = s.lastTrip!, [report, pilot, reach] = blocks(ANY_MOON, 'When a boat is stuck on the orbit')
+  const name = (b: ScriptBlock) => b.lines.map(l => l.replace(/Lightboat-\d+/, boatName(lt.boat)).replace(/(No|One|Two|Three) boats? left\./, BOATS_LEFT[left]))
+  const txs = [fill(report, s, callsign, [lt.picked], name(report))]
+  if (lt.picked) txs.push(fill(pilot, s, callsign), fill(reach, s, callsign, [], name(reach)))
+  else txs.push(fill(reach, s, callsign, [], [BOATS_LEFT[left]]))
+  return txs
+}
+
 /** The stop after a trip to m00n–m05n: what the boat brought, the moon's miner the first time, and the choice to go back or go on. */
 export function stop(s: StoryState, callsign: string): Screen {
   const m = s.moon, lt = s.lastTrip!, st = still(s), txs: Tx[] = [], h: Heard = {}
   const count = (b: ScriptBlock, ns: number[], lines = b.lines) => fill(b, s, callsign, ns, lines)
   const firstTrip = blocks(moonName(m), `After the first trip to ${moonName(m)}`)
   const explain = blocks('m00n', 'After the first trip to m00n').at(-1)!          // the Lantern on going back: once, below
-  if (lt.destroyed) {
+  if (lt.stuck) txs.push(...stuckReport(s, callsign, readyBoats(s).length))
+  else if (lt.destroyed) {
     const [report, pilot, marked] = blocks(ANY_MOON, 'When a boat is destroyed')
     txs.push(lostReport(report, s, callsign, readyBoats(s).length))
     const again = s.boatsLost > 1
@@ -146,15 +160,18 @@ export function stop(s: StoryState, callsign: string): Screen {
     const [more, empty] = blocks(ANY_MOON, 'After a return trip')
     txs.push(st > 0 ? fill(more, s, callsign, [lt.picked, st]) : fill(empty, s, callsign, [lt.picked]))
   }
+  // the three trips a moon allows (the owner, 2026-12-05): a hint before the second, a warning before the third, and no fourth
+  if (st > 0) txs.push(fill(blocks(ANY_MOON, ['Before a second trip', 'Before a third trip', 'After a third trip'][Math.min(s.trips, MAX_TRIPS) - 1])[0], s, callsign))
   // the Lantern explains going back once, at the first stop where the choice is put
-  if (st > 0 && !s.goingBackTold) { txs.push(fill(explain, s, callsign)); h.goingBackTold = true }
+  if (st > 0 && s.trips < MAX_TRIPS && !s.goingBackTold) { txs.push(fill(explain, s, callsign)); h.goingBackTold = true }
   return screen(txs, h)
 }
 
 /** The last boat lost before mission 06: the Lantern's report, and the Pilot, before the ending. */
 export function lastBoatLost(s: StoryState, callsign: string): Screen {
   const [report, ship, pilot] = blocks(ANY_MOON, 'When the last boat is lost')
-  return screen([lostReport(report, s, callsign, 0), fill(ship, s, callsign, [lanternAboard(s)]), fill(pilot, s, callsign)])
+  const lost = s.lastTrip?.stuck ? stuckReport(s, callsign, 0) : [lostReport(report, s, callsign, 0)]
+  return screen([...lost, fill(ship, s, callsign, [lanternAboard(s)]), fill(pilot, s, callsign)])
 }
 
 /** Leaving a moon: those still there, the Lantern in place of a miner who never spoke, and the moon's own leaving lines. */
@@ -175,7 +192,7 @@ export function oreChoice(s: StoryState, callsign: string): Screen {
 
 /** The ore dropped: the Pilot's order, and the Lantern answering the Captain. */
 export function oreDropped(s: StoryState, callsign: string): Screen {
-  return screen(after(blocks('m03n', 'Leaving m03n'), 'If the Pilot drops it').map(b => fill(b, s, callsign)))
+  return screen(after(blocks('m03n', 'Leaving m03n'), 'If the Pilot drops it').map(b => fill(b, s, callsign, [ROOM - ROOM_WITH_ORE])))   // the room the drop opens
 }
 
 /** The last choice leaving m05n: the Lantern states the stakes. */
@@ -231,13 +248,13 @@ export function ending(s: StoryState, callsign: string): Screen {
     if (e === 'home') {
       const b = cardOf(home)
       const lines = boatEmpty ? b.lines.map(l => l
-        .replace('Your boat came out on the road to Earth with [N] more.', 'Your boat came out on the road to Earth empty.')
+        .replace('Your boat came through the wormhole to Earth with [N] more.', 'Your boat came through the wormhole to Earth empty.')
         .replace('to bring out [N].', 'and brought nobody out of m06n.')) : b.lines
       c(b, boatEmpty ? [aboard, aboard] : [aboard, s.saved[6], aboard, s.saved[6]], lines)
     } else if (e === 'lightThatStayed') c(cardOf(blocks('Endings', 'The light that stayed')))
     else {
       const b = cardOf(blocks('Endings', 'Lightboat'))
-      c(b, boatEmpty ? [aboard] : [s.saved[6], aboard], boatEmpty ? b.lines.map((l, i) => i === 0 ? 'Your boat came out on the road to Earth empty.' : l) : undefined)
+      c(b, boatEmpty ? [aboard] : [s.saved[6], aboard], boatEmpty ? b.lines.map((l, i) => i === 0 ? 'Your boat came through the wormhole to Earth empty.' : l) : undefined)
     }
   }
   return screen(txs)

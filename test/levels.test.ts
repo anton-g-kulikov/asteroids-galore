@@ -373,3 +373,19 @@ test('LEVEL-16 a hit that burns a shield throws one crew member off the ship', (
   hit(last)
   expect([last.state, last.lost, last.missed]).toEqual(['over', 5, 0])
 })
+
+test('LEVEL-17 every wormhole comes into view in slow motion, as a two-crew pair does: the first and a returning one, in any mission', () => {
+  for (const level of [1, 4, 7]) {
+    const g = playing(level)
+    land(g)
+    g.levelScore = levelTarget(level); g.levelTime = 60; g.wormTimer = 0; g.grace = 99; g.shields = 9
+    const slowedAt: number[] = []
+    for (let i = 0; i < 180 * 60 && slowedAt.length < 2; i++) {
+      g.slowmo = 0                                                    // the main loop counts it down; here, only its start is watched
+      if (g.wormhole) g.wormhole.x = g.ship.x > g.W / 2 ? 0 : g.W      // never flown into: each one is missed
+      step(g)
+      if (g.slowmo > 0 && g.wormhole) slowedAt.push(g.wormCount)
+    }
+    expect(slowedAt, `mission ${level}`).toEqual([1, 2])
+  }
+})

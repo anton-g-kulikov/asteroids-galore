@@ -14,6 +14,8 @@ export const SPEED_GAIN = 1.3        // speed multiplier gained over a level's p
  * short because of it"). An object so the headless check can fly other values; the game never changes it.
  */
 export const STORY_SPEED = { gain: 0.65 }
+/** Story: seconds the boat flies on after missing a moon's third and last wormhole, before the story ends on the orbit (the Engineer's choice, 2026-12-05). */
+export const STUCK_SECONDS = 5
 
 export const LEVEL_MIN_TIME = 20     // seconds of dodging before a level can end
 export const LAST_LEVEL = 7          // the wormhole of this level is the way home

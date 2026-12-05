@@ -3,7 +3,7 @@
 // comes from `rand`, which the caller passes in: never the run's seeded numbers.
 
 import { SHIELDS } from '../game/tuning'
-import { LANTERN_LOST, MOON_PEOPLE, ROOM, SECOND_FREIGHTER, SECOND_FREIGHTER_SHARE, boatSeats, storyStartSpeed, storyTarget } from './numbers'
+import { LANTERN_LOST, MAX_TRIPS, MOON_PEOPLE, ROOM, SECOND_FREIGHTER, SECOND_FREIGHTER_SHARE, boatSeats, storyStartSpeed, storyTarget } from './numbers'
 import type { BoatState, MoonIndex } from './view'
 
 export type Phase = 'briefing' | 'flying' | 'stop' | 'leaving' | 'oreChoice' | 'picker' | 'lanternChoice' | 'ending'
@@ -32,7 +32,7 @@ export interface StoryState {
   /** Moons the captain has been told about, in moon order. */
   named: MoonIndex[]
   /** What the last trip did, for the story's lines. */
-  lastTrip: { picked: number; destroyed: boolean; boat: Boat } | null
+  lastTrip: { picked: number; destroyed: boolean; boat: Boat; stuck?: boolean } | null
   /** Boats lost so far, for the lines ("I have marked them too"). */
   boatsLost: number
   /** The captain chose to stay: mission 06 is committed and cannot be flown again. */
@@ -79,6 +79,8 @@ const need = (ok: boolean, what: string) => { if (!ok) throw new Error(`story: $
 
 /** People still on the moon in play. */
 export const still = (s: StoryState, m: number = s.moon): number => MOON_PEOPLE[m] - s.saved[m] - s.dead[m]
+/** Can the boat go back to this moon: people are still there and it has had fewer than three trips (mission 06 is one flight). */
+export const canGoBack = (s: StoryState): boolean => still(s) > 0 && s.trips < MAX_TRIPS
 /** People aboard the Lantern. */
 export const lanternAboard = (s: StoryState): number => s.saved.slice(0, 6).reduce((a, b) => a + b, 0)
 /** The Lantern's room now. */
@@ -114,15 +116,23 @@ export function tripSetup(s: StoryState) {
     /** Every flight starts at the mission's starting speed: going back to the Lantern resets it (the owner). */
     startSpeed: storyStartSpeed(level), target: storyTarget(level),
     captainAboard: s.moon === 6,
+    /** The last trip a moon allows: one wormhole, at the end of the first lap; missing it loses the boat on the orbit. */
+    oneWormhole: s.moon < 6 && s.trips === MAX_TRIPS - 1,
   }
 }
 
-/** A trip has ended: `picked` people brought out (or aboard a boat that was destroyed). */
-export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean; shieldsLeft: number }, rand: () => number): StoryState {
+/**
+ * A trip has ended: `picked` people brought out (or aboard a boat that was destroyed, or left on the orbit).
+ * `stuck`: the third trip's wormhole was missed. The boat stays on the orbit with those aboard: a lost boat like a
+ * destroyed one, and the story goes on (the owner, 2026-12-05: "Only the rescued; story goes on"). Those aboard
+ * are counted with the dead in lost boats for now (the Writer's proposal, the owner's to decide).
+ */
+export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean }, rand: () => number): StoryState {
   need(s.phase === 'flying', 'not flying')
   const n = copy(s), m = s.moon
   n.trips++
-  n.lastTrip = { picked: out.picked, destroyed: out.destroyed, boat: s.boat }
+  const lost = out.destroyed || (!!out.stuck && m < 6)
+  n.lastTrip = { picked: out.picked, destroyed: lost, boat: s.boat, ...(out.stuck && m < 6 ? { stuck: true } : {}) }
   if (m === 6) {                                      // mission 06: one trip, then an ending
     if (out.destroyed) { n.dead[6] += out.picked; return end(n, 'lostAtTheHeart') }
     n.saved[6] += out.picked
@@ -130,7 +140,7 @@ export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean
     if (n.lanternLost) return end(n, 'lightboat')
     return end(n, lanternAboard(n) >= ROOM && out.picked >= boatSeats(s.boat) ? 'lightThatStayed' : 'home')
   }
-  if (out.destroyed) {
+  if (lost) {
     n.dead[m] += out.picked
     n.boats[s.boat - 1] = 'lost'
     n.boatsLost++
@@ -148,7 +158,7 @@ export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean
 
 /** On the stop: go back for those still there (after a lost boat, by way of the picker when more than one is left). */
 export function goBack(s: StoryState): StoryState {
-  need(s.phase === 'stop' && still(s) > 0, 'nobody to go back for')
+  need(s.phase === 'stop' && canGoBack(s), 'cannot go back')
   const n = copy(s)
   return s.lastTrip?.destroyed ? chooseOrFly(n) : { ...n, phase: 'flying' }
 }

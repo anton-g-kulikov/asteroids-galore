@@ -160,7 +160,7 @@ Later missions' planetoids carry more people, not more planetoids, so the sky st
 
 From level 2, every third rescue is a pair on screen together, in different columns, one following just above the other: 1 person on an open planetoid, or 2 on a planetoid with a small asteroid on each side. Level 1 has no pairs. Which comes first and which side each is on are random.
 
-There is no caption for this. As the first crew comes into view at the top of the screen, the whole game drops into slow motion for a moment (`SLOW_TIME` real seconds, down to `SLOW_SCALE` of normal speed) so the player has time to see that there are two crews. The ship slows with everything else, so the slow motion gives time to look, not extra time to fly.
+There is no caption for this. As the first crew comes into view at the top of the screen, the whole game drops into slow motion for a moment (`SLOW_TIME` real seconds, down to `SLOW_SCALE` of normal speed) so the player has time to see that there are two crews. The ship slows with everything else, so the slow motion gives time to look, not extra time to fly. **Since 2026-12-05 every wormhole comes into view the same way**, in every mission and on every story flight, the first and any that comes back after a miss (the owner: "Add the same slowdown for wormhole as for decision between two crew bubbles"). A wormhole that opens while a pair or a choice row is still on its way waits for that one's slow motion. LEVEL-17.
 
 Nothing forbids saving both. The vertical gap between them is calculated from the ship's current top speed so that the dash from the first to the second falls just short, and these planetoids fall faster than ordinary ones.
 
@@ -249,7 +249,7 @@ Mission 7 has no end of its own. Its wormhole is the way home: flying in deliver
 - **Wormhole or shield.** Every wormhole in mission 7 arrives with a shield arc in the same row on the opposite side, equally easy to reach. The wormhole ends the run, so nobody can take both. Which side each is on is random.
 - **The only shields in mission 7** are these. A shield is the reward for turning down the way home.
 - **It is sharpest when it should be.** On three shields a player ignores both and flies on. On none, it is go home with what there is, or take one more hit and keep climbing. At the most shields a ship can hold the arc offers nothing.
-- **No caption.** Both shapes are known by mission 7. The slow motion of the two-crew pair announces the first offer (built so; *to confirm by playing*).
+- **No caption.** Both shapes are known by mission 7. The slow motion of the two-crew pair announces every offer, as it does every wormhole since 2026-12-05.
 - **What ends a run.** Shield offers arrive at a steady pace in seconds while speed keeps rising, so sooner or later the hits outnumber the shields.
 
 ### Wormhole rhythm
@@ -577,7 +577,7 @@ Asked for by the owner on 2026-11-20. Step 1 of the [order of work](#order-of-wo
 | Hit by a rock | Sparks, the screen shakes, a crew member tumbles away, the shields blink | Double buzz |
 | Shield picked up | Cyan sparks | Short buzz |
 | Two crews, or a crew-or-shield row | Slow motion | Nothing |
-| Wormhole appears | The wormhole itself | Nothing |
+| Wormhole appears | The wormhole itself, coming into view in slow motion | Nothing |
 | Wormhole entered, next mission | A violet flash over the field | Double buzz |
 | Ship destroyed | Sparks and a longer shake | Long buzz |
 | Made it home | A violet flash | Longest buzz |
@@ -707,7 +707,7 @@ Asked for by the owner on 2026-11-20. Both are built and live since 0.4.7 (2026-
 
 ## Story
 
-Proposed on 2026-11-21 and agreed in outline by the owner. Rewritten the same day for the game's new name, Lightboat (see [The name Lightboat](#the-name-lightboat)) and for a story mode beside arcade. On 2026-11-22 the owner decided what was mined (light0re), gave each mission a moon of its own (`m00n` to `m06n`), numbered the missions to match, made the Pilot the captain of the *Lantern*, made the *Lantern* a freighter carrying light0re with three lightboats, and set the mode's rules of play. The owner's words on all of these are in [Planned: story mode rules](#planned-story-mode-rules). **Being built:** the owner told the Game Engineer to start on 2026-11-22, with `story-script.md` as the source of every line. **Version 2:** on 2026-12-04 the owner read version 1 of the script and asked for a second: an opening, two voices (the Pilot and the *Lantern*) with nameless miners, plainer and longer lines, and endings told on cards. The owner approved it for building the same day ("commit your draft, tell the Engineer to implement"), and the game has read it since. It is `story-script.md`; version 1 is in the repository's history at commit `8454400`. **This section describes version 2.**
+Proposed on 2026-11-21 and agreed in outline by the owner. Rewritten the same day for the game's new name, Lightboat (see [The name Lightboat](#the-name-lightboat)) and for a story mode beside arcade. On 2026-11-22 the owner decided what was mined (light0re), gave each mission a moon of its own (`m00n` to `m06n`), numbered the missions to match, made the Pilot the captain of the *Lantern*, made the *Lantern* a freighter carrying light0re with three lightboats, and set the mode's rules of play. The owner's words on all of these are in [Planned: story mode rules](#planned-story-mode-rules). **Being built:** the owner told the Game Engineer to start on 2026-11-22, with `story-script.md` as the source of every line. **Version 2:** on 2026-12-04 the owner read version 1 of the script and asked for a second: an opening, two voices (the Pilot and the *Lantern*) with nameless miners, plainer and longer lines, and endings told on cards. The owner approved it for building the same day ("commit your draft, tell the Engineer to implement"), and the game has read it since. It is `story-script.md`; version 1 is in the repository's history at commit `8454400`. **This section describes version 2.** **Released to every player on 2026-12-05** (the owner: "bump the minor version and move story from dev mode to root"), in version 0.6.0: the start screen shows ARCADE and STORY to everyone, and the dev switch now shows only the dev control.
 
 This section uses mission numbers 00 to 06. Older parts of these notes count missions and levels from 1, so mission 00 here is level 1 there.
 
@@ -1621,6 +1621,7 @@ Asked for by the owner on 2026-11-22 ("design a dev mode control to navigate sto
 
 - **It never looks like the game.** Amber (`#ff9a3c`) with dashed outlines, which no control in the game uses.
 - ~~**Local only.**~~ The owner first said "dev stays behind the switch, local only", then the same day: "show the story mode in the dev mode on the website as well". The tab, `?dev` and the hold on the version line work on the live site.
+- **Story mode no longer needs it** (released to every player on 2026-12-05). The switch shows only the tab and the panel.
 - **Switching it on:** `?dev` in the address once (`?dev=off` to switch it off), or holding the version line at the foot of the start screen for three seconds, which also works in the installed app. It is remembered on that device. While it is on, the version line ends in `· DEV`.
 - **The tab:** a small `DEV` pill, 48 by 24, at the top centre of every story screen and of the flight, the one place free on all of them. A tap on it stops the game and opens the panel; in flight that tap does not steer.
 - **The panel** covers the field and has six parts, top to bottom:
