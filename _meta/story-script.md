@@ -33,6 +33,12 @@ All on 2026-12-04, in the owner's words.
 
 - **On 2026-12-05, who makes the wormholes.** "light0re is used to create and sustain wormholes". Asked whether the Lantern or the drill makes them, the owner chose "Lantern makes all". Until then the script called them roads and had the drill open them; the exchange that said so, leaving `m02n`, is cut, and "road" is "wormhole" wherever a boat's way back or way home is meant. The Lantern makes `m06n`'s too: it leaves one there that leads to Earth, because the ship will be gone when the boat comes through. "Leave" is the writer's word for that.
 
+- **On 2026-12-05, after playing 0.6.1.** Four things about the lines:
+  - The picker: "don't just repeat the last line on the ship selection screen (mo2n) – Lantern should just ask what pilot would like to do there (some screens do that already)". So the block "Choosing a boat".
+  - The counts: "we need to tell how many miners are on each moon before we move to it (from registry or from saved crew telling us)". The registry gives `m00n` to `m03n`. `m04n` is off the registry and no miner can be relied on to be aboard, so the ship counts its suit signals. The saved crew of `m04n` give `m05n`, and the people of `m06n` give their own number.
+  - The dead: "I don't like 'I have marked them' about abandoned/dead crew – tell Writer to find a better jargon or verb/noun." They are now entered in the manifest as dead: the word is the story's own, since it ends on the manifest.
+  - Shields: "we need to add \"recharge shields\" option above each ship and Lantern should say that operation uses ore", and "We drop 'recharge for free' idea entirely. Recharing becomes a choice, available only until there is an ore on the Lantern. After we dump it and keep the minimum to reach the Earth, the only way to restore shield becomes picking up ore while flying". After the drop: "Lantern shouldn't tell that it will fly infront, no it should advise, that if lightboat would see ore from a broken moon flying among it's debris, it could use it to recharge shields".
+
 Four answers the owner gave before the draft was written:
 
 | Question | The owner's answer |
@@ -69,7 +75,7 @@ The numbers: `MINER 0117, m00n`, `MINER 0842, m01n`, `MINER 1263, m02n`, `MINER 
 
 **Pilot, then Captain.** The owner's arc from version 1 stays, with the promotion at the ore choice, and nobody announces it. The owner's words on the first draft, which had the Lantern explain it: "simplify and don't tell, show", with the line "Dropping a cargo is a decision only you can make", "And afther that start referring to player as a Captain, wihtout explicitely telling them about that". So the Lantern says that line before the choice, as the last of the stakes. The Pilot gives the order as `PILOT`, the Lantern answers it with "Captain", and from then on the hero signs as `CAPTAIN`. A pilot who goes home with the ore is told nothing of rank either: the card says only that the commission was paid, and the manifest under it is headed `CAPTAIN [CALLSIGN]`.
 
-**The Lantern's one habit** is that it logs decisions under the Pilot's name. It says so twice: cutting the cargo into shields, and the last choice. It is what "the pilot decides, and answers for it" sounds like from a machine.
+**The Lantern's one habit** is that it logs decisions under the Pilot's name. It says so once now, at the last choice; until 2026-12-05 it also said so when the Pilot ordered cargo cut into shields. It is what "the pilot decides, and answers for it" sounds like from a machine.
 
 `[N]` is a number the game fills in; how a count of one or none reads is in [When a count is one, or none](#when-a-count-is-one-or-none). `[CALLSIGN]` is the player's callsign, used once, in one ending. With no callsign it reads "Captain".
 
@@ -114,7 +120,7 @@ The moon of Jupiter is the writer's choice: the owner left it blank. "No mine ru
 > People are alive on that? How many?
 
 > **LANTERN**
-> I can count them when a boat is close. No rule covers this, Pilot. Whether we answer is your decision.
+> The registry lists [N]. No rule covers this, Pilot. Whether we answer is your decision.
 
 > **PILOT**
 > We answer. Send a boat.
@@ -165,7 +171,7 @@ The Pilot chooses, here and after a second trip: back for the people still there
 ### Leaving m00n
 
 > **LANTERN**
-> m01n is in range. The registry lists it as a drilling moon: rig crews, two rigs to every seam.
+> m01n is in range. The registry lists [N] people there: rig crews, two rigs to every seam.
 
 > **PILOT**
 > So where I find one crew, there's a second close by.
@@ -201,7 +207,7 @@ The Pilot chooses, here and after a second trip: back for the people still there
 > I thought no mine ran without people.
 
 > **LANTERN**
-> That is the rule. I am telling you what the registry says.
+> That is the rule. I am telling you what the registry says. It lists [N] people on m02n.
 
 ## m02n
 
@@ -224,17 +230,10 @@ The Pilot chooses, here and after a second trip: back for the people still there
 
 ### Leaving m02n
 
-> **PILOT**
-> Every moon from here is closer to that drill. What can you give the boat?
-
 > **LANTERN**
-> Light0re stops rock. I can cut cargo into shields and send them in with the boat. Each shield costs more than the boat does. Cutting cargo needs a pilot's order.
+> m03n is in range. The registry lists [N] people there.
 
-> **PILOT**
-> You have it. Cut what the boat needs.
-
-> **LANTERN**
-> Logged, under your name.
+Until 2026-12-05 the Pilot ordered cargo cut into shields here. Recharging the shields is now the player's own choice, made where the boat is chosen (see [Choosing a boat](#choosing-a-boat)), so the Pilot no longer gives that order in the text.
 
 ## m03n
 
@@ -263,7 +262,7 @@ The turn.
 > And m04n?
 
 > **LANTERN**
-> I am picking up suit signals on m04n. None of them matches a Corp number.
+> I am picking up [N] suit signals on m04n. None of them matches a Corp number.
 
 > **PILOT**
 > Can they last two days?
@@ -274,7 +273,9 @@ The turn.
 Then the choice, with the ship stating the stakes:
 
 > **LANTERN**
-> [N] aboard, and a hold full of light0re. There is no room for another moon. The cargo is worth more than this ship. The next ship is two days behind us, and I can't tell you what its pilot will decide. Dropping the cargo is a decision only you can make.
+> [N] aboard. The hold is for cargo, not for people. There is no room for another moon. Your commission is paid on the cargo. The next ship is two days behind us, and I can't tell you what its pilot will decide. Dropping the cargo is a decision only you can make.
+
+The block does not say the hold is full or what the cargo is worth: since 2026-12-05 ore can be spent on shields before this choice, and what is spent frees no room. It says what the hold is for and what the cargo pays, which hold however much is left. The cargo cannot be spent to nothing. The owner, on 2026-12-05: the ship starts with "much more" ore, and "if player spends it ok (they can't spend it all, as there are only 3 runs per moon), and that might change the details of the choice, but not the choice itself: you either risk without ore or go home minimizing the risk".
 
 Going home with the ore is the ending [The commission](#the-commission). If the Pilot drops it:
 
@@ -282,7 +283,10 @@ Going home with the ore is the ending [The commission](#the-commission). If the 
 > Open the hold.
 
 > **LANTERN**
-> Hold open. Cargo away. It will drift in ahead of the boat. I have kept the light0re I need to open wormholes for the boat and to reach Earth. The rest of the hold has room and air for [N] people. m04n is in range, Captain.
+> Hold open. Cargo away. I have kept the light0re I need to open wormholes for the boat and to reach Earth. The rest of the hold has room and air for [N] people.
+
+> **LANTERN**
+> I can't recharge the boat's shields now. If it finds light0re among a moon's debris, it can use that. m04n is in range, Captain.
 
 `[N]` is the room the drop opens: the Lantern's places after the drop, less the places on its crew deck. Today that is 34. The line follows two decisions of the owner's on 2026-12-05. The ship is drawn as a large hold with a small crew deck: "By default there should be some room to transfer crew on and off mines. But it shouldn't take half of the freighter capacity." And not all the ore can go: "Let's keep un-droppable amount of ore, which is needed for Lantern to actually make home travel. There could be other limits to crew capacity: air, water&food." The same day the owner said what the kept ore is for: "light0re is used to create and sustain wormholes – that's another justification for keeping minimal amount of ore on board", and gave the line as "I have kept the light0re needed to create local wormwholes and reach the Earth". "For the boat" is the writer's plain word for "local". So what is dropped is the cargo, the ore kept is for the wormholes and the way home, and a full ship has no space to spare. "Dropping the cargo" in the block above and "no cargo" on the ending cards stay true: the ore that is kept is not cargo.
 
@@ -297,7 +301,7 @@ Going home with the ore is the ending [The commission](#the-commission). If the 
 > How many on m05n?
 
 > **MINER, NO NUMBER, m04n**
-> A full shift. Nobody will be looking for them either.
+> [N]. A full shift. Nobody will be looking for them either.
 
 > **CAPTAIN**
 > Somebody is.
@@ -355,7 +359,7 @@ The second turn. The story's screen first:
 > m05n is the last moon this ship passes. m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. And the only wormhole I can leave at m06n leads to Earth, not back to this ship.
 
 > **MINER, m06n** *(faint)*
-> Lightboat. There are more of us than you have seats. And the longer you stay here, the faster it runs. Don't come.
+> Lightboat. There are [N] of us, more than you have seats. And the longer you stay here, the faster it runs. Don't come.
 
 > **CAPTAIN**
 > When does the next ship reach them?
@@ -417,7 +421,7 @@ A miner speaks once, at the first stop where someone from their moon has come ab
 | Miner 0842, who names `m02n` | "New signals from m02n." |
 | Miner 1263, who names `m06n` | "Something is pulling these moons towards a seventh. It is not in the registry. By the Corp's numbering it would be m06n. I have added it to the chart." |
 | Miner 2051, who says the night shift is on `m04n` | Nothing: at the turn the Pilot asks about `m04n` and the Lantern answers, whether or not the miner spoke |
-| The night shift at `m04n`, who names `m05n` | "Suit signals on m05n too. No Corp numbers." |
+| The night shift at `m04n`, who names `m05n` | "[N] suit signals on m05n too. No Corp numbers." |
 | The night shift at `m05n` | Nothing |
 
 This table is a third of the length of version 1's, because the Lantern now gives the counts and there is no First to stand in for.
@@ -425,6 +429,18 @@ This table is a third of the length of version 1's, because the Lantern now give
 ## Blocks used at any moon from m00n to m05n
 
 The hero signs as `PILOT` in these before the ore choice and `CAPTAIN` after it.
+
+### Choosing a boat
+
+Shown above the boats before every flight, a flight back included, in place of the last line of the screen before it. Before the first flight the briefing's last block does this, and after `m05n` "Choose the boat that stays."
+
+> **LANTERN**
+> Which boat do you want to send? I can recharge its shields first. Each recharge takes light0re from the cargo.
+
+- *If one boat is left,* the first sentence is "One boat left."
+- *When the ship has no ore to spare,* the rest reads "I have no light0re to spare for its shields." That is after the ore is dropped, and before that when recharges have used all but what the ship keeps for Earth. The screen then reads `NO ORE TO SPARE`, the Game Designer's words, and the Lantern's sentence was written to agree with them.
+- **The line quotes no count.** The screen shows the ship's ore, the least it keeps, and what a recharge takes; the owner set that at "1 ore per recharge". The other numbers are the Engineer's, agreed by the owner for a test flight on 2026-12-05 ("Agree, test it"), and may move.
+- **Ore in flight is not explained before the drop.** From `m03n` on, a shield picked up in flight is a piece of ore from the broken moon. The Lantern speaks of it once, after the drop, where the owner placed it.
 
 ### After a return trip
 
@@ -477,11 +493,11 @@ The Pilot is on the Lantern. The people aboard the boat die, and the boat is gon
 > I had them. They were in the boat.
 
 > **LANTERN**
-> I have marked them. [N] signals still on m0Xn.
+> I have entered them in the manifest as dead. [N] signals still on m0Xn.
 
 - *The ship names the boat:* "Lightboat-4", "Lightboat-8" or "Lightboat-12", the owner's wording of 2026-11-22, and counts what is left: "Two boats left." or "One boat left."
 - *If nobody was aboard,* the first block reads "Lightboat-8 is lost. Nobody aboard. Two boats left.", the Pilot says nothing, and the last block is the count alone.
-- *After a second boat is lost,* the Pilot's line is "Not again." and the Lantern's begins "I have marked them too."
+- *After a second boat is lost,* the Pilot's line is "Not again." and the Lantern's begins "I have entered them too."
 
 ### When a boat is stuck on the orbit
 
@@ -566,6 +582,7 @@ The Pilot took the Lantern home after `m03n`, with the ore. Not the bad ending: 
 
 - *With nobody aboard,* the first sentence ends "with its cargo. Nobody came with it."
 - *If the Lantern went home because its last boat was lost,* the second paragraph is "The Corp paid your commission, less the price of three lightboats." The card says nothing of rank: the manifest under it is headed `PILOT [CALLSIGN]`. The owner's comment on the first draft's "You are still a pilot.": "show, don't tell".
+- *If ore was spent on shields,* the second paragraph begins "The Corp paid your commission, less the light0re spent on shields." If the last boat was lost as well, it is "The Corp paid your commission, less the price of three lightboats and the light0re spent on shields." Accepted by the owner on 2026-12-05: it is one of the details that spending ore changes, and the choice itself stays the same. The manifest's cargo line is not changed by it.
 
 Then one of two cards. Chance picks, not anything the Pilot did.
 
@@ -692,7 +709,7 @@ It closes every story. A manifest lists what a ship carries, people and cargo, s
 
 1. **The moon of Jupiter.** The writer put Io in the blank.
 2. **The voice from `m06n`.** The owner's rule is that miners are nameless and tell about other moons. This one is nameless, but is never aboard, and tells the Captain about its own moon. Without it nobody says "Don't come." It can also be the Lantern reading out a received message.
-3. **The Pilot decides twice without the player:** to answer the call, and to cut cargo into shields. Both happen in every story, so they are written as the Pilot's lines.
+3. **The Pilot decides once without the player:** to answer the call. It happens in every story, so it is written as the Pilot's line. The second such decision, cutting cargo into shields, went on 2026-12-05 when recharging became the player's choice.
 4. **"Same commission. Same papers."** Version 1 said this of the second freighter. Version 2 says that ship "was flying out empty", so it had room without dropping anything, and says nothing of what its pilot was paid.
 5. **How much is read.** The longest road through the story is about 75 transmissions and four cards, against about 40 transmissions in version 1, and roughly twice the words. Most transmissions are one or two sentences.
 

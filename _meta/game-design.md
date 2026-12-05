@@ -768,14 +768,17 @@ Each mission is flown at one moon, further down the chain and nearer the drill. 
 |---|---|---|---|
 | 00 | `m00n`, the Edge: the survey crew who sent the call | The opening, then the briefing: the *Lantern* wakes the Pilot for one distress call, tells him to fly the boat himself, tells the orbit, and reports its three boats ready. Miner 0117: thanks, and word of `m01n`. The *Lantern* explains the choice to go back or go on, once | Single crew, one at a time |
 | 01 | `m01n`, the Drift: rig crews on neighbouring pieces | Miner 0842, whose other rig is still out there, and word of `m02n`. The registry: six mines, four with crews, two listed as automated | Two crews at once |
-| 02 | `m02n`, the Works: shift crews in twos and threes | Miner 1263 tells of the drill at `m06n`, a moon the registry does not have. The Pilot orders cargo cut into shields | The grid and the wells; the wormholes; shield drops |
+| 02 | `m02n`, the Works: shift crews in twos and threes | Miner 1263 tells of the drill at `m06n`, a moon the registry does not have. The *Lantern* gives the registry's count for `m03n` | The grid and the wells; the wormholes; shield drops |
 | 03 | `m03n`, the Town: families | Miner 2051: the night shift was sent on to `m04n`, and is on nobody's list. **The turn.** The ship is full, and the next Lantern passes in two days. The Pilot goes home with the ore, or drops it and is "Captain" from then on | Missions 00–03 against 04–06 |
 | 04 | `m04n`, the Fall: the night shift's outer crews | "We're what ran it." The Captain has the *Lantern* start a list of names. The voice from `m06n` is heard for the first time: turn back | The higher speed; the dropped ore as shields |
 | 05 | `m05n`, the Throat: the last crews sent out of `m06n` | The night shift is holding the drill so that there is time. **The second turn.** `m06n` is out of range and no other ship will reach it; sent home alone, the ship is lost one time in five. The Captain takes the ship home, or stays with one boat | The *Lantern* leaving; the last choice of boat |
 | 06 | `m06n`, the Heart: the drill's own crew | The captain is aboard, alone, with more people to reach than seats. An ending | The open-ended last mission; the way home |
 
 - **Older moons first.** `m00n` was mined out long ago and has the fewest people on it; `m06n` is where the work is. This is the story's reason for later moons holding more people, and for mission 06 starting faster: it is at the drill. In story, missions 04 and 05 start at mission 03's speed (the owner's decision), so only mission 06 starts faster; no line depends on it.
-- **The shields are the cargo.** In mission 03 the ship cuts light0re from its hold into shields. In missions 04 and 05 the shields are the dropped ore itself, drifting into the fields ahead of the boat and thinning out. None reach `m06n`. This follows the Producer's suggestion and the Engineer's proposal, and costs nothing in play. The lines give no counts, so they do not depend on `shieldDrops`.
+- **Shields cost ore.** The owner's decision of 2026-12-05, after playing 0.6.1: "We drop 'recharge for free' idea entirely. Recharing becomes a choice, available only until there is an ore on the Lantern. After we dump it and keep the minimum to reach the Earth, the only way to restore shield becomes picking up ore while flying". So the *Lantern* offers a recharge where the boat is chosen ("I can recharge its shields first. Each recharge takes light0re from the cargo."), and after the drop it says it cannot, and that the boat can use light0re it finds among a moon's debris. This replaces the Pilot's order to cut cargo into shields leaving `m02n`, and the dropped ore drifting in ahead of the boat. The lines give no counts; the screen shows them.
+- **The people on the next moon are told before the boat goes.** The owner: "we need to tell how many miners are on each moon before we move to it (from registry or from saved crew telling us)". The registry gives `m00n` to `m03n`, the ship's count of suit signals gives `m04n`, the saved crew of `m04n` give `m05n`, and the people of `m06n` give their own number.
+- **The boat picker has a line of its own,** "Which boat do you want to send?", in place of the last line of the screen before it (the owner: "Lantern should just ask what pilot would like to do there").
+- **The dead are entered in the manifest.** "I have marked them" is gone, at the owner's wish ("find a better jargon or verb/noun"): the *Lantern* says "I have entered them in the manifest as dead."
 - **The shield beside every wormhole in mission 06** is raw light0re, torn out of the core by the drill where it tears space. Nobody sent it. The way home beside it is the *Lantern*'s, since 2026-12-05.
 
 ### Draft lines
@@ -789,7 +792,7 @@ Everything that is said is in `story-script.md`. The lines are kept there only, 
 > People are alive on that? How many?
 >
 > LANTERN
-> I can count them when a boat is close. No rule covers this, Pilot. Whether we answer is your decision.
+> The registry lists [N]. No rule covers this, Pilot. Whether we answer is your decision.
 
 ### Endings
 
@@ -892,6 +895,9 @@ Decided by the owner on 2026-12-05:
 - The *Lantern* makes every wormhole, from light0re: "Lantern makes all". That includes the one out of `m06n`.
 - A moon can be flown to three times: the first trip and two back. The *Lantern* hints before the second trip and warns before the third, which has one wormhole.
 - A boat that misses that wormhole is stuck on the orbit and lost with the people in it. The story goes on: it is not an ending.
+- Recharging the shields is a choice that costs ore, made where the boat is chosen. After the drop there is none: the boat uses ore it finds in flight.
+- The number of people on the next moon is told before the boat goes there.
+- The picker has its own line, and the dead are "entered in the manifest", not "marked".
 - The *Lantern* is mostly hold, with a small crew deck. Dropping the ore drops the cargo, and the ship keeps the ore it needs to open wormholes and get home. The numbers stay: 36 places before the drop, 70 after.
 
 Still open on the story's side. "Proposed" is the writer's suggestion, not a decision. The open rules and numbers are in the rules section.
@@ -899,7 +905,7 @@ Still open on the story's side. "Proposed" is the writer's suggestion, not a dec
 | Choice | Options | Proposed |
 |---|---|---|
 | Which ship the title names | The kind of boat; the captain's one ship; the freighter | The kind of boat. The owner once wrote "Lightship" for the last boat; it is taken here as the lightboat |
-| Where the shields come from | Cut from the cargo, then the dropped ore drifting in; or no shields once the ore is gone | Cut from the cargo, then the dropped ore |
+| Where the shields come from | Cut from the cargo, then the dropped ore drifting in; or no shields once the ore is gone | Decided on 2026-12-05: a recharge that costs ore while there is cargo, then only ore the boat finds in flight |
 | Whether the miners holding the drill at `m06n` can be saved | Never; or in the best ending | Never |
 | Whether taking the night shift out speeds the drill | Not a rule today: speed follows the distance flown. Add it as a rule of story mode; or leave the story silent about it | Silent, as the script is. Adding it is a rules and balance question, and it would give a reason to rescue fewer |
 | Whether arcade carries any of the story | Nothing; or the title and one line | Nothing but the title |
