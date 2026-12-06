@@ -26,7 +26,7 @@ It left me with that for a moment. Then it spoke to the whole ship, as it did fo
 
 "Thirty aboard. The hold is for cargo, not for people. There is no room for another moon. Your commission is paid on the cargo. The next ship is two days behind us, and I can't tell you what its pilot will decide. Dropping the cargo is a decision only you can make."
 
-It will sound absurd, but until the ship said it, it had not once entered my head that the cargo could be dropped. I had spent six lots of it on arcs and felt every one of them go. But the hold itself I had thought of as part of the ship, like the hull: a thing behind a wall, which was the reason for everything else aboard, myself included.
+It will sound absurd, but until the ship said it, it had not once entered my head that the cargo could be dropped. I had spent five lots of it on arcs and felt every one of them go. But the hold itself I had thought of as part of the ship, like the hull: a thing behind a wall, which was the reason for everything else aboard, myself included.
 
 "Is there a rule?" I said. It was habit by then. I had asked it at every turn, and I knew the answer.
 
@@ -112,7 +112,7 @@ The old man took his hand off the screen.
 
 I had never seen into the hold, and I did not see into it then. What the ship gave me, on the small screen, was the view astern. I suppose it judged that I was entitled.
 
-It came out slowly at first and then all together, and it was light. I had known that. I had been told at a numbered desk that the ore holds light, and I had watched it run in threads through the hulls of three boats; but I had been carrying it for two years behind a wall, by the ton, as a figure on a form, and I had not pictured what a ton of it would look like let go. It spread out behind us in a long bright scatter, widening, each piece turning, and the ship drew away from it steadily, as it draws away from everything. Twenty-eight lots. I did the sum in days one last time, since there would not be another occasion for it, and then I watched until the ship took the picture away.
+It came out slowly at first and then all together, and it was light. I had known that. I had been told at a numbered desk that the ore holds light, and I had watched it run in threads through the hulls of three boats; but I had been carrying it for two years behind a wall, by the ton, as a figure on a form, and I had not pictured what a ton of it would look like let go. It spread out behind us in a long bright scatter, widening, each piece turning, and the ship drew away from it steadily, as it draws away from everything. Twenty-nine lots. I did the sum in days one last time, since there would not be another occasion for it, and then I watched until the ship took the picture away.
 
 It was the most beautiful thing I saw in all those hours. I am sorry to have to say so.
 

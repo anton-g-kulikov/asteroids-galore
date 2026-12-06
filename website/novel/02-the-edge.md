@@ -42,7 +42,7 @@ The white ring came up again and the rocks slowed, and this time I put the boat 
 
 The screen went white, and then it showed the rail.
 
-I sat for a moment with my hands still closed on the grips. Then I got up and went aft. Nobody had told me to. The ship could have dealt with them: it took thirty-six aboard at every shift change, woke nobody, and put them in their cradles. But I had four dots, and I wanted to see what they were.
+I sat for a moment with my hands still closed on the grips. Then I got up and went aft. Nobody had told me to. The ship could have dealt with them: it took up to thirty-six aboard at a shift change, woke nobody, and put them in their cradles. But I had four dots, and I wanted to see what they were.
 
 They were coming through from the rail when I reached the crew deck. Four people in grey suits, greyer with dust, moving in the stiff way of people who have been cold for a long time; one was held up between two others, with a foot that would not take weight. Each suit had a number on the chest, large, in the Corp's yellow. They got their helmets off. A woman, two men, and a third man older than the rest, fifty or more, with white stubble and a low number: 0117.
 
@@ -58,7 +58,7 @@ I don't know why I asked. Perhaps because of what the ship had said about the pi
 
 "No," he said. "m01n was breaking up when our radio went. Same as here."
 
-He sat down on the edge of the nearest cradle as he said it, heavily, like a man putting down a load, and the cradle's lamp came on over him.
+He sat down on the edge of the nearest cradle as he said it, heavily, like a man putting down a load.
 
 "Four aboard," the ship said. "Two signals still on m00n."
 
@@ -94,13 +94,17 @@ One in thirty-eight. I did not need the ship for that sum. The commission was pa
 
 "No. There wouldn't be."
 
-I looked at the two arcs for a while. I was beginning to see how it would go. I had been braced for one great choice, and what came instead were a counter clerk's choices, one after another, each with a price on it in a currency I had not known I was carrying. A pilot who lost the boat for want of an arc would have saved nineteen days and nothing else.
+I looked at the two arcs for a while. I was beginning to see how it would go. I had been braced for one great choice, and what came instead were a counter clerk's choices, one after another, each with a price on it in a currency I had not known I was carrying.
 
-"Recharge it," I said. "The eight again."
+Then I looked at the rail. There were two signals on m00n. The four sat at the after end, the narrowest of the three, with its three arcs, and it wanted nothing from the cargo. There was no reason to send eight seats for two people.
 
-"Recharged. Lightboat-8 is away."
+"The four," I said. "As it is."
 
-The second flight was shorter. The boat came out slow again, as it had the first time, which I had not expected and was grateful for, and the two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut. Two dots. With the four behind me in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
+"Lightboat-4 is away."
+
+The second flight was shorter, and it was not the eight. I knew that before the boat was clear of the rail. The four was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its arcs. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
+
+Three arcs on the four, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking on the grips, and I blamed the boat.
 
 "Two more aboard," the ship said. "No signals left on m00n."
 
@@ -140,7 +144,17 @@ I noticed that it had not asked me whether we answered this one. I noticed, a li
 
 "So where I find one crew, there's a second close by."
 
-"That is how the Corp lays them out. The boat is ready."
+"That is how the Corp lays them out. Which boat do you want to send?"
+
+The figures were on the screen. Three arcs on the four. Three on the twelve. Two on the eight. Thirty-eight lots.
+
+Seven people would not go into the four, and I was glad of it. The twelve had all its arcs, and was half as wide again as the boat I knew. That left the eight, on two arcs; and for one lot of the thirty-eight the ship would make them three.
+
+I did not pay it. I had brought six people off a moon for the price of one arc, and I took that for skill. There were seven people on m01n, and I sent their boat out an arc short to keep nineteen days of pay. I can find no reason for it but the money, and no excuse but that I thought I could fly.
+
+"The eight," I said. "As it is."
+
+"Lightboat-8 is ready."
 
 On the screen m00n was already sliding away to one side, a grey smear with no green in it. The registry had listed six, and there were six behind me, in the light, drinking something that tasted of the wall. It is the only moon of the seven of which I can say that. I did not know it then. I sat with my hands on the grips, feeling that I had been set a thing to do and had done all of it, and that perhaps this was what the rest would be.
 

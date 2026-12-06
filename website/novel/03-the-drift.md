@@ -2,13 +2,13 @@
 
 m01n had been a bigger moon, and it made a bigger ruin. The spill filled the screen from side to side, and it was moving. I could see that now, having seen m00n: the whole field leaned one way, like grass in a wind, toward something that was not on my chart.
 
-The eight came out slow, and I was glad of the slowness for about a minute. Then the first green mark came up, and beside it, a little higher on the screen and well over to the other side, a second.
+The eight came out slow, on its two arcs, and I was glad of the slowness for about a minute. Then the first green mark came up, and beside it, a little higher on the screen and well over to the other side, a second.
 
 Two rigs to every seam. I had said it back to the ship as if I understood it. What it meant in the rocks was two rings at once, a left and a right, and the world slowing as it had slowed for the wormhole, so that I had time to see both and to see that the boat could not reach both. I did not know then who had decided that a boat should give its pilot that long look. I took it for a kindness, or for the opposite. The distance between the two was a little more than the boat could cross in the time. I worked that out by trying, on that first pair, and missing the second ring by the width of the boat, and watching it go off the foot of the screen, pulsing.
 
-After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots, and I had left one arc of light on a rock I thought I was clear of, and when the white ring came round the second time I went into it.
+After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots and no arcs. The first went on a rock I thought I was clear of. The second went late, to one I never saw, and after that there was nothing on the boat's nose at all. The trainer had been plain about a boat in that state: the next rock is the last. I flew a quarter of an orbit like that, with four people in the seats, and when the white ring came round the second time I went into it.
 
-There were ten aboard when the four had their helmets off, and the lit place at the forward end of the crew deck had grown by four cradles. The people from m00n made room, and found the water for them, and the woman who had told me about cradles took charge of a boy with a burned hand without anyone asking her to. I saw that the ten of them were turning into something that I was not part of. I was the one who went away forward and came back with more.
+There were ten aboard when the four had their helmets off. None of them knew what they had come home on, and I did not tell them. The lit place at the forward end of the crew deck had grown by four cradles. The people from m00n made room, and found the water for them, and the woman who had told me about cradles took charge of a boy with a burned hand without anyone asking her to. I saw that the ten of them were turning into something that I was not part of. I was the one who went away forward and came back with more.
 
 The man who spoke to me was not the oldest of the four, but the others waited for him. He was heavy in the shoulders, thirty-five or so, with rock dust worked so far into his face that the lines showed pale. His number was 0842. He had not sat down.
 
@@ -42,11 +42,11 @@ There was a sum to weigh: three people, against the risk to a boat, against a mo
 
 "I'm going back," I said.
 
-"Which boat do you want to send?" the ship said. It did not add the rest; the figures were on the screen. Thirty-seven lots. Two arcs on the eight.
+"Which boat do you want to send?" the ship said. It did not add the rest; the figures were on the screen. Thirty-eight lots. No arcs on the eight.
 
 "The eight. Recharge it."
 
-Thirty-six.
+Thirty-seven. The nineteen days went after all. I had risked four people to keep them.
 
 The pieces of the second rig lay further round the orbit than the first had, and I was deep into the circuit before the marks came up. They came as a pair. On the right, a rust-red piece standing by itself in open space, with a ring that beat single. On the left and further up, a blue-green piece with a rock close on either side of it, and its ring beat double.
 
@@ -100,7 +100,7 @@ I did not answer that, since it was true. I went forward. I think everyone in th
 
 "The eight. Recharge it."
 
-Thirty-five lots. I did not do the sum in days. I had found by then that I could decline to.
+Thirty-six lots. Two gone now. I did not do the sum in days. I had found by then that I could decline to.
 
 One orbit. The boat came out slow, and for once I wished that it would not. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three arcs and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
 
@@ -116,7 +116,7 @@ Left, and I would have him. I was sure of that then and I am sure of it now. I w
 
 Right, and I would have a boat.
 
-It was the first time I chose. I want that understood. Everything before it I can put down to the cold, or to my hands, or to not knowing better: I answered the call because I was ashamed not to, and I went back because a man was looking at me. This I did myself, knowing what it was. I held the right-hand grip, and the green ring went down the left of the screen, pulsing, at its own rate, and I watched it all the way to the edge.
+It was the first time I chose. I want that understood. Everything before it I can put down to the cold, or to my hands, or to not knowing better: I answered the call because I was ashamed not to, I sent a boat out short because I thought I could fly, and I went back because a man was looking at me. This I did myself, knowing what it was. I held the right-hand grip, and the green ring went down the left of the screen, pulsing, at its own rate, and I watched it all the way to the edge.
 
 "Boat back," the ship said. "No one aboard."
 
@@ -162,7 +162,7 @@ I sat with my hands in my lap and looked at the screen, where there was nothing 
 
 I had sat an examination on that rule. No mine runs without people, and no Lantern flies without one. I had written it out in a hall, at a numbered desk, and been marked correct. I let it go by; I had no room left for it. I let a good deal go by, in those hours, that was said to me plainly.
 
-Eleven. There were twelve behind me, and two arcs on the eight, and thirty-five lots in the hold.
+Eleven. There were twelve behind me, and two arcs on the eight, and thirty-six lots in the hold.
 
 "Which boat do you want to send?"
 

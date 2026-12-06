@@ -74,13 +74,13 @@ As it is, I can't say that. Nobody asked. Nobody was standing in front of me. I 
 
 "Which boat do you want to send?"
 
-The figures were on the screen. One arc on the twelve. Two on the eight. Three on the four. Thirty-five lots.
+The figures were on the screen. One arc on the twelve. Two on the eight. Three on the four. Thirty-six lots.
 
-I have been asked why not the four: at the inquiry, and since then by people with a better right to ask. Three signals, and a boat with four seats, the narrowest on the rail, with its arcs untouched. It is a fair question, and the answer is a small one. I had flown the eight five times. I had never flown the four. I knew to a hand's breadth what the eight would go through, and with that ruling dragging at every line I held, I wanted the boat my hands already knew. I may have been right. I have no means of finding out.
+I have been asked why not the four: at the inquiry, and since then by people with a better right to ask. Three signals, and a boat with four seats, the narrowest on the rail, with its arcs untouched. It is a fair question, and the answer is a small one. I had flown the eight four times. I had flown the four once, at m00n, for two people on the slowest field I ever flew, and come back from it with my hands shaking. I knew to a hand's breadth what the eight would go through, and with that ruling dragging at every line I held, I wanted the boat my hands already knew. I may have been right. I have no means of finding out.
 
 "The eight. Recharge it."
 
-Thirty-four. Three arcs. I put that down because it was asked as well, and it is the one question about that flight that I can answer without stopping to think. The boat went out with everything the ship could give it.
+Thirty-five. Three arcs. I put that down because it was asked as well, and it is the one question about that flight that I can answer without stopping to think. The boat went out with everything the ship could give it.
 
 They were where she had said, on the far line: far round the orbit, and far down. The piece was blue-green and long, like a length of bench. It lay at the bottom of the deepest hollow on the field, hard under the flank of a great grey rock, where the squares were drawn so tight that they were squares no longer. Its ring beat triple.
 
@@ -126,7 +126,7 @@ I took my hands off the grips. I remember doing it, and looking at them afterwar
 
 I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its arcs, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out twelve. I had gone left after all, an hour late and for strangers, and it had come out as I had told myself it would for Robin. If there was a rule in the two together, it was that whichever I chose I ought to have chosen the other. I did not want to be taught a third thing.
 
-And I could hear the old man's sum as clearly as if he had come forward to say it. Twenty aboard. Two boats. Thirty-four lots, and thirty-eight days. It was a good sum. It came out at home.
+And I could hear the old man's sum as clearly as if he had come forward to say it. Twenty aboard. Two boats. Thirty-five lots, and thirty-eight days. It was a good sum. It came out at home.
 
 "m03n is in range," the ship said. "The registry lists twelve people there."
 
@@ -136,10 +136,10 @@ That is all there was to it. I did not find any courage. I looked for a reason t
 
 "Which boat do you want to send?"
 
-One arc on the twelve. Three on the four, which I had still not touched.
+One arc on the twelve. Three on the four, which I had not touched since m00n.
 
 "The twelve. Recharge it."
 
-Thirty-three.
+Thirty-four. Four lots in three hours. I no longer turned them into days, and knew the figure all the same.
 
 Before the grips went live I looked at the chart. Seven marks on a wire, and the ship's own mark creeping beneath them, coming up on the fourth. The seventh stood at the far end, where the registry had nothing. The rocks leaned toward it, and the lines, and any boat I sent would slide toward it a little further at every moon; and the ship, which does not stop, was going there.

@@ -68,7 +68,7 @@ I went back for the five. I take no credit for it: there were two full orbits to
 
 "The twelve. Recharge it."
 
-Thirty-two.
+Thirty-three. Five lots. I knew the figure for that too, without doing the sum: a quarter of a year.
 
 The field was quicker the second time, and wider, and three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it, and gave an arc to the looking, and at the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of a blue-green piece like a length of bench. I took the white ring.
 

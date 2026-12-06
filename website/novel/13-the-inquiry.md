@@ -38,7 +38,7 @@ She asked me why. It was a different table from the inquiry's and I gave a diffe
 
 I had thirty-eight days.
 
-It was the same figure. I noticed that on the second morning and could not afterwards stop noticing it. I had been given thirty-eight lots of ore, and had spent six and thrown out twenty-eight, and counted every one. Now I had thirty-eight days, and I could not spend any of them or throw any away; they went by one to a day, and at the end of them a ship would come in or it would not. One time in five. I had said the number to fifty-four people in a level voice. I found that I had not, until then, said it to myself.
+It was the same figure. I noticed that on the second morning and could not afterwards stop noticing it. I had been given thirty-eight lots of ore, and had spent five and thrown out twenty-nine, and counted every one. Now I had thirty-eight days, and I could not spend any of them or throw any away; they went by one to a day, and at the end of them a ship would come in or it would not. One time in five. I had said the number to fifty-four people in a level voice. I found that I had not, until then, said it to myself.
 
 I did what there was to do. I learned to cut up food very small. I learned that the child would let me carry it downstairs but not up, and would take a cup from me but not a spoon, and that on the ninth day, for no reason I could discover, it would walk across the room and put a wooden brick in my lap and walk away again. Robin said that was a great deal. I kept the brick in my pocket for the rest of the day, where the photograph had been.
 

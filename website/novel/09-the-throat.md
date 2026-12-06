@@ -2,7 +2,7 @@
 
 The four was easy to fly.
 
-I had better say it at once, and plainly, because there is no way of saying it that does not cost something. I had passed that boat over for seven hours on the ground that I did not know it. I knew it within a minute. It was narrow and it was quick; it answered the grips before I had finished closing them, and it went through the field at m05n like a needle through cloth. Gaps that I should have lined the twelve up for, and thought about, it took without my thinking. And where the lines pulled, it slid less, having less of itself to be pulled on.
+I had better say it at once, and plainly, because there is no way of saying it that does not cost something. I had passed that boat over since m00n on the ground that it was too quick for me. So it had been, for a pilot an hour awake. It was as narrow as ever and as quick; it answered the grips before I had finished closing them, and after seven hours in the rocks that was what my hands wanted. It went through the field at m05n like a needle through cloth. Gaps that I should have lined the twelve up for, and thought about, it took without my thinking. And where the lines pulled, it slid less, having less of itself to be pulled on.
 
 I flew it round a rock that would have had an arc off the eight, and I thought of the three at m02n, in their hollow. Three signals. Four seats. I thought of four names in a column. I do not propose to say more about it than that. I have had a number of years in which to say it to myself.
 

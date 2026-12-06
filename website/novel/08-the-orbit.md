@@ -10,7 +10,7 @@ I went because I had the list on the screen. I had left two people at m03n witho
 
 Two arcs on the twelve. Three on the four.
 
-I have given this answer already, for m02n, and I know how it sounds a second time. It is what happened. I had still never flown the four. A trip of one orbit, with one way back, in a field that pulled, was no place to find out how a strange boat answered. I had flown the twelve five times and knew its width as I knew the width of the seat.
+I have given this answer already, for m02n, and I know how it sounds a second time. It is what happened. I had not flown the four since m00n, and it had got away from me there, on a slow field, with nothing at stake. A trip of one orbit, with one way back, in a field that pulled, was no place to find out whether I could hold it now. I had flown the twelve five times and knew its width as I knew the width of the seat.
 
 By seats it should have been the other. Anyone can see that. If a boat was to be put at risk for four people, it ought to have been the boat that held four, and not the only one I had that would hold twelve. The ship would have told me so if I had asked it for the counts. I did not ask. I did not think that I was going to lose it. I had brought that boat out of m04n twice in an hour with every seat I went for. I had the feeling of a column that has come out.
 
@@ -124,6 +124,6 @@ I had wanted that for five hours. I had gone over it at every lock and every cou
 
 "m05n is in range, Captain."
 
-On the small screen, under the list, there was one boat on the rail. It was the narrowest of the three, and it sat at the after end where it had sat since the lid opened, with its three arcs on its nose and its four seats in their little block, two and two. I had looked at it before every flight for seven hours, and passed it over.
+On the small screen, under the list, there was one boat on the rail. It was the narrowest of the three, and it sat at the after end where it had sat since m00n, with its three arcs on its nose and its four seats in their little block, two and two. I had looked at it before every flight since, and passed it over.
 
 The ship did not ask which boat I wanted to send.
