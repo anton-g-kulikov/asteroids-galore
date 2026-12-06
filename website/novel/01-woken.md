@@ -146,4 +146,4 @@ Six people. The four could not bring them in one trip. The twelve would, with se
 
 "Lightboat-8 is away."
 
-The big screen changed. The spill of rock was no longer something I was looking at from a seat on a ship; it was ahead of me, and coming on, and the grips had gone live in my hands. Thirty steps behind me the lid of the berth was still standing open on a photograph. I had been awake for twenty-three minutes.
+The big screen changed. The spill of rock was no longer something I was looking at from a seat on a ship; it was ahead of me, and coming on, and the grips had gone live in my hands. I had never asked myself, or the ship, how exactly a lightboat was to pick a miner up from the debris of a moon. Thirty steps behind me the lid of the berth was still standing open on a photograph. I had been awake for twenty-three minutes.
