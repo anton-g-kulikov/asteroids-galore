@@ -140,7 +140,7 @@ Four, eight and twelve. I had never asked why a Lantern should carry three boats
 
 "No."
 
-Six people. The four could not bring them in one trip. The twelve would, with seats to spare, and it was half as wide again as the eight, and I had flown nothing wider than a lane. The true account of my reasoning is not a good one. I took the middle boat for the reason I had taken the middle answer to every question in the examination that I did not know.
+Six people. The four could not bring them in one trip. The twelve would, with seats to spare, and it was half as wide again as the eight, and I had flown nothing wider than a lane. There was no reason to use the big one. But I could not wrap my head round the idea of using the smallest, to do exactly what? Minimise the risk, limit the possible cost, or maximise the chance of success? If anyone ever told you I was that smart, they were lying. I took the middle boat for the reason I had taken the middle answer to every question in the examination that I did not know.
 
 "The eight," I said.
 
