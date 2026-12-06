@@ -128,6 +128,8 @@ There was a second, smaller screen beside the first, and it had come on while we
 
 "All three lightboats are ready: four, eight and twelve seats," the ship said. "More seats make a bigger boat to get through the rocks. A boat that is lost is not replaced."
 
+Four, eight and twelve. I had never asked why a Lantern should carry three boats, and no two of a size. I saw it now. A crew of three does not need twelve seats, and every seat is so much more hull, with ore in it, to be sent out and brought back; the Corp would not fly an empty one if it could help it. So there was a boat for a small shift and a boat for a large one and a boat between, and at each change the ship sent the one that fitted.
+
 Six people. The four could not bring them in one trip. The twelve would, with seats to spare, and it was half as wide again as the eight, and I had flown nothing wider than a lane. The true account of my reasoning is not a good one. I took the middle boat for the reason I had taken the middle answer to every question in the examination that I did not know.
 
 "The eight," I said.
