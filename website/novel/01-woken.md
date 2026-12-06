@@ -112,6 +112,18 @@ It said this in the voice in which it said everything, and I looked at the scree
 
 "Yes, Pilot."
 
+"Fuck!"
+
+"I understand your frustration, Pilot."
+
+"No, you don't!"
+
+"You're right. I'm sorry. I shouldn't have suggested that I..."
+
+"Just shut up!"
+
+It shut up.
+
 There was a second, smaller screen beside the first, and it had come on while we spoke. It showed the boats. I had never seen them; they had been part of the ship's business, like the hold. They sat one behind another on a rail in the ship's side, and each was drawn in lines of light, hull and nose and the block of seats, as if someone had sketched three boats in the dark and left out everything that was not needed. That was the ore. The same stuff that lay behind the bulkhead in its tons ran through those hulls in threads. I had always supposed that a lightboat was called so for its weight.
 
 "All three lightboats are ready: four, eight and twelve seats," the ship said. "More seats make a bigger boat to get through the rocks. A boat that is lost is not replaced."
