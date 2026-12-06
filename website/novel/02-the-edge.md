@@ -26,7 +26,7 @@ Nothing happened that I could feel. On the boat's hull there was a block of eigh
 
 It was enough. I had been complaining to myself since the lid opened, and I looked at that dot and stopped. I went looking for the next ring.
 
-The second was easier, or I was luckier. Two dots. And then, at the top of the screen, a different kind of ring came into view, white, with the dark inside it not the same as the dark outside, and everything slowed. I have asked since whether the boat does that or whether I did. The ship says the boat does not. For the length of a breath the rocks hung where they were and I could look at it: the way back. One orbit. Two people aboard, and six seats empty, and four green marks somewhere on round the curve where I had not yet been.
+The second was easier, or I was luckier. Two dots. And then, at the top of the screen, a different kind of ring came into view, white, with the dark inside it not the same as the dark outside, and everything slowed. For the length of a breath the rocks hung where they were and I could look at it: the way back. One orbit. Two people aboard, and six seats empty, and four green marks somewhere on round the curve where I had not yet been.
 
 *Every orbit you stay out, the boat flies faster.*
 
@@ -48,9 +48,9 @@ They were coming through from the rail when I reached the crew deck. Four people
 
 He looked at me, and then he looked past me, for the others. I knew that look. I had done the same from the berth, forty minutes earlier, waiting for the medical officer and the chair. I watched him understand that there were no others, and that the whole of the ship's company was one person in sleep-clothes, holding on to a rail.
 
-"We thought nobody was coming," he said. "Thank you, pilot."
+"We thought nobody was coming," he said. "Thank you... pilot."
 
-I had no answer ready. Nothing I had done in my life had been the kind of work that people thank you for, and I had done this piece of it from a chair.
+I had no answer ready.
 
 "You're aboard now," I said. "Sit down and get warm. Is it only m00n?"
 

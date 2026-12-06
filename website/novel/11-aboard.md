@@ -88,7 +88,7 @@ Then something green showed on the left of the screen, a long way down; and beyo
 
 I sat in it and understood.
 
-There was no ship. The ship was gone, behind a wormhole that led one way; it had told me so itself, and that I should not hear it. Nothing was slowing that field for me. I had asked, a long time before, whether the boat did that or whether I did, and had been told that the boat did not, and had gone on half believing in a kindness. It was not a kindness and it was not the opposite. It was what I did when there were two ways to go. It had been mine every time: at the first white ring, at the two green ones at m01n, at m04n. Eight-tenths of a second, in the middle of all the time in the world.
+There was no ship. The ship was gone, behind a wormhole that led one way; it had told me so itself, and that I should not hear it. Nothing was slowing that field for me. I had taken it, all that time, for something that was done for me. It was not a kindness and it was not the opposite. It was what I did when there were two ways to go. It had been mine every time: at the first white ring, at the two green ones at m01n, at m04n. Eight-tenths of a second, in the middle of all the time in the world.
 
 I took the left. The world came back up to speed.
 
