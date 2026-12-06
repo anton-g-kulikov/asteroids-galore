@@ -22,7 +22,7 @@ The first green mark came up on the left, far over. It sat on one of the coloure
 
 I brought the boat inside the ring.
 
-Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. That was all. I asked the ship about it afterwards. The ring is the reach of the suit, it said; bring a boat inside and the boat takes the suit aboard as it passes, without stopping, as the ship takes back the boat. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
+Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. That was all. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
 
 It was enough. I had been complaining to myself since the lid opened, and I looked at that dot and stopped. I went looking for the next ring.
 
