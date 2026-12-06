@@ -116,7 +116,7 @@ A cradle is a shell, tilted back, lined with something that warms, with a lid th
 
 "You get in," she said, "and somebody else decides when you wake up."
 
-I did what the ship told me. There was a medical locker, and the ship talked me through binding the lame man's ankle, patiently, three times over on the matter of which way the strap went. There were blankets. There was a hot drink that came out of the forward wall and tasted of the wall. Nobody had told me that any of this was the pilot's work, and I do not think it was. But I had been awake an hour, after two years, and it was something to do with my hands that had no rocks in it.
+I did what the ship told me. There was a medical locker, and the ship talked me through binding the lame man's ankle, patiently, three times over on the matter of which way the strap went. There were blankets. There was a hot drink that came out of the forward wall and tasted like... hot water. Nobody had told me that any of this was the pilot's work, and I do not think it was. But I had been awake an hour, after two years, and it was something to do with my hands that had no rocks in it.
 
 The old man had not lain down. He sat on the edge of his cradle with the drink, watching me get the strap wrong.
 
@@ -156,6 +156,6 @@ I did not pay it. I had brought six people off a moon for the price of one arc, 
 
 "Lightboat-8 is ready."
 
-On the screen m00n was already sliding away to one side, a grey smear with no green in it. The registry had listed six, and there were six behind me, in the light, drinking something that tasted of the wall. It is the only moon of the seven of which I can say that. I did not know it then. I sat with my hands on the grips, feeling that I had been set a thing to do and had done all of it, and that perhaps this was what the rest would be.
+On the screen m00n was already sliding away to one side, a grey smear with no green in it. The registry had listed six, and there were six behind me, in the light, drinking something that tasted like hot water. It is the only moon of the seven of which I can say that. I did not know it then. I sat with my hands on the grips, feeling that I had been set a thing to do and had done all of it, and that perhaps this was what the rest would be.
 
 I had been awake for an hour and a quarter.
