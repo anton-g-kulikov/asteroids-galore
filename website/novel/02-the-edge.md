@@ -18,11 +18,11 @@ In the trainer they had come in rows. You could count them. These came as they l
 
 Around the boat's nose on the screen there were three short arcs of light. I knew what those were. The trainer had them. Each was a shield, and each was good for one rock.
 
-The first green mark came up on the left, far over. It sat on one of the coloured pieces, a rust-red one, banded, as though it had been turned on a lathe: mined ground, I learned later, the worked floor of the moon, where the people had been standing when it went. Around the piece was a ring of the same green, pulsing. The ring was the reach of the suit. I knew that much from the section of the Rules on shift changes, which I had never expected to use: bring a boat inside the ring and the boat takes the suit aboard as it passes, without stopping, as the ship takes back the boat.
+The first green mark came up on the left, far over. It sat on one of the coloured pieces, a rust-red one, banded, as though it had been turned on a lathe: mined ground, I learned later, the worked floor of the moon, where the people had been standing when it went. Around the piece was a ring of the same green, pulsing. The trainer had no rings in it. Here was the question I had never asked, coming down the screen at me. The ship had told me to ask, not two minutes before, and it did not cross my mind. It was a ring, and a boat would go through it. I had nothing better.
 
 I brought the boat inside the ring.
 
-Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. That was all. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
+Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. That was all. I asked the ship about it afterwards. The ring is the reach of the suit, it said; bring a boat inside and the boat takes the suit aboard as it passes, without stopping, as the ship takes back the boat. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
 
 It was enough. I had been complaining to myself since the lid opened, and I looked at that dot and stopped. I went looking for the next ring.
 
