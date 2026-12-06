@@ -58,7 +58,7 @@ I don't know why I asked. Perhaps because of what the ship had said about the pi
 
 "No," he said. "m01n was breaking up when our radio went. Same as here."
 
-He sat down on the edge of the nearest cradle as he said it, heavily, like a man putting down a load.
+He sat down on the edge of the nearest cradle as he said it, heavily, like a man putting down a load, and the lamp over it came on. It is not there to see by. It is how the ship shows a cradle taken.
 
 "Four aboard," the ship said. "Two signals still on m00n."
 
@@ -110,7 +110,7 @@ Three arcs on the four, and thirty-eight lots in the hold. I had kept my ninetee
 
 I went aft again. I told myself it was to see that the two were all right, and that was part of it.
 
-Six people do not fill a room built for thirty-six. They had taken cradles close together at the forward end, and the lamps were on over those and nowhere else, so that the six of them sat in a small lit place with thirty dark cradles standing open down the room behind them. The two I had just brought were both young, and one of them was crying in the steady, unembarrassed way of someone too tired to stop; the woman had an arm round her. The ship was telling the room where the water was.
+Six people do not fill a room built for thirty-six. They had taken cradles close together at the forward end, and the lamps were on over those and nowhere else: six cradles marked as taken, and thirty standing open and dark down the room behind them. The two I had just brought were both young, and one of them was crying in the steady, unembarrassed way of someone too tired to stop; the woman had an arm round her. The ship was telling the room where the water was.
 
 A cradle is a shell, tilted back, lined with something that warms, with a lid that comes down. It is the pilot's berth exactly, without the photograph. I said to the woman that it seemed a soft word for the Corp to use. She said it wasn't softness.
 
