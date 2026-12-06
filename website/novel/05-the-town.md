@@ -84,6 +84,16 @@ At m01n I went. At the end of that orbit I chose a boat over a man, and I have c
 
 What I had to put against them was soon counted. Two boats, where there had been three. One orbit, one way back, and a field going faster than any I had flown. The last time I had sent a boat on those terms it had come home empty. The last time I had gone back for the last few, an hour and a half before, I had lost the boat and the three people in it. And there was a woman aft who knew one person on the next moon, and did not know how many more.
 
+"Give me a figure," I said. "One orbit, one wormhole. What is the chance that the boat brings anyone back?"
+
+"I have one flight on those terms, Pilot. It returned with no one aboard."
+
+"One flight is not a figure."
+
+"No."
+
+So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the white ring after. One in eight, for two people. Against that I put the twelve. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It did not come near. It was the first sum in those hours that I did properly and then did as it said.
+
 I got up, then, and went aft. I had not been in that room since the man at the lock. If I was going to do this I was not going to have the ship say it for me.
 
 Thirty people. The lamps were on over thirty cradles now, and the lit place had spread down both sides of the room nearly to the end. There were children in it. A boy of nine or so was sitting very upright on the edge of a cradle with his suit still on, minding a smaller one, and I knew his pulse; I had flown past it. The old man was where he always was. 0842 was at the far end with his back against the after wall, and he looked up when I came in, as did all of them.

@@ -6,6 +6,22 @@ They called it the Fall. I asked one of them why, afterwards, and was told that 
 
 It was not like the others. From m00n to m03n the pieces had been places where people worked, or lived: they had floors on them, and seams, benches, steps. The pieces of m04n had machinery. Long grey housings went by me with rails along them, and a thing like a row of teeth. It had been built to run with nobody on it, as the registry said; and then, I suppose, somebody had found that it would not quite do that. The rings were a long way apart, and every one I came to beat single. They had been set out along the line of the machines, one to each, to watch it; and when the line broke, each of them had gone off on a separate piece.
 
+I was not alone in the seat for that flight. 2051 had not gone aft with the others. She had stood behind me since the hold, and I had forgotten her; she was watching the rings come up, and I knew what she was looking for in them, though no ring could have told her.
+
+"Right!" she said. "Low on your right!"
+
+She shouted it, by my ear, and I had the boat over before I knew what I had been told. A small rock went under the nose from the right, fast. It was where the one at m00n had come from, that I never saw, and I do not know how many since.
+
+"You don't look down that side," she said. Her voice was not steady. "You look where you're going."
+
+"I know."
+
+I had not known until she said it.
+
+"I'll look down it, then."
+
+She stood there for the rest of that flight and called two more. I have said that in the rocks I was alone with two grips, and at every other moon it was so. Two hours and more before, I had asked a room whether anyone in it could fly, and been ashamed of the asking. It had not come into my head to ask whether anyone could look.
+
 So it was slow work, a dot at a time, across a field that began at the pace m03n had finished at. I had two arcs. I spent one early. Then, a little past the third dot, something small and bright came down the screen toward me, turning, and I did what the ship had said the boat could do. I did not go round it. It is surprisingly hard to steer at a thing after five hours of steering away; I had to tell my hands twice. The boat went through. The bright thing was gone, and there was a second arc on the nose.
 
 I laughed. It did not happen again. There was the Corp's cargo, I thought, which I had been paid to carry and had thrown out of the back of the ship not an hour before; and here it was, lying about in the wreck of the Corp's mine for anybody to pick up.
@@ -77,6 +93,8 @@ There were thirty-six cradles in that room and thirty-seven people. I saw the su
 "This ship does not stop," the ship said. "m04n will not stay in range for long."
 
 I went forward and sent the twelve back for the nine.
+
+2051 did not come forward with me. Her son was not on that roll, and there was nothing on the screen for her now. I could have asked for another pair of eyes. I had asked that room for one thing already.
 
 It was a different thing, flying with the roll in my head. I had not expected that. A ring is a ring: I had said so of the two at m01n, and it had been true, and it had been the one mercy of that seat. Now there were nine rings out there and I had heard nine names said twice. At every one I came to, in the instant before the dot filled, I caught myself wondering which. Marit Sole. Owen Feeney. They were all single rings, slow, a long way apart. There was no telling. A dot filled, and it was somebody.
 

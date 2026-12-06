@@ -78,6 +78,12 @@ I had believed, in the seat, that "We answer" was the whole of it. It had lasted
 
 Thirty steps forward again. They went more easily than before, and I did not stop to be pleased.
 
+It started when I sat down. I reached for the grips and my hands would not go where I sent them. They were shaking. Then my arms were, and my knees, and I could hear my teeth. I had shaken coming out of the berth, and that was the cold. I was not cold now.
+
+I had seen four helmets come off. Until then it had been a drawing of a boat and some green marks, and I had flown at them with my jaw shut and an afternoon's training, as one does a thing on a screen. One of the marks had white stubble. One had a foot that would not take weight. I had brought them through that field without knowing what I had in the boat. Now I knew, and there were two more out there, and I was going to have to do it again.
+
+I sat on my hands. It took some minutes. The ship waited.
+
 "Which boat do you want to send?" the ship said, when I had the grips. "I can recharge its shields first. Each recharge takes light0re from the cargo."
 
 "How much?"
@@ -104,7 +110,7 @@ Then I looked at the rail. There were two signals on m00n. The four sat at the a
 
 The second flight was shorter, and it was not the eight. I knew that before the boat was clear of the rail. The four was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its arcs. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
 
-Three arcs on the four, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking on the grips, and I blamed the boat.
+Three arcs on the four, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking again on the grips, and this time I blamed the boat.
 
 "Two more aboard," the ship said. "No signals left on m00n."
 

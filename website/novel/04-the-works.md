@@ -10,7 +10,11 @@ The first rock I met in that way cost me an arc. I had gone by it with room to s
 
 Shift crews, 0842 had said. The registry had eleven people on m02n, and they had been at their benches in twos and threes when the floor went, and each crew had stayed together on whatever piece of the floor it was left with. So the rings there beat double and triple. A ring was worth more, and there were fewer of them, and each lay where its piece had been drawn to. The first was a double, in the open, and I took it. The second beat triple and lay a little way down one of the hollows. I went in after it holding hard to the left, and took the three, and came out sideways with my shoulders up round my ears. Five dots in a block of twelve. The white ring came up and slowed the world, and I let it go by, and this time I can say that I decided it.
 
-I flew that boat well. I want to be exact about it, because of what follows. I had been frightened at m00n and hurried at m01n, and at m02n I was neither. Something had gone out of me at the end of the last orbit, down the left of the screen, and what remained was a pair of hands and a sum. I did not think about the man on the red ground. I did not think about the word. I looked at the lines and went where they let me, and when the second arc went, to a small fast rock falling down a slope that I was climbing, I noted it as one notes a wrong answer and went on to the next. The third ring was a triple. Eight.
+I decided it on figures, and I had better say something about those, since I have made myself out a fool so far and I was not altogether one. I am quick with figures. It is not the same as being clever, and I have said what I think of anyone who calls me that; but it is how I came to pass well, and it is the one thing I brought aboard that was of any use out there. I had not had the use of it at m00n. Two years of sleep come out of the legs in eleven minutes and out of the head a good deal more slowly: I had turned a lot of ore into nineteen days, before the second flight, and been surprised that I still could. And at m01n there had been a man standing in front of me, and what one does then is not arithmetic.
+
+At m02n nobody was standing in front of me, and my head had come back. So in the long look at the white ring I did what I ought to have been doing from the first. It was my sixth flight. A first orbit had cost me an arc four times in the six, and a second orbit had cost me one every time I flew one, three times in three. I had two arcs. A second orbit would leave me one, by the record. The record had been made on straighter lines than these, and I took something off for that, and it still came out. There were six signals left on the field. I went round.
+
+I flew that boat well. I want to be exact about it, because of what follows. I had been frightened at m00n and hurried at m01n, and at m02n I was neither. Something had gone out of me at the end of the last orbit, down the left of the screen, and what remained was a pair of hands and a sum. I did not think about the man on the red ground. I did not think about the word. I looked at the lines and went where they let me, and when the second arc went, to a small fast rock falling down a slope that I was climbing, I noted it as a figure I had already allowed for, and went on to the next. The third ring was a triple. Eight.
 
 One arc, eight people, the block two-thirds full. Of the last ring I had seen nothing at all. The white ring came round a second time and I put the twelve into it.
 
@@ -82,6 +86,22 @@ I have been asked why not the four: at the inquiry, and since then by people wit
 
 Thirty-five. Three arcs. I put that down because it was asked as well, and it is the one question about that flight that I can answer without stopping to think. The boat went out with everything the ship could give it.
 
+I had done that sum too, before I spoke. Two orbits: one to look at the place, and one to go in. On my record a first orbit and a second came to two arcs, near enough, and the eight would have three.
+
+"What do you make the chance of it?" I said.
+
+"Of what, Pilot?"
+
+"Of the eight coming back."
+
+"I have six flights to take a figure from, and all of them are yours. Six boats went out and six returned. I can't make a chance out of that. It says that the boat always comes back."
+
+"It doesn't say that."
+
+"No, Pilot."
+
+I made it nine in ten, or near it. I have gone over that figure since, with everything I now know, and I cannot fault it. It was a good sum.
+
 They were where she had said, on the far line: far round the orbit, and far down. The piece was blue-green and long, like a length of bench. It lay at the bottom of the deepest hollow on the field, hard under the flank of a great grey rock, where the squares were drawn so tight that they were squares no longer. Its ring beat triple.
 
 I saw it late in the first orbit, and I did not go in. I went by above it, holding off, to see how the lines ran: where the slope began, and how steep it was, and what else was going down it. Small rocks were. They came in from every side, slowly at the lip and quickly lower down, and went round the great rock, and some went into it. The white ring came up with the boat empty and three arcs on its nose, and I looked at it for the length of the slowing and let it go.
@@ -124,7 +144,23 @@ She had stood in a line with them one morning, two of them in front of her and o
 
 I took my hands off the grips. I remember doing it, and looking at them afterwards as if they were someone else's.
 
-I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its arcs, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out twelve. I had gone left after all, an hour late and for strangers, and it had come out as I had told myself it would for Robin. If there was a rule in the two together, it was that whichever I chose I ought to have chosen the other. I did not want to be taught a third thing.
+Then I got up. I wanted a door. I will not dress it up: I wanted to get behind something that shut, and howl, and I went to look for the place.
+
+There is no such place on a Lantern. I had not noticed until I wanted one. Aft was the crew deck, with twenty people in it who had just heard the count. The berth has a lid, and the berth is on the far side of that room. The hold was behind a wall. And the seat has no door to it; anybody could walk up thirty steps of plating and stand at my shoulder, and one of them had.
+
+So I turned round once, in the space behind the seat, and sat down again. That was my escape.
+
+"Do you log everything?" I said.
+
+"Everything that is said aboard, Pilot, and every input."
+
+"And a noise?"
+
+"I log that there was one."
+
+I put my face into my hands and breathed into them with my mouth open, and made no noise that a ship would have to enter. It took about a minute. Then I wiped my hands on my sleep-clothes and looked at the screen, since there was nowhere else to look.
+
+I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its arcs, on a sum that came out at nine in ten, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out twelve. I had gone left after all, an hour late and for strangers, and it had come out as I had told myself it would for Robin. If there was a rule in the two together, it was that whichever I chose I ought to have chosen the other. I did not want to be taught a third thing.
 
 And I could hear the old man's sum as clearly as if he had come forward to say it. Twenty aboard. Two boats. Thirty-five lots, and thirty-eight days. It was a good sum. It came out at home.
 
@@ -137,6 +173,28 @@ That is all there was to it. I did not find any courage. I looked for a reason t
 "Which boat do you want to send?"
 
 One arc on the twelve. Three on the four, which I had not touched since m00n.
+
+"Ask them something first," I said.
+
+"Ask whom, Pilot?"
+
+"The crew deck. Ask whether any of them can fly a boat."
+
+It asked. It used the voice it kept for the counts, and my own words, and I sat with my back to the room and listened to twenty people being told that their pilot wanted to know if one of them would do it instead.
+
+I had not thought how it would sound until I heard it said. I should like to claim that I was thinking of the twelve on m03n, and that they were owed a better pair of hands. I was thinking of three dots in a block of eight. I was three hours out of the berth and so tired that the screen swam, and I wanted the next ones to be somebody else's.
+
+Nobody answered. The ship let the quiet go on for longer than I could have.
+
+"No one, Pilot. Crews are carried asleep. The Corp does not train them on the boats."
+
+"There's no one aboard with any kind of rating."
+
+"There is one. Yours."
+
+"I have an afternoon."
+
+"It is entered as a rating." And then, since it was the same matter: "It would have made no difference to the log. Whoever held the grips, the flight would be under your name."
 
 "The twelve. Recharge it."
 

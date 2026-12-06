@@ -30,6 +30,8 @@ There are letters too, which are a different thing. Somebody's sister wrote to a
 
 The cards are from the fifty-eight. I keep them in a box. The manifest I keep on the table, and that is for the other thirty-two, who do not write.
 
+No pilot has been woken since. I am asked about that, by the few who still ask me anything: whether it is strange to be the only one. It is not strange. The Corp said, when the inquiry was done, that it would go over every rig and every drill on its books, and I take it that it did. Nothing has broken up out there in all these years; or no Lantern has been called to it, which comes to the same. If that is what the six bought, and the twenty-six, it is something to put against them. I have not found anything else.
+
 The child brings the post in now, that week, and has done so since it could reach the mat. It counts them before I do. It knows me. That took rather more than the week Robin gave it, and I can no longer find the place where it happened; one year there was a child who would take a cup from me and not a spoon, and another year there was one who wanted to know what a lot was, and how many days.
 
 It asks, every year, whether that is fewer than last time. I say that it is. It asks whether I mind, and I tell it what I have written here.
