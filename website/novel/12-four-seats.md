@@ -26,7 +26,7 @@ I found her on the little screen, with my eyes, between two rocks: Mirela Stanek
 
 Then I flew, because there was nothing else that would bear thinking of.
 
-It cannot be told as the others were. On the Lantern I had seen a field from above, flat, on a screen as wide as my two arms, and gone round things. Here I had a screen like a book and a body that was being thrown about. The pull was not a line that leaned. It was a hand, in the middle of my back, all the time, pressing me down toward the dark upright thing at the bottom; and across it, as she had told me, was the only way to go. I went across it. I learned in about a minute that the bright pieces, which were everywhere, were as hard as the grey, and that the boat did not care which it hit unless it went into them square. I got a shield back that way. I lost it again before I had finished being pleased.
+It cannot be told as the others were. On the Lantern I had seen a field from above, flat, on a screen as wide as my two arms, and gone round things. Here I had a screen like a book and a body that was being thrown about. The pull was not a line that leaned. It was a hand, in the middle of my back, all the time, pressing me down toward the dark upright thing at the bottom; and across it, as 1263 had told me, was the only way to go. I went across it. I learned in about a minute that the bright pieces, which were everywhere, were as hard as the grey, and that the boat did not care which it hit unless it went into them square. I got a shield back that way. I lost it again before I had finished being pleased.
 
 The white ring came up. It was not like the ship's. It hung quite still in all that moving light, with a great raw piece of the core beside it shining, and the dark inside it was not the dark I knew. The world went slow, and this time I knew whose doing that was.
 
@@ -66,7 +66,7 @@ Three aboard, and the raw piece beside the ring, and the world slow. I had one s
 
 "Pilot." His voice had changed. There was less of it, and it came in pieces. "You've three. That's three more than I'd have laid money on. It's getting past us here. Go home."
 
-I have told this to the inquiry, and I will tell it the same way here. I do not know why I went round the third time. I can give the reasons, and they are all true. There was a seat, and a seat was a person; I had gone by a dozen and more at m05n with a full boat and knew what an empty one was worth. There were three people behind me, and not one of them said go. And there were five rings left in that field, and a woman had put her hand on my arm and said *if*. Five rings; one seat; one name. It was not as good as a coin.
+I have told this to the inquiry, and I will tell it the same way here. I do not know why I went round the third time. I can give the reasons, and they are all true. There was a seat, and a seat was a person; I had gone by a dozen and more at m05n with a full boat and knew what an empty one was worth. There were three people behind me, and not one of them said go. And there were five rings left in that field, and a woman had put her hand on my arm and said *if*. Five rings; one seat; one name. A coin would have been better odds.
 
 *Which is it you've come for, pilot? Him, or four?*
 

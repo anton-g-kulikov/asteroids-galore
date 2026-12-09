@@ -20,7 +20,7 @@ He had been counting the boats, I thought. He knew what size they came in.
 
 They were. I have never quarrelled with them. I had them all in front of me in the time it takes to read a line, and I will set them out as I saw them then, because the inquiry set them out afterwards with a good deal more labour and arrived at the same place.
 
-If I stayed in the seat, the ship went home with fifty-four people and its pilot, and it arrived. If I went, I took four seats to a place where twenty people were holding a drill with their hands, in a field that would be faster than any I had flown and would not stop getting faster, in a boat I should be inside. Four was the most I could bring. Nothing said I should bring any, or come out myself. And for that, the ship went home with nobody to decide for it, and one time in five it did not get there. That is not ten or eleven people. I know how the arithmetic reads, and it is a lie the arithmetic tells: a ship is not lost a fifth at a time. It is fifty-four people or none. Four seats, against one chance in five of the old man and his daughter's debt, and Ines Morrow, and a boy of nine who had sat up very straight, and a girl of two asleep in a cradle built for a miner.
+If I stayed in the seat, the ship went home with fifty-four people and its pilot, and it arrived. If I went, I took four seats to a place where twenty people were holding a drill with their hands, in a field that would be faster than any I had flown and would not stop getting faster, in a boat I should be inside. Four was the most I could bring. Nothing said I should bring any, or come out myself. And for that, the ship went home with nobody to decide for it, and one time in five it did not get there. A fifth of fifty-four is ten or eleven people, but a ship is not lost a fifth at a time. It is fifty-four people or none. Four seats, against one chance in five of losing the old man and his daughter's debt, and Ines Morrow, and a boy of nine who had sat up very straight, and a girl of two asleep in a cradle built for a miner.
 
 There is no reading of it that comes out the other way. I looked.
 
@@ -48,7 +48,7 @@ She did not say please. It was honest asking. She knew exactly what it was worth
 
 I got up.
 
-It was only when I was standing that I knew I was going to tell them. I think I had meant to sit there and decide it, and let the ship announce it or not, as it had kept this to the two of us. What took me aft was a sentence that a fitter had said to me at m02n, looking at a screen, when I asked her why she did not ask for anything. *I'd want to be told.* There were fifty-four people behind me, and whatever I did in the next forty minutes I was going to do with their lives. They could not stop me. They could at least know the number.
+It was only when I was standing that I knew I was going to tell them. I think I had meant to sit there and decide it, and let the ship announce it or not, as it had kept this to the two of us. What took me aft was a sentence that 1263 had said to me at m02n, looking at a screen, when I asked her why she did not ask for anything. *I'd want to be told.* There were fifty-four people behind me, and whatever I did in the next forty minutes I was going to do with their lives. They could not stop me. They could at least know the number.
 
 They were in both rooms by then. The crew deck was full, every lamp lit, two to a cradle where there were children; and through the door in the after wall came lamplight, and cold, and the sound of a good many people keeping quiet. I stood beside that door, where both rooms could hear. I did not look through it. I had been paid for two years to carry what was in there, and had never seen it, and I found that I did not want to see the place without it.
 
@@ -90,7 +90,7 @@ It was 0842 who ended it. He was in the doorway of the hold, where he had stood 
 
 He never wrote to me, afterwards. I have not held it against him.
 
-I did not ask them. Some of them have said since, kindly, that the ship's company agreed. Nobody agreed. Nobody was asked. I told fifty-four people what I was about to do with their lives, and gave them the odds, and went forward. It is the hardest thing I did in those hours, and I should do it again, and I do not offer the second fact as a defence of the first.
+I did not ask them. Some of them have said since, kindly, that the ship's company agreed. Nobody agreed. Nobody was asked. I told fifty-four people what I was about to do with their lives, and gave them the odds, and went forward. It is the hardest thing I did in those hours, and I should do it again, and that does not excuse it.
 
 The thirty steps were very short.
 
@@ -98,11 +98,11 @@ I sat down. The grips were dead, with no boat out, and I put my hands on them an
 
 I have been asked why. I was asked by the inquiry, across a table, and I gave an answer, and it was written down. I was asked by Robin, later, across another table, and gave a different one. Neither was false. I will give here the one I gave myself in that seat, which is the only one I had at the time.
 
-It was not the boy. I should like it to have been; it would be a better story, and his mother deserved it. It was not the twenty, either, as twenty: I had left ten people on four moons by then, some of them by a decision made sitting down, and I had no standing to discover at the sixth that people may not be left. It was what Abel Tarrant had said. I had been spending their time since m00n. Every count the ship had given me, every dot, the fifty-four themselves, had been got in hours that those people made with their hands on a bar, without knowing whether anyone was using them. And when they did learn that someone was, the one thing they had said to her was *don't come*.
+It was not the boy. I should like it to have been; it would be a better story, and his mother deserved it. It was not the twenty, either, as twenty: I had left ten people on four moons by then, some of them by a decision made sitting down, and I had no right to say now that people must not be left. It was what Abel Tarrant had said. I had been spending their time since m00n. Every count the ship had given me, every dot, the fifty-four themselves, had been got in hours that those people made with their hands on a bar, without knowing whether anyone was using them. And when they did learn that I was, the one thing they had said to me was *don't come*.
 
 I could not make that into a number. I tried. I could see no way of going home on it.
 
-And I thought of the child, last, as I am putting it last. Not of what I should lose. I had the photograph, and I knew now what two years old looked like, and I knew that it would not know me. If I did not come back, it would be a stranger who had not. I told myself that. It was true, and it was no help whatever.
+And I thought of the child, last, as I am putting it last. Not of what I should lose. I had the photograph, and I knew now what two years old looked like, and I knew that it would not know me. If I did not come back, the child would only have lost a stranger. I told myself that. It was true, and it was no help whatever.
 
 "You've had hours to run the numbers," I said. "What would you do?"
 

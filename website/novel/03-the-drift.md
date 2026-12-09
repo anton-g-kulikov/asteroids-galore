@@ -102,11 +102,11 @@ I did not answer that, since it was true. I went forward. I think everyone in th
 
 Thirty-six lots. Two gone now. I did not work it out in days. I had found by then that I could decline to.
 
-One orbit. The boat came out slow, and for once I wished that it would not. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three shields and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
+One orbit. The boat came out slow. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three shields and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
 
 I found him with the orbit nearly gone. A single ring, beating, on red ground, far down on the left of the screen. And as I saw it the world slowed, and it was not for him. It was for the white ring, which had come up at the top of the screen on the right.
 
-I had the long look. I have said what I took it for.
+I had the long look.
 
 "Is there another after this?" I said. It was the only time I spoke to the ship in flight.
 
@@ -144,13 +144,13 @@ He was at the lock. It had not opened. There is no reason to open a lock on an e
 
 It was the first thing anyone on that ship had called me that was not "pilot".
 
-Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours. I did not tell him about the afternoon in the simulator, or that two is more than one. He knew all that. He had lived six years under the rule that kept his brother on the other rig.
+Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours. I did not tell him about the afternoon in the simulator, or that two is more than one. He knew about rules of that kind; he had lived six years under the one that kept his brother on the other rig.
 
 When he had stopped I went forward.
 
 "One left on m01n," the ship said. "Logged."
 
-I sat with my hands in my lap and looked at the screen, where there was nothing now but the field leaning away, and I thought about a coin. Robin would have gone left. I knew that as I knew my own name. My wife would have gone left for him without a thought, and lost the boat, and the two of them would be going round m01n together at this moment, faster and faster; and for the first time since the lid opened I was not sorry that it had come down heads. He had the word right.
+I sat with my hands in my lap and looked at the screen, where there was nothing now but the field leaning away, and I thought about a coin. Robin would have gone left. I knew that as I knew my own name. My wife would have gone left for him without a thought, and lost the boat, and the two of them would be going round m01n together at this moment, faster and faster; and for the first time since the lid opened I was not sorry that it had come down heads. 0842 had the right word for me.
 
 "Three moons calling," I said. "How far does this go?"
 

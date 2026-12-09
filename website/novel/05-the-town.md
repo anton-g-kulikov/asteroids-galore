@@ -60,7 +60,7 @@ She heard that out with her head a little on one side.
 
 "Those are five of ours," she said. "I know it." She had lived beside them, I learned afterwards, for eleven years. She did not ask me to go back for them, and she did not ask me not to. She had put her question, and she stood there with somebody else's child on her arm and waited for the answer to it.
 
-"It goes on," I said. "It can't do anything else. Whether a boat goes down to m04n is another question, and I don't have it yet. I'll have it when we get there, and I'll know then what I've got left to send."
+"It goes on," I said. "It can't do anything else. Whether a boat goes down to m04n is another question, and I don't have the answer yet. I'll have it when we get there, and I'll know then what I've got left to send."
 
 "That's an answer," she said, and took the child aft.
 
@@ -70,7 +70,7 @@ I went back for the five. I take no credit for it: there were two full orbits to
 
 Thirty-three. Five lots. I knew the figure for that too, without working it out: a quarter of a year.
 
-The field was quicker the second time, and wider, and three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it, and gave a shield to the looking, and at the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of a blue-green piece like a length of bench. I took the white ring.
+The field was quicker the second time, and wider, and three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it, and gave a shield to the looking, and at the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of the three I had lost at m02n. I took the white ring.
 
 "Three more aboard," the ship said. "Two signals still on m03n."
 
@@ -92,11 +92,11 @@ What I had to put against them was soon counted. Two boats, where there had been
 
 "No."
 
-So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the white ring after. One in eight, for two people. Against that I put Lightboat-12. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It did not come near. It was the first time in those hours that I worked a thing out properly and then did as it said.
+So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the white ring after. One in eight, for two people. Against that I put Lightboat-12. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It was nowhere near worth it. It was the first time in those hours that I worked a thing out properly and then did as it said.
 
 I got up, then, and went aft. I had not been in that room since the man at the lock. If I was going to do this I was not going to have the ship say it for me.
 
-Thirty people. The lamps were on over thirty cradles now, and the lit place had spread down both sides of the room nearly to the end. There were children in it. A boy of nine or so was sitting very upright on the edge of a cradle with his suit still on, minding a smaller one, and I knew his pulse; I had flown past it. The old man was where he always was. 0842 was at the far end with his back against the after wall, and he looked up when I came in, as did all of them.
+Thirty people. The lamps were on over thirty cradles now, and the lit place had spread down both sides of the room nearly to the end. There were children in it. A boy of nine or so was sitting very upright on the edge of a cradle with his suit still on, minding a smaller one, and I knew his pulse; I had seen it on the screen. The old man was where he always was. 0842 was at the far end with his back against the after wall, and he looked up when I came in, as did all of them.
 
 I told them. I said that there were two signals left, and that the ship could open one more wormhole there, at the end of one orbit, and that a boat which was not at it would stay. I said that I had flown that trip once and brought back nobody, and that I had two boats, and that there were people on the next moon. I said that I was not sending it.
 
@@ -104,7 +104,7 @@ Nobody spoke for a while. A child asked something and was hushed.
 
 "It'll be the two from the pump house," a man said at last. He was the father of the small girl; he had her asleep against his shoulder, and both his hands were bound. He did not say it to me. "He'd not have left her. And she can't walk far."
 
-I had not asked who they were. It is the nearest thing to a captain's act that I performed before anyone called me one, and it was done out of cowardice. I had asked for names at m00n and let them go; I had been given a name at m01n a great many times. I did not want these. He gave me the pump house instead, and a woman who could not walk far, and I have them still.
+I had not asked who they were. That was cowardice. I had asked for names at m00n and let them go; I had been given a name at m01n a great many times. I did not want these. He gave me the pump house instead, and a woman who could not walk far, and I have them still.
 
 The old man nodded. He did it slowly, looking at the floor, like a man checking a sum that someone else has done and finding it correct. I had not wanted him to. 2051 was standing by the forward door with her arms folded and her eyes down, and she did not nod, and she did not say a word. She had lived beside them for eleven years.
 

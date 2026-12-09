@@ -94,7 +94,7 @@ He stopped. Then, because he was an honest man:
 
 It would. I could not find one word in it that I had not already said to myself, most of them before the lid was fully open; and he was correct about the tools.
 
-I had done it in figures as well, while he got his breath. Thirty aboard, and those were as good as home. Sixteen ahead. I had brought off five in every six so far, which made thirteen of the sixteen; and I had lost one boat in nine flights, and the fields were faster at every moon. Behind us a ship with three boats and room for everyone. In the hold thirty-three lots, which was twenty months and more of two people's lives. And a rule. Every term that I could put a figure to said home. There was one that I could not, and it was two days.
+I had done it in figures as well, while he got his breath. Thirty aboard, and those were as good as home. Sixteen ahead. I had brought off five in every six so far, which made thirteen of the sixteen; and I had lost one boat in nine flights, and the fields were faster at every moon. Behind us a ship with three boats and room for everyone. In the hold thirty-three lots, which was twenty months and more of two people's lives. And a rule. Every term that I could put a figure to said home. There was one that I could not: whether the sixteen could last two days.
 
 "It said it can't tell her what that pilot will decide," 2051 said. She did not raise her voice. "I heard that too."
 
@@ -122,7 +122,7 @@ She came. That made four of them, in a space meant for one, and she did not look
 
 "I know you don't. I'm asking what you think."
 
-"You're asking me because I'll not lean on it." She considered. "All right. m02n was in one piece when I went on shift. That's thirteen hours gone. And it's pulling harder now than it was then; you've seen your lines at each one. Two days is a long time, for a thing like that." She glanced at the old man, not unkindly. "I'd not care to be waiting on it. But I built the head. I never ran one. I don't know, and there's nobody aboard who does."
+"You're asking me because I'll not push you either way." She considered. "All right. m02n was in one piece when I went on shift. That's thirteen hours gone. And it's pulling harder now than it was then; you've seen your lines at each one. Two days is a long time, for a thing like that." She glanced at the old man, not unkindly. "I'd not care to be waiting on it. But I built the head. I never ran one. I don't know, and there's nobody aboard who does."
 
 "Then nobody knows," the old man said. "And on nobody knowing..."
 
@@ -130,9 +130,9 @@ She came. That made four of them, in a space meant for one, and she did not look
 
 He was right, and I will say so here, as I did not there. Figures with a hole in them are still figures. You do not get to fill the hole with what you would like to be true. You leave it empty, and go by the terms you have, and the terms I had said home. I knew how to do that. It was the thing I was good at. I had done it an hour before, at the Town.
 
-I did not decide it for the sixteen. I had never seen them; they were a figure, and a figure with no numbers attached, and I had left two people at the last moon whose pulse I had on the screen. What I could not do was the other thing. I could not hand it on. I had spent five hours learning what it was to be handed this, and I knew precisely the kind of person who would be handed it next, and I could not sit in that seat with my boot off and tell myself that they would manage. I did not think they would be worse than I was. I thought they would be the same.
+I did not decide it for the sixteen. I had never seen them; they were only a figure to me, and I had just left two people behind at the last moon. What I could not do was the other thing. I could not hand it on. I had spent five hours learning what it was to be handed this, and I knew precisely the kind of person who would be handed it next, and I could not sit at ease in that seat and tell myself that they would manage. I did not think they would be worse than I was. I thought they would be the same.
 
-There was the other half of it, and I looked at that too, because he had made me. The cargo was two years. They were not my two years only. Robin had worked that out before I had, at our own table, and had put a name to what it would cost; and we had tossed a coin for who should pay which part. We had not tossed for this. I was about to spend the whole of what Robin had waited for, thirty-eight days from the door, without a word to her, on the judgment of a woman five hours out of the box. I have said that I was never sure which of us won. I knew then who had lost. It was whichever of us would have to do this without asking the other.
+There was the other half of it, and I looked at that too, because he had made me. The cargo was two years. They were not my two years only. Robin had worked that out before I had, at our own table, and had put a name to what it would cost; and we had tossed a coin for who should pay which part. We had not tossed for this. I was about to spend the whole of what Robin had waited for, thirty-eight days from the door, without a word to her, on the judgment of a woman five hours out of the box. I have said that I was never sure which of us won that toss. I knew then that I had lost it.
 
 "Open the hold," I said.
 
@@ -146,7 +146,7 @@ The old man took his hand off the screen.
 
 2051 did not thank me. I should have thought the less of her if she had.
 
-I have been told since that it was the best thing I did. It is the part people ask for. After the inquiry the story got about, and for some years there were more people at the examination than there were desks, and a good many of them had come to be woken and to open a hold. Some came to see me first. I told them what I am putting down here: that the figures said home, and the figures were right. Twenty-eight people came off three moons afterwards who would not otherwise have come off them, and I am glad of every one. It does not change the figures. I staked what was not mine on a thing I could not know, and it came out, and a bet is not made good by coming out. If I had it to do again, with what I knew in that seat and no more, I ought to go home. I told them to go for the pay. Someone who goes for the pay will count.
+I have been told since that it was the best thing I did. It is the part people ask for. After the inquiry the story got about, and for some years there were more people at the examination than there were desks, and a good many of them had come to be woken and to open a hold. Some came to see me first. I told them what I am putting down here: that the figures said home, and the figures were right. Twenty-eight people came off three moons afterwards who would not otherwise have come off them, and I am glad of every one. It does not change the figures. I staked what was not mine on a thing I could not know, and I won, and winning does not make a bet right. If I had it to do again, with what I knew in that seat and no more, I ought to go home. I told them to go for the pay. Someone who goes for the pay will look at the figures.
 
 They did not believe me. I should not have, either.
 

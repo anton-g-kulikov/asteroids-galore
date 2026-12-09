@@ -60,7 +60,7 @@ I found that I had nothing to say to it. I had spent nine hours with that voice,
 
 "The list is on your screen," it said. "Good run, Captain."
 
-It had wished me that once before, as the lid came down, two years earlier and nine days after a child was born. I had not known that it said it to everyone. I do not know now that it did.
+It had wished me that once before, as the lid came down, two years earlier and nine days after a child was born. I had taken it for something it said to everyone. I do not know now that it was.
 
 "Lightboat-4 is away."
 
@@ -72,7 +72,7 @@ And I saw the Lantern.
 
 The little screen showed it astern, and I looked, because I had lived in it for two years and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the hold's great doors standing a little open down one side where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
 
-It did not stop. It drew away from the boat as it had drawn away from seven moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: the four or the one. It looked like a ship.
+It did not stop. It drew away from the boat as it had drawn away from seven moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: one of the four that get home, or the one that does not. It looked like a ship.
 
 Then the white ring opened in front of me, and it was not a ring on a screen, and I put the boat into it with both hands.
 
@@ -82,7 +82,7 @@ It shone. Every other moon had been grey, with a little colour on the worked gro
 
 I did not have to be told what that was.
 
-The boat came out fast. It did not begin slowly, as it had begun at every other moon; it began at about the pace at which m05n had ended, and I felt that in my back and in my teeth. I went across the pull, as she had said, and not against it, and found that it could be done, and found a moment later what it cost to be wrong: a rock the size of the boat went by on the right so close that the helmet rang, and a shield went out on the nose. I had not seen it come.
+The boat came out fast. It did not begin slowly, as it had begun at every other moon; it began at about the pace at which m05n had ended, and I felt that in my back and in my teeth. I went across the pull, as 1263 had said, and not against it, and found that it could be done, and found a moment later what it cost to be wrong: a rock the size of the boat went by on the right so close that the helmet rang, and a shield went out on the nose. I had not seen it come.
 
 Then something green showed on the left of the screen, a long way down; and beyond it, high up, a fork where the bright stuff parted round a great lit piece of the core; and the world went slow.
 

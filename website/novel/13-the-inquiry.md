@@ -12,7 +12,7 @@ The person with the forms was there as well. I had been promised that too.
 
 "The Lantern. It's thirty-eight days out. It has fifty-four people aboard and no cargo, and nobody to decide for it."
 
-He wrote some of that down. He looked for a long time at the part of the form where the cargo went. Then he asked for the numbers of the four passengers, and I said that they had none, and that there was a list; and he said that the form had no place for a list. I told him that I had heard that before. I told him where the list was, in the boat, on a screen the size of a book, and that it had fifty-four names on it and one more at the foot, and that he was to take a copy before he did anything else at all. I think it was the first order I gave on Earth. He took the copy.
+He wrote some of that down. He looked for a long time at the part of the form where the cargo went. Then he asked for the numbers of the four passengers, and I said that they had none, and that there was a list; and he said that the form had no place for a list. I told him that I had heard that before. I told him where the list was, in the boat, on a screen the size of a book, and that it had fifty-four names on it and the name of 0842's brother at the foot, and that he was to take a copy before he did anything else at all. I think it was the first order I gave on Earth. He took the copy.
 
 It was the Corp that sent me home, in a car, in clothes that were not mine. They did not know what else to do with me. I had not been asleep, so there was nothing to wake me from; I had no cargo, so there was nothing to sign for; and the inquiry could not sit, they explained, until the ship was in.
 
@@ -26,7 +26,7 @@ It was the size of the one on the ship: it came up to about the arm of a seat. I
 
 I had known. I had seen one that size take hold of the left-hand grip, and had been told by its want of interest all that I was now being told again. It was no help. I got down on the step, to be of a height, and said its name, which I had said a great many times to a photograph. It went further behind the leg.
 
-"Give it a week," Robin said. Her voice was not steady. "It took a week to the man who reads the meter."
+"Give it a week," Robin said. Her voice was not steady. "It took a week to get used to the man who reads the meter."
 
 I told her in the first hour, standing up in our kitchen, because I could not have sat down with it untold. I told her that the cargo was gone and the commission with it. I told her that I had dropped it myself, by an order, against a rule that I had been examined on; that there had been sixteen people on a moon who were on nobody's list; that I had not asked her. She heard all that with her hands flat on the table. The room was the room we had held on to until the end of the year, two years before. She had held on to it since by herself.
 
@@ -34,7 +34,7 @@ I told her in the first hour, standing up in our kitchen, because I could not ha
 
 So I told her the rest.
 
-She asked me why. It was a different table from the inquiry's and I gave a different answer, and I have said that neither was false. I told her that I did not think I could have stood on that step, afterwards, and said that name, as somebody who had been told there was time and had gone home. She said that I had very nearly not stood on it as anybody. I said yes. She said that if the coin had come down the other way she would have gone left at the second moon for one man, and lost the boat, and never have got as far as having to decide the rest, and that she did not know whether that made her better than me or worse. Then she got up and put the kettle on, because the child wanted its milk, and that was as far as we got that day. We have got a little further since, a year at a time.
+She asked me why. It was a different table from the inquiry's and I gave a different answer, and I have said that neither was false. I told her that I did not think I could have stood on that step, afterwards, and said that name, as somebody who had known there was time to get people out and had gone home. She said that I had very nearly not stood on it as anybody. I said yes. She said that if the coin had come down the other way she would have gone left at the second moon for one man, and lost the boat, and never have got as far as having to decide the rest, and that she did not know whether that made her better than me or worse. Then she got up and put the kettle on, because the child wanted its milk, and that was as far as we got that day. We have got a little further since, a year at a time.
 
 I had thirty-eight days.
 
@@ -58,7 +58,7 @@ The old man came off in the chair. They had it there, after all, and it was used
 
 He had them stop the chair at the rail.
 
-"It came up one of the four," he said.
+"It came up one of the four good faces," he said.
 
 "It did."
 
@@ -68,7 +68,7 @@ He had them stop the chair at the rail.
 
 He looked at me a moment longer. Then he looked at the boy beside me, at the folded arms, and I saw him work out who that must be. He said nothing more. He lifted his hand off his knee, a little way, and put it down, and they wheeled him on.
 
-She was nearly the last. She came out slowly, looking from side to side, not toward the rail; she did not know. I had sent no word. There was no means of sending one to a ship on a highway, and I should not have known what to put. Jonah had gone quite white. He did not call out. He went under the rail, which is not allowed, and walked across the bay, and stopped in front of her.
+2051 was nearly the last. She came out slowly, looking from side to side, not toward the rail; she did not know. I had sent no word. There was no means of sending one to a ship on a highway, and I should not have known what to put. Jonah had gone quite white. He did not call out. He went under the rail, which is not allowed, and walked across the bay, and stopped in front of her.
 
 She took him by both arms. I had once seen a man take a woman so, at a lock, and had thought it an embrace until I heard what he said. I waited to hear what she would say. She did not say anything at all.
 

@@ -108,7 +108,7 @@ Then I looked at the rail. There were two signals on m00n. Lightboat-4 sat at th
 
 "Lightboat-4 is away."
 
-The second flight was shorter, and it was not Lightboat-8. I knew that before the boat was clear of the rail. Lightboat-4 was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
+The second flight was shorter, and this boat did not fly like Lightboat-8. I knew that before the boat was clear of the rail. Lightboat-4 was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
 
 Three shields on Lightboat-4, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking again on the grips, and this time I blamed the boat.
 
@@ -146,7 +146,7 @@ He told me the rest without my asking, in the way of a man who has spent nine ho
 
 "m01n is in range," the ship said, when I was back in the seat. "The registry lists seven people there: rig crews, two rigs to every seam."
 
-I noticed that it had not asked me whether we answered this one. I noticed, a little after, that I had not expected it to. The question had been put once and I had answered it, and it turned out to have been a larger question than the one I heard.
+I noticed that it had not asked me whether we answered this one. I noticed, a little after, that I had not expected it to. It had asked me once, about m00n, and it turned out that I had answered for every moon after it.
 
 "So where I find one crew, there's a second close by."
 

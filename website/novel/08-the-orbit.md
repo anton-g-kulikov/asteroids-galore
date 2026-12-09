@@ -2,7 +2,7 @@
 
 "m04n is almost out of range," the ship said. "I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back."
 
-I went. I have to account for that, because an hour and a half earlier, at m03n, with the same words in my ears, I had not gone; and nothing in the figures had altered since except to get worse. There were four where there had been two, and that is something. But the field was faster. I had the same two boats, and beyond m04n there were now eighteen people on a moon I had been told of, who would need a boat with twelve seats a great deal more than m04n had needed it. If I had been right at the Town, I was more right now.
+I went. I have to account for that, because an hour and a half earlier, at m03n, with the same words in my ears, I had not gone; and nothing in the figures had altered since except to get worse. There were four where there had been two, and that is something. But the field was faster. I had the same two boats, and beyond m04n there were now eighteen people on a moon I had been told of, who would need a boat with twelve seats a great deal more than m04n had needed it. If it had been right not to go back at the Town, it was more right now.
 
 I went because I had the list on the screen. I had left two people at m03n without asking who they were, and I have called that cowardice. I saw now that it was also the only way it could have been done. I could not do it with four names in a column in front of me and a mark wanting against each. That is not a reason. I gave it to the inquiry as one, and watched it written down as something else.
 
@@ -10,9 +10,9 @@ I went because I had the list on the screen. I had left two people at m03n witho
 
 Two shields on Lightboat-12. Three on Lightboat-4.
 
-I have given this answer already, for m02n, and I know how it sounds a second time. It is what happened. I had not flown Lightboat-4 since m00n, and it had got away from me there, on a slow field, with nothing at stake. A trip of one orbit, with one way back, in a field that pulled, was no place to find out whether I could hold it now. I had flown Lightboat-12 five times and knew its width as I knew the width of the seat.
+I did not want Lightboat-4. I have given my reason already, for m02n, and I know how it sounds a second time. It is what happened. I had not flown Lightboat-4 since m00n, and it had got away from me there, on a slow field, with nothing at stake. A trip of one orbit, with one way back, in a field that pulled, was no place to find out whether I could hold it now. I had flown Lightboat-12 five times and knew its width as I knew the width of the seat.
 
-By seats it should have been the other. Anyone can see that. If a boat was to be put at risk for four people, it ought to have been the boat that held four, and not the only one I had that would hold twelve. The ship would have told me so if I had asked it for the counts. I did not ask. I did not think that I was going to lose it. I had brought that boat out of m04n twice in an hour with every seat I went for. I had the feeling of a column that has come out.
+By seats it should have been the other. Anyone can see that. If a boat was to be put at risk for four people, it ought to have been the boat that held four, and not the only one I had that would hold twelve. The ship would have told me so if I had asked it for the counts. I did not ask. I did not think that I was going to lose it. I had brought that boat out of m04n twice in an hour with every seat I went for. I felt that I could not get it wrong.
 
 "Lightboat-12," I said.
 
@@ -26,7 +26,7 @@ I knew it at once. One does not forget the arrangement. A green ring low on the 
 
 And I knew the answer. I had worked it out once already, at speed, with nothing to go by, and had been called a name for it and had lived with it for five hours, and it was right. Right, and I would have a boat, and three people in it. Left, and I should have four people in a boat that was going nowhere. There was nothing to decide. I had only to do again what I had done before.
 
-But at m01n the ring on the left had been a ring.
+But this time I had four names in front of me.
 
 The record has it at eight-tenths of a second. The left grip closes; the boat's nose comes round toward the green; and then the right grip, hard, and held. I have heard it described, by a man reading from a page in a warm room, as a control input not consistent with the pilot's stated intention. I do not have a better description. I did not decide to go left. I did not decide anything. I looked at a ring that was one of four names, and my hand shut.
 
@@ -92,11 +92,11 @@ I said nothing. There was nothing of mine that he had not already had from me, a
 
 "I've been saying it over, back there. She found him and she took the hole. I'd it by heart." I heard him shift his feet. "I wanted you to go left for him. I'd have had you do it, and thanked you. And he'd be where those three are. In a seat. Going round." He stopped, and began again. "That's what I was asking you for. I didn't know it was that. I thought I was asking you to save him."
 
-"I didn't know it either," I said. "I knew I'd lose the boat. I never thought about the seat."
+"I didn't know it either," I said. "I knew I'd lose the boat with him in it. I'd never seen it happen."
 
 "You knew enough."
 
-"I knew it again just now. It made no difference."
+"I knew it again just now, and I still went left."
 
 He did not ask what I meant. He had been at the lock; I daresay the whole of the crew deck had heard the ship. He stood there, and I looked at the list, and neither of us said anything for what seemed to me a long time.
 
@@ -120,7 +120,7 @@ He breathed out. I had not turned round, and I did not turn round then; I think 
 
 "It's cold back there," he said, in a different voice, "but it holds air. She's a line of lamps up, and we've the packing off the walls to lie on. There's room for the next lot." And he went aft.
 
-I had wanted that for five hours. I had gone over it at every lock and every count: what he had called me, and whether he had it right. And it came in the one hour when it was of no use to me. He had come forward to tell me that I had been right at m01n. I had just shown it, with three people, and I would have given a great deal to have been wrong.
+I had wanted that for five hours. I had gone over it at every lock and every count: what he had called me, and whether he had it right. And it came in the one hour when it was of no use to me. He had come forward to tell me that I had been right at m01n. I had just proved it, by going left and losing three people, and I would have given a great deal to have been wrong.
 
 "m05n is in range, Captain."
 
