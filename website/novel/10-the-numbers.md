@@ -1,4 +1,4 @@
-# The numbers
+# The Numbers
 
 "m05n is the last moon this ship passes," the ship said. "m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. And the only wormhole I can leave at m06n leads to Earth, not back to this ship."
 

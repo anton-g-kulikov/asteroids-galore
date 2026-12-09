@@ -1,4 +1,4 @@
-# Four seats
+# Four Seats
 
 He answered his own question before I could.
 

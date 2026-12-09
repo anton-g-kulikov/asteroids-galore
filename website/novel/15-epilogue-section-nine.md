@@ -1,4 +1,4 @@
-# Epilogue: Section nine
+# Epilogue: Section Nine
 
 *Corp. Fleet Operations. Paper for the Board.*
 

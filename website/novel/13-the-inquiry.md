@@ -1,4 +1,4 @@
-# The inquiry
+# The Inquiry
 
 They had the chair ready. That is what I remember of the arrival: a chair on wheels, in a white bay, with a medical officer standing behind it, as I had been told there would be at the end of a run. Somebody had seen a Corp boat come in and had fetched what one fetches for a Corp pilot. Nobody had been told that the pilot would climb out of the nose in a suit with no number, on her own legs, followed by four people in suits with no numbers either, one of whom could not stop laughing.
 

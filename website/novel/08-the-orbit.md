@@ -1,4 +1,4 @@
-# The orbit
+# The Orbit
 
 "m04n is almost out of range," the ship said. "I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back."
 

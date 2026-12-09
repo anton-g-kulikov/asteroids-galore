@@ -9,12 +9,14 @@ src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
 
 TITLE = 'Lightboat'
+VERSION = '1.0'   # shown on the title page and kept in the metadata; raise it when the text changes
+COVER = next((p for p in (pathlib.Path(__file__).parent / f'epub-cover.{e}' for e in ('jpg', 'png')) if p.exists()), None)
 LANG = 'en-GB'
 BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel'))
 MODIFIED = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 # Parts as laid out in the Claude Doc's Chapters tab.
-PARTS = {1: 'Part One: The registry', 7: 'Part Two: Nobody\'s list', 11: 'Part Three: The Heart'}
+PARTS = {1: 'Part One: The Registry', 7: 'Part Two: Nobody\'s List', 11: 'Part Three: The Heart'}
 
 CSS = '''body { font-family: serif; line-height: 1.5; margin: 0 5%; }
 h1 { font-size: 1.6em; font-weight: normal; text-align: center; margin: 3em 0 0.3em; }
@@ -27,6 +29,9 @@ p.flush { text-indent: 0; margin-top: 0.8em; }
 .part h1 { margin-top: 0; }
 .title { text-align: center; margin-top: 30%; }
 .title h1 { font-size: 2.4em; letter-spacing: 0.1em; margin-top: 0; }
+.title p.version { text-align: center; text-indent: 0; font-size: 0.8em; letter-spacing: 0.1em; margin-top: 2em; }
+.cover { margin: 0; padding: 0; text-align: center; }
+.cover img { max-width: 100%; max-height: 100%; }
 '''
 
 def inline(t):
@@ -42,8 +47,11 @@ def page(title, body):
 
 files = sorted(src.glob('[0-9][0-9]-*.md'))
 items = []   # (id, href, title, xhtml, kind, part)
+if COVER:
+    items.append(('cover', 'cover.xhtml', 'Cover',
+                  page('Cover', f'<section class="cover" epub:type="cover"><img src="{COVER.name}" alt="{TITLE}"/></section>'), 'front', None))
 items.append(('title', 'title.xhtml', TITLE,
-              page(TITLE, f'<section class="title" epub:type="titlepage"><h1>{TITLE}</h1></section>'), 'front', None))
+              page(TITLE, f'<section class="title" epub:type="titlepage"><h1>{TITLE}</h1><p class="version">Version {VERSION}</p></section>'), 'front', None))
 for f in files:
     n = int(f.name[:2])
     lines = [l for l in f.read_text().split('\n\n') if l.strip()]
@@ -89,6 +97,7 @@ if open_part:
     nav.append('</ol></li>')
 nav.append('</ol></nav>')
 nav.append('<nav epub:type="landmarks" hidden="hidden"><ol>'
+           + ('<li><a epub:type="cover" href="cover.xhtml">Cover</a></li>' if COVER else '') +
            '<li><a epub:type="titlepage" href="title.xhtml">Title</a></li>'
            '<li><a epub:type="bodymatter" href="part01.xhtml">Start</a></li></ol></nav>')
 nav_xhtml = page('Contents', '\n'.join(nav))
@@ -108,6 +117,9 @@ manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" 
             '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
             '<item id="css" href="style.css" media-type="text/css"/>']
 spine = []
+if COVER:
+    mime = 'image/png' if COVER.suffix == '.png' else 'image/jpeg'
+    manifest.append(f'<item id="cover-image" href="{COVER.name}" media-type="{mime}" properties="cover-image"/>')
 for iid, href, *_ in items:
     manifest.append(f'<item id="{iid}" href="{href}" media-type="application/xhtml+xml"/>')
     spine.append(f'<itemref idref="{iid}"/>')
@@ -115,7 +127,9 @@ opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
        '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en-GB">'
        '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
        f'<dc:identifier id="bookid">{BOOK_ID}</dc:identifier><dc:title>{TITLE}</dc:title>'
-       f'<dc:language>{LANG}</dc:language><meta property="dcterms:modified">{MODIFIED}</meta></metadata>'
+       f'<dc:language>{LANG}</dc:language><meta property="dcterms:modified">{MODIFIED}</meta>'
+       f'<meta property="schema:version">{VERSION}</meta>'
+       + ('<meta name="cover" content="cover-image"/>' if COVER else '') + '</metadata>'
        '<manifest>' + ''.join(manifest) + '</manifest>'
        '<spine toc="ncx">' + ''.join(spine) + '</spine></package>\n')
 container = ('<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">'
@@ -132,6 +146,8 @@ with zipfile.ZipFile(out, 'w') as z:
     for name, text in docs.items():
         z.writestr(name, text, compress_type=zipfile.ZIP_DEFLATED)
     z.writestr('OEBPS/style.css', CSS, compress_type=zipfile.ZIP_DEFLATED)
+    if COVER:
+        z.write(COVER, 'OEBPS/' + COVER.name, compress_type=zipfile.ZIP_STORED)
 
 words = sum(len(re.sub('<[^>]+>', ' ', x).split()) for _, _, _, x, k, _ in items if k == 'chapter')
-print(out, out.stat().st_size, 'bytes;', len([i for i in items if i[4] == 'chapter']), 'chapters;', words, 'words')
+print('version', VERSION + ';', 'cover', (COVER.name if COVER else 'none') + ';', out, out.stat().st_size, 'bytes;', len([i for i in items if i[4] == 'chapter']), 'chapters;', words, 'words')
