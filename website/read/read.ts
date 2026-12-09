@@ -69,6 +69,7 @@ function show() {
     document.title = 'Read — Lightboat'
     page.innerHTML = `<h1 class="read-title">READ</h1>` + (chapters.length
       ? `<ol class="contents">${chapters.map(c => `<li${c.numbered ? '' : ' class="unnumbered"'}>${link(`#${encodeURIComponent(c.slug)}`, c.title)}</li>`).join('')}</ol>`
+        + `<p class="ebook"><a class="chip" href="/lightboat.epub" download="Lightboat.epub">DOWNLOAD EPUB</a></p>`
       : `<p class="empty">No chapters yet.</p>`)
   } else {
     document.title = `${chapter.title} — Lightboat`

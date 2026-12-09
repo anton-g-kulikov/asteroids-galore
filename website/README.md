@@ -12,4 +12,5 @@ One Markdown file a chapter in `website/novel/`, named so that file-name order i
 
 - The chapter's title is its first heading (`# Woken`).
 - What is rendered: headings (`#` to `###`), paragraphs, `*italics*`, `**bold**`, quotes (`>`), lists (`- `), scene breaks (`---`, `***` or `* * *`) and hard line breaks (two spaces or `\` at a line's end). Anything else shows as plain text; HTML is never rendered.
+- The contents page links the whole novel as an ebook, `public/lightboat.epub`. It is a built file, so rebuild it after changing a chapter, from the repo root: `python3 -I website/build_epub.py website/novel website/public/lightboat.epub`. The script puts in the part titles (chapters 1, 7 and 11), and leaves a chapter whose title starts "Epilogue" unnumbered.
 - Each chapter plays the start screen's music by default. A chapter can be given its own soundtrack in `SOUNDTRACKS` in `read/read.ts`.

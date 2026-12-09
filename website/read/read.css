@@ -41,6 +41,12 @@ body { display: block; }
 .contents li.unnumbered a::before { content: ""; }
 .contents a:hover { color: var(--green); }
 .empty { font: 16px var(--mono); color: #93a6b8; }
+.ebook { margin: 40px 0 0; text-align: center; }
+.ebook .chip {
+  display: inline-block; font: 700 13px var(--mono); letter-spacing: 0.08em; color: var(--green); text-decoration: none;
+  padding: 10px 18px; border: 1.5px solid currentColor; border-radius: 999px;
+}
+.ebook .chip:hover { background: rgba(93, 255, 160, 0.1); }
 
 /* The chapter */
 .chapter { font: 19px/1.7 Georgia, "Iowan Old Style", "Times New Roman", serif; color: #e3eaec; }
