@@ -1,16 +1,16 @@
 # The Throat
 
-The four was easy to fly.
+Lightboat-4 was easy to fly.
 
-I had better say it at once, and plainly, because there is no way of saying it that does not cost something. I had passed that boat over since m00n on the ground that it was too quick for me. So it had been, for a pilot an hour awake. It was as narrow as ever and as quick; it answered the grips before I had finished closing them, and after seven hours in the rocks that was what my hands wanted. It went through the field at m05n like a needle through cloth. Gaps that I should have lined the twelve up for, and thought about, it took without my thinking. And where the lines pulled, it slid less, having less of itself to be pulled on.
+I had better say it at once, and plainly, because there is no way of saying it that does not cost something. I had passed that boat over since m00n on the ground that it was too quick for me. So it had been, for a pilot an hour awake. It was as narrow as ever and as quick; it answered the grips before I had finished closing them, and after seven hours in the rocks that was what my hands wanted. It went through the field at m05n like a needle through cloth. Gaps that I should have lined Lightboat-12 up for, and thought about, it took without my thinking. And where the lines pulled, it slid less, having less of itself to be pulled on.
 
-I flew it round a rock that would have had an arc off the eight, and I thought of the three at m02n, in their hollow. Three signals. Four seats. I thought of four names in a column. I do not propose to say more about it than that. I have had a number of years in which to say it to myself.
+I flew it round a rock that would have had a shield off Lightboat-8, and I thought of the three at m02n, in their hollow. Three signals. Four seats. I thought of four names in a column. I do not propose to say more about it than that. I have had a number of years in which to say it to myself.
 
-They called m05n the Throat. Nobody had to explain that to me. It was the last moon before the drill, and everything in the field was going one way: the rocks, the ruling, the long banded pieces with their rails. The squares on the screen were no longer squares anywhere. And there was more of the bright stuff than I had yet seen, small pieces and large, turning, strung out along the lines as though it were being drawn out of something. I did not need to hunt for arcs at m05n. I had only to steer at what shone.
+They called m05n the Throat. Nobody had to explain that to me. It was the last moon before the drill, and everything in the field was going one way: the rocks, the ruling, the long banded pieces with their rails. The squares on the screen were no longer squares anywhere. And there was more of the bright stuff than I had yet seen, small pieces and large, turning, strung out along the lines as though it were being drawn out of something. I did not need to hunt for shields at m05n. I had only to steer at what shone.
 
 What I needed was seats.
 
-The rings were single, as they had been at m04n, and thick on the ground: I had four dots before the orbit was a third gone. Then the block was full. I had flown five moons without once seeing that. With the eight and the twelve there had always been room, and I had come home each time with hollow circles to spare, wishing them filled. Now there were four filled dots, two and two, and the field in front of me was green.
+The rings were single, as they had been at m04n, and thick on the ground: I had four dots before the orbit was a third gone. Then the block was full. I had flown five moons without once seeing that. With Lightboat-8 and Lightboat-12 there had always been room, and I had come home each time with hollow circles to spare, wishing them filled. Now there were four filled dots, two and two, and the field in front of me was green.
 
 I went past them. There was nothing else to be done; the boat takes a suit aboard as it passes, and a boat with no seat takes nothing. I counted five rings on the way to the white one, each beating at its own rate, and brought the boat by every one of them as wide as the rocks would let me. I suppose I did not care to go close.
 
@@ -76,13 +76,13 @@ And then the words that I could by now have said along with it.
 
 "m05n is almost out of range. I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back."
 
-The four was on its rail. It was alone on its rail. I looked at it for a good while.
+Lightboat-4 was on its rail. It was alone on its rail. I looked at it for a good while.
 
 I had sat in that seat and heard those words three times before. Once I had gone and brought back an empty boat. Once I had stayed, and left two. Once I had gone, an hour ago, and I have told what came of it. If there was any teaching to be had from the three together I did not know what it was, and now it was the last boat. A boat that missed the white ring this time would not leave me one fewer. It would leave me a rail with nothing on it, and a ship going home, and a crew at a drill with their hands on a bar until the boats stopped coming.
 
 Against that there were four seats. Not ten: four. The most I could bring out of m05n on one orbit was four of the ten, whatever I did.
 
-By the sums I ought to have stayed. I knew it then. The old man would have nodded.
+By the figures I ought to have stayed. I knew it then. The old man would have nodded.
 
 I could not make it come out that way, and it was not the names this time. It was the man's sentence. Somebody was holding a drill so that there should be time to get people out, and there was time; the ship said so; a little, at the end of one orbit. I did not see how I could sit in a seat and decline to use it.
 
@@ -94,7 +94,7 @@ I could not make it come out that way, and it was not the names this time. It wa
 
 The small screen showed the one boat, and the chart under it. That was all.
 
-"The four," I said.
+"Lightboat-4," I said.
 
 I will not make much of that flight, though it was the best flying I did. I knew at every instant of it that I had one hand I could not answer for. I held the left grip as one holds something that may go off. I took the first four rings I came to, and they were rings, single and green. The block filled. I went on round with ten minutes of the orbit still to fly and nothing to do in them but stay alive and go past people, and I went past six.
 
@@ -110,7 +110,7 @@ I put the boat into it with both hands.
 
 It gave me all three, one after the other, and then it put the list back without being asked. It had grown. There were thirty-four names on it now, in two blocks, and one more by itself at the foot, which was not a night-shift name and had no moon against it. Twelve marks in the lower block. Six without.
 
-I did the sum. I could not have stopped myself; it is the simplest I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, and there would have been no third trip to fly, and I should not have had to watch my own left hand. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
+I worked it out. I could not have stopped myself; it was the simplest problem I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, and there would have been no third trip to fly, and I should not have had to watch my own left hand. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
 
 Fifty-four aboard. I put that against it, as I was to put it against a good deal, and it did not cancel anything.
 

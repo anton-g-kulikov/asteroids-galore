@@ -22,11 +22,11 @@ I had not known until she said it.
 
 She stood there for the rest of that flight and called two more. I have said that in the rocks I was alone with two grips, and at every other moon it was so. Two hours and more before, I had asked a room whether anyone in it could fly, and been ashamed of the asking. It had not come into my head to ask whether anyone could look.
 
-So it was slow work, a dot at a time, across a field that began at the pace m03n had finished at. I had two arcs. I spent one early. Then, a little past the third dot, something small and bright came down the screen toward me, turning, and I did what the ship had said the boat could do. I did not go round it. It is surprisingly hard to steer at a thing after five hours of steering away; I had to tell my hands twice. The boat went through. The bright thing was gone, and there was a second arc on the nose.
+So it was slow work, a dot at a time, across a field that began at the pace m03n had finished at. I had two shields. I spent one early. Then, a little past the third dot, something small and bright came down the screen toward me, turning, and I did what the ship had said the boat could do. I did not go round it. It is surprisingly hard to steer at a thing after five hours of steering away; I had to tell my hands twice. The boat went through. The bright thing was gone, and there was a second shield on the nose.
 
 I laughed. It did not happen again. There was the Corp's cargo, I thought, which I had been paid to carry and had thrown out of the back of the ship not an hour before; and here it was, lying about in the wreck of the Corp's mine for anybody to pick up.
 
-It changed the flying, and not for the easier. Until then there had been one kind of thing on the screen to go to and one kind to keep away from. Now there was a third, which was neither a person nor a rock, and it was never where the people were. I went after two more of them. One I got. The other took me through a gap that I should not have looked at twice with seven people aboard, and I came out of it with the arc I had gone in for and no more. Seven dots, two orbits, two arcs. I took the white ring.
+It changed the flying, and not for the easier. Until then there had been one kind of thing on the screen to go to and one kind to keep away from. Now there was a third, which was neither a person nor a rock, and it was never where the people were. I went after two more of them. One I got. The other took me through a gap that I should not have looked at twice with seven people aboard, and I came out of it with the shield I had gone in for and no more. Seven dots, two orbits, two shields. I took the white ring.
 
 I went aft. I had made up my mind to it at m03n, and there was besides something I wanted to see.
 
@@ -88,17 +88,17 @@ Ines Morrow opened her eyes. "Pell. He's not ours. He was on Halloran's shift. T
 
 2051 nodded. She did not sit down, then or for some hours.
 
-There were thirty-six cradles in that room and thirty-seven people. I saw the sum occur to several of them at once. Before any of them could speak, 0842 had got up from his place at the after end, and taken the blanket off his cradle, and gone through the door in the after wall that I had never seen open. He left the lid up. He did not look at me as he went.
+There were thirty-six cradles in that room and thirty-seven people. I saw several of them count it at once. Before any of them could speak, 0842 had got up from his place at the after end, and taken the blanket off his cradle, and gone through the door in the after wall that I had never seen open. He left the lid up. He did not look at me as he went.
 
 "This ship does not stop," the ship said. "m04n will not stay in range for long."
 
-I went forward and sent the twelve back for the nine.
+I went forward and sent Lightboat-12 back for the nine.
 
 2051 did not come forward with me. Her son was not on that roll, and there was nothing on the screen for her now. I could have asked for another pair of eyes. I had asked that room for one thing already.
 
 It was a different thing, flying with the roll in my head. I had not expected that. A ring is a ring: I had said so of the two at m01n, and it had been true, and it had been the one mercy of that seat. Now there were nine rings out there and I had heard nine names said twice. At every one I came to, in the instant before the dot filled, I caught myself wondering which. Marit Sole. Owen Feeney. They were all single rings, slow, a long way apart. There was no telling. A dot filled, and it was somebody.
 
-I got five. I went after the bright things when they came near, and kept two arcs most of the way, and the field at the end of the second orbit was faster than anything I had yet flown. I was not afraid of it in the old way. That had gone at m02n. What I felt, bringing the twelve into the white ring with five people in it, was what a clerk feels at the end of a column that has come out. It is not a feeling I trust, now.
+I got five. I went after the bright things when they came near, and kept two shields most of the way, and the field at the end of the second orbit was faster than anything I had yet flown. I was not afraid of it in the old way. That had gone at m02n. What I felt, bringing Lightboat-12 into the white ring with five people in it, was what a clerk feels at the end of a column that has come out. It is not a feeling I trust, now.
 
 "Five more aboard," the ship said. "Four signals still on m04n."
 

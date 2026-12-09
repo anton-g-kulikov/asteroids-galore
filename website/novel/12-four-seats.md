@@ -26,7 +26,7 @@ I found her on the little screen, with my eyes, between two rocks: Mirela Stanek
 
 Then I flew, because there was nothing else that would bear thinking of.
 
-It cannot be told as the others were. On the Lantern I had seen a field from above, flat, on a screen as wide as my two arms, and gone round things. Here I had a screen like a book and a body that was being thrown about. The pull was not a line that leaned. It was a hand, in the middle of my back, all the time, pressing me down toward the dark upright thing at the bottom; and across it, as she had told me, was the only way to go. I went across it. I learned in about a minute that the bright pieces, which were everywhere, were as hard as the grey, and that the boat did not care which it hit unless it went into them square. I got an arc back that way. I lost it again before I had finished being pleased.
+It cannot be told as the others were. On the Lantern I had seen a field from above, flat, on a screen as wide as my two arms, and gone round things. Here I had a screen like a book and a body that was being thrown about. The pull was not a line that leaned. It was a hand, in the middle of my back, all the time, pressing me down toward the dark upright thing at the bottom; and across it, as she had told me, was the only way to go. I went across it. I learned in about a minute that the bright pieces, which were everywhere, were as hard as the grey, and that the boat did not care which it hit unless it went into them square. I got a shield back that way. I lost it again before I had finished being pleased.
 
 The white ring came up. It was not like the ship's. It hung quite still in all that moving light, with a great raw piece of the core beside it shining, and the dark inside it was not the dark I knew. The world went slow, and this time I knew whose doing that was.
 
@@ -40,7 +40,7 @@ One aboard. Three seats.
 
 "Go round," said Mirela Stanek, behind me. She said it low, as if he might not hear. "There's three seats."
 
-I went round. I took the bright piece by the ring as I passed, square, and had two arcs to do it on.
+I went round. I took the bright piece by the ring as I passed, square, and had two shields to do it on.
 
 It was faster. I had flown fields that grew faster with each orbit for nine hours, and had thought that I knew what the words meant. On the ship it had meant that things came down a screen more quickly. In the boat it meant weight. The hand in my back leaned harder, and the rocks did not come toward me so much as arrive. The second ring was there before I had looked for one. I went into it because it was in front of me, and the boat went down by the tail.
 
@@ -62,7 +62,7 @@ There were two after that, close together, and the world slowed for them: one hi
 
 The white ring came round the second time.
 
-Three aboard, and the raw piece beside the ring, and the world slow. I had one arc. I could feel, without any instrument, what a third orbit would be: the second had been to the first as the first was to anything I had flown.
+Three aboard, and the raw piece beside the ring, and the world slow. I had one shield. I could feel, without any instrument, what a third orbit would be: the second had been to the first as the first was to anything I had flown.
 
 "Pilot." His voice had changed. There was less of it, and it came in pieces. "You've three. That's three more than I'd have laid money on. It's getting past us here. Go home."
 
@@ -72,7 +72,7 @@ I have told this to the inquiry, and I will tell it the same way here. I do not 
 
 I went round. I cannot tell you which. I have tried for a good many years to find out, and I think now that there is nobody in a position to know.
 
-Of the third orbit I remember less than I should. I remember that I stopped going round things and began going between them. I remember the helmet ringing twice, and the last arc going, and a long time, perhaps as much as a minute, with nothing on the nose at all and the three of them behind me not making a sound. I remember a bright piece, dead ahead, and going into it as square as I have ever done anything, and one arc coming back like a lamp being lit. I remember the count. I could hear it all the time now under everything, twelve people on a word, and it was slower than it had been.
+Of the third orbit I remember less than I should. I remember that I stopped going round things and began going between them. I remember the helmet ringing twice, and the last shield going, and a long time, perhaps as much as a minute, with nothing on the nose at all and the three of them behind me not making a sound. I remember a bright piece, dead ahead, and going into it as square as I have ever done anything, and one shield coming back like a lamp being lit. I remember the count. I could hear it all the time now under everything, twelve people on a word, and it was slower than it had been.
 
 There was a ring. It was on the left, and I went left of a rock to miss the rock, and it was there. I did not choose it. I had not seen another in half an orbit. The boat went down by the tail for the fourth time.
 
@@ -118,7 +118,7 @@ The white ring came round the third time. It stood still, with the light pouring
 
 He did not answer that. I heard the count. I heard it very clearly, twelve voices on one word, and a groan under it that was not a voice, and then the same word again. I have it still. I had come down into that place at the end of ten hours in which a ship had told me how many, and how many, and how many more; and the last count I was given was that one, which had no number in it at all.
 
-The world slowed. I let it. I had four people behind me and one arc in front, and in the pocket of my left arm a photograph that I could feel when I closed the grip.
+The world slowed. I let it. I had four people behind me and one shield in front, and in the pocket of my left arm a photograph that I could feel when I closed the grip.
 
 I put the boat into the ring.
 

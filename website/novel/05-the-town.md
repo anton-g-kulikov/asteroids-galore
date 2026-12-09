@@ -8,7 +8,7 @@ The second was the same. Two beats together, and a third, small and fast, runnin
 
 I had six dots before I saw what I ought to have seen at once, and when I saw it I all but put the boat into a rock. A suit sends at the pulse of whoever is in it. I had read that in the section on shift changes; it is how a ship tells a sleeper from a body. And nobody of eight or nine years old has the pulse of a miner.
 
-I flew the rest of that orbit as though the boat were made of glass, which did it no good at all. I lost an arc to my own care, and another on the way to the seventh dot, a single ring out by itself, beating slow. Twice, among the grey, I passed something small that shone as the boat's own lines shone. I went round both, as I went round everything. One arc. Seven. I took the white ring the second time it came.
+I flew the rest of that orbit as though the boat were made of glass, which did it no good at all. I lost a shield to my own care, and another on the way to the seventh dot, a single ring out by itself, beating slow. Twice, among the grey, I passed something small that shone as the boat's own lines shone. I went round both, as I went round everything. One shield. Seven. I took the white ring the second time it came.
 
 I did not go aft, and this time I can't say that I chose not to. I had my hand on the back of the seat to get up. What stopped me was a sound from the crew deck, coming forward along thirty steps of plating, which I had not heard in two years and had heard for only nine days before that. A child was crying. Then another voice, a child's as well, told it to stop.
 
@@ -66,11 +66,11 @@ She heard that out with her head a little on one side.
 
 I went back for the five. I take no credit for it: there were two full orbits to be had and a boat on the rail, and after m02n I should have liked a reason not to, and could not find one that would stand up.
 
-"The twelve. Recharge it."
+"Lightboat-12. Recharge it."
 
-Thirty-three. Five lots. I knew the figure for that too, without doing the sum: a quarter of a year.
+Thirty-three. Five lots. I knew the figure for that too, without working it out: a quarter of a year.
 
-The field was quicker the second time, and wider, and three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it, and gave an arc to the looking, and at the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of a blue-green piece like a length of bench. I took the white ring.
+The field was quicker the second time, and wider, and three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it, and gave a shield to the looking, and at the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of a blue-green piece like a length of bench. I took the white ring.
 
 "Three more aboard," the ship said. "Two signals still on m03n."
 
@@ -92,7 +92,7 @@ What I had to put against them was soon counted. Two boats, where there had been
 
 "No."
 
-So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the white ring after. One in eight, for two people. Against that I put the twelve. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It did not come near. It was the first sum in those hours that I did properly and then did as it said.
+So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the white ring after. One in eight, for two people. Against that I put Lightboat-12. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It did not come near. It was the first time in those hours that I worked a thing out properly and then did as it said.
 
 I got up, then, and went aft. I had not been in that room since the man at the lock. If I was going to do this I was not going to have the ship say it for me.
 
@@ -116,6 +116,6 @@ And 0842 looked at me down the length of the room. I think he was hearing me say
 
 The manifest has them as a number and a dependant, which is how the registry enters a wife of thirty years. I did not learn any more than that, and I did not try to.
 
-I have left out one thing. Going forward through the crew deck, between the cradles, I counted. I had not meant to. I had been counting the cargo in days ever since the first arc, nineteen to the lot, and had made myself stop; and now, with the old sum put away, I found that I had started on a new one. Thirty lamps lit. Six dark. Six cradles standing open at the after end of the room, with the lids up, and a woman behind me who knew of one person on m04n and could not say how many.
+I have left out one thing. Going forward through the crew deck, between the cradles, I counted. I had not meant to. I had been counting the cargo in days ever since the first shield, nineteen to the lot, and had made myself stop; and now, with the cargo put out of my head, I found that I had started counting something else. Thirty lamps lit. Six dark. Six cradles standing open at the after end of the room, with the lids up, and a woman behind me who knew of one person on m04n and could not say how many.
 
 The small girl had been put down in the cradle nearest the door. It was built for a miner. She took up about a quarter of it.

@@ -2,11 +2,11 @@
 
 m01n had been a bigger moon, and it made a bigger ruin. The spill filled the screen from side to side, and it was moving. I could see that now, having seen m00n: the whole field leaned one way, like grass in a wind, toward something that was not on my chart.
 
-The eight came out slow, on its two arcs, and I was glad of the slowness for about a minute. Then the first green mark came up, and beside it, a little higher on the screen and well over to the other side, a second.
+Lightboat-8 came out slow, on its two shields, and I was glad of the slowness for about a minute. Then the first green mark came up, and beside it, a little higher on the screen and well over to the other side, a second.
 
 Two rigs to every seam. I had said it back to the ship as if I understood it. What it meant in the rocks was two rings at once, a left and a right, and the world slowing as it had slowed for the wormhole, so that I had time to see both and to see that the boat could not reach both. I did not know then who had decided that a boat should give its pilot that long look. I took it for a kindness, or for the opposite. The distance between the two was a little more than the boat could cross in the time. I worked that out by trying, on that first pair, and missing the second ring by the width of the boat, and watching it go off the foot of the screen, pulsing.
 
-After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots and no arcs. The first went on a rock I thought I was clear of. The second went late, to one I never saw, and after that there was nothing on the boat's nose at all. The trainer had been plain about a boat in that state: the next rock is the last. I flew a quarter of an orbit like that, with four people in the seats, and when the white ring came round the second time I went into it.
+After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots and no shields. The first went on a rock I thought I was clear of. The second went late, to one I never saw, and after that there was nothing on the boat's nose at all. The trainer had been plain about a boat in that state: the next rock is the last. I flew a quarter of an orbit like that, with four people in the seats, and when the white ring came round the second time I went into it.
 
 There were ten aboard when the four had their helmets off. None of them knew what they had come home on, and I did not tell them. The lit place at the forward end of the crew deck had grown by four cradles. The people from m00n made room, and found the water for them, and the woman who had told me about cradles took charge of a boy with a burned hand without anyone asking her to. I saw that the ten of them were turning into something that I was not part of. I was the one who went away forward and came back with more.
 
@@ -38,13 +38,13 @@ I looked for 0117. He was sitting where he had sat before, on the edge of his cr
 
 "Then don't say it," 0842 said, without turning his head.
 
-There was a sum to weigh: three people, against the risk to a boat, against a moon I had not seen. I did not weigh anything. A man was standing in front of me who had watched his brother's lamp for six years, and I had been awake for an hour and a half, and saving everyone still seemed to me the thing I had been woken to do. m00n had taught me that it could be done.
+There were things to weigh: three people, against the risk to a boat, against a moon I had not seen. I did not weigh anything. A man was standing in front of me who had watched his brother's lamp for six years, and I had been awake for an hour and a half, and saving everyone still seemed to me the thing I had been woken to do. m00n had taught me that it could be done.
 
 "I'm going back," I said.
 
-"Which boat do you want to send?" the ship said. It did not add the rest; the figures were on the screen. Thirty-eight lots. No arcs on the eight.
+"Which boat do you want to send?" the ship said. It did not add the rest; the figures were on the screen. Thirty-eight lots. No shields on Lightboat-8.
 
-"The eight. Recharge it."
+"Lightboat-8. Recharge it."
 
 Thirty-seven. The nineteen days went after all. I had risked four people to keep them.
 
@@ -54,11 +54,11 @@ Three signals left on m01n, and here were the three, and the world went slow so 
 
 One in the open. Two behind a gate. I could have the one for nothing, or the two for whatever the gate cost. I have gone back to that long second more often than to any other of my life, and it is always the same: I know nothing about them. A ring is a ring. Nobody had told me to count, and nobody needed to. Two is more than one. I had no better rule than that, and I have not found one since.
 
-I went left. The gate took an arc off the boat as I came through, and the two dots filled, and the rust-red piece with its single ring went by on the far side of the screen, well out of reach, and off the foot of it.
+I went left. The gate took a shield off the boat as I came through, and the two dots filled, and the rust-red piece with its single ring went by on the far side of the screen, well out of reach, and off the foot of it.
 
-I thought: next time round. The white ring came up and I let it pass, as I had at m00n, though this time it was not my hands that did it. I meant to. I went round again for the one, faster, and the field had moved. That was the thing I had not understood. The pieces do not keep their places for you. The red piece was not in the open any more, or it was not where I looked for it. I saw a single ring once, a long way off, across a stretch of rock I could not have crossed with ten arcs, and I lost a second arc finding that out.
+I thought: next time round. The white ring came up and I let it pass, as I had at m00n, though this time it was not my hands that did it. I meant to. I went round again for the one, faster, and the field had moved. That was the thing I had not understood. The pieces do not keep their places for you. The red piece was not in the open any more, or it was not where I looked for it. I saw a single ring once, a long way off, across a stretch of rock I could not have crossed with ten shields, and I lost a second shield finding that out.
 
-One arc. Two people. The white ring.
+One shield. Two people. The white ring.
 
 I put the boat into it. I told myself that the count was one, and that I would be going back.
 
@@ -88,7 +88,7 @@ Nobody on the crew deck moved. Twelve people. I counted them without meaning to,
 
 The old man did speak then. He said it quietly, and to me, and I will give him this, that he looked at 0842 while he said it.
 
-"It's a boat for one man. You've a moon coming with more on it than this ship's taken yet. That's the sum. I'm sorry for it."
+"It's a boat for one man. You've a moon coming with more on it than this ship's taken yet. That's the size of it. I'm sorry for it."
 
 "He's alive," 0842 said. "That's his signal. The ship says one signal. That's him breathing." He had not taken his eyes off me. "You went by him."
 
@@ -98,11 +98,11 @@ The old man did speak then. He said it quietly, and to me, and I will give him t
 
 I did not answer that, since it was true. I went forward. I think everyone in the room knew I was going to before I did; the old man had begun shaking his head while I was still standing there. And it was on the way to that third flight, I can date it, that I stopped holding the rail.
 
-"The eight. Recharge it."
+"Lightboat-8. Recharge it."
 
-Thirty-six lots. Two gone now. I did not do the sum in days. I had found by then that I could decline to.
+Thirty-six lots. Two gone now. I did not work it out in days. I had found by then that I could decline to.
 
-One orbit. The boat came out slow, and for once I wished that it would not. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three arcs and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
+One orbit. The boat came out slow, and for once I wished that it would not. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three shields and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
 
 I found him with the orbit nearly gone. A single ring, beating, on red ground, far down on the left of the screen. And as I saw it the world slowed, and it was not for him. It was for the white ring, which had come up at the top of the screen on the right.
 
@@ -112,7 +112,7 @@ I had the long look. I have said what I took it for.
 
 "No."
 
-Left, and I would have him. I was sure of that then and I am sure of it now. I would have had the dot: a man in a seat, in a boat with two arcs, going round a broken moon faster each time with no way off it, until the light in its hull ran down. And the ship gone on, and one boat the fewer for whatever was calling from m02n.
+Left, and I would have him. I was sure of that then and I am sure of it now. I would have had the dot: a man in a seat, in a boat with two shields, going round a broken moon faster each time with no way off it, until the light in its hull ran down. And the ship gone on, and one boat the fewer for whatever was calling from m02n.
 
 Right, and I would have a boat.
 
@@ -144,7 +144,7 @@ He was at the lock. It had not opened. There is no reason to open a lock on an e
 
 It was the first thing anyone on that ship had called me that was not "pilot".
 
-Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours. I did not tell him about the afternoon in the simulator, or that two is more than one. He knew all the sums. He had lived six years under the rule that kept his brother on the other rig.
+Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours. I did not tell him about the afternoon in the simulator, or that two is more than one. He knew all that. He had lived six years under the rule that kept his brother on the other rig.
 
 When he had stopped I went forward.
 
@@ -162,10 +162,10 @@ I sat with my hands in my lap and looked at the screen, where there was nothing 
 
 I had sat an examination on that rule. No mine runs without people, and no Lantern flies without one. I had written it out in a hall, at a numbered desk, and been marked correct. I let it go by; I had no room left for it. I let a good deal go by, in those hours, that was said to me plainly.
 
-Eleven. There were twelve behind me, and two arcs on the eight, and thirty-six lots in the hold.
+Eleven. There were twelve behind me, and two shields on Lightboat-8, and thirty-six lots in the hold.
 
 "Which boat do you want to send?"
 
 I looked at the three of them on the small screen, on their rail, in their lines of light. If I was going to go by people, it would not be for want of somewhere to put them.
 
-"The twelve," I said.
+"Lightboat-12," I said.

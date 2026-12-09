@@ -74,7 +74,7 @@ The old man got to his feet. It took him a little while, and nobody helped him, 
 
 "No," I said. "I haven't."
 
-I think he had expected an argument. He stood a moment with his mouth a little open. I had none to give him; I had been through it all at the seat and he was correct in every particular, and I was not going to stand in front of fifty-four people and tell them that I had found a sum which made it right. There is not one.
+I think he had expected an argument. He stood a moment with his mouth a little open. I had none to give him; I had been through it all at the seat and he was correct in every particular, and I was not going to stand in front of fifty-four people and tell them that I had found a way of counting that made it right. There is not one.
 
 "There's twenty holding that thing," Ines Morrow said. She was sitting on the floor against the wall, with her knees up; there was a mark beside her name, and four of her shift had none. "They held it for us. Seventeen hours. I'd not have had a boat to get into."
 
@@ -86,7 +86,7 @@ It was 0842 who ended it. He was in the doorway of the hold, where he had stood 
 
 "She's not asking," he said. "Can you not hear? She's telling us. She came down here to do it to our faces, same as at the Town." He looked at the old man, not at me. "I've had her wrong once. I'd not want to be the one says she's no right. Let her alone."
 
-"I didn't say she'd no courage," the old man said. "I said she'd no right." He sat down, slowly, on the edge of his cradle, where he had sat since m00n. "It's the same sum as it was. It was always the same sum."
+"I didn't say she'd no courage," the old man said. "I said she'd no right." He sat down, slowly, on the edge of his cradle, where he had sat since m00n. "It's the same as it was. It was always the same."
 
 He never wrote to me, afterwards. I have not held it against him.
 

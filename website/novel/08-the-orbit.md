@@ -2,21 +2,21 @@
 
 "m04n is almost out of range," the ship said. "I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back."
 
-I went. I have to account for that, because an hour and a half earlier, at m03n, with the same words in my ears, I had not gone; and nothing in the sums had altered since except to get worse. There were four where there had been two, and that is something. But the field was faster. I had the same two boats, and beyond m04n there were now eighteen people on a moon I had been told of, who would need a boat with twelve seats a great deal more than m04n had needed it. If the sum at the Town was right, this one was righter.
+I went. I have to account for that, because an hour and a half earlier, at m03n, with the same words in my ears, I had not gone; and nothing in the figures had altered since except to get worse. There were four where there had been two, and that is something. But the field was faster. I had the same two boats, and beyond m04n there were now eighteen people on a moon I had been told of, who would need a boat with twelve seats a great deal more than m04n had needed it. If I had been right at the Town, I was more right now.
 
 I went because I had the list on the screen. I had left two people at m03n without asking who they were, and I have called that cowardice. I saw now that it was also the only way it could have been done. I could not do it with four names in a column in front of me and a mark wanting against each. That is not a reason. I gave it to the inquiry as one, and watched it written down as something else.
 
 "Which boat do you want to send?"
 
-Two arcs on the twelve. Three on the four.
+Two shields on Lightboat-12. Three on Lightboat-4.
 
-I have given this answer already, for m02n, and I know how it sounds a second time. It is what happened. I had not flown the four since m00n, and it had got away from me there, on a slow field, with nothing at stake. A trip of one orbit, with one way back, in a field that pulled, was no place to find out whether I could hold it now. I had flown the twelve five times and knew its width as I knew the width of the seat.
+I have given this answer already, for m02n, and I know how it sounds a second time. It is what happened. I had not flown Lightboat-4 since m00n, and it had got away from me there, on a slow field, with nothing at stake. A trip of one orbit, with one way back, in a field that pulled, was no place to find out whether I could hold it now. I had flown Lightboat-12 five times and knew its width as I knew the width of the seat.
 
 By seats it should have been the other. Anyone can see that. If a boat was to be put at risk for four people, it ought to have been the boat that held four, and not the only one I had that would hold twelve. The ship would have told me so if I had asked it for the counts. I did not ask. I did not think that I was going to lose it. I had brought that boat out of m04n twice in an hour with every seat I went for. I had the feeling of a column that has come out.
 
-"The twelve," I said.
+"Lightboat-12," I said.
 
-One orbit. I flew it as I had flown the last one at m01n, high and wide, for sight; and it went well, which is the hard part to tell. The first ring came up early, in the open, and I took it. Marit Sole, or Anselm Okoro, or Petra Vaughn, or Callum Reyes. The second lay under a housing with rails on it, and I got in and out of there with both arcs. The third was far across, and I gave an arc for it and did not grudge it. Three dots in a block of twelve, before the orbit was two-thirds gone. I remember thinking that I had been right about the boat.
+One orbit. I flew it as I had flown the last one at m01n, high and wide, for sight; and it went well, which is the hard part to tell. The first ring came up early, in the open, and I took it. Marit Sole, or Anselm Okoro, or Petra Vaughn, or Callum Reyes. The second lay under a housing with rails on it, and I got in and out of there with both shields. The third was far across, and I gave a shield for it and did not grudge it. Three dots in a block of twelve, before the orbit was two-thirds gone. I remember thinking that I had been right about the boat.
 
 Then there was nothing for a long way. Grey, and grey. A bright piece that I let go, because it was down a hollow. I began to look for the white ring, and to think that three of four was a thing I could carry.
 
@@ -34,11 +34,11 @@ Eight-tenths of a second is not long. In open space, at m00n, I could have had i
 
 The green ring had gone off the foot of the screen some time before. I had not got that either.
 
-There was no noise. I have said so of the eight, and I say it again because it was the same and it ought not to have been. The eight was destroyed. This was three dots, steady in their block, on a boat with one arc and its lines of light all burning, going on up the screen into the grey as it had gone a hundred times. Nothing was wrong with the picture. I flew it. For some seconds I went on flying it, round a rock, through a gap, carefully, as if there were somewhere to bring it.
+There was no noise. I have said so of Lightboat-8, and I say it again because it was the same and it ought not to have been. Lightboat-8 was destroyed. This was three dots, steady in their block, on a boat with one shield and its lines of light all burning, going on up the screen into the grey as it had gone a hundred times. Nothing was wrong with the picture. I flew it. For some seconds I went on flying it, round a rock, through a gap, carefully, as if there were somewhere to bring it.
 
 Then the grips went slack in my hands.
 
-I had not known that they could. They had gone live under my fingers at m00n and I had never once felt them otherwise with a boat out. They simply stopped being connected to anything. On the screen the twelve held the line I had last given it, and a rock came toward it, and it slid a little, of its own accord, and went by.
+I had not known that they could. They had gone live under my fingers at m00n and I had never once felt them otherwise with a boat out. They simply stopped being connected to anything. On the screen Lightboat-12 held the line I had last given it, and a rock came toward it, and it slid a little, of its own accord, and went by.
 
 The screen showed the rail. There was one boat on it.
 
@@ -124,6 +124,6 @@ I had wanted that for five hours. I had gone over it at every lock and every cou
 
 "m05n is in range, Captain."
 
-On the small screen, under the list, there was one boat on the rail. It was the narrowest of the three, and it sat at the after end where it had sat since m00n, with its three arcs on its nose and its four seats in their little block, two and two. I had looked at it before every flight since, and passed it over.
+On the small screen, under the list, there was one boat on the rail. It was the narrowest of the three, and it sat at the after end where it had sat since m00n, with its three shields on its nose and its four seats in their little block, two and two. I had looked at it before every flight since, and passed it over.
 
 The ship did not ask which boat I wanted to send.

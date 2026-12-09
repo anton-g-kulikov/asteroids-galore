@@ -16,7 +16,7 @@ Then the first rock came down the screen, and it was not in a row.
 
 In the trainer they had come in rows. You could count them. These came as they liked, the large ones slowly, turning, and the small ones fast and from the sides, crossing the gaps I had chosen as I chose them. I went left because the left was open. I went right because the left had closed. I was flying with my shoulders, leaning in a seat that did not move, on a ship that was a long way from the boat and getting further, and my jaw ached afterwards from the way I had held it.
 
-Around the boat's nose on the screen there were three short arcs of light. I knew what those were. The trainer had them. Each was a shield, and each was good for one rock.
+Around the boat's nose on the screen there were three short curves of light. I knew what those were. The trainer had them. Each was a shield, and each was good for one rock.
 
 The first green mark came up on the left, far over. It sat on one of the coloured pieces, a rust-red one, banded, as though it had been turned on a lathe: mined ground, I learned later, the worked floor of the moon, where the people had been standing when it went. Around the piece was a ring of the same green, pulsing. The trainer had no rings in it. Here was the question I had never asked, coming down the screen at me. The ship had told me to ask, not two minutes before, and it did not cross my mind. It was a ring, and a boat would go through it. I had nothing better.
 
@@ -34,9 +34,9 @@ I let it go by. My hands decided that, and told me afterwards.
 
 It was faster. Not by much. By enough that what my hands had learned in the first orbit came a little late each time: a gap taken as it shut, a rock passed so close that I pulled my head back from the screen. The third ring was on a blue-green piece in the thick of it, and I went in for it badly and came out with the dot and without knowing how. The fourth was in the open. Four dots. Half the block.
 
-The rock that took the shield came from the right, low and small, and I never saw it. In the trainer a hit made a noise. Here one of the three arcs went out. Nothing else. A light going out on a screen, without a sound; and my whole body jumped as if the seat had been struck.
+The rock that took the shield came from the right, low and small, and I never saw it. In the trainer a hit made a noise. Here one of the three shields went out. Nothing else. A light going out on a screen, without a sound; and my whole body jumped as if the seat had been struck.
 
-Two arcs. Four people. I did the sum that I was to do so many times in the hours that followed that it wore a groove: what I had, against what it would cost to go round for more. I had no idea what it would cost. That was the trouble with the sum, then and later.
+Two shields. Four people. I weighed what I was to weigh so many times in the hours that followed that it wore a groove: what I had, against what it would cost to go round for more. I had no idea what it would cost. That was the trouble with it, then and later.
 
 The white ring came up again and the rocks slowed, and this time I put the boat into it.
 
@@ -90,9 +90,9 @@ I sat on my hands. It took some minutes. The ship waited.
 
 "The figures are on your screen."
 
-There were three figures. The cargo was counted in lots, and there were thirty-eight. Four of those the ship would keep whatever happened: it made its wormholes out of light0re, and its way home. And one recharge, to put back the arc I had lost, was one lot.
+There were three figures. The cargo was counted in lots, and there were thirty-eight. Four of those the ship would keep whatever happened: it made its wormholes out of light0re, and its way home. And one recharge, to put back the shield I had lost, was one lot.
 
-One in thirty-eight. I did not need the ship for that sum. The commission was paid on the cargo, the cargo was two years, and a thirty-eighth part of two years is nineteen days. Nineteen days of a child's life, already missed, and the pay for them to go into a small curve of light on the nose of a boat, where the next rock I did not see would put it out.
+One in thirty-eight. I did not need the ship to work that out. The commission was paid on the cargo, the cargo was two years, and a thirty-eighth part of two years is nineteen days. Nineteen days of a child's life, already missed, and the pay for them to go into a small curve of light on the nose of a boat, where the next rock I did not see would put it out.
 
 "You're sure it comes off the commission."
 
@@ -100,17 +100,17 @@ One in thirty-eight. I did not need the ship for that sum. The commission was pa
 
 "No. There wouldn't be."
 
-I looked at the two arcs for a while. I was beginning to see how it would go. I had been braced for one great choice, and what came instead were a counter clerk's choices, one after another, each with a price on it in a currency I had not known I was carrying.
+I looked at the two shields for a while. I was beginning to see how it would go. I had been braced for one great choice, and what came instead were a counter clerk's choices, one after another, each with a price on it in a currency I had not known I was carrying.
 
-Then I looked at the rail. There were two signals on m00n. The four sat at the after end, the narrowest of the three, with its three arcs, and it wanted nothing from the cargo. There was no reason to send eight seats for two people.
+Then I looked at the rail. There were two signals on m00n. Lightboat-4 sat at the after end, the narrowest of the three, with its three shields, and it wanted nothing from the cargo. There was no reason to send eight seats for two people.
 
-"The four," I said. "As it is."
+"Lightboat-4," I said. "As it is."
 
 "Lightboat-4 is away."
 
-The second flight was shorter, and it was not the eight. I knew that before the boat was clear of the rail. The four was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its arcs. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
+The second flight was shorter, and it was not Lightboat-8. I knew that before the boat was clear of the rail. Lightboat-4 was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
 
-Three arcs on the four, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking again on the grips, and this time I blamed the boat.
+Three shields on Lightboat-4, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking again on the grips, and this time I blamed the boat.
 
 "Two more aboard," the ship said. "No signals left on m00n."
 
@@ -142,7 +142,7 @@ He told me the rest without my asking, in the way of a man who has spent nine ho
 
 "We'll arrive," I said. "It's thirty-eight days."
 
-"Thirty-eight." He nodded. He turned the cup round in his hands and looked, not at me, but forward, the way the ship was going, where m01n was. He said nothing more. I did not understand until later that he had been doing a sum of his own, and that it was the same as mine.
+"Thirty-eight." He nodded. He turned the cup round in his hands and looked, not at me, but forward, the way the ship was going, where m01n was. He said nothing more. I did not understand until later that he had been counting too: the moons ahead, against his thirty-eight days.
 
 "m01n is in range," the ship said, when I was back in the seat. "The registry lists seven people there: rig crews, two rigs to every seam."
 
@@ -152,13 +152,13 @@ I noticed that it had not asked me whether we answered this one. I noticed, a li
 
 "That is how the Corp lays them out. Which boat do you want to send?"
 
-The figures were on the screen. Three arcs on the four. Three on the twelve. Two on the eight. Thirty-eight lots.
+The figures were on the screen. Three shields on Lightboat-4. Three on Lightboat-12. Two on Lightboat-8. Thirty-eight lots.
 
-Seven people would not go into the four, and I was glad of it. The twelve had all its arcs, and was half as wide again as the boat I knew. That left the eight, on two arcs; and for one lot of the thirty-eight the ship would make them three.
+Seven people would not go into Lightboat-4, and I was glad of it. Lightboat-12 had all its shields, and was half as wide again as the boat I knew. That left Lightboat-8, on two shields; and for one lot of the thirty-eight the ship would make them three.
 
-I did not pay it. I had brought six people off a moon for the price of one arc, and I took that for skill. There were seven people on m01n, and I sent their boat out an arc short to keep nineteen days of pay. I can find no reason for it but the money, and no excuse but that I thought I could fly.
+I did not pay it. I had brought six people off a moon for the price of one shield, and I took that for skill. There were seven people on m01n, and I sent their boat out a shield short to keep nineteen days of pay. I can find no reason for it but the money, and no excuse but that I thought I could fly.
 
-"The eight," I said. "As it is."
+"Lightboat-8," I said. "As it is."
 
 "Lightboat-8 is ready."
 

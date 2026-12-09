@@ -36,7 +36,7 @@ I will set down what I remember, which is not all of it. Ines Morrow said, "Tell
 
 I had been examined on the lightboats. I could have told you their seats and their weights. I had flown them for nine hours and lost two of them, and I had never seen one.
 
-It was small. That was the first thing, and I was not ready for it. On the screen a boat had been the size of my hand, and the rocks the size of my hand, and I had taken my scale from that. The four was about as long as the crew deck was wide. It lay on the rail in a cold narrow space with the ship's side shut beyond it, and it was not drawn in lines of light; it was a dull grey hull like anything else of the Corp's, and the light was in it, in threads, under the skin, as veins are under the skin of a wrist. One could see that it had been made in a works, by people at benches.
+It was small. That was the first thing, and I was not ready for it. On the screen a boat had been the size of my hand, and the rocks the size of my hand, and I had taken my scale from that. Lightboat-4 was about as long as the crew deck was wide. It lay on the rail in a cold narrow space with the ship's side shut beyond it, and it was not drawn in lines of light; it was a dull grey hull like anything else of the Corp's, and the light was in it, in threads, under the skin, as veins are under the skin of a wrist. One could see that it had been made in a works, by people at benches.
 
 There were four seats, two and two, bare shells. Forward of them, in the nose, a fifth place that I had answered a question about: the attendant's station, the Rules call it, for use when a boat must be worked from within. It had two grips and a screen no bigger than a book. I got into it. It fitted me better than the seat had.
 
@@ -82,7 +82,7 @@ It shone. Every other moon had been grey, with a little colour on the worked gro
 
 I did not have to be told what that was.
 
-The boat came out fast. It did not begin slowly, as it had begun at every other moon; it began at about the pace at which m05n had ended, and I felt that in my back and in my teeth. I went across the pull, as she had said, and not against it, and found that it could be done, and found a moment later what it cost to be wrong: a rock the size of the boat went by on the right so close that the helmet rang, and an arc went out on the nose. I had not seen it come.
+The boat came out fast. It did not begin slowly, as it had begun at every other moon; it began at about the pace at which m05n had ended, and I felt that in my back and in my teeth. I went across the pull, as she had said, and not against it, and found that it could be done, and found a moment later what it cost to be wrong: a rock the size of the boat went by on the right so close that the helmet rang, and a shield went out on the nose. I had not seen it come.
 
 Then something green showed on the left of the screen, a long way down; and beyond it, high up, a fork where the bright stuff parted round a great lit piece of the core; and the world went slow.
 

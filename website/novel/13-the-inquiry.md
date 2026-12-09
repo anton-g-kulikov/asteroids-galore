@@ -74,7 +74,7 @@ She took him by both arms. I had once seen a man take a woman so, at a lock, and
 
 The inquiry sat for eleven days, in a warm room, with the Rules open on the table. I had known that it would; I had thought of that room in the first four minutes, at the seat, with my legs shaking. There were three of them. They were not unkind. They had the ship's log, which is every word and every figure, and the record of each flight, and as long as they liked.
 
-They asked me why the eight and not the four. They asked about eight-tenths of a second. They asked by what authority a list had been begun, and the ship had told them that already. They read Section four aloud. They asked me whether I had understood the ship when it gave me the numbers leaving m05n, and I said that I had, and they asked me to say them, and I said them.
+They asked me why Lightboat-8 and not Lightboat-4. They asked about eight-tenths of a second. They asked by what authority a list had been begun, and the ship had told them that already. They read Section four aloud. They asked me whether I had understood the ship when it gave me the numbers leaving m05n, and I said that I had, and they asked me to say them, and I said them.
 
 There is one entry in the log that they spent an afternoon on. It is on the twenty-second day of the run home, and it is four lines long. Something came up. The ship records what, in its own terms, which I do not altogether follow; it records that no rule covered it; and it records what it did, and under that, where a rule's number would go, the words of the only order it had. The three of them could not agree whether a ship with no such order would have done the same. I have read the entry more times than I have read anything. I cannot tell you either.
 
