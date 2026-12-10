@@ -16,7 +16,7 @@ Some have never stopped.
 
 0842 sent a card for two years with his number on it and nothing else. The third year there was a name beside the number, and it was not his own. It is the name I said I would not put down here. I still have not. He has, and has every year since.
 
-The old man never wrote, as I have said. His daughter does. She began in the second year, and I do not know whether he knew of it. The year he died she told me so, on the same kind of card, in four lines, and she has gone on writing.
+The old man never wrote. I have not held it against him. His daughter does. She began in the second year, and I do not know whether he knew of it. The year he died she told me so, on the same kind of card, in four lines, and she has gone on writing.
 
 The small girl is eleven, and does her own, in pencil. She does not remember any of it, and says so. She writes because her father does. She tells me about a dog.
 

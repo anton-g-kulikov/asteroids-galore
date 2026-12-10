@@ -36,6 +36,8 @@ I knew why one in five, as everybody does. With the pilot gone there is nobody i
 
 For two years I had made thousands of decisions a day in my sleep, and nobody counts those, least of all the pilot. In nine hours awake I had made a handful of the other kind, and people had died of some of them. Now fifty-four people would get home, or not, by the first kind. The ship did not need me in the seat. It needed me asleep.
 
+If I went, and lived, I would be on Earth thirty-eight days before the ship, and I would wait out every one of them in dread.
+
 2051 had not moved. I turned the seat a little, to see her. She stood with her arms folded, as she had stood by the door at m03n while I told thirty people that I was leaving her neighbours, and she had the same face.
 
 "I'm not going to tell you he's worth fifty-four," she said. "I can count."
@@ -96,9 +98,7 @@ It was 0842 who ended it. He was in the doorway of the hold, where he had stood 
 
 "I didn't say she'd no courage," the old man said. "I said she'd no right." He sat down, slowly, on the edge of his cradle, where he had sat since m00n. "It's the same as it was. It was always the same."
 
-He never wrote to me, afterwards. I have not held it against him.
-
-I did not ask them. Some of them have said since, kindly, that the ship's company agreed. Nobody agreed. Nobody was asked. I told fifty-four people what I was about to do with their lives, and gave them the odds, and went forward. It is the hardest thing I did in those hours, and I should do it again, and that does not excuse it.
+I did not ask them. Nobody agreed. Nobody was asked. I told fifty-four people what I was about to do with their lives, and gave them the odds, and went forward. It is the hardest thing I did in those hours, and I should do it again, and that does not excuse it.
 
 The thirty steps were very short.
 
