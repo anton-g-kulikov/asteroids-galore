@@ -2,7 +2,7 @@
 
 I had forty minutes, and I used the first of them to go back to the berth.
 
-It stood as I had left it, with the lid up. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The photograph was inside the lid, curled away from it at one corner. I took it down. It came off more easily than I should have liked, after two years. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
+It stood as I had left it, with the lid up and the plug hanging over the rim. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The photograph was inside the lid, curled away from it at one corner. I took it down. It came off more easily than I should have liked, after two years. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
 
 "There is a suit in the locker under the berth, Captain," the ship said. "It has not been worn."
 
@@ -47,6 +47,14 @@ The ship's voice was in the helmet. It was the same voice, and nearer than it ha
 "I can hear you."
 
 "I will open a wormhole ahead of the boat. It will put you into orbit at m06n. The one I leave there will come round once in every orbit, as mine have. It leads to Earth. I can't tell you how many times it will come round. I will be out of range, and the drill is not mine to measure."
+
+"Yours have only ever reached a moon," I said.
+
+"I make mine from what is in the hold. That one will be made from m06n. The core is open, and there is more light0re in it than I could carry in a hundred runs. It will reach Earth for as long as the core lasts."
+
+"Then with more boats I could have sent all twenty home by it."
+
+"No, Captain. It closes behind the first boat through, as they all do. Only a Lantern can open another, and I will be gone."
 
 "And you?"
 

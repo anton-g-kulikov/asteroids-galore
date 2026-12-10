@@ -40,7 +40,7 @@ He gave his name to the ship before he was asked. Abel Tarrant. He had heard abo
 
 He looked at her suit, and the black on it, and seemed to know what she was.
 
-"There's a governor," he said. "You'll know the kind. Made to be worked from a chair, by one man. It's come off its seat. They've rigged bars to it, and it takes a full crew on the bars to hold it back, in turns, and it needs more of them every hour. Can't lock it. Can't leave it. Let go and it runs."
+"There's a brake," he said. "You'll know the kind. Made to be worked from a chair, by one man, but the power's gone. They've put bars on it and they push by hand. Ten on and ten resting, when I left. The lining's wearing, so it takes more every hour. Lock it and it works loose. Can't leave it. Let go and it runs."
 
 "How long can they do that?"
 

@@ -24,9 +24,17 @@ If I stayed in the seat, the ship went home with fifty-four people and its pilot
 
 There is no reading of it that comes out the other way. I looked.
 
-"Why one in five?" I said. "What happens to them?"
+I knew why one in five, as everybody does. With the pilot gone there is nobody in the berth to put the corrections to. The ship can work them out, but it may not choose between them, and the errors grow for thirty-eight days. Four times in five they stay small enough.
 
-"I can't tell you what happens. If I could, there would be a rule for it. Something comes up that no rule covers, and the ship does what a ship does. Four times in five nothing comes up."
+"How bad is the course already?" I said.
+
+"It has nine hours of errors in it, Captain. Nobody has steered since I woke you. If you go back to the berth, you will correct them."
+
+"Can you plug in one of the fifty-four?"
+
+"None of them has a port."
+
+For two years I had made thousands of decisions a day in my sleep, and nobody counts those, least of all the pilot. In nine hours awake I had made a handful of the other kind, and people had died of some of them. Now fifty-four people would get home, or not, by the first kind. The ship did not need me in the seat. It needed me asleep.
 
 2051 had not moved. I turned the seat a little, to see her. She stood with her arms folded, as she had stood by the door at m03n while I told thirty people that I was leaving her neighbours, and she had the same face.
 

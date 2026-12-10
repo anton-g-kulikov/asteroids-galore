@@ -208,7 +208,7 @@ My hands would not keep still, so I sat on them.
 
 "No, Pilot."
 
-I knew that. A Lantern cannot stop or slow between the mine and Earth; it is how a ship goes faster than light at all. It can open a wormhole beside a moon as it goes by, but it goes by too fast to hold one open for long, or from far off. That is why there are boats, and why each moon was ours for so short a time. I had written all of it out in the examination hall. I asked anyway.
+I knew that. A Lantern cannot stop or slow between the mine and Earth; it is how a ship goes faster than light at all. Only a Lantern can open a wormhole, and only near a moon as it goes by. It goes by too fast to hold one open for long, and each one closes behind the first boat through. That is why there are boats, and why each moon was ours for so short a time. I had written all of it out in the examination hall. I asked anyway.
 
 "How long can I sit here, then?"
 

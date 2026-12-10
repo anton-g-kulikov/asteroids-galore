@@ -118,7 +118,7 @@ I went aft again. I told myself it was to see that the two were all right, and t
 
 Six people do not fill a room built for thirty-six. They had taken cradles close together at the forward end, and the lamps were on over those and nowhere else: six cradles marked as taken, and thirty standing open and dark down the room behind them. The two I had just brought were both young, and one of them was crying in the steady, unembarrassed way of someone too tired to stop; the woman had an arm round her. The ship was telling the room where the water was.
 
-A cradle is a shell, tilted back, lined with something that warms, with a lid that comes down. It is the pilot's berth exactly, without the photograph. I said to the woman that it seemed a soft word for the Corp to use. She said it wasn't softness.
+A cradle is a shell, tilted back, lined with something that warms, with a lid that comes down. It is the pilot's berth exactly, without the photograph or the plug. I said to the woman that it seemed a soft word for the Corp to use. She said it wasn't softness.
 
 "You get in," she said, "and somebody else decides when you wake up."
 
