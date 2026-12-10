@@ -26,7 +26,7 @@ export interface OrbitView {
   captainAboard: boolean
   /** Seconds since this lap began (0 at the flight's start), for the arc's reset after a wormhole is missed. */
   sinceLap: number
-  /** Seconds since a wormhole last went by untaken (left the foot of the field); null until one has in this flight. */
+  /** Seconds since a wormhole last went by the boat untaken (its top edge past the boat); null until one has in this flight. */
   sincePassed: number | null
   /** The lap's length in parsecs: the ruler's ticks every 100 pc of it. */
   lapParsecs: number

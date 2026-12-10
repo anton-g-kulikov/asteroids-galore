@@ -38,6 +38,7 @@ All on 2026-12-04, in the owner's words.
   - The counts: "we need to tell how many miners are on each moon before we move to it (from registry or from saved crew telling us)". The registry gives `m00n` to `m03n`. `m04n` is off the registry and no miner can be relied on to be aboard, so the ship counts its suit signals. The saved crew of `m04n` give `m05n`, and the people of `m06n` give their own number.
   - The dead: "I don't like 'I have marked them' about abandoned/dead crew – tell Writer to find a better jargon or verb/noun." They are now entered in the manifest as dead: the word is the story's own, since it ends on the manifest.
   - Shields: "we need to add \"recharge shields\" option above each ship and Lantern should say that operation uses ore", and "We drop 'recharge for free' idea entirely. Recharing becomes a choice, available only until there is an ore on the Lantern. After we dump it and keep the minimum to reach the Earth, the only way to restore shield becomes picking up ore while flying". After the drop: "Lantern shouldn't tell that it will fly infront, no it should advise, that if lightboat would see ore from a broken moon flying among it's debris, it could use it to recharge shields".
+- **On 2026-12-05, no night in space.** Of the Captain's "You've had all night to run the numbers", on the novel's doc: "What night? They are in space...", and "we need to reword that, both here and in the game script". The line now says "hours". "Night shift" stays: it is a shift's name.
 
 Four answers the owner gave before the draft was written:
 
@@ -379,7 +380,7 @@ So the Captain knows four things before choosing, as in version 1: the boat has 
 Going home is the ending [Past the list](#past-the-list) or, with every place taken, [A full ship](#a-full-ship). If the Captain stays:
 
 > **CAPTAIN**
-> You've had all night to run the numbers. What would you do?
+> You've had hours to run the numbers. What would you do?
 
 > **LANTERN**
 > I would follow the rule. There isn't one. That is why the Corp puts a person aboard.

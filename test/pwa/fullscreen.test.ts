@@ -32,7 +32,21 @@ test('FULL-01 installed as an app, the first tap asks for fullscreen, and again 
   }
 })
 
-test('FULL-01 in a browser tab, without the Fullscreen API, or when refused, nothing happens', async () => {
+test('FULL-01 a finger asks when it lifts and a mouse when it presses: the moments the browser takes as a tap', () => {
+  const { e, asked } = env('fullscreen')
+  const keeper = createFullscreenKeeper(e)
+  keeper.pointer('down', 'touch'); keeper.pointer('down', 'pen')
+  expect(asked).toEqual([])                               // a finger down is refused by the browser: not asked
+  keeper.pointer('up', 'touch')
+  expect(asked).toEqual(['ask'])
+  e.fullscreenElement = null
+  keeper.pointer('up', 'mouse')
+  expect(asked).toEqual(['ask'])
+  keeper.pointer('down', 'mouse')
+  expect(asked).toEqual(['ask', 'ask'])
+})
+
+test('FULL-01 in a browser tab, without the Fullscreen API, or when refused, nothing happens; a refusal is not final', async () => {
   const tab = env('browser'); createFullscreenKeeper(tab.e).tap()
   expect(tab.asked).toEqual([])
   const iphone = env('standalone', { enabled: false }); createFullscreenKeeper(iphone.e).tap()
@@ -40,7 +54,7 @@ test('FULL-01 in a browser tab, without the Fullscreen API, or when refused, not
   const refused = env('fullscreen', { refuse: true }); const k = createFullscreenKeeper(refused.e)
   k.tap(); await Promise.resolve(); await Promise.resolve()
   k.tap()
-  expect(refused.asked).toEqual(['ask'])                  // refused once: not pestered on every tap
+  expect(refused.asked).toEqual(['ask', 'ask'])           // back from the home screen the strip returns: the next tap asks again
   const throws = env('fullscreen', { throws: true })
   expect(() => createFullscreenKeeper(throws.e).tap()).not.toThrow()
 })

@@ -189,8 +189,10 @@ export interface StoryFlight {
   wayOutWhenFull: boolean
   /** When the lap in progress began, in the flight's seconds (`levelTime`): the moment its wormhole opened above the field, if one did. */
   lapAt: number
-  /** When a wormhole last went by untaken (left the foot of the field), in the flight's seconds; null until one has. */
+  /** When a wormhole last went by the boat untaken (its top edge past the boat), in the flight's seconds; null until one has. */
   passedAt: number | null
+  /** When the wormhole now in the field opened, in the flight's seconds: a wormhole goes by once. */
+  openedAt: number
   /** Laps whose wormhole has come. */
   gates: number
   /** A moon's third trip: one wormhole only, at the end of the first lap (the owner, 2026-12-05). */
