@@ -24,7 +24,7 @@ She stood there for the rest of that flight and called two more. I have said tha
 
 So it was slow work, a dot at a time, across a field that began at the pace m03n had finished at. I had two shields. I spent one early. Then, a little past the third dot, something small and bright came down the screen toward me, turning, and I did what the ship had said the boat could do. I did not go round it. It is surprisingly hard to steer at a thing after five hours of steering away; I had to tell my hands twice. The boat went through. The bright thing was gone, and there was a second shield on the nose.
 
-I laughed. It did not happen again. There was the Corp's cargo, I thought, which I had been paid to carry and had thrown out of the back of the ship not an hour before; and here it was, lying about in the wreck of the Corp's mine for anybody to pick up.
+I laughed. It did not happen again. Not an hour before, I had thrown twenty-nine lots of ore out of the back of the ship; and now I was chasing through a broken moon after one small piece that nobody had collected.
 
 It changed the flying, and not for the easier. Until then there had been one kind of thing on the screen to go to and one kind to keep away from. Now there was a third, which was neither a person nor a rock, and it was never where the people were. I went after two more of them. One I got. The other took me through a gap that I should not have looked at with seven people aboard, and it cost me a shield. Seven dots, two orbits, two shields. I took the white ring.
 
@@ -68,7 +68,7 @@ I did not ask it why. It followed rules; it had told me so, and it would have fo
 
 "Ines Morrow," the ship said.
 
-It went down the seven of them like that. It asked, and each said a name, and the ship said it back in the same voice in which it gave the counts, so that the name was said twice in that room, once by its owner and once by the ship. Teo Lindqvist. Sal Okafor. Hana Pruitt. Bryn Achebe. Josie Kell, whose mother had not let go of her and gave the name for her. Luc Marchetti. I stood and listened to it. There were thirty people in that room whom I had brought aboard and knew by a number or by nothing, and I had flown by a man whose name I had been told and would not write. These seven had been aboard five minutes.
+It went down the seven of them like that. It asked, and each said a name, and the ship said it back in the same voice in which it gave the counts, so that the name was said twice in that room, once by its owner and once by the ship. Teo Lindqvist. Sal Okafor. Hana Pruitt. Bryn Achebe. Josie Kell, whose mother had not let go of her and gave the name for her. Luc Marchetti. I stood and listened to it. There were thirty people in that room whom I had brought aboard and knew by a number or by nothing. The one name I remembered was 0842's brother's, and I had left him behind. These seven had been aboard five minutes.
 
 "I can give you the other nine," Ines Morrow said. "I've called that roll at the top of every shift for three months."
 

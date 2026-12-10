@@ -34,9 +34,9 @@ One aboard. Three seats.
 
 "That's your way out," Halloran said. He was counting between the words; I could hear the others come in on it. "Pilot. That's it there."
 
-"I've three seats empty."
+"I've got three seats empty."
 
-"And I've twelve backs. Go."
+"And I've got twelve backs. Go."
 
 "Go round," said Mirela Stanek, behind me. She said it low, as if he might not hear. "There's three seats."
 
@@ -48,7 +48,7 @@ It was faster. I had flown fields that grew faster with each orbit for nine hour
 
 "Wren." A man, older, coughing. "Tobias Wren. God. God almighty."
 
-There were two after that, close together, and the world slowed for them: one high and near, on a lit piece in the open; one a long way down the funnel, small, green against the dark thing itself, where I did not think a boat could go and come back. I had all the time I wanted to look at them, and a list at my elbow, and I knew nothing about either. A ring is a ring. I took the near one.
+There were two after that, close together, and the world slowed for them: one high and near, on a lit piece in the open; one a long way down the funnel, small, green against the dark thing itself, where I did not think a boat could go and come back. I had all the time I wanted to look at them, and a list at my elbow, and I knew nothing about either. A ring is a ring. I took the near one, and did not try for both.
 
 "Name?"
 

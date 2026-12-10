@@ -16,6 +16,8 @@ I went past them. There was nothing else to be done; the boat takes a suit aboar
 
 *Whom to pick up when there are more people than seats.* The ship had said that to me at m00n, in the first half-hour, as one of the things it could not decide. It had never come up until m05n, and then I found that there was nothing to decide after all. I took the first four I reached. That was the whole of my judgment in the matter.
 
+I tried to swallow, and my tongue stuck to the roof of my mouth. I had drunk a cup of hot water at m00n, and nothing since.
+
 I went aft. There were forty-two people in the ship by then and the crew deck could not hold them; the door in the after wall stood open, and there was lamplight beyond it, and cold coming through. 0842 was at the lock. So was Ines Morrow. They were standing one on each side of it, not speaking, and I understood that there were now two of them counting the boats in.
 
 Four came through. Bare grey chests; no yellow. Three were of an age with the people from m04n, and went past me to the lit end of the room, where somebody called out a name. The fourth was a man of fifty or more, heavy and slow, with a seamed face and very pale eyes, and on his suit was a square of cleaner cloth where four figures had been.
@@ -96,9 +98,9 @@ The small screen showed the one boat, and the chart under it. That was all.
 
 "Lightboat-4," I said.
 
-I will not make much of that flight, though it was the best flying I did. I knew at every instant of it that I had one hand I could not answer for. I held the left grip as one holds something that may go off. I took the first four rings I came to, and they were rings, single and green. The block filled. I went on round with ten minutes of the orbit still to fly and nothing to do in them but stay alive and go past people, and I went past six.
+I will not make much of that flight, though it was the best flying I did. I was afraid that two green rings would come up together when I had one seat left, and that I should have to choose. They came up one at a time. I took the first four, and the block filled. I went on round with ten minutes of the orbit still to fly and nothing to do in them but stay alive and go past people, and I went past six.
 
-They came up one at a time. I had half expected the picture again: a green ring low on the left and the white one high on the right, kept for me. It was not like that. The last of the six went by early, on a long grey piece with rails, and after it there was a clear run of rock and bright stuff and bent lines, and then the white ring by itself in the middle of the screen. The world slowed. There was nothing on the left at all.
+The last of the six went by early, on a long grey piece with rails, and after it there was a clear run of rock and bright stuff and bent lines, and then the white ring by itself in the middle of the screen. There was nothing to choose.
 
 I put the boat into it with both hands.
 
@@ -110,7 +112,7 @@ I put the boat into it with both hands.
 
 It gave me all three, one after the other, and then it put the list back without being asked. It had grown. There were thirty-four names on it now, in two blocks, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
 
-I worked it out. I could not have stopped myself; it was the simplest problem I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, and there would have been no third trip to fly, and I should not have had to watch my own left hand. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
+I worked it out. I could not have stopped myself; it was the simplest problem I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, and there would have been no third trip to fly, and nobody left behind. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
 
 Fifty-four aboard. I put that against it, as I was to put it against a good deal, and it did not cancel anything.
 

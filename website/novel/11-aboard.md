@@ -72,7 +72,7 @@ And I saw the Lantern.
 
 The little screen showed it astern, and I looked, because I had lived in it for two years and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the hold's great doors standing a little open down one side where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
 
-It did not stop. It drew away from the boat as it had drawn away from seven moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: one of the four that get home, or the one that does not. It looked like a ship.
+It did not stop. It drew away from the boat as it had drawn away from six moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: one of the four that get home, or the one that does not. It looked like a ship.
 
 Then the white ring opened in front of me, and it was not a ring on a screen, and I put the boat into it with both hands.
 
@@ -88,7 +88,7 @@ Then something green showed on the left of the screen, a long way down; and beyo
 
 I sat in it and understood.
 
-There was no ship. The ship was gone, behind a wormhole that led one way; it had told me so itself, and that I should not hear it. Nothing was slowing that field for me. I had taken it, all that time, for something that was done for me. It was not a kindness and it was not the opposite. It was what I did when there were two ways to go. It had been mine every time: at the first white ring, at the two green ones at m01n, at m04n. Eight-tenths of a second, in the middle of all the time in the world.
+There was no ship. The ship was gone, behind a wormhole that led one way; it had told me so itself, and that I should not hear it. Nothing was slowing that field for me. I had taken it, all that time, for something that was done for me. It was only what I did when there were two ways to go. It had been mine every time: at the first white ring, at the two green ones at m01n, at m04n. Eight-tenths of a second, in the middle of all the time in the world.
 
 I took the left. The world came back up to speed.
 

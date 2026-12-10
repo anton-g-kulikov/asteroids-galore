@@ -26,13 +26,13 @@ I knew it at once. One does not forget the arrangement. A green ring low on the 
 
 And I knew the answer. I had worked it out once already, at speed, with nothing to go by, and had been called a name for it and had lived with it for five hours, and it was right. Right, and I would have a boat, and three people in it. Left, and I should have four people in a boat that was going nowhere. There was nothing to decide. I had only to do again what I had done before.
 
-But this time I had four names in front of me.
+But this time I had four names in front of me, and I would not choose. I thought that I could have both: go left, take the fourth, and come round hard for the white ring with nobody left behind. I had worked out at m01n that it could not be done. But I was flying well, and this time I believed that it could.
 
-The record has it at eight-tenths of a second. The left grip closes; the boat's nose comes round toward the green; and then the right grip, hard, and held. I have heard it described, by a man reading from a page in a warm room, as a control input not consistent with the pilot's stated intention. I do not have a better description. I did not decide to go left. I did not decide anything. I looked at a ring that was one of four names, and my hand shut.
+The record has it at eight-tenths of a second. I closed the left grip and the nose came round toward the green, and I felt the boat begin to slide. If I went on, I should never get back up. I let the green ring go and closed the right grip, hard, and held it. I have heard it described, by a man reading from a page in a warm room, as the pilot hesitating between two rings. I did not hesitate. I went for both.
 
 Eight-tenths of a second is not long. In open space, at m00n, I could have had it back. At m04n the lines ran down to the left, that way, toward the hollow where the green ring was; and a boat that has once begun to slide goes on sliding while you ask it not to. I had the right grip against the stop. The nose came back. The white ring grew, and came on, and I saw the dark inside it that was not the same as the dark outside, and it went by on the right of the screen at about the width of the boat.
 
-The green ring had gone off the foot of the screen some time before. I had not got that either.
+The green ring had gone off the foot of the screen some time before. I had tried for both and got neither.
 
 There was no noise. I have said so of Lightboat-8, and I say it again because it was the same and it ought not to have been. Lightboat-8 was destroyed. This was three dots, steady in their block, on a boat with one shield and its lines of light all burning, going on up the screen into the grey as it had gone a hundred times. Nothing was wrong with the picture. I flew it. For some seconds I went on flying it, round a rock, through a gap, carefully, as if there were somewhere to bring it.
 

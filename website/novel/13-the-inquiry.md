@@ -24,7 +24,7 @@ There was someone behind her knee.
 
 It was the size of the one on the ship: it came up to about the arm of a seat. It had Robin's hair. It held on to her trouser leg with one hand and looked at me round it, with interest, as one looks at whoever has come to the door; and then it looked at the car, which was better.
 
-I had known. I had seen one that size take hold of the left-hand grip, and had been told by its want of interest all that I was now being told again. It was no help. I got down on the step, to be of a height, and said its name, which I had said a great many times to a photograph. It went further behind the leg.
+I had known. I had seen a girl that size at m03n, and she had not known me either. It was no help. I got down on the step, to be of a height, and said its name, which I had said a great many times to a photograph. It went further behind the leg.
 
 "Give it a week," Robin said. Her voice was not steady. "It took a week to get used to the man who reads the meter."
 
@@ -74,7 +74,7 @@ She took him by both arms. I had once seen a man take a woman so, at a lock, and
 
 The inquiry sat for eleven days, in a warm room, with the Rules open on the table. I had known that it would; I had thought of that room in the first four minutes, at the seat, with my legs shaking. There were three of them. They were not unkind. They had the ship's log, which is every word and every figure, and the record of each flight, and as long as they liked.
 
-They asked me why Lightboat-8 and not Lightboat-4. They asked about eight-tenths of a second. They asked by what authority a list had been begun, and the ship had told them that already. They read Section four aloud. They asked me whether I had understood the ship when it gave me the numbers leaving m05n, and I said that I had, and they asked me to say them, and I said them.
+They asked me why Lightboat-8 and not Lightboat-4. They asked about eight-tenths of a second at m04n. They asked by what authority a list had been begun, and the ship had told them that already. They read Section four aloud. They asked me whether I had understood the ship when it gave me the numbers leaving m05n, and I said that I had, and they asked me to say them, and I said them.
 
 There is one entry in the log that they spent an afternoon on. It is on the twenty-second day of the run home, and it is four lines long. Something came up. The ship records what, in its own terms, which I do not altogether follow; it records that no rule covered it; and it records what it did, and under that, where a rule's number would go, the words of the only order it had. The three of them could not agree whether a ship with no such order would have done the same. I have read the entry more times than I have read anything. I cannot tell you either.
 
@@ -82,7 +82,7 @@ This is what they found. The numbers said go home, and the pilot stayed. The Lan
 
 They did not say that I was wrong. They did not say that I was right.
 
-I have turned that over as I have turned over the rest, and I have come to think that they had it exactly. It is not a refusal to answer. It is the answer.
+I have turned that over as I have turned over the rest, and I have come to think that they had it exactly.
 
 The next Lantern on that highway went through two days behind us, outward bound, with its hold empty. Its pilot was not woken. There was nothing to wake anyone for: it logged no call, from any moon. The Corp's registry now lists no mines in that system. It is the only time I have known it to be right.
 

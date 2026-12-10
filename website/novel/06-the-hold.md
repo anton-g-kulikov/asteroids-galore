@@ -136,7 +136,7 @@ There was the other half of it, and I looked at that too, because he had made me
 
 "Open the hold," I said.
 
-The old man took his hand off the screen.
+The old man had been leaning on the edge of the small screen all this time. He straightened up.
 
 "That's not only yours," he said.
 

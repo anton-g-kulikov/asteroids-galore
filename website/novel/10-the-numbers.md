@@ -34,7 +34,7 @@ There is no reading of it that comes out the other way. I looked.
 
 "I know you can."
 
-"I'd be on the ship. You understand that. I heard the number, and it's my number too if you go." She unfolded her arms and did not seem to know what to do with her hands. "I'll take it. I can say that for one person. I can't say it for the rest, and I shan't try."
+"I'd be on the ship. You understand that. I heard the number, and it's my number too if you go." She unfolded her arms and did not seem to know what to do with her hands. "I'll take it. I can say that for one person. I can't say it for the rest, and I won't try."
 
 "You're asking me to go."
 
@@ -100,7 +100,7 @@ I have been asked why. I was asked by the inquiry, across a table, and I gave an
 
 It was not the boy. I should like it to have been; it would be a better story, and his mother deserved it. It was not the twenty, either, as twenty: I had left ten people on four moons by then, some of them by a decision made sitting down, and I had no right to say now that people must not be left. It was what Abel Tarrant had said. I had been spending their time since m00n. Every count the ship had given me, every dot, the fifty-four themselves, had been got in hours that those people made with their hands on a bar, without knowing whether anyone was using them. And when they did learn that I was, the one thing they had said to me was *don't come*.
 
-I could not make that into a number. I tried. I could see no way of going home on it.
+I could not make that into a number. I tried. And I did not see how I could go home after it.
 
 And I thought of the child, last, as I am putting it last. Not of what I should lose. I had the photograph, and I knew now what two years old looked like, and I knew that it would not know me. If I did not come back, the child would only have lost a stranger. I told myself that. It was true, and it was no help whatever.
 
