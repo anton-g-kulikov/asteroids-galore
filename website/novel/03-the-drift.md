@@ -26,7 +26,7 @@ I had asked that at m00n without knowing why. This time I knew why, and I asked 
 
 He said his brother's name. I heard it a great many times in the hour that followed, and I am not going to put it down here; it is his to say. I can give the number, because he gave it to me himself, as though it proved something, and I suppose it did. 0843. They had signed with the Corp on the same morning, and the younger had been behind him in the line.
 
-"They don't put family on the one rig," he said. "It's a rule. So if a rig goes, it's not the same people losing twice. So he's on the other one. Three hundred metres off, the far side of the seam, for six years. I could see his lamp."
+"They don't put family on the same rig," he said. "It's a rule. So if a rig goes, it's not the same people losing twice. So he's on the other one. Three hundred metres off, the far side of the seam, for six years. I could see his lamp."
 
 "This ship does not stop," the ship said. "m01n will not stay in range for long."
 

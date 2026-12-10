@@ -32,7 +32,7 @@ A woman had come up behind her, fifty or so and broad, with grey in her hair and
 
 "How old is she?"
 
-"Two in the spring. Whatever spring is, out here." She looked at me a little more closely. "You've one."
+"Two in the spring. Whatever spring is, out here." She looked at me a little more closely. "You've got one of your own."
 
 "About that size. I'm told."
 
@@ -46,7 +46,7 @@ She did not ask what I meant by that. She had been carried by Lanterns, and knew
 
 I must have looked as I felt, because she went on without being asked.
 
-"It's only what they're called. It's nothing to do with hours. It's the ones the Corp takes on without a number: no contract, half the rate, and the work nobody with a number will sign for. Grown children from the Town, most of them. Three months back the whole lot were sent down the chain. To m04n, we were told."
+"It's only what they're called. It's nothing to do with hours. They're the ones the Corp takes on without a number. They get half our rate and no contract. When there's a job none of us will sign for, it goes to them. Most of them are our own children, grown up. Three months back the whole lot were sent down the chain. To m04n, we were told."
 
 "How many?"
 
@@ -102,7 +102,7 @@ I told them. I said that there were two signals left, and that the ship could op
 
 Nobody spoke for a while. A child asked something and was hushed.
 
-"It'll be the two from the pump house," a man said at last. He was the father of the small girl; he had her asleep against his shoulder, and both his hands were bound. He did not say it to me. "He'd not have left her. And she can't walk far."
+"It'll be the two from the pump house," a man said at last. He was the father of the small girl; he had her asleep against his shoulder, and both his hands were bound. He did not say it to me. "He wouldn't have left her. And she can't walk far."
 
 I had not asked who they were. That was cowardice. I had asked for names at m00n and let them go; I had been given a name at m01n a great many times. I did not want these. He gave me the pump house instead, and a woman who could not walk far, and I have them still.
 

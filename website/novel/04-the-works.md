@@ -40,7 +40,7 @@ The chart was a strip along the foot of the small screen, under the boats, and I
 
 "How do you know?" I said.
 
-"We built the head for it. Three years back." She tipped her chin aft, at the eight new people, or at what had been under their feet twelve hours before. "The crates went out marked m06n. I asked where that was, and I was told to crate it. A head that size isn't for taking ore off a seam. It's for going down. They've a rating, those drills, for how deep a moon will stand. Somebody signed for more."
+"We built the head for it. Three years back." She tipped her chin aft, at the eight new people, or at what had been under their feet twelve hours before. "The crates went out marked m06n. I asked where that was, and I was told to crate it. A head that size isn't for taking ore off a seam. It's for going down. Those drills are rated for how deep a moon will stand. Somebody signed for more."
 
 "And these lines."
 
@@ -198,8 +198,32 @@ Nobody answered. The ship let the quiet go on for longer than I could have.
 
 "It is entered as a rating." And then, since it was the same matter: "It would have made no difference to the log. Whoever held the grips, the flight would be under your name."
 
+My hands would not keep still, so I sat on them.
+
+"Can you slow down?" I said.
+
+"No, Pilot."
+
+"A little?"
+
+"No, Pilot."
+
+I knew that. A Lantern cannot stop or slow between the mine and Earth; it is how a ship goes faster than light at all. It can open a wormhole beside a moon as it goes by, but it goes by too fast to hold one open for long, or from far off. That is why there are boats, and why each moon was ours for so short a time. I had written all of it out in the examination hall. I asked anyway.
+
+"How long can I sit here, then?"
+
+"As long as you like. But m03n is going by, and each minute you wait is one less to fly in."
+
+I looked at the chart. Three of the marks were behind us. I had asked the ship at m01n how far this went, and it had told me: four moons with crews, m00n to m03n. I counted them again to be sure.
+
+"So m03n is the last," I said. "The last with people on it."
+
+"It is the last in the registry with a crew."
+
+One more, then. I could not have flown four more. I thought that I could fly one. Twelve people, and then I could take my hands off the grips, and nobody would ask me for anything until Earth. One more. I said it to myself until my breathing slowed, and when I took my hands out from under me they had nearly stopped.
+
 "Lightboat-12. Recharge it."
 
 Thirty-four. Four lots in three hours. I no longer turned them into days, and knew the figure all the same.
 
-Before the grips went live I looked at the chart. Seven marks on a wire, and the ship's own mark creeping beneath them, coming up on the fourth. The seventh stood at the far end, where the registry had nothing. The rocks leaned toward it, and the lines, and any boat I sent would slide toward it a little further at every moon; and the ship, which does not stop, was going there.
+Before the grips went live I looked at the chart again. Seven marks on a wire, and the ship's own mark creeping beneath them, coming up on the fourth. The seventh stood at the far end, where the registry had nothing. The rocks leaned toward it, and the lines, and any boat I sent would slide toward it a little further at every moon; and the ship, which does not stop, was going there.

@@ -124,6 +124,6 @@ Another silence. The count went on behind him.
 
 "Is Jonah Pell on a bar?"
 
-"I've not called a roll since the gantry. I've had my hands full." He was breathing between the words. "Which is it you've come for, pilot? Him, or four?"
+"I haven't called a roll since the gantry. I've had my hands full." He was breathing between the words. "Which is it you've come for, pilot? Him, or four?"
 
 I did not answer. The green ring was coming up on the left, beating single, each beat a person's heart. I had a list on a screen the size of a book with twenty names on it, and no way on earth of putting one of them to that ring.

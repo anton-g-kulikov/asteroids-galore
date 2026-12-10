@@ -18,7 +18,7 @@ She shouted it, by my ear, and I had the boat over before I knew what I had been
 
 I had not known until she said it.
 
-"I'll look down it, then."
+"Then I'll watch that side for you."
 
 She stood there for the rest of that flight and called two more. I have said that in the rocks I was alone with two grips, and at every other moon it was so. Two hours and more before, I had asked a room whether anyone in it could fly, and been ashamed of the asking. It had not come into my head to ask whether anyone could look.
 
@@ -80,7 +80,7 @@ So they were on a list before they were on a boat. I had not thought of that whe
 
 "Jonah Pell," she said.
 
-Ines Morrow opened her eyes. "Pell. He's not ours. He was on Halloran's shift. They went on down the chain before we were ever sent here: m05n, or the drill itself. I couldn't tell you which."
+Ines Morrow opened her eyes. "Pell. Not ours. Halloran's shift. They went on down the chain before we were sent here, to m05n or to the drill itself. I don't know which."
 
 "Was he well?"
 

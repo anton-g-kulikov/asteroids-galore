@@ -38,7 +38,7 @@ There is no reading of it that comes out the other way. I looked.
 
 "You're asking me to go."
 
-"I'm his mother. I've asked at every moon. I'm not going to stop at the last." She looked at the chart, at the bead on the end of the wire. "He stayed with his shift. He'd a place on the boat and he gave it back. I told him to wait for a number, and he wouldn't wait, and I've been angry with him three months. I'd like the chance to go on being angry."
+"I'm his mother. I've asked at every moon. I'm not going to stop at the last." She looked at the chart, at the bead on the end of the wire. "He stayed with his shift. He had a place on the boat and he gave it back. I told him to wait for a number, and he wouldn't wait, and I've been angry with him three months. I'd like the chance to go on being angry."
 
 She did not say please. It was honest asking. She knew exactly what it was worth against the other side and she put it on the scale anyway, with her own life beside it, and did not pretend that it weighed more than it did.
 
@@ -76,15 +76,15 @@ The old man got to his feet. It took him a little while, and nobody helped him, 
 
 I think he had expected an argument. He stood a moment with his mouth a little open. I had none to give him; I had been through it all at the seat and he was correct in every particular, and I was not going to stand in front of fifty-four people and tell them that I had found a way of counting that made it right. There is not one.
 
-"There's twenty holding that thing," Ines Morrow said. She was sitting on the floor against the wall, with her knees up; there was a mark beside her name, and four of her shift had none. "They held it for us. Seventeen hours. I'd not have had a boat to get into."
+"Twenty people are holding that thing," Ines Morrow said. She was sitting on the floor against the wall, with her knees up; there was a mark beside her name, and four of her shift had none. "They held it seventeen hours for us. Without them there'd have been no boat for me to get into."
 
-"Halloran told her not to come," Abel Tarrant said heavily. "Twice, from what I hear. He'd tell her again. He put eighteen of us in a boat so there'd be eighteen got home, and he'd not thank anyone for staking us to fetch him." He looked up at me from under his brows. "I'm not saying don't. I'm saying that's what he'd say."
+"Halloran told her not to come," Abel Tarrant said heavily. "Twice, from what I hear. He'd tell her again. Put eighteen of us in a boat so eighteen would get home. He won't thank anyone for staking us to fetch him." He looked up at me from under his brows. "Not saying don't. I'm saying that's what he'd say."
 
 The father of the small girl said nothing at all. He had her on his knee, awake now, and he put his bound hand over the back of her head and looked at me across it, and I have not forgotten that either.
 
 It was 0842 who ended it. He was in the doorway of the hold, where he had stood in other doorways.
 
-"She's not asking," he said. "Can you not hear? She's telling us. She came down here to do it to our faces, same as at the Town." He looked at the old man, not at me. "I've had her wrong once. I'd not want to be the one says she's no right. Let her alone."
+"She's not asking," he said. "Can't you hear? She's telling us. She came down here to say it to our faces, like she did at the Town." He looked at the old man, not at me. "I got her wrong once. I'm not going to be the one who says she's got no right. Leave her alone."
 
 "I didn't say she'd no courage," the old man said. "I said she'd no right." He sat down, slowly, on the edge of his cradle, where he had sat since m00n. "It's the same as it was. It was always the same."
 

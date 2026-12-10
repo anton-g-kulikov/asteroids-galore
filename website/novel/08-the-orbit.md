@@ -82,7 +82,7 @@ It was 0842. He had come up from the hold, and the cold of it was still on him; 
 
 "No."
 
-"I've stood at that lock for every boat since ours. I couldn't tell you why. Counting them in." He was quiet a moment. "I know what it is when it doesn't open."
+"I've stood at that lock for every boat since ours. I don't know why. Counting them in." He was quiet a moment. "I know what it is when it doesn't open."
 
 I said nothing. There was nothing of mine that he had not already had from me, at that lock, five hours before.
 
@@ -90,7 +90,7 @@ I said nothing. There was nothing of mine that he had not already had from me, a
 
 "You did."
 
-"I've been saying it over, back there. She found him and she took the hole. I'd it by heart." I heard him shift his feet. "I wanted you to go left for him. I'd have had you do it, and thanked you. And he'd be where those three are. In a seat. Going round." He stopped, and began again. "That's what I was asking you for. I didn't know it was that. I thought I was asking you to save him."
+"I've been saying it over and over, back there. She found him and she took the hole. I had it by heart." I heard him shift his feet. "I wanted you to go left for him. I'd have thanked you for it. And he'd be where those three are. In a seat. Going round." He stopped, and began again. "That's what I was asking you for. I didn't know it was that. I thought I was asking you to save him."
 
 "I didn't know it either," I said. "I knew I'd lose the boat with him in it. I'd never seen it happen."
 
@@ -118,7 +118,7 @@ He did not ask what I meant. He had been at the lock; I daresay the whole of the
 
 He breathed out. I had not turned round, and I did not turn round then; I think he would not have wished it.
 
-"It's cold back there," he said, in a different voice, "but it holds air. She's a line of lamps up, and we've the packing off the walls to lie on. There's room for the next lot." And he went aft.
+"It's cold back there," he said, in a different voice, "but there's air. 1263 has put up a row of lamps. We pulled the packing off the walls to lie on. There's room for the next lot." And he went aft.
 
 I had wanted that for five hours. I had gone over it at every lock and every count: what he had called me, and whether he had it right. And it came in the one hour when it was of no use to me. He had come forward to tell me that I had been right at m01n. I had just proved it, by going left and losing three people, and I would have given a great deal to have been wrong.
 

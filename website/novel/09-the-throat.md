@@ -22,7 +22,7 @@ Four came through. Bare grey chests; no yellow. Three were of an age with the pe
 
 He saw me look at it.
 
-"I'd a number once," he said. "They gave it to someone else."
+"Had a number once," he said. "They gave it to someone else."
 
 He gave his name to the ship before he was asked. Abel Tarrant. He had heard about the list in the time it took to get a helmet off.
 
@@ -38,11 +38,11 @@ He gave his name to the ship before he was asked. Abel Tarrant. He had heard abo
 
 He looked at her suit, and the black on it, and seemed to know what she was.
 
-"There's a governor," he said. "You'll know the kind. It was made to be worked from a chair, by one. It's off its seat. They've rigged bars to it, and it takes a full crew on the bars to keep it back, turn and turn about, and it wants more every hour. You can't lock it. You can't leave it. Let go and it's away."
+"There's a governor," he said. "You'll know the kind. Made to be worked from a chair, by one man. It's come off its seat. They've rigged bars to it, and it takes a full crew on the bars to hold it back, in turns, and it needs more of them every hour. Can't lock it. Can't leave it. Let go and it runs."
 
 "How long can they do that?"
 
-"Halloran said till the boats stopped coming." He rubbed his face. "That's who you'll have heard, if you heard anyone. He's a voice that carries."
+"Halloran said till the boats stopped coming." He rubbed his face. "That's who you heard, if you heard anyone. Got a voice that carries."
 
 I had not told anyone aft about the voice. The ship must have; or they had all heard it, in their suits, for hours, before I ever did.
 
@@ -50,11 +50,11 @@ I had not told anyone aft about the voice. The ship must have; or they had all h
 
 She was at my elbow. I had not seen her come down the room. Abel Tarrant turned his pale eyes on her and took his time.
 
-"You'll be his mother. He's the look of you." He nodded slowly. "Pell was on the bars. Halloran told our shift off for the boat, the eighteen of us, and said the rest would hold; and there was a place over, and he offered it to the boy, being the youngest. The boy said he'd as soon stay with his own shift." He looked at her a moment longer. "I told him he was a fool. I'd tell him again."
+"His mother? He looks like you." He nodded slowly. "Pell was on the bars. Halloran picked our shift for the boat, the eighteen of us, and said the rest would hold. There was one place over. He offered it to the boy, as the youngest. The boy said he'd stay with his own shift." He looked at her a moment longer. "Told him he was a fool. I'd tell him again."
 
 "He's alive."
 
-"He was alive seventeen hours ago, with both hands on a bar. That's all I can say for anybody down there."
+"He was alive seventeen hours ago, with both hands on a bar. Can't say more than that for anybody down there."
 
 She did not thank him. She turned and looked at me, and it was the look she had given me at m03n, with somebody's child on her arm, when she had asked whether the ship was going on. She did not ask it again. I had told her then that I would have the answer when we got there, and she was a person who could wait.
 

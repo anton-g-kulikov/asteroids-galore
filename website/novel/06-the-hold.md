@@ -2,7 +2,7 @@
 
 "That is every crewed moon in the registry," the ship said.
 
-I had not known how much I wanted to hear a sentence like that one. It had a floor in it. For five hours I had been handed one moon after another, each as it came into range, each with its figure, and nobody had told me how many there were to be. Now something had been counted to the end. Every crewed moon: four of them, called and answered. I let my hands come off the grips and lie on my knees, and I remember the plain animal comfort of it, like getting a boot off.
+I had been waiting for that sentence since m02n. For five hours I had been handed one moon after another, each as it came into range, each with its figure, and I had told myself that four would be the end of it. Every crewed moon: four of them, called and answered. I let my hands come off the grips and lie on my knees, and I remember the plain animal comfort of it, like getting a boot off.
 
 "The next Lantern on this highway passes here in two days."
 
@@ -46,29 +46,29 @@ Half an hour was longer than I had ever sat in that seat with nothing to fly, an
 
 A young man was on his feet between the cradles. He was one of the two I had brought off m00n in Lightboat-4, and he was shaking as I had shaken.
 
-"I'm not ashamed of it," he said. "I'm frightened. I've been frightened since the floor went, and it's not stopped. I want to go home. There's a ship two days behind us. It said so. Let that one fetch them."
+"I'm not ashamed of it," he said. "I'm frightened, all right? I've been frightened since the floor went and it hasn't stopped. I want to go home. There's a ship two days behind us, it said so. Let that one get them."
 
-"And if it won't?" That was a woman from the Town, whom I knew only as one of the ten. "Mine went with the night shift. She's seventeen. Would you have had this one go by you, when you were on your rock?"
+"And if it won't?" That was a woman from the Town, whom I knew only as one of the ten. "My girl went with the night shift. She's seventeen. Would you have wanted this ship to go by you, when you were on your rock?"
 
 "It didn't go by me."
 
 "No. It didn't."
 
-"You don't know she's there," a man said, from one of the m02n crews. "None of you know that. Sent down the chain is all you were told."
+"You don't know she's there," a man said, from one of the m02n crews. "None of you know that. All you were told was 'down the chain'."
 
 "I know she's not here."
 
-"She's lost a boat." It was the young man again; he could not leave it. "Three people in it. And then she asks could any of us fly the thing. You all heard. That's who you want to send down there for your girl."
+"She lost a boat." It was the young man again; he could not leave it. "With three people in it. And then she asks if any of us can fly the thing. You all heard her. That's who you want to send down there for your girl?"
 
 Nobody answered that. I should not have known how to.
 
-"I've neighbours' children on that shift," the father of the small girl said. He was sitting with his bound hands on his knees, and he spoke to them. "I've carried some of them on my back. And I'd say home. I'm sorry for it. Mine's asleep in that cradle and theirs aren't, and I'd say home."
+"There are neighbours' children on that shift," the father of the small girl said. He was sitting with his bound hands on his knees, and he spoke to them. "I've carried some of them on my back. And I say home. I'm sorry, but I do. Mine is asleep in that cradle and theirs aren't, and I say home."
 
 It went on. I could not tell you how the thirty divided, and I do not think they could have told me. The Town had children down the chain, and wanted the ship to go on; the crews from the first three moons had nobody there, and had been on a rock, and wanted Earth. The old man sat on the edge of his cradle and let them shout. He had made up his mind. He was waiting for the noise to be over.
 
 Somebody asked 0842 what he said, by his number, as a man who had lost more than most.
 
-"Ask her," he said. "She's stood in the door this five minutes."
+"Ask her," he said. "She's been standing in the door for five minutes."
 
 They all turned round.
 
@@ -122,7 +122,7 @@ She came. That made four of them, in a space meant for one, and she did not look
 
 "I know you don't. I'm asking what you think."
 
-"You're asking me because I'll not push you either way." She considered. "All right. m02n was in one piece when I went on shift. That's thirteen hours gone. And it's pulling harder now than it was then; you've seen your lines at each one. Two days is a long time, for a thing like that." She glanced at the old man, not unkindly. "I'd not care to be waiting on it. But I built the head. I never ran one. I don't know, and there's nobody aboard who does."
+"You're asking me because I won't push you either way." She considered. "All right. m02n was in one piece when I went on shift. That was thirteen hours ago. It's pulling harder now than it was then; you've seen your lines at each moon. Two days is a long time for something like that." She glanced at the old man, not unkindly. "I wouldn't want to be the one waiting. But I built the head. I never ran a drill. I don't know, and there's nobody aboard who does."
 
 "Then nobody knows," the old man said. "And on nobody knowing..."
 
