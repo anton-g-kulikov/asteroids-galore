@@ -2,11 +2,11 @@
 
 Lightboat-4 was easy to fly.
 
-I had better say it at once, and plainly, because there is no way of saying it that does not cost something. I had passed that boat over since m00n on the ground that it was too quick for me. So it had been, for a pilot an hour awake. It was as narrow as ever and as quick; it answered the grips before I had finished closing them, and after seven hours in the rocks that was what my hands wanted. It went through the field at m05n like a needle through cloth. Gaps that I should have lined Lightboat-12 up for, and thought about, it took without my thinking. And where the lines pulled, it slid less, having less of itself to be pulled on.
+I had better say it at once, and plainly, because there is no way of saying it that does not cost something. I had passed that boat over since m00n on the ground that it was too quick for me. So it had been, for a pilot an hour awake. It was as narrow as ever and as quick; it answered the grips before I had finished closing them, and after seven hours in the rocks that was what my hands wanted. It went through the field at m05n like a needle through cloth. Gaps that I should have lined Lightboat-12 up for, and thought about, it took without my thinking. Where the lines pulled, it slid less, having less of itself to be pulled on.
 
 I flew it round a rock that would have had a shield off Lightboat-8, and I thought of the three at m02n, in their hollow. Three signals. Four seats. I thought of four names in a column. I do not propose to say more about it than that. I have had a number of years in which to say it to myself.
 
-They called m05n the Throat. Nobody had to explain that to me. It was the last moon before the drill, and everything in the field was going one way: the rocks, the ruling, the long banded pieces with their rails. The squares on the screen were no longer squares anywhere. And there was more of the bright stuff than I had yet seen, small pieces and large, turning, strung out along the lines as though it were being drawn out of something. I did not need to hunt for shields at m05n. I had only to steer at what shone.
+They called m05n the Throat, and nobody had to explain that to me. It was the last moon before the drill, and everything in the field was going one way: the rocks, the ruling, the long banded pieces with their rails. The squares on the screen were no longer squares anywhere. The bright stuff lay thicker than I had yet seen it, small pieces and large, turning, strung out along the lines as though it were being drawn out of something. I did not need to hunt for shields at m05n. I had only to steer at what shone.
 
 What I needed was seats.
 
@@ -18,13 +18,13 @@ I went past them. There was nothing else to be done; the boat takes a suit aboar
 
 I tried to swallow, and my tongue stuck to the roof of my mouth. I had drunk a cup of hot water at m00n, and nothing since.
 
-I went aft. There were forty-two people in the ship by then and the crew deck could not hold them; the door in the after wall stood open, and there was lamplight beyond it, and cold coming through. 0842 was at the lock. So was Ines Morrow. They were standing one on each side of it, not speaking, and I understood that there were now two of them counting the boats in.
+I went aft. Forty-two people were in the ship by then and the crew deck could not hold them; the door in the after wall stood open, and there was lamplight beyond it, and cold coming through. 0842 was at the lock, and so was Ines Morrow, one on each side of it, and I understood that there were now two of them counting the boats in.
 
 Four came through. Bare grey chests; no yellow. Three were of an age with the people from m04n, and went past me to the lit end of the room, where somebody called out a name. The fourth was a man of fifty or more, heavy and slow, with a seamed face and very pale eyes, and on his suit was a square of cleaner cloth where four figures had been.
 
 He saw me look at it.
 
-"Had a number once," he said. "They gave it to someone else."
+"Had a number once," he said. "Got given to someone else."
 
 He gave his name to the ship before he was asked. Abel Tarrant. He had heard about the list in the time it took to get a helmet off.
 
@@ -36,11 +36,11 @@ He gave his name to the ship before he was asked. Abel Tarrant. He had heard abo
 
 "Forty-six aboard," the ship said. "Fourteen signals still on m05n."
 
-"Holding it how?" That was 1263. She had come to the door in the after wall with a lamp in her hand.
+"Holding it how?" 1263 had come to the door in the after wall with a lamp in her hand.
 
 He looked at her suit, and the black on it, and seemed to know what she was.
 
-"There's a brake," he said. "You'll know the kind. Made to be worked from a chair, by one man, but the power's gone. They've put bars on it and they push by hand. Ten on and ten resting, when I left. The lining's wearing, so it takes more every hour. Lock it and it works loose. Can't leave it. Let go and it runs."
+"Brake," he said. "You'll know the kind. Made to be worked from a chair, by one man, and much good that is with the power gone. They've put bars on it and push by hand. Ten on and ten resting, when I left. Lining's wearing, so it takes more every hour. Lock it and it works loose. Can't leave it. Let go and it runs."
 
 "How long can they do that?"
 
@@ -50,15 +50,15 @@ I had not told anyone aft about the voice. The ship must have; or they had all h
 
 "Jonah Pell," 2051 said.
 
-She was at my elbow. I had not seen her come down the room. Abel Tarrant turned his pale eyes on her and took his time.
+She had come down the room to my elbow without my seeing her. Abel Tarrant turned his pale eyes on her and took his time.
 
-"His mother? He looks like you." He nodded slowly. "Pell was on the bars. Halloran picked our shift for the boat, the eighteen of us, and said the rest would hold. There was one place over. He offered it to the boy, as the youngest. The boy said he'd stay with his own shift." He looked at her a moment longer. "Told him he was a fool. I'd tell him again."
+"His mother? Looks like you." He nodded slowly. "Pell was on the bars. Halloran picked our shift for the boat, the eighteen of us, and said the rest would hold. One place over. Offered it to the boy, as the youngest. Boy said he'd stay with his own shift." He looked at her a moment longer. "Told him he was a fool. I'd tell him again."
 
 "He's alive."
 
-"He was alive seventeen hours ago, with both hands on a bar. Can't say more than that for anybody down there."
+"Was alive seventeen hours ago, with both hands on a bar. Can't say more than that for anybody down there."
 
-She did not thank him. She turned and looked at me, and it was the look she had given me at m03n, with somebody's child on her arm, when she had asked whether the ship was going on. She did not ask it again. I had told her then that I would have the answer when we got there, and she was a person who could wait.
+She turned from him and looked at me, and it was the look she had given me at m03n, with somebody's child on her arm, when she had asked whether the ship was going on. I had told her then that I would have the answer when we got there, and she was a person who could wait.
 
 I stood in that room, in the cold from the hold, and thought about what the man had said.
 
@@ -74,11 +74,11 @@ The second trip was like the first. Four rings, four dots, and the block full be
 
 "Four more aboard. Ten signals still on m05n."
 
-And then the words that I could by now have said along with it.
+Then the words that I could by now have said along with it.
 
 "m05n is almost out of range. I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back."
 
-Lightboat-4 was on its rail. It was alone on its rail. I looked at it for a good while.
+Lightboat-4 was on its rail, alone. I looked at it for a good while.
 
 I had sat in that seat and heard those words three times before. Once I had gone and brought back an empty boat. Once I had stayed, and left two. Once I had gone, an hour ago, and I have told what came of it. If there was any teaching to be had from the three together I did not know what it was, and now it was the last boat. A boat that missed the white ring this time would not leave me one fewer. It would leave me a rail with nothing on it, and a ship going home, and a crew at a drill with their hands on a bar until the boats stopped coming.
 
@@ -86,7 +86,7 @@ Against that there were four seats. Not ten: four. The most I could bring out of
 
 By the figures I ought to have stayed. I knew it then. The old man would have nodded.
 
-I could not do it, and it was not because of the names this time. It was because of what Abel Tarrant had said. Somebody was holding a drill so that there should be time to get people out, and there was time; the ship said so; a little, at the end of one orbit. I did not see how I could sit in a seat and decline to use it.
+I could not do it, and this time the names were not the reason; what Abel Tarrant had said was. Somebody was holding a drill so that there should be time to get people out, and there was time; the ship said so; a little, at the end of one orbit. I did not see how I could sit in a seat and decline to use it.
 
 "Take the list off the screen," I said.
 
@@ -94,7 +94,7 @@ I could not do it, and it was not because of the names this time. It was because
 
 "I don't want it removed. I want it somewhere I can't see it while I fly."
 
-The small screen showed the one boat, and the chart under it. That was all.
+The small screen showed the one boat, and the chart under it, and nothing else.
 
 "Lightboat-4," I said.
 
@@ -110,7 +110,7 @@ I put the boat into it with both hands.
 
 "Six left on m05n. Logged."
 
-It gave me all three, one after the other, and then it put the list back without being asked. It had grown. There were thirty-four names on it now, in two blocks, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
+It gave me all three, one after the other, and then it put the list back without being asked. The list had grown: there were thirty-four names on it now, in two blocks, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
 
 I worked it out. I could not have stopped myself; it was the simplest problem I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, and there would have been no third trip to fly, and nobody left behind. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
 
@@ -118,6 +118,6 @@ Fifty-four aboard. I put that against it, as I was to put it against a good deal
 
 On the chart the ship's mark had drawn level with the sixth bead and was beginning to leave it behind. There was one more, at the end of the wire.
 
-I knew that someone was standing behind the seat. I knew who it was this time, by the fact that she did not speak. She had asked me a question five hours before, and I had told her that I would have the answer when we got there.
+I knew that someone was standing behind the seat. I knew who it was this time, because she stood and waited. She had asked me a question five hours before, and I had told her that I would have the answer when we got there.
 
 We had got there.

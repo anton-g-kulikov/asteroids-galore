@@ -22,9 +22,9 @@ Then there was nothing for a long way. Grey, and grey. A bright piece that I let
 
 The fourth ring and the white ring came up together.
 
-I knew it at once. One does not forget the arrangement. A green ring low on the left, beating single; the white ring high on the right; and the world going slow so that I could take a good look at both. It was m01n again. It was the same picture, as though someone had kept it for me.
+I knew it at once. One does not forget the arrangement. A green ring low on the left, beating single; the white ring high on the right; and the world going slow so that I could take a good look at both. It was m01n again, the same picture, as though someone had kept it for me.
 
-And I knew the answer. I had worked it out once already, at speed, with nothing to go by, and had been called a name for it and had lived with it for five hours, and it was right. Right, and I would have a boat, and three people in it. Left, and I should have four people in a boat that was going nowhere. There was nothing to decide. I had only to do again what I had done before.
+I knew the answer, too. I had worked it out once already, at speed, with nothing to go by, and had been called a name for it and had lived with it for five hours, and it was right. Right, and I would have a boat, and three people in it. Left, and I should have four people in a boat that was going nowhere. There was nothing to decide. I had only to do again what I had done before.
 
 But this time I had four names in front of me, and I would not choose. I thought that I could have both: go left, take the fourth, and come round hard for the white ring with nobody left behind. I had worked out at m01n that it could not be done. But I was flying well, and this time I believed that it could.
 
@@ -40,7 +40,7 @@ Then the grips went slack in my hands.
 
 I had not known that they could. They had gone live under my fingers at m00n and I had never once felt them otherwise with a boat out. They simply stopped being connected to anything. On the screen Lightboat-12 held the line I had last given it, and a rock came toward it, and it slid a little, of its own accord, and went by.
 
-The screen showed the rail. There was one boat on it.
+The screen showed the rail, and one boat on it.
 
 "Lightboat-12 missed the wormhole, with three people aboard," the ship said. "m04n is out of range. I can't open another."
 
@@ -48,11 +48,11 @@ The screen showed the rail. There was one boat on it.
 
 "Until the boat's light0re runs out. I can't reach them. One boat left."
 
-It said all of it to the whole ship. There were twelve people aft who had answered Ines Morrow's roll at the top of every shift for three months.
+It said all of it to the whole ship. Twelve people aft had answered Ines Morrow's roll at the top of every shift for three months.
 
 "One left on m04n," it said. "Logged."
 
-I sat and looked at the list. It was still on the small screen, over the place where the boats were drawn, and there was only the one boat under it now. Sixteen names. Twelve marks. Four without.
+I sat and looked at the list, still on the small screen over the place where the boats were drawn, with only the one boat under it now. Sixteen names. Twelve marks. Four without.
 
 "Which three?" I said.
 
@@ -78,13 +78,13 @@ I did not hear him come. I doubt I should have heard much just then. I knew that
 
 "The lock didn't open."
 
-It was 0842. He had come up from the hold, and the cold of it was still on him; I could feel it at my back.
+0842 had come up from the hold, and the cold of it was still on him; I could feel it at my back.
 
 "No."
 
-"I've stood at that lock for every boat since ours. I don't know why. Counting them in." He was quiet a moment. "I know what it is when it doesn't open."
+"I've stood at that lock for every boat since ours. I don't know why. Counting them in." He put a hand on the back of the seat. "I know what it is when it doesn't open."
 
-I said nothing. There was nothing of mine that he had not already had from me, at that lock, five hours before.
+I kept my eyes on the list. There was nothing of mine that he had not already had from me, at that lock, five hours before.
 
 "I called you something," he said.
 
@@ -98,13 +98,13 @@ I said nothing. There was nothing of mine that he had not already had from me, a
 
 "I knew it again just now, and I still went left."
 
-He did not ask what I meant. He had been at the lock; I daresay the whole of the crew deck had heard the ship. He stood there, and I looked at the list, and neither of us said anything for what seemed to me a long time.
+He had been at the lock, and did not need it explained; I daresay the whole of the crew deck had heard the ship. He stood there, and I looked at the list, for what seemed to me a long time.
 
 "I'm sorry for the word," he said. "I'm not sorry I asked you."
 
 "No. Don't be."
 
-"His name..." He said it. He had not said it in my hearing since m01n, and he said it now quite quietly, to the screen, where the list was. He did not ask for anything to be done about it. But the ship had heard a name, and it had its orders.
+"His name..." He said it. I had not heard it from him since m01n, and he said it now quite quietly, to the screen, where the list was, and asked for nothing. But the ship had heard a name, and it had its orders.
 
 "m01n is a registry mine," it said. "I have him by his number."
 
@@ -118,12 +118,12 @@ He did not ask what I meant. He had been at the lock; I daresay the whole of the
 
 He breathed out. I had not turned round, and I did not turn round then; I think he would not have wished it.
 
-"It's cold back there," he said, in a different voice, "but there's air. 1263 has put up a row of lamps. We pulled the packing off the walls to lie on. There's room for the next lot." And he went aft.
+"It's cold back there," he said, in a different voice, "but there's air. 1263 has put up a row of lamps. We pulled the packing off the walls to lie on. There's room for the next lot." He went aft.
 
-I had wanted that for five hours. I had gone over it at every lock and every count: what he had called me, and whether he had it right. And it came in the one hour when it was of no use to me. He had come forward to tell me that I had been right at m01n. I had just proved it, by going left and losing three people, and I would have given a great deal to have been wrong.
+I had wanted that for five hours. I had gone over it at every lock and every count: what he had called me, and whether he had it right. It came in the one hour when it was of no use to me. He had come forward to tell me that I had been right at m01n. I had just proved it, by going left and losing three people, and I would have given a great deal to have been wrong.
 
 "m05n is in range, Captain."
 
-On the small screen, under the list, there was one boat on the rail. It was the narrowest of the three, and it sat at the after end where it had sat since m00n, with its three shields on its nose and its four seats in their little block, two and two. I had looked at it before every flight since, and passed it over.
+On the small screen, under the list, there was one boat on the rail. The narrowest of the three, it sat at the after end where it had sat since m00n, with its three shields on its nose and its four seats in their little block, two and two. I had looked at it before every flight since, and passed it over.
 
 The ship did not ask which boat I wanted to send.

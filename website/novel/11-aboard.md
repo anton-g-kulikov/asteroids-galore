@@ -6,43 +6,43 @@ It stood as I had left it, with the lid up and the plug hanging over the rim. I 
 
 "There is a suit in the locker under the berth, Captain," the ship said. "It has not been worn."
 
-It had not. It was folded as it had been issued, with the Corp's paper band still round it, and a form tucked under the band which I had signed without reading. I got it out and shook it open. It was the same grey as all the others. I turned it over to see what number they had given me.
+It had not. It lay folded as it had been issued, with the Corp's paper band still round it, and a form tucked under the band which I had signed without reading. I got it out and shook it open, the same grey as all the others, and turned it over to see what number they had given me.
 
 The chest was bare. There was no yellow on it anywhere.
 
 It should not have surprised me. A pilot is not a miner; a pilot is on a different list, in another office, and comes home asleep. But I had spent three hours looking at bare grey chests and thinking that I knew what they meant, and it had not crossed my mind that I had one of my own in a locker.
 
-1263 put me into it. She had come forward without being sent for, with her lamp, and she went over that suit as she would have gone over any piece of work that was leaving her bench: every seal, twice, with her thumb. She found the pocket for me, on the inside of the left arm, and I put the photograph there. She did not ask what it was.
+1263 put me into it. She had come forward without being sent for, with her lamp, and she went over that suit as she would have gone over any piece of work that was leaving her bench: every seal, twice, with her thumb. She found the pocket for me, on the inside of the left arm, and held it open while I put the photograph there.
 
-"It'll send," she said, when she had done. "Same as theirs. Your ship'll know you from a corpse."
+"Suit's sound," she said, when she had done. "It'll send, same as theirs. Your ship'll know you from a corpse."
 
 "For how long?"
 
-"Till you're out of range of it." She picked up her lamp. "You'll feel the pull, in the boat. You never have. It's not like watching it. Don't fight it straight; go across it." She looked me over once more, and I thought that she was going to say something else, and she said, "That's all I know that's any use," and stood aside.
+"Till you're out of range of it." She picked up her lamp. "Next thing, the pull. You'll feel it in the boat, which you never have, and it's not like watching it. Don't fight it straight; go across it." She looked me over once more, and I thought that she was going to say something else, and she said, "That's all I know that's any use," and stood aside.
 
-The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. They had got up. All of them who could stand were standing, down both sides of the room between the cradles, and nobody said anything, and I walked the length of it in a suit with no number, holding a helmet.
+The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. They had got up. All of them who could stand were standing, down both sides of the room between the cradles, and I walked the length of it in a suit with no number, holding a helmet.
 
-I will set down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl looked at me and then, quite deliberately, turned her round on his knee so that she could see; she looked at the helmet. The old man was sitting on the edge of his cradle. He did not get up. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
+I will set down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl looked at me and then, quite deliberately, turned her round on his knee so that she could see; she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
 
 2051 was at the lock, with 0842, where the boats were counted in.
 
-"Jonah," she said. "He'll answer to it. He won't to Pell; he never has." And then: "If you see him, tell him I'm still angry."
+"Jonah," she said. "Call him that and he'll answer, but he won't to Pell; he never has, for anyone." Then: "If you see him, tell him I'm still angry."
 
 "I can't choose who the boat comes to."
 
-"I know that. I've watched you for six hours." She put her hand flat on my arm for a moment, on the outside of the pocket, though she could not have known. "I said if."
+"I know that, I've been watching you for six hours." She put her hand flat on my arm for a moment, on the outside of the pocket, though she could not have known. "I said if."
 
 0842 worked the lock. He did not say anything, and nor did I. We had said it.
 
-I had been examined on the lightboats. I could have told you their seats and their weights. I had flown them for nine hours and lost two of them, and I had never seen one.
+I had been examined on the lightboats. I could have told you their seats and their weights. I had flown them for nine hours and lost two of them without ever seeing one.
 
-It was small. That was the first thing, and I was not ready for it. On the screen a boat had been the size of my hand, and the rocks the size of my hand, and I had taken my scale from that. Lightboat-4 was about as long as the crew deck was wide. It lay on the rail in a cold narrow space with the ship's side shut beyond it, and it was not drawn in lines of light; it was a dull grey hull like anything else of the Corp's, and the light was in it, in threads, under the skin, as veins are under the skin of a wrist. One could see that it had been made in a works, by people at benches.
+I was not ready for how small it was. On the screen a boat had been the size of my hand, and the rocks the size of my hand, and I had taken my scale from that. Lightboat-4 was about as long as the crew deck was wide. It lay on the rail in a cold narrow space with the ship's side shut beyond it, a dull grey hull like anything else of the Corp's, and nothing about it was drawn in lines of light; the light was in it, in threads, under the skin, as veins are under the skin of a wrist. One could see that it had been made in a works, by people at benches.
 
 There were four seats, two and two, bare shells. Forward of them, in the nose, a fifth place that I had answered a question about: the attendant's station, the Rules call it, for use when a boat must be worked from within. It had two grips and a screen no bigger than a book. I got into it. It fitted me better than the seat had.
 
 "Can you hear me, Captain?"
 
-The ship's voice was in the helmet. It was the same voice, and nearer than it had ever been.
+The ship's voice was in the helmet, the same voice, and nearer than it had ever been.
 
 "I can hear you."
 
@@ -76,7 +76,7 @@ The ship's side opened, and the boat went out, and for the first time in my life
 
 I cannot do better than that. I had leaned in a seat for nine hours, with my shoulders, in a ship that did not so much as tremble, while a picture went from side to side. Now I closed the left grip, to try it, and the left side of the world came up against me. The whole of me went with the boat. It was like the difference between reading a word and having it shouted in one's ear.
 
-And I saw the Lantern.
+I saw the Lantern.
 
 The little screen showed it astern, and I looked, because I had lived in it for two years and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the hold's great doors standing a little open down one side where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
 
@@ -102,7 +102,7 @@ I took the left. The world came back up to speed.
 
 "Lightboat."
 
-It was in the helmet, close, with no wind round it at all. I knew the voice. I had heard it twice out of a wall.
+The voice was in the helmet, close, with no wind round it at all, and I knew it. I had heard it twice out of a wall.
 
 "Lightboat, I said don't come."
 
@@ -122,16 +122,16 @@ He made a sound that might have been a laugh, in a man who had more breath to sp
 
 "Four seats."
 
-"Four." I heard him say it to the others, and I heard, behind him, very faintly, a noise that I took at first for the radio and that was people working: a kind of long groan, all together, and a count. "Then listen. There's twelve of us on the bars, and they don't come off. The gantry went an hour back and took eight with it; they're out on the pieces, in their suits, and that's your rings. Take the first four you come to and go. Don't look for anyone. Don't go round again for the look of the thing. Every time you go round it's heavier here."
+"Four." I heard him say it to the others, and I heard, behind him, very faintly, a noise that I took at first for the radio and that was people working: a kind of long groan, all together, and a count. "Then listen. Twelve of us on the bars, and they don't come off. Eight went with the gantry an hour back; they're out on the pieces, in their suits, and that's your rings. Take the first four you come to and go. Don't look for anyone. Don't go round again for the look of the thing. Every time you go round it's heavier here."
 
 "Ines Morrow says the roll's kept. There's a list. You're all on it."
 
-Another silence. The count went on behind him.
+The count went on behind him for some time before he spoke.
 
-"Is that so," he said, in a different voice. And then, in the first one: "Then you'll know that not one of us is on any other."
+"Is that so," he said, in a different voice. In the first one again: "Then you'll know that not one of us is on any other."
 
 "Is Jonah Pell on a bar?"
 
 "I haven't called a roll since the gantry. I've had my hands full." He was breathing between the words. "Which is it you've come for, pilot? Him, or four?"
 
-I did not answer. The green ring was coming up on the left, beating single, each beat a person's heart. I had a list on a screen the size of a book with twenty names on it, and no way on earth of putting one of them to that ring.
+The green ring was coming up on the left before I could answer, beating single, each beat a person's heart. I had a list on a screen the size of a book with twenty names on it, and no way on earth of putting one of them to that ring.

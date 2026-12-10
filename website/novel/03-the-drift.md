@@ -8,9 +8,9 @@ Two rigs to every seam. I had said it back to the ship as if I understood it. Wh
 
 After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots and no shields. The first went on a rock I thought I was clear of. The second went late, to one I never saw, and after that there was nothing on the boat's nose at all. The trainer had been plain about a boat in that state: the next rock is the last. I flew a quarter of an orbit like that, with four people in the seats, and when the white ring came round the second time I went into it.
 
-There were ten aboard when the four had their helmets off. None of them knew what they had come home on, and I did not tell them. The lit place at the forward end of the crew deck had grown by four cradles. The people from m00n made room, and found the water for them, and the woman who had told me about cradles took charge of a boy with a burned hand without anyone asking her to. I saw that the ten of them were turning into something that I was not part of. I was the one who went away forward and came back with more.
+Ten were aboard when the four had their helmets off, and none of them knew what they had come home on. I did not tell them. The lit place at the forward end of the crew deck had grown by four cradles. The people from m00n made room, and found the water for them, and the woman who had told me about cradles took charge of a boy with a burned hand without anyone asking her to. I saw that the ten of them were turning into something that I was not part of. I was the one who went away forward and came back with more.
 
-The man who spoke to me was not the oldest of the four, but the others waited for him. He was heavy in the shoulders, thirty-five or so, with rock dust worked so far into his face that the lines showed pale. His number was 0842. He had not sat down.
+The man who spoke to me was not the oldest of the four, but the others waited for him. He was heavy in the shoulders, thirty-five or so, with rock dust worked so far into his face that the lines showed pale, and he was still on his feet. His number was 0842.
 
 "There were two rigs on our seam," he said. "You came to ours. The other one is still out there."
 
@@ -32,9 +32,9 @@ He said his brother's name. I heard it a great many times in the hour that follo
 
 It did not explain again what the choice was. It had said it would give me the counts, and it had.
 
-I looked for 0117. He was sitting where he had sat before, on the edge of his cradle, and he met my eye and then spoke to the floor.
+I looked for 0117. He sat where he had sat before, on the edge of his cradle, and he met my eye and then spoke to the floor.
 
-"There's another moon calling," he said, "and you've three boats. That's all I'll say."
+"There's another moon calling," he said, "and you've three boats to answer it with and no way of coming by a fourth, and that's all I'll say."
 
 "Then don't say it," 0842 said, without turning his head.
 
@@ -56,7 +56,7 @@ One in the open. Two behind a gate. I could have the one for nothing, or the two
 
 I went left. The gate took a shield off the boat as I came through, and the two dots filled, and the rust-red piece with its single ring went by on the far side of the screen, well out of reach, and off the foot of it.
 
-I thought: next time round. The white ring came up and I let it pass, as I had at m00n, though this time it was not my hands that did it. I meant to. I went round again for the one, faster, and the field had moved. That was the thing I had not understood. The pieces do not keep their places for you. The red piece was not in the open any more, or it was not where I looked for it. I saw a single ring once, a long way off, across a stretch of rock I could not have crossed with ten shields, and I lost a second shield finding that out.
+I thought: next time round. The white ring came up and I let it pass, as I had at m00n, though this time it was not my hands that did it. I meant to. I went round again for the one, faster, and found that the field had moved. The pieces do not keep their places for you. The red piece was not in the open any more, or it was not where I looked for it. I saw a single ring once, a long way off, across a stretch of rock I could not have crossed with ten shields, and I lost a second shield finding that out.
 
 One shield. Two people. The white ring.
 
@@ -64,15 +64,15 @@ I put the boat into it. I told myself that the count was one, and that I would b
 
 "Two more aboard," the ship said. "One signal still on m01n."
 
-He was at the lock when I got there. He must have been standing at it since the boat went out. The two came through, a man and a woman in suits so grey with dust that the numbers hardly showed, and he watched their hands come up to their helmets, and the helmets come off.
+He was at the lock when I got there, and must have been standing at it since the boat went out. The two came through, a man and a woman in suits so grey with dust that the numbers hardly showed, and he watched their hands come up to their helmets, and the helmets come off.
 
-He knew them, of course. He had worked across a seam from them for six years. He took the woman by both arms, and I thought it was an embrace until I heard him.
+He knew them, of course, having worked across a seam from them for six years. He took the woman by both arms, and I thought it was an embrace until I heard him.
 
 "Where is he?"
 
-"He was on the floor plate," she said. "The red ground. On his own. He'd gone out to the cable before it went. We could see him the whole time." She looked round, and found me, and did not know what I was. "The boat came right by him."
+"He was on the floor plate," she said, "out on the red ground, on his own, because he'd gone to the cable before it went. We could see him the whole time." She looked round, and found me, and did not know what I was. "The boat came right by him."
 
-0842 turned his head and looked at me. He did not say anything then. I would have had an easier time later if he had.
+0842 turned his head and looked at me. He kept hold of her arms and went on looking, and I would have had an easier time later if he had shouted then.
 
 "m01n is almost out of range," the ship said. "I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back."
 
@@ -88,7 +88,7 @@ Nobody on the crew deck moved. Twelve people. I counted them without meaning to,
 
 The old man did speak then. He said it quietly, and to me, and I will give him this, that he looked at 0842 while he said it.
 
-"It's a boat for one man. You've a moon coming with more on it than this ship's taken yet. That's the size of it. I'm sorry for it."
+"It's a boat for one man you'd be sending, when you've a moon coming with more on it than this ship has taken yet, and that's the size of it, however it sounds said aloud. I'm sorry for it."
 
 "He's alive," 0842 said. "That's his signal. The ship says one signal. That's him breathing." He had not taken his eyes off me. "You went by him."
 
@@ -96,7 +96,7 @@ The old man did speak then. He said it quietly, and to me, and I will give him t
 
 "You went by him."
 
-I did not answer that, since it was true. I went forward. I think everyone in the room knew I was going to before I did; the old man had begun shaking his head while I was still standing there. And it was on the way to that third flight, I can date it, that I stopped holding the rail.
+What he said was true, and I went forward. I think everyone in the room knew I was going to before I did; the old man had begun shaking his head while I was still standing there. On the way to that third flight, I can date it, I stopped holding the rail.
 
 "Lightboat-8. Recharge it."
 
@@ -104,15 +104,15 @@ Thirty-six lots. Two gone now. I did not work it out in days. I had found by the
 
 One orbit. The boat came out slow. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three shields and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
 
-I found him with the orbit nearly gone. A single ring, beating, on red ground, far down on the left of the screen. And as I saw it the world slowed, and it was not for him. It was for the white ring, which had come up at the top of the screen on the right.
+I found him with the orbit nearly gone. A single ring, beating, on red ground, far down on the left of the screen. As I saw it the world slowed, though not for him: the white ring had come up at the top of the screen on the right.
 
 I had the long look.
 
-"Is there another after this?" I said. It was the only time I spoke to the ship in flight.
+"Is there another after this?" I said. I spoke to the ship in flight that once, and never again.
 
 "No."
 
-Left, and I would have him. I was sure of that then and I am sure of it now. I would have had the dot: a man in a seat, in a boat with two shields, going round a broken moon faster each time with no way off it, until the light in its hull ran down. And the ship gone on, and one boat the fewer for whatever was calling from m02n.
+Left, and I would have him. I was sure of that then and I am sure of it now. I would have had the dot: a man in a seat, in a boat with two shields, going round a broken moon faster each time with no way off it, until the light in its hull ran down. The ship would have gone on, one boat the fewer for whatever was calling from m02n.
 
 Right, and I would have a boat.
 
@@ -120,11 +120,11 @@ It was the first time I chose. I want that understood. Everything before it I ca
 
 "Boat back," the ship said. "No one aboard."
 
-And then, because it was so: "m01n is out of range. The boat can't go back."
+Then, because it was so: "m01n is out of range. The boat can't go back."
 
 I could have left it to the ship. It had just told the whole crew deck, in those words, in the voice it used for where the water was. I got up because he would be at the lock.
 
-He was at the lock. It had not opened. There is no reason to open a lock on an empty boat, and the ship does nothing without a reason, so he was standing in front of a shut door with his hand flat against it.
+He was at the lock, and it had not opened. There is no reason to open a lock on an empty boat, and the ship does nothing without a reason, so he was standing in front of a shut door with his hand flat against it.
 
 "The moon's out of range," I said. "The ship can't open another wormhole there. I can't go back for him."
 
@@ -144,7 +144,7 @@ He was at the lock. It had not opened. There is no reason to open a lock on an e
 
 It was the first thing anyone on that ship had called me that was not "pilot".
 
-Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours. I did not tell him about the afternoon in the simulator, or that two is more than one. He knew about rules of that kind; he had lived six years under the one that kept his brother on the other rig.
+Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours, or about the afternoon in the simulator, or that two is more than one. He knew about rules of that kind; he had lived six years under the one that kept his brother on the other rig.
 
 When he had stopped I went forward.
 

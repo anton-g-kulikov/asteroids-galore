@@ -4,25 +4,25 @@ m02n was where the Corp kept its workshops. I learned that afterwards; the peopl
 
 The screen had always been ruled, faintly, in squares, like the paper we were given for rough working in the examination hall. I had taken no more notice of the one than of the other. At m00n the lines were straight, and at m01n I suppose they were nearly so. At m02n they sagged. Here and there across the field, round the largest pieces, the squares were drawn down into a hollow, as a sheet is where something heavy has been set on it; and the whole ruling leaned, as the rocks leaned, the one way.
 
-Lightboat-12 came out slow. It was half as wide again as Lightboat-8, as the ship had told me, and I felt the width in my wrists before I was past the first rock: a gap that Lightboat-8 would have gone through without a thought was now a thing to be lined up for. And it did not hold its line. Both grips together, and the boat goes straight. That was the first thing they taught us, and the last thing in that afternoon that I would have thought to doubt. Near the hollows it was not true. The boat slid. It went down the slope of the lines toward whatever sat in the middle of them, gently, like a cup on a tilted tray, and I had to hold a little against it all the time, and harder the nearer I came.
+Lightboat-12 came out slow. The ship had told me it was half as wide again as Lightboat-8, and I felt the width in my wrists before I was past the first rock: a gap that Lightboat-8 would have gone through without a thought was now a thing to be lined up for. It did not hold its line, either. Both grips together, and the boat goes straight: they taught us that first, and I would have doubted anything else in that afternoon sooner. Near the hollows the boat slid. It went down the slope of the lines toward whatever sat in the middle of them, gently, like a cup on a tilted tray, and I had to hold a little against it all the time, and harder the nearer I came.
 
 The first rock I met in that way cost me a shield. I had gone by it with room to spare, and when I got there the room was gone.
 
 Shift crews, 0842 had said. The registry had eleven people on m02n, and they had been at their benches in twos and threes when the floor went, and each crew had stayed together on whatever piece of the floor it was left with. So the rings there beat double and triple. A ring was worth more, and there were fewer of them, and each lay where its piece had been drawn to. The first was a double, in the open, and I took it. The second beat triple and lay a little way down one of the hollows. I went in after it holding hard to the left, and took the three, and brought the boat out sideways, with my shoulders up round my ears, though I was not even in it. Five dots in a block of twelve. The white ring came up and slowed the world, and I let it go by, and this time I can say that I decided it.
 
-I decided it on figures, and I had better say something about those, since I have made myself out a fool so far and I was not altogether one. I am quick with figures. It is not the same as being clever, and I have said what I think of anyone who calls me that; but it is how I came to pass well, and it is the one thing I brought aboard that was of any use out there. I had not had the use of it at m00n. Two years of sleep come out of the legs in eleven minutes and out of the head a good deal more slowly: I had turned a lot of ore into nineteen days, before the second flight, and been surprised that I still could. And at m01n I had made up my mind on the crew deck, with 0842 standing in front of me and his brother still out there, and what one does then is not arithmetic.
+I decided it on figures, and I had better say something about those, since I have made myself out a fool so far and I was not altogether one. I am quick with figures. It is not the same as being clever, and I have said what I think of anyone who calls me that; but it is how I came to pass well, and it is the one thing I brought aboard that was of any use out there. I had not had the use of it at m00n. Two years of sleep come out of the legs in eleven minutes and out of the head a good deal more slowly: I had turned a lot of ore into nineteen days, before the second flight, and been surprised that I still could. At m01n I had made up my mind on the crew deck, with 0842 standing in front of me and his brother still out there, and what one does then is not arithmetic.
 
-At m02n nobody was standing in front of me, and my head had come back. So in the long look at the white ring I did what I ought to have been doing from the first. It was my sixth flight. A first orbit had cost me a shield four times in the six, and a second orbit had cost me one every time I flew one, three times in three. I had two shields. A second orbit would leave me one, by the record. The record had been made on straighter lines than these, and I took something off for that, and by my figures the boat still came back. There were six signals left on the field. I went round.
+At m02n nobody was standing in front of me, and my head had come back. So in the long look at the white ring I did what I ought to have been doing from the first. In my six flights a first orbit had cost me a shield four times, and a second orbit had cost me one every time I flew one, three times in three. I had two shields. A second orbit would leave me one, by the record. The record had been made on straighter lines than these, and I took something off for that, and by my figures the boat still came back. Six signals were left on the field. I went round.
 
 I flew that boat well. I want to be exact about it, because of what follows. I had been frightened at m00n and hurried at m01n, and at m02n I was neither. Something had gone out of me at the end of the last orbit, down the left of the screen, and what remained was a pair of hands and the figures. I did not think about the man on the red ground. I did not think about the word. I looked at the lines and went where they let me, and when the second shield went, to a small fast rock falling down a slope that I was climbing, I noted it as a figure I had already allowed for, and went on to the next. The third ring was a triple. Eight.
 
 One shield, eight people, the block two-thirds full. Of the last ring I had seen nothing at all. The white ring came round a second time and I put Lightboat-12 into it.
 
-I did not go aft. I had gone at m00n to see what four dots were, and at m01n because I thought it was owed. This time I stayed where I was and listened to the ship telling eight new people where the water was. I told myself there was not time. There was time. There were twelve people in that room who had heard what I was called, and I did not want to walk in on them.
+I did not go aft. I had gone at m00n to see what four dots were, and at m01n because I thought it was owed. This time I stayed where I was and listened to the ship telling eight new people where the water was. I told myself there was not time, when there was. I did not want to walk in on twelve people who had heard what I was called.
 
-So it was the room that came to me. I heard a step on the plating, and a woman was standing behind the seat.
+So the room came to me. I heard a step on the plating, and a woman was standing behind the seat.
 
-She was the first of them to come forward of the crew deck, and until that moment I had not known that I thought of the place as mine. She was forty-five, perhaps: short and square, with grey hair cut close, and a suit that was not grey with rock dust, as the others had been, but black to the elbows with what had once been oil. 1263. She did not look at me. She looked at the big screen, where the field of m02n was sliding by with its ruling pulled out of true, and she looked for some time, like someone who has been shown a piece of work and asked to pass it.
+She was the first of them to come forward of the crew deck, and until that moment I had not known that I thought of the place as mine. I put her at forty-five: short and square, with grey hair cut close, and a suit that was not grey with rock dust, as the others had been, but black to the elbows with what had once been oil. 1263. She did not look at me. She looked at the big screen, where the field of m02n was sliding by with its ruling pulled out of true, and she looked for some time, like someone who has been shown a piece of work and asked to pass it.
 
 "It's the drill on m06n," she said. "That's what is doing this."
 
@@ -32,15 +32,15 @@ I had not asked what else was out here. I had made up my mind, coming away from 
 
 "It won't be in your ship's books. They drilled m06n to the core for the last of the light0re, and the drill never shut down. Now it's pulling every moon in towards it."
 
-She said it without heat. She might have been telling me which valve was stuck.
+She said it without heat, as she might have told me which valve was stuck.
 
 "m06n is not in the registry," the ship said. "I have added it to the chart."
 
-The chart was a strip along the foot of the small screen, under the boats, and I had hardly looked at it: six marks in a row, like beads on a wire, and the ship's own mark creeping along beneath them. There were seven now. The ship had put the seventh at the far end, and drawn it just like the others. It had told me at the start that the pieces were being drawn inward, and that it could not say why. Now a woman in a dirty suit had said there was a moon there, and the ship took her word for it.
+I had hardly looked at the chart, a strip along the foot of the small screen, under the boats: six marks in a row, like beads on a wire, and the ship's own mark creeping along beneath them. There were seven now. The ship had put the seventh at the far end, and drawn it just like the others. It had told me at the start that the pieces were being drawn inward, and that it could not say why. Now a woman in a dirty suit had said there was a moon there, and the ship took her word for it.
 
 "How do you know?" I said.
 
-"We built the head for it. Three years back." She tipped her chin aft, at the eight new people, or at what had been under their feet twelve hours before. "The crates went out marked m06n. I asked where that was, and I was told to crate it. A head that size isn't for taking ore off a seam. It's for going down. Those drills are rated for how deep a moon will stand. Somebody signed for more."
+"We built the head for it. Job went through the shop three years back." She tipped her chin aft, at the eight new people, or at what had been under their feet twelve hours before. "Order was one drill head, oversize, crated, marked m06n. I asked where that was and was told to crate it. A head that size is for going down, not for taking ore off a seam, and those drills are rated for how deep a moon will stand. Somebody signed for more."
 
 "And these lines."
 
@@ -48,7 +48,7 @@ The chart was a strip along the foot of the small screen, under the boats, and I
 
 "The boat slides."
 
-"It would." She looked a little longer. "It'll be worse at the next one, and worse again after. You're going towards it."
+"It would." She looked a little longer. "Expect it worse at the next one, and worse again after, because you're going towards it."
 
 So that was the answer. *I can't tell you why*, the ship had said, when I asked it why a boat should fly faster each time round. It had never occurred to me that there was a why, in the sense of a thing somebody had done. I had taken it for the nature of the place, like the cold.
 
@@ -56,7 +56,7 @@ So that was the answer. *I can't tell you why*, the ship had said, when I asked 
 
 "C shift," the woman said, to the screen. "They were on the far line. That'd be them."
 
-I waited. I had been in that seat long enough to know what came after the count: a name, and then a face turned toward me. She gave no name. She went on looking at the lines.
+I waited. I had been in that seat long enough to know what came after the count: a name, and then a face turned toward me. She gave no name, and went on looking at the lines.
 
 "This ship does not stop," the ship said. "m02n will not stay in range for long."
 
@@ -66,9 +66,9 @@ I waited. I had been in that seat long enough to know what came after the count:
 
 "To go back for them."
 
-She looked at me then, for the first time. She had a plain, tired face, and there was no hostility in it, and nothing that I could have taken for a plea.
+She looked at me then, for the first time, with a plain, tired face that had no hostility in it, and nothing that I could have taken for a plea.
 
-"You know they're there," she said. "You know what that does to a boat better than I do. What would I be asking for? I came up to tell you what you're flying in. I'd want to be told."
+"You know they're there," she said. "And you know what that does to a boat better than I do. So what would I be asking for? I came up to tell you what you're flying in. I'd want to be told."
 
 Then she went aft, and I heard her step go down the length of the crew deck.
 
@@ -102,7 +102,7 @@ I had worked that out too, before I spoke. Two orbits: one to look at the place,
 
 I made it nine in ten, or near it. I have gone over that figure since, with everything I now know, and I cannot fault it.
 
-They were where she had said, on the far line: far round the orbit, and far down. The piece was blue-green and long, like a length of bench. It lay at the bottom of the deepest hollow on the field, hard under the flank of a great grey rock, where the squares were drawn so tight that they were squares no longer. Its ring beat triple.
+They were where she had said, on the far line: far round the orbit, and far down. The piece, blue-green and long like a length of bench, lay at the bottom of the deepest hollow on the field, hard under the flank of a great grey rock, where the squares were drawn so tight that they were squares no longer. Its ring beat triple.
 
 I saw it late in the first orbit, and I did not go in. I went by above it, holding off, to see how the lines ran: where the slope began, and how steep it was, and what else was going down it. Small rocks were. They came in from every side, slowly at the lip and quickly lower down, and went round the great rock, and some went into it. The white ring came up with the boat empty and three shields on its nose, and I looked at it for the length of the slowing and let it go.
 
@@ -126,7 +126,7 @@ The inquiry played the record of it. If I had kept my hands still, the boat woul
 
 It made no noise. In the trainer, a boat that was lost was put back at the head of the lane, and a voice gave you your score.
 
-The big screen showed the field for a moment longer, with nothing at the foot of it. Then it showed the rail. There were two boats on the rail, and a space between them.
+The big screen showed the field for a moment longer, with nothing at the foot of it. Then it showed the rail, with two boats on it and a space between them.
 
 "Lightboat-8 is lost," the ship said. "Three aboard. None recovered. Two boats left."
 
@@ -140,7 +140,7 @@ I do not know what I meant by it. I have tried to hear it as grief, and I can't.
 
 It had said that last sentence to me once before. At m00n it had meant that everyone was aboard, and I had gone aft glad.
 
-The manifest has them on one line. I have it here: three numbers, the moon, the boat, and the ship's word. 1261. 1262. 1264. I did not know those numbers then. They were three dots and the letter of a shift. I read them a long while afterwards, with the copy on my own table, and I did what anyone would do who had learned how the Corp numbers its people. I looked for the gap.
+The manifest has them on one line. I have it here: three numbers, the moon, the boat, and the ship's word. 1261. 1262. 1264. I did not know those numbers then; they were three dots and the letter of a shift. I read them a long while afterwards, with the copy on my own table, and I did what anyone would do who had learned how the Corp numbers its people. I looked for the gap.
 
 She had stood in a line with them one morning, two of them in front of her and one behind. She had come forward to the seat and told me what the lines were, and heard the count, and said "That'd be them," and gone aft asking nothing. She did not come forward again. Nobody did.
 
@@ -148,7 +148,7 @@ I took my hands off the grips. I remember doing it, and looking at them afterwar
 
 Then I got up. I wanted a door. I will not dress it up: I wanted to get behind something that shut, and howl, and I went to look for the place.
 
-There is no such place on a Lantern. I had not noticed until I wanted one. Aft was the crew deck, with twenty people in it who had just heard the count. The berth has a lid, and the berth is on the far side of that room. The hold was behind a wall. And the seat has no door to it; anybody could walk up thirty steps of plating and stand at my shoulder, and one of them had.
+There is no such place on a Lantern. I had not noticed until I wanted one. Aft was the crew deck, with twenty people in it who had just heard the count. The berth has a lid, and the berth is on the far side of that room. The hold was behind a wall. The seat has no door to it; anybody could walk up thirty steps of plating and stand at my shoulder, and one of them had.
 
 So I turned round once, in the space behind the seat, and sat down again. That was my escape.
 
@@ -164,7 +164,7 @@ I put my face into my hands and breathed into them with my mouth open, and made 
 
 I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its shields, on figures that came out at nine in ten, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out twelve. At m01n I had told myself that Robin would have gone left, and lost the boat. Now I had done it myself, an hour late and for strangers, and I lost the boat. If there was a rule in the two together, it was that whatever I chose was wrong.
 
-And I could hear 0117, the old man, as clearly as if he had come forward to say it: go home. Twenty people aboard, two boats left, thirty-five lots in the hold, and Earth thirty-eight days off. However I added it up, he was right.
+I could hear 0117, the old man, as clearly as if he had come forward to say it: go home. Twenty people aboard, two boats left, thirty-five lots in the hold, and Earth thirty-eight days off. However I added it up, he was right.
 
 "m03n is in range," the ship said. "The registry lists twelve people there."
 
@@ -184,9 +184,9 @@ One shield on Lightboat-12. Three on Lightboat-4, which I had not touched since 
 
 It asked. It used the voice it kept for the counts, and my own words, and I sat with my back to the room and listened to twenty people being told that their pilot wanted to know if one of them would do it instead.
 
-I had not thought how it would sound until I heard it said. I should like to claim that I was thinking of the twelve on m03n, and that they were owed a better pair of hands. I was thinking of three dots in a block of eight. I was three hours out of the berth and so tired that the screen swam, and I wanted the next ones to be somebody else's.
+I had not thought how it would sound until I heard it said. I should like to claim that I was thinking of the twelve on m03n, and that they were owed a better pair of hands. I was thinking of three dots in a block of eight. Three hours out of the berth, I was so tired that the screen swam, and I wanted the next ones to be somebody else's.
 
-Nobody answered. The ship let the quiet go on for longer than I could have.
+I heard a cradle creak, and nothing after it. The ship let the quiet go on for longer than I could have.
 
 "No one, Pilot. Crews are carried asleep. The Corp does not train them on the boats."
 
@@ -196,7 +196,7 @@ Nobody answered. The ship let the quiet go on for longer than I could have.
 
 "I have an afternoon."
 
-"It is entered as a rating." And then, since it was the same matter: "It would have made no difference to the log. Whoever held the grips, the flight would be under your name."
+"It is entered as a rating." It went on, since it was the same matter: "It would have made no difference to the log. Whoever held the grips, the flight would be under your name."
 
 My hands would not keep still, so I sat on them.
 

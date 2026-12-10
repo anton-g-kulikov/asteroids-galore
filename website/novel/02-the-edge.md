@@ -16,27 +16,27 @@ Then the first rock came down the screen, and it was not in a row.
 
 In the trainer they had come in rows. You could count them. These came as they liked, the large ones slowly, turning, and the small ones fast and from the sides, crossing the gaps I had chosen as I chose them. I went left because the left was open. I went right because the left had closed. I was flying with my shoulders, leaning in a seat that did not move, on a ship that was a long way from the boat and getting further, and my jaw ached afterwards from the way I had held it.
 
-Around the boat's nose on the screen there were three short curves of light. I knew what those were. The trainer had them. Each was a shield, and each was good for one rock.
+Around the boat's nose on the screen there were three short curves of light, which I knew from the trainer. Each was a shield, good for one rock.
 
-The first green mark came up on the left, far over. It sat on one of the coloured pieces, a rust-red one, banded, as though it had been turned on a lathe: mined ground, I learned later, the worked floor of the moon, where the people had been standing when it went. Around the piece was a ring of the same green, pulsing. The trainer had no rings in it. Here was the question I had never asked, coming down the screen at me. The ship had told me to ask, not two minutes before, and it did not cross my mind. It was a ring, and a boat would go through it. I had nothing better.
+The first green mark came up on the left, far over. It sat on one of the coloured pieces, a rust-red one, banded, as though it had been turned on a lathe: mined ground, I learned later, the worked floor of the moon, where the people had been standing when it went. Around the piece was a ring of the same green, pulsing. The trainer had no rings in it. Here was the question I had never asked, coming down the screen at me. The ship had told me to ask, not two minutes before, yet it did not cross my mind. A ring looked like a thing for a boat to go through, and I had nothing better.
 
 I brought the boat inside the ring.
 
-Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. That was all. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
+Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
 
-It was enough. I had been complaining to myself since the lid opened, and I looked at that dot and stopped. I went looking for the next ring.
+I had been complaining to myself since the lid opened, and at the sight of that dot I stopped. I went looking for the next ring.
 
-The second was easier, or I was luckier. Two dots. And then, at the top of the screen, a different kind of ring came into view, white, with the dark inside it not the same as the dark outside, and everything slowed. For the length of a breath the rocks hung where they were and I could look at it: the way back. One orbit. Two people aboard, and six seats empty, and four green marks somewhere on round the curve where I had not yet been.
+The second was easier, or I was luckier. Two dots. Then, at the top of the screen, a different kind of ring came into view, white, with the dark inside it not the same as the dark outside, and everything slowed. For the length of a breath the rocks hung where they were and I could look at it: the way back. One orbit. Two people aboard, and six seats empty, and four green marks somewhere on round the curve where I had not yet been.
 
 *Every orbit you stay out, the boat flies faster.*
 
 I let it go by. My hands decided that, and told me afterwards.
 
-It was faster. Not by much. By enough that what my hands had learned in the first orbit came a little late each time: a gap taken as it shut, a rock passed so close that I pulled my head back from the screen. The third ring was on a blue-green piece in the thick of it, and I went in for it badly and came out with the dot and without knowing how. The fourth was in the open. Four dots. Half the block.
+The second orbit was faster, not by much, but by enough that what my hands had learned in the first came a little late each time: a gap taken as it shut, a rock passed so close that I pulled my head back from the screen. The third ring was on a blue-green piece in the thick of it, and I went in for it badly and came out with the dot and without knowing how. The fourth was in the open. Four dots. Half the block.
 
 The rock that took the shield came from the right, low and small, and I never saw it. In the trainer a hit made a noise. Here one of the three shields went out. Nothing else. A light going out on a screen, without a sound; and my whole body jumped as if the seat had been struck.
 
-Two shields. Four people. I weighed what I was to weigh so many times in the hours that followed that it wore a groove: what I had, against what it would cost to go round for more. I had no idea what it would cost. That was the trouble with it, then and later.
+Two shields. Four people. I weighed what I was to weigh so many times in the hours that followed that it wore a groove: what I had, against what it would cost to go round for more. The trouble, then and later, was that I had no idea what it would cost.
 
 The white ring came up again and the rocks slowed, and this time I put the boat into it.
 
@@ -46,7 +46,7 @@ I sat for a moment with my hands still closed on the grips. Then I got up and we
 
 They were coming through from the rail when I reached the crew deck. Four people in grey suits, greyer with dust, moving in the stiff way of people who have been cold for a long time; one was held up between two others, with a foot that would not take weight. Each suit had a number on the chest, large, in the Corp's yellow. They got their helmets off. A woman, two men, and a third man older than the rest, fifty or more, with white stubble and a low number: 0117.
 
-He looked at me, and then he looked past me, for the others. I knew that look. I had done the same from the berth, forty minutes earlier, waiting for the medical officer and the chair. I watched him understand that there were no others, and that the whole of the ship's company was one person in sleep-clothes, holding on to a rail.
+He looked at me, and then he looked past me, for the others. I knew that look, because I had worn it in the berth forty minutes earlier, waiting for the medical officer and the chair. I watched him understand that there were no others, and that the whole of the ship's company was one person in sleep-clothes, holding on to a rail.
 
 "We thought nobody was coming," he said. "Thank you... pilot."
 
@@ -58,7 +58,7 @@ I don't know why I asked. Perhaps because of what the ship had said about the pi
 
 "No," he said. "m01n was breaking up when our radio went. Same as here."
 
-He sat down on the edge of the nearest cradle as he said it, heavily, like a man putting down a load, and the lamp over it came on. It is not there to see by. It is how the ship shows a cradle taken.
+He sat down on the edge of the nearest cradle as he said it, heavily, like a man putting down a load, and the lamp over it came on. The ship lights it to show a cradle taken, and not for anyone to see by.
 
 "Four aboard," the ship said. "Two signals still on m00n."
 
@@ -66,7 +66,7 @@ It said this to the room. The woman had been helping the lame man to a cradle; s
 
 "This ship does not stop," it said. "m00n will not stay in range for long."
 
-Nobody spoke.
+The woman stood where she was, with one hand still on the lame man's arm.
 
 "You can send the boat back for them, or go on while the next moon still holds. There is no rule for which. I will give you the counts. The decision is yours, Pilot."
 
@@ -78,7 +78,7 @@ I had believed, in the seat, that "We answer" was the whole of it. It had lasted
 
 Thirty steps forward again. They went more easily than before, and I did not stop to be pleased.
 
-It started when I sat down. I reached for the grips and my hands would not go where I sent them. They were shaking. Then my arms were, and my knees, and I could hear my teeth. I had shaken coming out of the berth, and that was the cold. I was not cold now.
+The shaking started when I sat down. I reached for the grips and my hands would not go where I sent them. Then my arms went, and my knees, and I could hear my teeth. I had shaken coming out of the berth, and that was the cold. I was not cold now.
 
 I had seen four helmets come off. Until then it had been a drawing of a boat and some green marks, and I had flown at them with my jaw shut and an afternoon's training, as one does a thing on a screen. One of the marks had white stubble. One had a foot that would not take weight. I had brought them through that field without knowing what I had in the boat. Now I knew, and there were two more out there, and I was going to have to do it again.
 
@@ -90,7 +90,7 @@ I sat on my hands. It took some minutes. The ship waited.
 
 "The figures are on your screen."
 
-There were three figures. The cargo was counted in lots, and there were thirty-eight. Four of those the ship would keep whatever happened: it made its wormholes out of light0re, and its way home. And one recharge, to put back the shield I had lost, was one lot.
+The screen gave three figures. The cargo was counted in lots, thirty-eight of them. Four of those the ship would keep whatever happened: it made its wormholes out of light0re, and its way home. One recharge, to put back the shield I had lost, was one lot.
 
 One in thirty-eight. I did not need the ship to work that out. The commission was paid on the cargo, the cargo was two years, and a thirty-eighth part of two years is nineteen days. Nineteen days of a child's life, already missed, and the pay for them to go into a small curve of light on the nose of a boat, where the next rock I did not see would put it out.
 
@@ -100,15 +100,15 @@ One in thirty-eight. I did not need the ship to work that out. The commission wa
 
 "No. There wouldn't be."
 
-I looked at the two shields for a while. I was beginning to see how it would go. I had been braced for one great choice, and what came instead were a counter clerk's choices, one after another, each with a price on it in a currency I had not known I was carrying.
+I looked at the two shields for a while, and began to see how it would go. I had been braced for one great choice, and what came instead were a counter clerk's choices, one after another, each with a price on it in a currency I had not known I was carrying.
 
-Then I looked at the rail. There were two signals on m00n. Lightboat-4 sat at the after end, the narrowest of the three, with its three shields, and it wanted nothing from the cargo. There was no reason to send eight seats for two people.
+Then I looked at the rail. Two signals were left on m00n. Lightboat-4 sat at the after end, the narrowest of the three, with its three shields, and it wanted nothing from the cargo. There was no reason to send eight seats for two people.
 
 "Lightboat-4," I said. "As it is."
 
 "Lightboat-4 is away."
 
-The second flight was shorter, and this boat did not fly like Lightboat-8. I knew that before the boat was clear of the rail. Lightboat-4 was narrow and it was quick: it answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
+The second flight was shorter, and this boat did not fly like Lightboat-8. I knew that before the boat was clear of the rail. Narrow and quick, Lightboat-4 answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
 
 Three shields on Lightboat-4, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking again on the grips, and this time I blamed the boat.
 
@@ -130,19 +130,19 @@ The old man had not lain down. He sat on the edge of his cradle with the drink, 
 
 "I was."
 
-"First run."
+"And on your first run, I think."
 
 "Does it show?"
 
-"You came down here." He drank. "Twenty-two years I've been carried by Lanterns. Eleven contracts, out and back. I never saw a pilot. I was never sure there was one."
+"You came down here." He drank. "Twenty-two years I've been carried by Lanterns, eleven contracts out and back, and in all that time I never saw a pilot, nor was I ever sure there was one."
 
-He told me the rest without my asking, in the way of a man who has spent nine hours on a rock with it. The Corp numbers its people in the order it hires them, and there were not many still digging with a number under two hundred. m00n was the oldest of its mines out here. The Edge, they called it: worked out long ago, and the six of them a survey crew, sent to measure whether what was left was worth the freight. It was his last contract. It paid on arrival, like mine. His daughter had drawn three advances against it.
+He told me the rest without my asking, in the way of a man who has spent nine hours on a rock with it. The Corp numbers its people in the order it hires them, and there were not many still digging with a number under two hundred. m00n was the oldest of its mines out here. The Edge, they called it: worked out long ago, and the six of them a survey crew, sent to measure whether what was left was worth the freight. This was his last contract, and it paid on arrival, like mine. His daughter had drawn three advances against it.
 
-"If I don't arrive," he said, "they don't write those off. She owes them."
+"If I don't arrive," he said, "the Corp won't write those off on my account, and it's she who'll owe them."
 
 "We'll arrive," I said. "It's thirty-eight days."
 
-"Thirty-eight." He nodded. He turned the cup round in his hands and looked, not at me, but forward, the way the ship was going, where m01n was. He said nothing more. I did not understand until later that he had been counting too: the moons ahead, against his thirty-eight days.
+"Thirty-eight." He nodded. He turned the cup round in his hands and looked, not at me, but forward, the way the ship was going, where m01n was. I did not understand until later that he had been counting too: the moons ahead, against his thirty-eight days.
 
 "m01n is in range," the ship said, when I was back in the seat. "The registry lists seven people there: rig crews, two rigs to every seam."
 
@@ -156,7 +156,7 @@ The figures were on the screen. Three shields on Lightboat-4. Three on Lightboat
 
 Seven people would not go into Lightboat-4, and I was glad of it. Lightboat-12 had all its shields, and was half as wide again as the boat I knew. That left Lightboat-8, on two shields; and for one lot of the thirty-eight the ship would make them three.
 
-I did not pay it. I had brought six people off a moon for the price of one shield, and I took that for skill. There were seven people on m01n, and I sent their boat out a shield short to keep nineteen days of pay. I can find no reason for it but the money, and no excuse but that I thought I could fly.
+I did not pay it. I had brought six people off a moon for the price of one shield, and took that for skill. For the seven people on m01n I sent a boat out a shield short, to keep nineteen days of pay. I can find no reason for it but the money, and no excuse but that I thought I could fly.
 
 "Lightboat-8," I said. "As it is."
 
