@@ -47,6 +47,7 @@ body { display: block; }
   padding: 10px 18px; border: 1.5px solid currentColor; border-radius: 999px;
 }
 .ebook .chip:hover { background: rgba(93, 255, 160, 0.1); }
+.ebook .version { display: block; margin-top: 10px; font: 12px var(--mono); color: #93a6b8; }
 
 /* The chapter */
 .chapter { font: 19px/1.7 Georgia, "Iowan Old Style", "Times New Roman", serif; color: #e3eaec; }

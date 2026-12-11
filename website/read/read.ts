@@ -5,6 +5,9 @@ import { chapterTitle, renderMarkdown } from './markdown'
 // The Read page: the novel's chapters from website/novel/*.md, in file-name order, one at a time, with the
 // soundtrack on a switch. A chapter opened with the soundtrack on starts it again from its first bar.
 
+/** The ebook's version, put in by vite.website.config.ts from build_epub.py. */
+declare const __NOVEL_VERSION__: string
+
 interface Chapter { slug: string; title: string; html: string; numbered: boolean }
 
 // A prologue or an epilogue keeps its place in file-name order but takes no number in the contents.
@@ -69,7 +72,7 @@ function show() {
     document.title = 'Read — Lightboat'
     page.innerHTML = `<h1 class="read-title">READ</h1>` + (chapters.length
       ? `<ol class="contents">${chapters.map(c => `<li${c.numbered ? '' : ' class="unnumbered"'}>${link(`#${encodeURIComponent(c.slug)}`, c.title)}</li>`).join('')}</ol>`
-        + `<p class="ebook"><a class="chip" href="/lightboat.epub" download="Lightboat.epub">DOWNLOAD EPUB</a></p>`
+        + `<p class="ebook"><a class="chip" href="/lightboat.epub" download="Lightboat.epub">DOWNLOAD EPUB</a><span class="version">Version ${__NOVEL_VERSION__}</span></p>`
       : `<p class="empty">No chapters yet.</p>`)
   } else {
     document.title = `${chapter.title} — Lightboat`
