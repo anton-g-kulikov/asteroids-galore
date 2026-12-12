@@ -9,7 +9,7 @@ src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
 
 TITLE = 'Lightboat'
-VERSION = '1.9'   # shown on the title page and kept in the metadata; raise it when the text changes
+VERSION = '1.10'   # shown on the title page and kept in the metadata; raise it when the text changes
 COVER = next((p for p in (pathlib.Path(__file__).parent / f'epub-cover.{e}' for e in ('jpg', 'png')) if p.exists()), None)
 LANG = 'en-GB'
 BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel'))
@@ -68,9 +68,11 @@ for f in files:
         body.append(f'<p class="num">{n}</p>')
     body.append(f'<h1>{inline(title)}</h1>')
     for para in lines[1:]:
-        para = ' '.join(para.split('\n')).strip()
-        cls = ' class="flush"' if re.match(r'^\d+\. ', para) else ''
-        body.append(f'<p{cls}>{inline(para)}</p>')
+        # A line that ends in a backslash is a hard line break, as on the Read page.
+        rows = [l.strip() for l in para.strip().split('\n')]
+        cls = ' class="flush"' if re.match(r'^\d+\. ', rows[0]) else ''
+        text = ''.join(inline(l[:-1].rstrip()) + '<br/>' if l.endswith('\\') else inline(l) + ' ' for l in rows).strip()
+        body.append(f'<p{cls}>{text}</p>')
     label = title if is_epilogue else f'{n}. {title}'
     items.append((f'c{n:02d}', f'c{n:02d}.xhtml', label,
                   page(title, '<section epub:type="chapter">\n' + '\n'.join(body) + '\n</section>'), 'chapter', None))
