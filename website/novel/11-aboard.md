@@ -2,7 +2,7 @@
 
 I had forty minutes, and I used the first of them to go back to the berth.
 
-It stood as I had left it, with the lid up and the plug hanging over the rim. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The photograph was inside the lid, curled away from it at one corner. I took it down. It came off more easily than I should have liked, after two years. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
+It stood as I had left it, with the lid up and the plug hanging over the rim. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The photograph was inside the lid, curled away from it at one corner. I took it down. It came off more easily than I should have liked. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
 
 "There is a suit in the locker under the berth, Captain," the ship said. "It has not been worn."
 
@@ -14,7 +14,7 @@ It should not have surprised me. A pilot is not a miner; a pilot is on a differe
 
 1263 put me into it. She had come forward without being sent for, with her lamp, and she went over that suit as she would have gone over any piece of work that was leaving her bench: every seal, twice, with her thumb. She found the pocket for me, on the inside of the left arm, and held it open while I put the photograph there.
 
-"Suit's sound," she said, when she had done. "It'll send, same as theirs. Your ship'll know you from a corpse."
+"Suit's sound," she said, when she had done. "It'll send, same as theirs. Your ship'll know you from a corpse. Water. What I have: the tube in that suit, a shift's worth, full. What I don't have: any more. This ship carries water for crews asleep, and it has had fifty-four of us awake. The wall ran dry an hour back. That tube is the last of it. Theirs will be dry; they've been in those suits since it started."
 
 "For how long?"
 
@@ -22,7 +22,7 @@ It should not have surprised me. A pilot is not a miner; a pilot is on a differe
 
 The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. They had got up. All of them who could stand were standing, down both sides of the room between the cradles, and I walked the length of it in a suit with no number, holding a helmet.
 
-I will set down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl looked at me and then, quite deliberately, turned her round on his knee so that she could see; she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
+I will put down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl looked at me and then, quite deliberately, turned her round on his knee so that she could see; she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
 
 2051 was at the lock, with 0842, where the boats were counted in.
 
@@ -46,15 +46,15 @@ The ship's voice was in the helmet, the same voice, and nearer than it had ever 
 
 "I can hear you."
 
-"I will open a wormhole ahead of the boat. It will put you into orbit at m06n. The one I leave there will come round once in every orbit, as mine have. It leads to Earth. I can't tell you how many times it will come round. I will be out of range, and the drill is not mine to measure."
+"I will open a wormhole ahead of the boat. It will put you into orbit at m06n. I can't hold it open. By the time you have anyone aboard I will be out of range, and there will be no wormhole for you there."
 
-"Yours have only ever reached a moon," I said.
+"Can the boat get away from the moon without one?"
 
-"I make mine from what is in the hold. That one will be made from m06n. The core is open, and there is more light0re in it than I could carry in a hundred runs. It will reach Earth for as long as the core lasts."
+"While the drill is held. If it runs free, nothing in that field gets clear. Once you are clear, fly the heading on your screen. It will bring you to the highway, behind me. The boat will call by itself. Leave it calling."
 
-"Then with more boats I could have sent all twenty home by it."
+"And the next Lantern hears it."
 
-"No, Captain. It closes behind the first boat through, as they all do. Only a Lantern can open another, and I will be gone."
+"For a short part of its course. A call goes no faster than light, and a Lantern does. After that it is the pilot's, as I told you."
 
 "And you?"
 
@@ -68,7 +68,7 @@ I found that I had nothing to say to it. I had spent nine hours with that voice,
 
 "The list is on your screen," it said. "Good run, Captain."
 
-It had wished me that once before, as the lid came down, two years earlier and nine days after a child was born. I had taken it for something it said to everyone. I do not know now that it was.
+It had wished me a good run once before, as the lid came down, two years earlier and nine days after a child was born. It had said Pilot then. I had taken it for something it said to everyone. I do not know now that it was.
 
 "Lightboat-4 is away."
 
@@ -78,11 +78,11 @@ I cannot do better than that. I had leaned in a seat for nine hours, with my sho
 
 I saw the Lantern.
 
-The little screen showed it astern, and I looked, because I had lived in it for two years and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the hold's great doors standing a little open down one side where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
+The little screen showed it astern, and I looked, because I had lived in it for three months and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the hold's great doors standing a little open down one side where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
 
 It did not stop. It drew away from the boat as it had drawn away from six moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: one of the four that get home, or the one that does not. It looked like a ship.
 
-Then the white ring opened in front of me, and it was not a ring on a screen, and I put the boat into it with both hands.
+Then the wormhole opened in front of me, and it was not a white circle on a screen, and I put the boat into it with both hands.
 
 They called m06n the Heart. I had thought that I knew why: it was the middle of the thing, where the pull came from. That was not why.
 
@@ -96,7 +96,7 @@ Then something green showed on the left of the screen, a long way down; and beyo
 
 I sat in it and understood.
 
-There was no ship. The ship was gone, behind a wormhole that led one way; it had told me so itself, and that I should not hear it. Nothing was slowing that field for me. I had taken it, all that time, for something that was done for me. It was only what I did when there were two ways to go. It had been mine every time: at the first white ring, at the two green ones at m01n, at m04n. Eight-tenths of a second, in the middle of all the time in the world.
+There was no ship. The ship was gone, behind a wormhole it could not hold; it had told me so itself, and that I should not hear it. Nothing was slowing that field for me. I had taken it, all that time, for something that was done for me. It was only what I did when there were two ways to go. It had been mine every time: at the first wormhole, at the two rings at m01n, at m04n. Eight-tenths of a second, in the middle of all the time in the world.
 
 I took the left. The world came back up to speed.
 
@@ -122,9 +122,19 @@ He made a sound that might have been a laugh, in a man who had more breath to sp
 
 "Four seats."
 
-"Four." I heard him say it to the others, and I heard, behind him, very faintly, a noise that I took at first for the radio and that was people working: a kind of long groan, all together, and a count. "Then listen. Twelve of us on the bars, and they don't come off. Eight went with the gantry an hour back; they're out on the pieces, in their suits, and that's your rings. Take the first four you come to and go. Don't look for anyone. Don't go round again for the look of the thing. Every time you go round it's heavier here."
+"Four." I heard him say it to the others, and I heard, behind him, very faintly, a noise that I took at first for the radio and that was people working: a kind of long groan, all together, and a count. "And how do you get out? There's no wormhole up there."
 
-"Ines Morrow says the roll's kept. There's a list. You're all on it."
+"The ship couldn't hold one. I fly out, clear of the moon, and call the next Lantern."
+
+"When's that due?"
+
+"Two days."
+
+He did not laugh at that.
+
+"Then listen. It was ten on the bars and ten resting. It takes twelve now, and an hour back the ground broke away under the eight who were resting. So that's twelve of us on the bars, and they don't come off, and nobody to take a turn. The eight are out on the pieces, in their suits, and they're the ones you can reach. Take the first four you come to and go, while we've got this held. Once it lets go, nothing gets out of here. Don't look for anyone. Don't go round again for the look of the thing. Every time you go round it's heavier here."
+
+"Ines Morrow says the roll's kept. And the ship has your names written down, on a list. You're all on it."
 
 The count went on behind him for some time before he spoke.
 
@@ -132,6 +142,6 @@ The count went on behind him for some time before he spoke.
 
 "Is Jonah Pell on a bar?"
 
-"I haven't called a roll since the gantry. I've had my hands full." He was breathing between the words. "Which is it you've come for, pilot? Him, or four?"
+"I haven't called a roll since the ground broke. I've had my hands full." He was breathing between the words. "Which is it you've come for, pilot? Him, or four?"
 
 The green ring was coming up on the left before I could answer, beating single, each beat a person's heart. I had a list on a screen the size of a book with twenty names on it, and no way on earth of putting one of them to that ring.

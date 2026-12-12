@@ -1,10 +1,10 @@
 # The Numbers
 
-"m05n is the last moon this ship passes," the ship said. "m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. And the only wormhole I can leave at m06n leads to Earth, not back to this ship."
+"m05n is the last moon this ship passes," the ship said. "m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. I can open one wormhole to put it there, and I can't hold that one open. There is no way back to this ship."
 
 It said this to me and to the woman behind me, and to nobody else. It had put every count to the whole ship for nine hours, and it kept this one forward.
 
-I took it in a piece at a time, as I had taken in *a mine, a moon, a suit* with my fingers hooked over the rim of the berth. A boat can't be flown there from here. I had flown every boat from here. I had never been nearer to a rock than thirty steps and a wall. Someone would have to be aboard it. There was one person on that ship who had ever held a grip, and that was after an afternoon's instruction and nine hours' practice. And not back to this ship.
+I took it in a piece at a time, as I had taken in *a mine, a moon, a suit* with my fingers hooked over the rim of the berth. A boat can't be flown there from here. I had flown every boat from here. I had never been nearer to a rock than thirty steps and a wall. Someone would have to be aboard it. There was one person on that ship who had ever held a grip, and that was after an afternoon's instruction and nine hours' practice. And no way back to this ship.
 
 Then the voice came out of the wall again, clearer than before, with less wind in it. We were nearer.
 
@@ -16,11 +16,25 @@ He had been counting the boats, I thought. He knew what size they came in.
 
 "It doesn't. No other ship will reach m06n in time."
 
+"Then where does the boat go, when it has them?"
+
+"Out. If it gets clear of m06n it can lie off the highway and call. The next Lantern is two days behind me, homeward bound. It will hear a call for a short part of its course, and Section nine will wake its pilot. I can't tell you what the pilot will do."
+
+"What does it take, to pick a boat up?"
+
+"A place on the rail, and a wormhole. The rail will be full, so the pilot must put off one of the ship's own boats, and spend light0re. Both are charged to the pilot's commission."
+
+I had been examined on that. It is in the Rules, in a section nobody reads twice, among the weights of the boats. I knew what a commission was for. I had come out for one.
+
+"Two days, in a lightboat."
+
+"A lightboat carries no water and no food. It has air. With five aboard, two days and a half. With four, three."
+
 "Fifty-four aboard," the ship said. "Room for sixteen more. If you go, this ship goes home without you. It can't wait and it can't follow. A Lantern with nobody to decide for it, in this system, is lost one time in five. Those are the numbers, Captain."
 
 They were. I have never quarrelled with them. I had them all in front of me in the time it takes to read a line, and I will set them out as I saw them then, because the inquiry set them out afterwards with a good deal more labour and arrived at the same place.
 
-If I stayed in the seat, the ship went home with fifty-four people and its pilot, and it arrived. If I went, I took four seats to a place where twenty people were holding a drill with their hands, in a field that would be faster than any I had flown and would not stop getting faster, in a boat I should be inside. Four was the most I could bring. Nothing said I should bring any, or come out myself. For that, the ship went home with nobody to decide for it, and one time in five it did not get there. A fifth of fifty-four is ten or eleven people, but a ship is not lost a fifth at a time. It is fifty-four people or none. Four seats, against one chance in five of losing the old man and his daughter's debt, and Ines Morrow, and a boy of nine who had sat up very straight, and a girl of two asleep in a cradle built for a miner.
+If I stayed in the seat, the ship went home with fifty-four people and its pilot, and it arrived. If I went, I took four seats to a place where twenty people were holding a drill with their hands, in a field that would be faster than any I had flown and would not stop getting faster, in a boat I should be inside. Four was the most I could bring. Nothing said I should bring any, or come out myself; and if I did come out, it was to lie two days in a boat with no water, waiting for a pilot to be woken as I had been, and to pay for five strangers out of a commission, which nobody would have told that pilot to do. For that, the ship went home with nobody to decide for it, and one time in five it did not get there. A fifth of fifty-four is ten or eleven people, but a ship is not lost a fifth at a time. It is fifty-four people or none. Four seats, against one chance in five of losing the old man and his daughter's debt, and Ines Morrow, and a boy of nine who had sat up very straight, and a girl of two asleep in a cradle built for a miner.
 
 There is no reading of it that comes out the other way. I looked.
 
@@ -34,9 +48,9 @@ I knew why one in five, as everybody does. With the pilot gone there is nobody i
 
 "None of them has a port."
 
-For two years I had made thousands of decisions a day in my sleep, and nobody counts those, least of all the pilot. In nine hours awake I had made a handful of the other kind, and people had died of some of them. Now fifty-four people would get home, or not, by the first kind. The ship did not need me in the seat. It needed me asleep.
+For nearly three months I had made thousands of decisions a day in my sleep, and nobody counts those, least of all the pilot. In nine hours awake I had made a handful of the other kind, and people had died of some of them. Now fifty-four people would get home, or not, by the first kind. The ship did not need me in the seat. It needed me asleep.
 
-If I went, and lived, I would be on Earth thirty-eight days before the ship, and I would wait out every one of them in dread.
+If I went, and lived, I should come home two days behind the ship, and until I stood on Earth I should not know whether there was a ship in front of me.
 
 2051 had not moved. I turned the seat a little, to see her. She stood with her arms folded, as she had stood by the door at m03n while I told thirty people that I was leaving her neighbours, and she had the same face.
 
@@ -62,7 +76,7 @@ Only when I was standing did I know that I was going to tell them. I think I had
 
 They were in both rooms by then. The crew deck was full, every lamp lit, two to a cradle where there were children; and through the door in the after wall came lamplight, and cold, and the sound of a good many people keeping quiet. I stood beside that door, where both rooms could hear. I did not look through it. I had been paid for two years to carry what was in there, and had never seen it, and I found that I did not want to see the place without it.
 
-I told them all of it. I said that m06n was out of the ship's reach, and that a boat could only be flown there by someone inside it, and that the way out of m06n led to Earth and not back to the ship. I said that there were twenty people at the drill and four seats. I said what Abel Tarrant had told me, that those twenty were the reason any of us had had a moon to be taken off. Then I gave them the ship's number, in the ship's words, because I could not have bettered them: a Lantern with nobody to decide for it, in this system, is lost one time in five.
+I told them all of it. I said that m06n was out of the ship's reach, and that a boat could only be flown there by someone inside it, and that there was no way back from it to the ship. I said that a boat which got clear would lie two days waiting for the next Lantern, and for whatever its pilot chose to do. I said that there were twenty people at the drill and four seats. I said what Abel Tarrant had told me, that those twenty were the reason any of us had had a moon to be taken off. Then I gave them the ship's number, in the ship's words, because I could not have bettered them: a Lantern with nobody to decide for it, in this system, is lost one time in five.
 
 "And with you aboard it?" 1263 called it from the hold. She would ask.
 
@@ -76,7 +90,7 @@ The old man got to his feet. It took him a little while, and nobody helped him, 
 
 "Say it."
 
-"You've brought fifty-four people out of that, which nobody asked of you and nobody'll pay you for, and it's done; it's a thing that's been done, and I've said nothing against it since the hold, though I thought you were wrong. Now you'll take every one of them and put them on a die." He held up his hand, with the fingers spread, and looked at it. "Five faces, and one of them's this room, and that for four seats; not four people, mind, for you don't know you'll fill one of them. Four seats." He let the hand drop. "And you've a child that's never laid eyes on you. I'd have thought that'd count for something, with you."
+"You've brought fifty-four people out of that, which nobody asked of you and nobody'll pay you for, and it's done; it's a thing that's been done, and I've said nothing against it since the hold, though I thought you were wrong. Now you'll take every one of them and put them on a die." He held up his hand, with the fingers spread, and looked at it. "Five faces, and one of them's this room, and that for four seats; not four people, mind, for you don't know you'll fill one of them, nor that the next pilot'll lift a hand for you when you have. Four seats." He let the hand drop. "And you've a child that's never laid eyes on you. I'd have thought that'd count for something, with you."
 
 "It does."
 
@@ -110,7 +124,7 @@ The boy did not decide it. I should like to say that he did; it would be a bette
 
 I could not make that into a number, though I tried, and I did not see how I could go home after it.
 
-I thought of the child last, as I am putting it last, and not of what I should lose. I had the photograph, and I knew now what two years old looked like, and I knew that it would not know me. If I did not come back, the child would only have lost a stranger. I told myself that. True as it was, it was no help whatever.
+I thought of the child last, as I am putting her last, and not of what I should lose. I had the photograph, and I knew now what two years old looked like, and I knew that she would not know me. If I did not come back, the child would only have lost a stranger. I told myself that. True as it was, it was no help whatever.
 
 "You've had hours to run the numbers," I said. "What would you do?"
 
@@ -122,6 +136,6 @@ It had said something very like that to me in the first half-hour, when I asked 
 
 "Logged, under your name. I have copied my list to your boat."
 
-It was not much of a rule, and it told the ship nothing about how. But I had spent nine hours asking that ship for rules and being told there were none, and in the end it turned out that somebody had to make one, and that I was the only person aboard. I do not know whether it moved the number. The inquiry thought not. I have sometimes thought that a ship which was lost one time in five for want of anyone to decide had at least been told, beforehand, the one thing that was to be decided: them, first, whatever came up.
+It was not much of a rule, and it told the ship nothing about how. But I had spent nine hours asking that ship for rules and being told there were none, and in the end it turned out that somebody had to make one, and that I was the only person aboard. I do not know whether it moved the number. The inquiry thought not. But for thirty-eight days the ship would have nobody asleep in the berth to decide for it, and I had decided one thing for it before I left: the people first, whatever came up.
 
 "One boat is left," the ship said. "It stays with you."

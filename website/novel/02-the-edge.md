@@ -24,9 +24,11 @@ I brought the boat inside the ring.
 
 Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
 
+That much I had been taught. A lightboat does in a small way what the ship does in a large one. It opens a wormhole the size of a person, a few boat's lengths off at most, and takes a suit from the ground into a seat; at a shift change it sets people down the same way. The ring on the screen was how near I had to come.
+
 I had been complaining to myself since the lid opened, and at the sight of that dot I stopped. I went looking for the next ring.
 
-The second was easier, or I was luckier. Two dots. Then, at the top of the screen, a different kind of ring came into view, white, with the dark inside it not the same as the dark outside, and everything slowed. For the length of a breath the rocks hung where they were and I could look at it: the way back. One orbit. Two people aboard, and six seats empty, and four green marks somewhere on round the curve where I had not yet been.
+The second was easier, or I was luckier. Two dots. Then, at the top of the screen, the wormhole came into view, a white circle with the dark inside it not the same as the dark outside, and everything slowed. For the length of a breath the rocks hung where they were and I could look at it: the way back. One orbit. Two people aboard, and six seats empty, and four green marks somewhere on round the curve where I had not yet been.
 
 *Every orbit you stay out, the boat flies faster.*
 
@@ -38,7 +40,7 @@ The rock that took the shield came from the right, low and small, and I never sa
 
 Two shields. Four people. I weighed what I was to weigh so many times in the hours that followed that it wore a groove: what I had, against what it would cost to go round for more. The trouble, then and later, was that I had no idea what it would cost.
 
-The white ring came up again and the rocks slowed, and this time I put the boat into it.
+The wormhole came up again and the rocks slowed, and this time I put the boat into it.
 
 The screen went white, and then it showed the rail.
 
@@ -108,7 +110,7 @@ Then I looked at the rail. Two signals were left on m00n. Lightboat-4 sat at the
 
 "Lightboat-4 is away."
 
-The second flight was shorter, and this boat did not fly like Lightboat-8. I knew that before the boat was clear of the rail. Narrow and quick, Lightboat-4 answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The white ring came up, and slowed the world, and I did not so much as consider going round.
+The second flight was shorter, and this boat did not fly like Lightboat-8. I knew that before the boat was clear of the rail. Narrow and quick, Lightboat-4 answered the grips before I had finished closing them, and went further than I had asked, and I spent the first minute undoing what I had just done. The field came on slow again, as it had the first time, which I had not expected and was grateful for. The two marks were not far round the orbit: one on a rust-red piece standing clear, one on a blue-green piece with a rock on either side of it like the posts of a gate. I went through the gate with my teeth shut and the boat swinging from one post to the other, and I cannot say how it kept its shields. Two dots. With the four people in their cradles that made six, and six was the registry's number. The wormhole came up, and slowed the world, and I did not so much as consider going round.
 
 Three shields on Lightboat-4, and thirty-eight lots in the hold. I had kept my nineteen days. My hands were shaking again on the grips, and this time I blamed the boat.
 
@@ -122,7 +124,7 @@ A cradle is a shell, tilted back, lined with something that warms, with a lid th
 
 "You get in," she said, "and somebody else decides when you wake up."
 
-I did what the ship told me. There was a medical locker, and the ship talked me through binding the lame man's ankle, patiently, three times over on the matter of which way the strap went. There were blankets. There was a hot drink that came out of the forward wall and tasted like... hot water. Nobody had told me that any of this was the pilot's work, and I do not think it was. But I had been awake an hour, after two years, and it was something to do with my hands that had no rocks in it.
+I did what the ship told me. There was a medical locker, and the ship talked me through binding the lame man's ankle, patiently, three times over on the matter of which way the strap went. There were blankets. There was a hot drink that came out of the forward wall and tasted like... hot water. Nobody had told me that any of this was the pilot's work, and I do not think it was. But I had been awake an hour, after nearly three months asleep, and it was something to do with my hands that had no rocks in it.
 
 The old man had not lain down. He sat on the edge of his cradle with the drink, watching me get the strap wrong.
 

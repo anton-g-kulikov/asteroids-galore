@@ -12,7 +12,7 @@ What I needed was seats.
 
 The rings were single, as they had been at m04n, and thick on the ground: I had four dots before the orbit was a third gone. Then the block was full. I had flown five moons without once seeing that. With Lightboat-8 and Lightboat-12 there had always been room, and I had come home each time with hollow circles to spare, wishing them filled. Now there were four filled dots, two and two, and the field in front of me was green.
 
-I went past them. There was nothing else to be done; the boat takes a suit aboard as it passes, and a boat with no seat takes nothing. I counted five rings on the way to the white one, each beating at its own rate, and brought the boat by every one of them as wide as the rocks would let me. I suppose I did not care to go close.
+I went past them. There was nothing else to be done; the boat takes a suit aboard as it passes, and a boat with no seat takes nothing. I counted five rings on the way to the wormhole, each beating at its own rate, and brought the boat by every one of them as wide as the rocks would let me. I suppose I did not care to go close.
 
 *Whom to pick up when there are more people than seats.* The ship had said that to me at m00n, in the first half-hour, as one of the things it could not decide. It had never come up until m05n, and then I found that there was nothing to decide after all. I took the first four I reached. That was the whole of my judgment in the matter.
 
@@ -80,7 +80,7 @@ Then the words that I could by now have said along with it.
 
 Lightboat-4 was on its rail, alone. I looked at it for a good while.
 
-I had sat in that seat and heard those words three times before. Once I had gone and brought back an empty boat. Once I had stayed, and left two. Once I had gone, an hour ago, and I have told what came of it. If there was any teaching to be had from the three together I did not know what it was, and now it was the last boat. A boat that missed the white ring this time would not leave me one fewer. It would leave me a rail with nothing on it, and a ship going home, and a crew at a drill with their hands on a bar until the boats stopped coming.
+I had sat in that seat and heard those words three times before. Once I had gone and brought back an empty boat. Once I had stayed, and left two. Once I had gone, an hour ago, and I have told what came of it. If there was any teaching to be had from the three together I did not know what it was, and now it was the last boat. A boat that missed the wormhole this time would not leave me one fewer. It would leave me a rail with nothing on it, and a ship going home, and a crew at a drill with their hands on a bar until the boats stopped coming.
 
 Against that there were four seats. Not ten: four. The most I could bring out of m05n on one orbit was four of the ten, whatever I did.
 
@@ -100,7 +100,7 @@ The small screen showed the one boat, and the chart under it, and nothing else.
 
 I will not make much of that flight, though it was the best flying I did. I was afraid that two green rings would come up together when I had one seat left, and that I should have to choose. They came up one at a time. I took the first four, and the block filled. I went on round with ten minutes of the orbit still to fly and nothing to do in them but stay alive and go past people, and I went past six.
 
-The last of the six went by early, on a long grey piece with rails, and after it there was a clear run of rock and bright stuff and bent lines, and then the white ring by itself in the middle of the screen. There was nothing to choose.
+The last of the six went by early, on a long grey piece with rails, and after it there was a clear run of rock and bright stuff and bent lines, and then the wormhole by itself in the middle of the screen. There was nothing to choose.
 
 I put the boat into it with both hands.
 

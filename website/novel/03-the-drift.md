@@ -6,7 +6,7 @@ Lightboat-8 came out slow, on its two shields, and I was glad of the slowness fo
 
 Two rigs to every seam. I had said it back to the ship as if I understood it. What it meant in the rocks was two rings at once, a left and a right, and the world slowing as it had slowed for the wormhole, so that I had time to see both and to see that the boat could not reach both. I did not know then who had decided that a boat should give its pilot that long look. I took it for a kindness, or for the opposite. The distance between the two was a little more than the boat could cross in the time. I worked that out by trying, on that first pair, and missing the second ring by the width of the boat, and watching it go off the foot of the screen, pulsing.
 
-After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots and no shields. The first went on a rock I thought I was clear of. The second went late, to one I never saw, and after that there was nothing on the boat's nose at all. The trainer had been plain about a boat in that state: the next rock is the last. I flew a quarter of an orbit like that, with four people in the seats, and when the white ring came round the second time I went into it.
+After that I chose. Left or right, nearer or further, the one in the open or the one behind a rock: there was nothing to choose by but the flying. Each mark is one signal or more, the ship had said, and I learned to read the more. A ring that beat double had two people in it. I could not have told you one other thing about them. I took what I could get to. In two orbits I had four dots and no shields. The first went on a rock I thought I was clear of. The second went late, to one I never saw, and after that there was nothing on the boat's nose at all. The trainer had been plain about a boat in that state: the next rock is the last. I flew a quarter of an orbit like that, with four people in the seats, and when the wormhole came round the second time I went into it.
 
 Ten were aboard when the four had their helmets off, and none of them knew what they had come home on. I did not tell them. The lit place at the forward end of the crew deck had grown by four cradles. The people from m00n made room, and found the water for them, and the woman who had told me about cradles took charge of a boy with a burned hand without anyone asking her to. I saw that the ten of them were turning into something that I was not part of. I was the one who went away forward and came back with more.
 
@@ -56,9 +56,9 @@ One in the open. Two behind a gate. I could have the one for nothing, or the two
 
 I went left. The gate took a shield off the boat as I came through, and the two dots filled, and the rust-red piece with its single ring went by on the far side of the screen, well out of reach, and off the foot of it.
 
-I thought: next time round. The white ring came up and I let it pass, as I had at m00n, though this time it was not my hands that did it. I meant to. I went round again for the one, faster, and found that the field had moved. The pieces do not keep their places for you. The red piece was not in the open any more, or it was not where I looked for it. I saw a single ring once, a long way off, across a stretch of rock I could not have crossed with ten shields, and I lost a second shield finding that out.
+I thought: next time round. The wormhole came up and I let it pass, as I had at m00n, though this time it was not my hands that did it. I meant to. I went round again for the one, faster, and found that the field had moved. The pieces do not keep their places for you. The red piece was not in the open any more, or it was not where I looked for it. I saw a single ring once, a long way off, across a stretch of rock I could not have crossed with ten shields, and I lost a second shield finding that out.
 
-One shield. Two people. The white ring.
+One shield. Two people. The wormhole.
 
 I put the boat into it. I told myself that the count was one, and that I would be going back.
 
@@ -104,7 +104,7 @@ Thirty-six lots. Two gone now. I did not work it out in days. I had found by the
 
 One orbit. The boat came out slow. I flew that circuit as I have flown nothing before or since: not for gaps but for sight, going high and wide on the screen wherever the rock let me, to see round the next piece and the next. Grey, and grey. A banded piece with no ring. Another. I had three shields and I spent one on purpose, going through a place I should have gone round, because round would have cost me a quarter of the orbit looking the wrong way.
 
-I found him with the orbit nearly gone. A single ring, beating, on red ground, far down on the left of the screen. As I saw it the world slowed, though not for him: the white ring had come up at the top of the screen on the right.
+I found him with the orbit nearly gone. A single ring, beating, on red ground, far down on the left of the screen. As I saw it the world slowed, though not for him: the wormhole had come up at the top of the screen on the right.
 
 I had the long look.
 

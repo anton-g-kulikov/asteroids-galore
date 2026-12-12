@@ -2,7 +2,7 @@
 
 The cards began in the first year, in the week of the day the Lantern came in.
 
-I had not expected them. Nobody had said anything about cards at the port; people had gone off across that white bay to wherever they were going, and I had gone home to cut up food very small. Then, a year on, there was one on the mat from Ines Morrow, with twelve names written on the back of it in twelve hands, and the next morning there were five more.
+I had not expected them. I had seen hardly any of the fifty-four again; they had gone off across that white bay, two days before I came into it, to wherever they were going, and I had gone home to cut up food very small. Then, a year on, there was one on the mat from Ines Morrow, with twelve names written on the back of it in twelve hands, and the next morning there were five more.
 
 There were forty-one that year. I counted them, because I count things; I have not been able to leave off. They say very little. A card is not a place in which a person can say it. *Thank you. We are well. The boy is at school.* Several have only a name on them, a whole name, written out large. From the night shift I understand that perfectly.
 
@@ -26,14 +26,16 @@ Tobias Wren sends a picture of wherever he happens to be. On the back he writes:
 
 1263 has never sent anything. I did not think she would. She told me what I needed to know and wanted nothing for it, and I do not see why that should have changed.
 
+I send one card myself. It goes that week to the other pilot, by way of the Corp, since I have never had an address for him. I put the count on it: fifty-eight. He has not answered, and I do not see why he should.
+
 There are letters too, which are a different thing. Somebody's sister wrote to ask which three. A man wrote who had grown up beside a pump house. I answer all of those, with what I have, which is never what they want.
 
 The cards are from the fifty-eight. I keep them in a box. The manifest I keep on the table, and that is for the other thirty-two, who do not write.
 
-No pilot has been woken since. I am asked about that, by the few who still ask me anything: whether it is strange to be the only one. It is not strange. The Corp said, when the inquiry was done, that it would go over every rig and every drill on its books, and I take it that it did. Nothing has broken up out there in all these years; or no Lantern has been called to it, which comes to the same. If that is what the six bought, and the twenty-six, it is something to put against them. I have not found anything else.
+No pilot has been woken since. I am asked about that, by the few who still ask me anything: whether it is strange that there were only the two of us. It is not strange. The Corp said, when the inquiry was done, that it would go over every rig and every drill on its books, and I take it that it did. Nothing has broken up out there in all these years; or no Lantern has been called to it, which comes to the same. If that is what the six bought, and the twenty-six, it is something to put against them. I have not found anything else.
 
-The child brings the post in now, that week, and has done so since it could reach the mat. It counts them before I do. It knows me. That took rather more than the week Robin gave it, and I can no longer find the place where it happened; one year there was a child who would take a cup from me and not a spoon, and another year there was one who wanted to know what a lot was, and how many days.
+The child brings the post in now, that week, and has done so since she could reach the mat. She counts them before I do. She knows me. That took rather more than the week Robin gave her, and I can no longer find the place where it happened; one year there was a child who would take a cup from me and not a spoon, and another year there was one who wanted to know what a lot was, and how many days each one was worth.
 
-It asks, every year, whether that is fewer than last time. I say that it is. It asks whether I mind, and I tell it what I have written here.
+She asks, every year, whether there are fewer cards than last time. I say that there are. She asks whether I mind, and I tell her what I have written here.
 
 This year there were six.
