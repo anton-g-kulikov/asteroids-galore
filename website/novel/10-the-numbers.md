@@ -64,8 +64,6 @@ If I went, and lived, I should come home two days behind the ship, and until I s
 
 "I'm his mother, and I've asked at every moon, and I'm not going to stop at the last." She looked at the chart, at the bead on the end of the wire. "He stayed with his shift. He had a place on the boat and he gave it back, and you heard that man say he called him a fool for it, and so would I have. I told him to wait for a number, and he wouldn't wait, and I've been angry with him three months. I'd like the chance to go on being angry."
 
-She asked honestly: she knew exactly what it was worth against the other side and she put it on the scale anyway, with her own life beside it, and did not pretend that it weighed more than it did.
-
 "Or show me those," she said, and she meant the grips. "You had an afternoon at it, you told us that yourself. Show me, and I'll go down for him, and you get back in your box and take this lot home asleep. Then there's nobody on the scale but me."
 
 I had not thought of it, and I ought to have. It gave the ship its pilot, and the boat somebody who wanted to be in it.

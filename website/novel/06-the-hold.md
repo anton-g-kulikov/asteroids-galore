@@ -74,7 +74,7 @@ Somebody asked it.
 
 Nobody had an answer for him. 1263 had got up while the ship was speaking and gone to the forward wall, where the water came out, and stood looking at it.
 
-There was a tab for me too. It sits in a clip inside the lid of the berth, to be taken before the pilot tries to stand; they showed it to us in the one afternoon the training gave to waking. I had looked at the photograph and at nothing else. It was in the lid still, five hours on, and I had put the shaking down to fright.
+There was a tab for me too. It sits in a clip inside the lid of the berth, to be taken before the pilot tries to stand; they showed it to us in the one afternoon the training gave to waking. I had looked at the photograph and at nothing else. It was in the lid still, five hours on.
 
 It went on. I could not tell you how the thirty divided, and I do not think they could have told me. The Town had children down the chain, and wanted the ship to go on; the crews from the first three moons had nobody there, and had been on a rock, and wanted Earth. The old man sat on the edge of his cradle and let them shout; having made up his mind, he was waiting for the noise to be over.
 

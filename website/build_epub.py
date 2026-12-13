@@ -9,7 +9,8 @@ src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
 
 TITLE = 'Lightboat'
-VERSION = '1.14'   # shown on the title page and kept in the metadata; raise it when the text changes
+AUTHOR = 'Anton Kulikov'
+VERSION = '1.15'   # shown on the title page and kept in the metadata; raise it when the text changes
 COVER = next((p for p in (pathlib.Path(__file__).parent / f'epub-cover.{e}' for e in ('jpg', 'png')) if p.exists()), None)
 LANG = 'en-GB'
 BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel'))
@@ -29,6 +30,7 @@ p.flush { text-indent: 0; margin-top: 0.8em; }
 .part h1 { margin-top: 0; }
 .title { text-align: center; margin-top: 30%; }
 .title h1 { font-size: 2.4em; letter-spacing: 0.1em; margin-top: 0; }
+.title p.author { text-align: center; text-indent: 0; letter-spacing: 0.2em; margin-top: 1.5em; }
 .title p.version { text-align: center; text-indent: 0; font-size: 0.8em; letter-spacing: 0.1em; margin-top: 2em; }
 .cover { margin: 0; padding: 0; text-align: center; }
 .cover img { max-width: 100%; max-height: 100%; }
@@ -51,7 +53,7 @@ if COVER:
     items.append(('cover', 'cover.xhtml', 'Cover',
                   page('Cover', f'<section class="cover" epub:type="cover"><img src="{COVER.name}" alt="{TITLE}"/></section>'), 'front', None))
 items.append(('title', 'title.xhtml', TITLE,
-              page(TITLE, f'<section class="title" epub:type="titlepage"><h1>{TITLE}</h1><p class="version">Version {VERSION}</p></section>'), 'front', None))
+              page(TITLE, f'<section class="title" epub:type="titlepage"><h1>{TITLE}</h1><p class="author">{AUTHOR}</p><p class="version">Version {VERSION}</p></section>'), 'front', None))
 for f in files:
     n = int(f.name[:2])
     lines = [l for l in f.read_text().split('\n\n') if l.strip()]
@@ -112,7 +114,7 @@ for iid, href, label, _, kind, _ in items:
     k += 1
     pts.append(f'<navPoint id="np{k}" playOrder="{k}"><navLabel><text>{html.escape(label)}</text></navLabel><content src="{href}"/></navPoint>')
 ncx = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">'
-       f'<head><meta name="dtb:uid" content="{BOOK_ID}"/></head><docTitle><text>{TITLE}</text></docTitle>'
+       f'<head><meta name="dtb:uid" content="{BOOK_ID}"/></head><docTitle><text>{TITLE}</text></docTitle><docAuthor><text>{AUTHOR}</text></docAuthor>'
        '<navMap>' + ''.join(pts) + '</navMap></ncx>\n')
 
 manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
@@ -128,7 +130,7 @@ for iid, href, *_ in items:
 opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
        '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en-GB">'
        '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
-       f'<dc:identifier id="bookid">{BOOK_ID}</dc:identifier><dc:title>{TITLE}</dc:title>'
+       f'<dc:identifier id="bookid">{BOOK_ID}</dc:identifier><dc:title>{TITLE}</dc:title><dc:creator>{AUTHOR}</dc:creator>'
        f'<dc:language>{LANG}</dc:language><meta property="dcterms:modified">{MODIFIED}</meta>'
        f'<meta property="schema:version">{VERSION}</meta>'
        + ('<meta name="cover" content="cover-image"/>' if COVER else '') + '</metadata>'

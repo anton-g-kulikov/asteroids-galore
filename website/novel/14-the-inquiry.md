@@ -70,7 +70,7 @@ I said that she would have done the same. I told her what I had told myself at t
 
 "No," she said. "I'd have done what the book said. Six on the list, so I'd have fetched six, and the next lot, and when the ship said that was every moon in the registry I'd have said thank God and gone home with the cargo. I have never gone past the end of a list in my life. You know that; you married it." Her hands were still flat on the table. "You were out there deciding who to leave, and you made up a wife who'd have done it better, so as to have somebody to be worse than. I wasn't there. Don't put me there."
 
-It was true, and I had not known it until she said it. Then she got up and put the stove on, because the child wanted her milk, and that was as far as we got that day. We have got a little further since, a year at a time.
+Then she got up and put the stove on, because the child wanted her milk, and that was as far as we got that day. We have got a little further since, a year at a time.
 
 I did what there was to do. I learned to cut up food very small. I learned that the child would let me carry her downstairs but not up, and would take a cup from me but not a spoon, and that on the ninth day, for no reason I could discover, she would walk across the room and put a wooden brick in my lap and walk away again. Robin said that was a great deal. I kept the brick in my pocket for the rest of the day, where the photograph had been.
 

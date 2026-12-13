@@ -44,7 +44,7 @@ The young man from m00n stood in front of it. He was the one who had said at the
 
 "I'm not moving," he said. "I can't stop the ship and I can't stop you, I know that. But somebody ought to be in the way. Somebody ought to have been in the way before now."
 
-I stood in front of him with the helmet in my hands, and the minutes went. He was doing with his back what the old man had done with his voice. I could not have moved him without putting my hands on him, and I was not going to do that.
+I stood in front of him with the helmet in my hands, and the minutes went. I could not have moved him without putting my hands on him, and I was not going to do that.
 
 0842 did it. He took the young man by both arms, as he had taken the woman who came off m01n without his brother, and stood him to one side, and kept hold of him.
 

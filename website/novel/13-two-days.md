@@ -24,6 +24,8 @@ Tobias Wren laughed, and it turned into the cough. "Two days," he said, when he 
 
 They took it as I suppose they had taken a good deal in that place. Stanek asked how much a shift's worth came to, and worked it out aloud, a mouthful each every six hours, and said that she would keep the count of it herself. I let her. She did not know me.
 
+I watched her measure out the first of them. There was two days' water for one on the wall of my ship; 1263 had offered it and I had left it there. I thought of telling her, and did not see what she could do with it.
+
 "My mother's on your ship," Jonah Pell said. He had not spoken since the third orbit.
 
 "Yes."

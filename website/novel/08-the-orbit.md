@@ -32,7 +32,7 @@ The record has it at eight-tenths of a second. I closed the left grip and the no
 
 Eight-tenths of a second is not long. In open space, at m00n, I could have had it back. At m04n the lines ran down to the left, that way, toward the hollow where the green ring was; and a boat that has once begun to slide goes on sliding while you ask it not to. I had the right grip against the stop. The nose came back. The wormhole grew, and came on, and I saw the dark inside it that was not the same as the dark outside, and it went by on the right of the screen at about the width of the boat.
 
-The green ring had gone off the foot of the screen some time before. I had tried for both and got neither.
+The green ring had gone off the foot of the screen some time before.
 
 There was no noise. I have said so of Lightboat-8, and I say it again because it was the same and it ought not to have been. Lightboat-8 was destroyed. This was three dots, steady in their block, on a boat with one shield and its lines of light all burning, going on up the screen into the grey as it had gone a hundred times. Nothing was wrong with the picture. I flew it. For some seconds I went on flying it, round a rock, through a gap, carefully, as if there were somewhere to bring it.
 
