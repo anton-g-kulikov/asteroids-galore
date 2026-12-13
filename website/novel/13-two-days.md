@@ -40,7 +40,7 @@ He was a miner, and he knew that rule as I knew it. No Lantern flies without one
 
 "That's her," he said. He did not unfold his arms, and he did not speak again for some hours.
 
-I gave them the hours as the ship had given me the people, without being asked and with nothing added. Five aboard; air for fifty hours. There was nothing else to do with the time. The boat called by itself, and a small lamp on the screen showed that it was calling. I looked at that lamp more often than was any use.
+I gave them the hours as the ship had given me the people, without being asked and with nothing added. Five aboard; air for fifty-four hours. There was nothing else to do with the time. The boat called by itself, and a small lamp on the screen showed that it was calling. I looked at that lamp more often than was any use.
 
 In the seventh hour the light astern went out.
 

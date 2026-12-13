@@ -28,7 +28,7 @@ I had known. I had seen a girl that size at m03n, and that one had not known me 
 
 "Give her a week," Robin said. Her voice was not steady. "She took a week to get used to the man who reads the meter."
 
-2051 stood a little way along the rail, with her arms folded, looking past me at the lock. She did not know. I had sent no word; there is no means of sending one from a ship on a highway, and I should not have known what to put. Robin had stopped looking at me and was looking at her. Jonah came out last of the four. He had gone quite white. He did not call out. She went under the rail, which is not allowed, and walked across the bay, and stopped in front of him.
+The forms had not begun yet. 2051 stood a little way along the rail, with her arms folded, looking past me at the lock. She did not know. I had sent no word; there is no means of sending one from a ship on a highway, and I should not have known what to put. Robin had stopped looking at me and was looking at her. Jonah came out last of the four. He had gone quite white. He did not call out. She went under the rail, which is not allowed, and walked across the bay, and stopped in front of him.
 
 She took him by both arms. I had once seen a man take a woman so, at a lock, and had thought it an embrace until I heard what he said. I waited to hear what she would say. She did not say anything at all.
 

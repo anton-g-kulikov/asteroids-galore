@@ -132,7 +132,7 @@ She came. That made four of them, in a space meant for one, and she did not look
 
 She had put it to me, and the ship answered.
 
-"The hold carries the ore in vacuum. For people the cargo must be put out, and the hold shut, filled and warmed. That takes longer than m04n stays in range. If it is not begun before the first flight, it can't be done for this moon."
+"The hold carries the ore in vacuum. For people the cargo must be put out, and the hold shut, filled and warmed. Begun now, that is done when the first boat comes back. Begun after the first flight, it is not done while m04n is in range."
 
 "So it's six and the load, or the hold and all of them."
 
@@ -146,7 +146,7 @@ She had put it to me, and the ship answered.
 
 "And if there's another moon past this one?" the old man said. "For she'll not stop at this, having started."
 
-"Then the cup's smaller. Another dozen, and it's a fifth. Past a fifth I wouldn't put my name to it."
+"Then the cup's smaller. Eight more, and it's a fifth. That's the end of it. Past a fifth I wouldn't put my name to it."
 
 I put that with my other figures. It was the first of them in which the thirty already aboard paid anything.
 

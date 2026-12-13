@@ -76,7 +76,7 @@ There were two after that, close together, and the world slowed for them: one hi
 
 "Is that all?"
 
-"There's a seat," she said.
+"There's a seat," Stanek said.
 
 The lit piece came round the second time.
 

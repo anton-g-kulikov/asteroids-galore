@@ -36,7 +36,7 @@ It was her sum, and I could follow it. A hundred and thirty-nine, less a hundred
 
 The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. Nobody got up. They sat on the edges of the cradles and on the floor between them, down both sides of the room, and I walked the length of it in a suit with no number, holding a helmet.
 
-I will put down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl kept his eyes on the wall. The child had turned round on his knee by herself, and she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
+I will put down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." She had given the ship the twenty names by then, one at a time, with Abel Tarrant beside her to put her right, and he had put her right once. Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl kept his eyes on the wall. The child had turned round on his knee by herself, and she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
 
 2051 was at the lock, with 0842, where the boats were counted in.
 
@@ -104,7 +104,7 @@ I cannot do better than that. I had leaned in a seat for nine hours, with my sho
 
 I saw the Lantern.
 
-The little screen showed it astern, and I looked, because I had lived in it for three months and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the hold's great doors standing a little open down one side where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
+The little screen showed it astern, and I looked, because I had lived in it for three months and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the seam of the hold's great doors down one side, where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
 
 It did not stop. It drew away from the boat as it had drawn away from six moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: one of the four that get home, or the one that does not. It looked like a ship.
 

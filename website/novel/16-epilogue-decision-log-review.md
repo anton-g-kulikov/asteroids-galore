@@ -57,7 +57,7 @@ At: after m03n, the last mine on the registry. 30 persons aboard, 6 places free.
 Cargo: 29 lots put out. 4 kept for the ship's own use. Delivered: 0. Commission: 0. Against Section four.\
 Recovery: 16 persons. Expected: 13 on the pilot's figure, 10 on the department's.\
 Risk: 2 boats, with no light0re left to recharge their shields.\
-Water: 144 person-days. 36 cradles. With 46 aboard, 10 persons awake at a time for 38 days, at 37% of norm. With 54 aboard, 18 awake, at 20%, and 2 person-days over.\
+Water: 144 person-days loaded. 141 left at this decision. 139 left when the shifts began. 36 cradles. With 46 aboard, 10 persons awake at a time for 38 days, at 37% of norm. With 54 aboard, 18 awake, at 20%, and 2 person-days over.\
 Success: 60%.\
 Decision: made. Hold fitted for 34 persons. 24 persons recovered at m04n and m05n, none on the registry. Their employment made public. The following Lantern, 2 days later, found no mine answering.\
 Assessment: not settled. 10 persons expected, at a cost of 29 lots. The alternative was recovery by the following ship, 2 days later. No figure can be given for that. The pilot's own figures said return. They counted the following ship as certain.
