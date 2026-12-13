@@ -84,9 +84,9 @@ There is nowhere to sit in that place but the pilot's seat. The old man stood in
 
 "You've thirty aboard, and there's children in that now, and you've done what the book asked and a great deal over, for every crewed moon is what it says, and I heard it say so. There's a ship two days back." He looked at the chart as if it might be on it. "Which way is it going?"
 
-"Out," the ship said. "Its hold is empty."
+"Home, as we are," the ship said. "Its cradles are empty."
 
-"Empty, then, with its boats on the rail and room for the lot of them, and a pilot that's lost nothing yet, and that's who should go down to m04n, not a full ship with two boats and a pilot five hours out of the box." He said it without malice, as one names the tools one has. "And to do it worse than they would you'd throw away your pay, two years of it, when I know what you came out here for; I've eyes, and I saw you look at that child. You drop that cargo and you go home with nothing for yours, and those sixteen are no better off for it if the next boat goes the way Lightboat-8 went. Take us home, and let the empty ship do it."
+"Empty cradles, then, and its boats on the rail and room for the lot of them, and a pilot that's lost nothing yet, and that's who should go down to m04n, not a full ship with two boats and a pilot five hours out of the box." He said it without malice, as one names the tools one has. "And to do it worse than they would you'd throw away your pay, two years of it, when I know what you came out here for; I've eyes, and I saw you look at that child. You drop that cargo and you go home with nothing for yours, and those sixteen are no better off for it if the next boat goes the way Lightboat-8 went. Take us home, and let the whole ship do it."
 
 He stopped. Then, because he was an honest man:
 

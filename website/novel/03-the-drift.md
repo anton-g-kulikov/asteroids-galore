@@ -142,15 +142,13 @@ He was at the lock, and it had not opened. There is no reason to open a lock on 
 
 "You cold bitch."
 
-It was the first thing anyone on that ship had called me that was not "pilot".
-
 Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, and then said his brother's name, and I stayed for all of it because that seemed the least I could do. I did not tell him that I had been awake for two hours, or about the afternoon in the simulator, or that two is more than one. He knew about rules of that kind; he had lived six years under the one that kept his brother on the other rig.
 
 When he had stopped I went forward.
 
 "One left on m01n," the ship said. "Logged."
 
-I sat with my hands in my lap and looked at the screen, where there was nothing now but the field leaning away, and I thought about a coin. Robin would have gone left. I knew that as I knew my own name. My wife would have gone left for him without a thought, and lost the boat, and the two of them would be going round m01n together at this moment, faster and faster; and for the first time since the lid opened I was not sorry that it had come down heads. 0842 had the right word for me.
+I sat with my hands in my lap and looked at the screen, where there was nothing now but the field leaning away, and I thought about a coin. Robin would have gone left. I knew that as I knew my own name. My wife would have gone left for him without a thought, and lost the boat, and he would be going round m01n in it at this moment, faster and faster; and for the first time since the lid opened I was not sorry that it had come down heads. 0842 had the right word for me.
 
 "Three moons calling," I said. "How far does this go?"
 

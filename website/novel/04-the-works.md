@@ -142,7 +142,7 @@ It had said that last sentence to me once before. At m00n it had meant that ever
 
 The manifest has them on one line. I have it here: three numbers, the moon, the boat, and the ship's word. 1261. 1262. 1264. I did not know those numbers then; they were three dots and the letter of a shift. I read them a long while afterwards, with the copy on my own table, and I did what anyone would do who had learned how the Corp numbers its people. I looked for the gap.
 
-She had stood in a line with them one morning, two of them in front of her and one behind. She had come forward to the seat and told me what the lines were, and heard the count, and said "That'd be them," and gone aft asking nothing. She did not come forward again. Nobody did.
+She had stood in a line with them one morning, two of them in front of her and one behind. She had come forward to the seat and told me what the lines were, and heard the count, and said "That'd be them," and gone aft asking nothing. She did not come forward again before m03n. Nobody did.
 
 I took my hands off the grips. I remember doing it, and looking at them afterwards as if they were someone else's.
 
@@ -162,7 +162,7 @@ So I turned round once, in the space behind the seat, and sat down again. That w
 
 I put my face into my hands and breathed into them with my mouth open, and made no noise that a ship would have to enter. It took about a minute. Then I wiped my hands on my sleep-clothes and looked at the screen, since there was nowhere else to look.
 
-I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its shields, on figures that came out at nine in ten, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out twelve. At m01n I had told myself that Robin would have gone left, and lost the boat. Now I had done it myself, an hour late and for strangers, and I lost the boat. If there was a rule in the two together, it was that whatever I chose was wrong.
+I wanted to stop. I will put that down as plainly as I have put the rest, since the report says only that the pilot proceeded to m03n. I had learned two things inside an hour, and they would not go together. At m01n I had kept a boat and left a man, and been called what I was called. At m02n I had gone back for three, with nobody asking, in a boat with all its shields, on figures that came out at nine in ten, by a way that I had looked at first; and three people were dead who had been alive on a length of bench, and the boat was gone that had brought out ten. At m01n I had told myself that Robin would have gone left, and lost the boat. Now I had done it myself, an hour late and for strangers, and I lost the boat. If there was a rule in the two together, it was that whatever I chose was wrong.
 
 I could hear 0117, the old man, as clearly as if he had come forward to say it: go home. Twenty people aboard, two boats left, thirty-five lots in the hold, and Earth thirty-eight days off. However I added it up, he was right.
 

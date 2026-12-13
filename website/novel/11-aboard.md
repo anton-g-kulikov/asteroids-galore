@@ -1,6 +1,6 @@
 # Aboard
 
-I had forty minutes, and I used the first of them to go back to the berth.
+I had twenty-five minutes left, and I used the first of them to go back to the berth.
 
 It stood as I had left it, with the lid up and the plug hanging over the rim. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The photograph was inside the lid, curled away from it at one corner. I took it down. It came off more easily than I should have liked. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
 
