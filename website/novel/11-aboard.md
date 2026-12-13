@@ -2,7 +2,7 @@
 
 I had twenty-five minutes left, and I used the first of them to go back to the berth.
 
-It stood as I had left it, with the lid up and the plug hanging over the rim. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The photograph was inside the lid, curled away from it at one corner. I took it down. It came off more easily than I should have liked. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
+It stood as I had left it, with the lid up and the plug hanging over the rim. I had walked past it a dozen times since, going aft and coming forward, and had not looked in; it belonged to somebody who had been asleep. The tab was still in its clip inside the lid. I had remembered it at m04n, when the ship counted its tabs out to the crew deck, and had not gone back for it. I swallowed it now, dry, nine hours late. The photograph was beside it, curled away from the lid at one corner. I took it down. It came off more easily than I should have liked. There is nowhere to put a thing in sleep-clothes, and I stood there holding it.
 
 "There is a suit in the locker under the berth, Captain," the ship said. "It has not been worn."
 
@@ -14,19 +14,25 @@ It should not have surprised me. A pilot is not a miner; a pilot is on a differe
 
 1263 put me into it. She had come forward without being sent for, with her lamp, and she went over that suit as she would have gone over any piece of work that was leaving her bench: every seal, twice, with her thumb. She found the pocket for me, on the inside of the left arm, and held it open while I put the photograph there.
 
-"Suit's sound," she said, when she had done. "It'll send, same as theirs. Your ship'll know you from a corpse. Water. What I have: the tube in that suit, a shift's worth, full. What I don't have: any more. This ship carries water for crews asleep, and it has had fifty-four of us awake. The wall ran dry an hour back. That tube is the last of it. Theirs will be dry; they've been in those suits since it started."
+"Suit's sound," she said, when she had done. "It'll send, same as theirs. Your ship'll know you from a corpse."
 
 "For how long?"
 
-"Till you're out of range of it." She picked up her lamp. "Next thing, the pull. You'll feel it in the boat, which you never have, and it's not like watching it. Don't fight it straight; go across it." She looked me over once more, and I thought that she was going to say something else, and she said, "That's all I know that's any use," and stood aside.
+"Till you're out of range of it. Water. What I have: the tube in that suit, a shift's worth, full. That's the suit's own; it never came off the wall. What I don't have: anything in theirs. They've been in those suits since it started, and they'll be dry. I can draw you more. Two days for five at a fifth comes to two days' water for one, and I've got that. It's all I've got over."
 
-"And the eighteen in the hold?" I said. "The wall is dry, and it is thirty-eight days."
+"Over what?"
 
-"The wall's a tap for people awake, and that's what is empty. The cradles keep their own water and send it round again. What I have: thirty-six cradles, and a cradle keeps whoever is in it, fed and watered and asleep, and doesn't care whose number is on the suit. What I don't have: eighteen more of them. So it's turns. Two days in and one day out, and the day out you sit in the hold in your suit and go without. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
+"Over the list. What I have: thirty-six cradles, a tab for every waking, and a hundred and thirty-nine days of water for one. What I don't have: eighteen more cradles. So eighteen of us are out at any time, a day at a turn, on a tab and a fifth of the water, and then into a cradle to get it back. Thirty-eight days of that is a hundred and thirty-seven. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
 
 "Are you on the list?"
 
 "Same as the rest. I've put myself out first."
+
+It was her sum, and I could follow it. A hundred and thirty-nine, less a hundred and thirty-seven. If I took the two, the ship went home with nothing over, for thirty-eight days, with nobody in the berth; and I was the reason there would be nobody in the berth.
+
+"Leave it on the wall," I said.
+
+"I thought you would." She picked up her lamp. "Next thing, the pull. You'll feel it in the boat, which you never have, and it's not like watching it. Don't fight it straight; go across it." She looked me over once more, and I thought that she was going to say something else, and she said, "That's all I know that's any use," and stood aside.
 
 The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. Nobody got up. They sat on the edges of the cradles and on the floor between them, down both sides of the room, and I walked the length of it in a suit with no number, holding a helmet.
 

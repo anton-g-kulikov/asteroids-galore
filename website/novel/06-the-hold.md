@@ -64,6 +64,18 @@ The woman from the Town looked at the floor. I should not have known how to answ
 
 "There are neighbours' children on that shift," the father of the small girl said. He sat with his bound hands on his knees and spoke to them. "I've carried some of them on my back. And I say home. I'm sorry, but I do. Mine is asleep in that cradle and theirs aren't, and I say home."
 
+"And what do they drink?" It was the man from m02n again. "There's thirty-six cradles in this room. I've counted them, and so have you. Ask it what it carries."
+
+Somebody asked it.
+
+"I carry water for a full crew awake for four days," the ship said. "It is for crews waiting to be put down at their mines. I carry no food. A crew sleeps out and sleeps home. For the waking there are tabs, one for each person at each waking. They are loaded in bulk, and I have several thousand."
+
+"Four days," the man said. "And it's thirty-eight home. Sixteen more makes forty-six of us, and ten with no cradle to get into. You'd fetch them off a rock to dry them out in a hold."
+
+Nobody had an answer for him. 1263 had got up while the ship was speaking and gone to the forward wall, where the water came out, and stood looking at it.
+
+There was a tab for me too. It sits in a clip inside the lid of the berth, to be taken before the pilot tries to stand; they showed it to us in the one afternoon the training gave to waking. I had looked at the photograph and at nothing else. It was in the lid still, five hours on, and I had put the shaking down to fright.
+
 It went on. I could not tell you how the thirty divided, and I do not think they could have told me. The Town had children down the chain, and wanted the ship to go on; the crews from the first three moons had nobody there, and had been on a rock, and wanted Earth. The old man sat on the edge of his cradle and let them shout; having made up his mind, he was waiting for the noise to be over.
 
 Somebody asked 0842 what he said, by his number, as a man who had lost more than most.
@@ -126,7 +138,19 @@ She had put it to me, and the ship answered.
 
 "Six, and ten left for the next ship. The boat can't choose which six."
 
-"No. It can't." She turned to me. "Go on, then."
+"No. It can't."
+
+"And the water," the old man said. "Tell her the water, since you were at the wall."
+
+"I shut the wall," 1263 said. "It was running for anyone who leaned on it. What I have: four days for thirty-six, which is a hundred and forty-four days for one, and three of those drunk since the first boat came in. Tabs by the case, more than we could swallow. Thirty-six cradles, and a cradle puts back what a day awake takes out. What I don't have: a cradle for anyone past thirty-six. So if it's all sixteen, ten of us are out of a cradle at any time, the whole way home, turn and turn about. I've done the sum twice. One day out in four or five, and for that day a tab and something over a third of what you'd drink. It's a bad day. Nobody dies of it."
+
+"And if there's another moon past this one?" the old man said. "For she'll not stop at this, having started."
+
+"Then the cup's smaller. Another dozen, and it's a fifth. Past a fifth I wouldn't put my name to it."
+
+I put that with my other figures. It was the first of them in which the thirty already aboard paid anything.
+
+"Go on, then," she said to me.
 
 "Can they last two days down there?"
 
