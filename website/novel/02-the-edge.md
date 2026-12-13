@@ -12,6 +12,8 @@ It kept to that from first to last. Whatever was said aboard the Lantern was sai
 
 It looked like the simulator, and for a few seconds that was a comfort: the same screen, the same boat drawn small at the foot of it in its lines of light, the same grips. Left hand, and the boat goes left. Right hand, right. Both together, and it holds its line. A child could learn it in a minute. I had been given an afternoon.
 
+What the trainer had not had was a boat at the other end. The Rules give that a paragraph. While a moon is in range the ship holds a wormhole open beside it, no wider than a signal needs; through that the grips reach the boat and the picture comes back, with no time lost on the way. To bring the boat itself home the ship must open the wormhole wide, and it can do that once in an orbit. I had learned the paragraph for the examination.
+
 Then the first rock came down the screen, and it was not in a row.
 
 In the trainer they had come in rows. You could count them. These came as they liked, the large ones slowly, turning, and the small ones fast and from the sides, crossing the gaps I had chosen as I chose them. I went left because the left was open. I went right because the left had closed. I was flying with my shoulders, leaning in a seat that did not move, on a ship that was a long way from the boat and getting further, and my jaw ached afterwards from the way I had held it.

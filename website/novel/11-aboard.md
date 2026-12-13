@@ -20,11 +20,31 @@ It should not have surprised me. A pilot is not a miner; a pilot is on a differe
 
 "Till you're out of range of it." She picked up her lamp. "Next thing, the pull. You'll feel it in the boat, which you never have, and it's not like watching it. Don't fight it straight; go across it." She looked me over once more, and I thought that she was going to say something else, and she said, "That's all I know that's any use," and stood aside.
 
-The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. They had got up. All of them who could stand were standing, down both sides of the room between the cradles, and I walked the length of it in a suit with no number, holding a helmet.
+"And the eighteen in the hold?" I said. "The wall is dry, and it is thirty-eight days."
 
-I will put down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl looked at me and then, quite deliberately, turned her round on his knee so that she could see; she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
+"The wall's a tap for people awake, and that's what is empty. The cradles keep their own water and send it round again. What I have: thirty-six cradles, and a cradle keeps whoever is in it, fed and watered and asleep, and doesn't care whose number is on the suit. What I don't have: eighteen more of them. So it's turns. Two days in and one day out, and the day out you sit in the hold in your suit and go without. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
+
+"Are you on the list?"
+
+"Same as the rest. I've put myself out first."
+
+The way to the rail goes through the crew deck. I had not thought of that, and I do not think I could have done it if I had. Nobody got up. They sat on the edges of the cradles and on the floor between them, down both sides of the room, and I walked the length of it in a suit with no number, holding a helmet.
+
+I will put down what I remember, which is not all of it. Ines Morrow said, "Tell Halloran the roll's kept." Abel Tarrant nodded to me as one nods to somebody going on shift. The boy of nine was holding the smaller one's hand. The father of the small girl kept his eyes on the wall. The child had turned round on his knee by herself, and she looked at the helmet. The old man stayed sitting on the edge of his cradle. But when I came level with him he raised his eyes, and looked at the suit, at the place where the number was not, and then at my face; and he lifted one hand a little way off his knee and put it down again. I have decided that I know what he meant by it. I have had to decide.
 
 2051 was at the lock, with 0842, where the boats were counted in.
+
+The young man from m00n stood in front of it. He was the one who had said at the hold that he was frightened, and he was shaking now as he had shaken then, with his back flat against the door.
+
+"I'm not moving," he said. "I can't stop the ship and I can't stop you, I know that. But somebody ought to be in the way. Somebody ought to have been in the way before now."
+
+I stood in front of him with the helmet in my hands, and the minutes went. He was doing with his back what the old man had done with his voice. I could not have moved him without putting my hands on him, and I was not going to do that.
+
+0842 did it. He took the young man by both arms, as he had taken the woman who came off m01n without his brother, and stood him to one side, and kept hold of him.
+
+"You've said it," he told him. "It's in the log. Now let her through." Then he spoke to the wall. "Ship. It was me that moved him. Write that as well."
+
+"Logged," the ship said.
 
 "Jonah," she said. "Call him that and he'll answer, but he won't to Pell; he never has, for anyone." Then: "If you see him, tell him I'm still angry."
 
@@ -32,7 +52,7 @@ I will put down what I remember, which is not all of it. Ines Morrow said, "Tell
 
 "I know that, I've been watching you for six hours." She put her hand flat on my arm for a moment, on the outside of the pocket, though she could not have known. "I said if."
 
-0842 worked the lock. He did not say anything, and nor did I. We had said it.
+0842 worked the lock with one hand. He had not let go of the young man with the other.
 
 I had been examined on the lightboats. I could have told you their seats and their weights. I had flown them for nine hours and lost two of them without ever seeing one.
 

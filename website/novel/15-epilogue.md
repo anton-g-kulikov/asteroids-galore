@@ -30,6 +30,8 @@ I send one card myself. It goes that week to the other pilot, by way of the Corp
 
 There are letters too, which are a different thing. Somebody's sister wrote to ask which three. A man wrote who had grown up beside a pump house. I answer all of those, with what I have, which is never what they want.
 
+One letter comes every year. It is from the wife of one of the four who were out on the pieces at m06n when the boat was full, and it asks the same thing each time, in nearly the same words: whether I knew whose ring it was that I went to on the second orbit. She has read the report. She knows that Jonah Pell's mother stood at the lock and asked for him by name, and that he was the second aboard, out of eight, and that her husband was one of those I went by at the end with no seat. I write back each year that I could not tell one ring from another, and that the boat took whom it came to. That is true. I have no means of proving it to her; and I know what I hoped.
+
 The cards are from the fifty-eight. I keep them in a box. The manifest I keep on the table, and that is for the other thirty-two, who do not write.
 
 No pilot has been woken since. I am asked about that, by the few who still ask me anything: whether it is strange that there were only the two of us. It is not strange. The Corp said, when the inquiry was done, that it would go over every rig and every drill on its books, and I take it that it did. Nothing has broken up out there in all these years; or no Lantern has been called to it, which comes to the same. If that is what the six bought, and the twenty-six, it is something to put against them. I have not found anything else.

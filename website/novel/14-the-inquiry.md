@@ -46,7 +46,9 @@ Then the lock was shut. One woman had not gone off with the rest. She was lookin
 
 She told Robin all of it, standing up, with the number in it. She could not tell her whether I was alive; nobody could. She could tell her what had happened, hour by hour. Nobody is allowed to wait two days in that bay, so she went home with Robin, and Robin let her come.
 
-They waited at our table. 2051 had a son on that moon, and nobody else to tell about him. So Robin heard about Jonah as she had heard about me: that he was the youngest of his shift, that he had been offered a place in a boat and had stayed. Robin told me afterwards that she worked it out on the first evening and could not look across the table. If a boat came back it would have me in it. It had four seats, and there were twenty people on that moon. 2051 had worked it out before she ever crossed the bay. I am told that by the second morning the child would take a cup from her. They came back down together at the hour the next Lantern was due.
+They waited at our table. 2051 had a son on that moon, and nobody else to tell about him. So Robin heard about Jonah as she had heard about me: that he was the youngest of his shift, that he had been offered a place in a boat and had stayed. Robin told me afterwards that she worked it out on the first evening and could not look across the table. If a boat came back it would have me in it. It had four seats, and there were twenty people on that moon. 2051 had worked it out before she ever crossed the bay.
+
+Robin has told me those two days a piece at a time, and never all of them at once. 2051 had come off the ship in a suit, with nothing, and Robin found her a coat. She gave her our bed, and 2051 would not have it and lay down on the floor beside the child's cot, so that for two nights nobody slept in the bed at all. They fell out once. On the second morning 2051 held out a cup of water and the child, who took nothing from strangers, took it; Robin said, more sharply than she meant, that she would see to that herself, and then had to sit down. 2051 told her that she had had one of that age and knew better than to mind. It was 2051 who went down to the port at noon to ask whether the hour had changed. Robin could not do it. As long as nobody had asked, she said, the hour was still the hour. They came back down together at the time the next Lantern was due.
 
 The Corp sent us home in a car, and me in clothes that were not mine. I had no cargo, so there was nothing to sign for; I had no ship, so there was nothing to hand over; and the inquiry, they explained, had been waiting to learn whether there would be a pilot to put its questions to. It would send for me.
 
@@ -56,7 +58,19 @@ Robin had it all already. I told her again in the first hour, standing up in our
 
 So I told her the rest.
 
-She asked me why. At a different table from the inquiry's I gave a different answer, and I have said that neither was false. I told her that I did not think I could have stood in that bay, afterwards, and said that name, as somebody who had known there was time to get people out and had gone home. She said that I had very nearly not stood in it as anybody. I said yes. She said that if the coin had come down the other way she would have gone left at the second moon for one man, and lost the boat, and never have got as far as having to decide the rest, and that she did not know whether that made her better than me or worse. Then she got up and put the stove on, because the child wanted her milk, and that was as far as we got that day. We have got a little further since, a year at a time.
+She asked me why. At a different table from the inquiry's I gave a different answer, and I have said that neither was false. I told her that I did not think I could have stood in that bay, afterwards, and said that name, as somebody who had known there was time to get people out and had gone home. She said that I had very nearly not stood in it as anybody. I said yes.
+
+"That one I was ready for," she said. "I had two days at it. You don't come back, and it's a tragedy, and people are kind, and I bring her up by myself as I have been. I could have done that." She had not raised her voice, because of the child. "It's the other one. You come back and the ship doesn't. One in five; 2051 gave me the number standing up in that bay. You walk off the next Lantern with four people behind you and nobody is there to meet you, because fifty-four went wherever a ship goes with nobody in the berth, and there were children in it. Fifty-four for four. What would you have been then? What would I have told her about you? And you knew. You had the number and you got out of the berth all the same."
+
+I said that it had come home.
+
+"It came home. That doesn't make you right. It makes you lucky, and fifty-four people with you. She told me what the old man said to you. He got here, and he was wheeled across that bay, and what he said is still true."
+
+I said that she would have done the same. I told her what I had told myself at the second moon, with a man left behind on it: that she would have gone left for him without a thought. I had carried that since m01n as the best thing I knew about her.
+
+"No," she said. "I'd have done what the book said. Six on the list, so I'd have fetched six, and the next lot, and when the ship said that was every moon in the registry I'd have said thank God and gone home with the cargo. I have never gone past the end of a list in my life. You know that; you married it." Her hands were still flat on the table. "You were out there deciding who to leave, and you made up a wife who'd have done it better, so as to have somebody to be worse than. I wasn't there. Don't put me there."
+
+It was true, and I had not known it until she said it. Then she got up and put the stove on, because the child wanted her milk, and that was as far as we got that day. We have got a little further since, a year at a time.
 
 I did what there was to do. I learned to cut up food very small. I learned that the child would let me carry her downstairs but not up, and would take a cup from me but not a spoon, and that on the ninth day, for no reason I could discover, she would walk across the room and put a wooden brick in my lap and walk away again. Robin said that was a great deal. I kept the brick in my pocket for the rest of the day, where the photograph had been.
 
@@ -101,9 +115,3 @@ There are seven rows, m00n to m06n, the last in the same type as the rest, as th
 Under the rows are the three counts. ON EARTH, fifty-eight. LEFT BEHIND, twenty-six. DEAD, six.
 
 Under the counts there is one line for the cargo, since a manifest is a list of what a ship carries and the cargo belongs on it. It says NO COMMISSION.
-
-At the foot of the sheet, which I did not notice for some days, there is a row of eight small lamps, drawn like the lamp on the front of the ship. One of them is lit. Under the lit one, in very small type, is the word HOME.
-
-The other seven have nothing under them. I asked the ship what they were, the one time I was let aboard it, and it told me that the form provides for eight and that it had lit the one that applied. I asked it what the others would have said. It told me that it could not say: nothing is entered under a lamp that is not lit.
-
-I have thought about the seven a good deal.

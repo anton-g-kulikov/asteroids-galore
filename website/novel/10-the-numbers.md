@@ -38,7 +38,7 @@ If I stayed in the seat, the ship went home with fifty-four people and its pilot
 
 There is no reading of it that comes out the other way. I looked.
 
-I knew why one in five, as everybody does. With the pilot gone there is nobody in the berth to put the corrections to. The ship can work them out, but it may not choose between them, and the errors grow for thirty-eight days. Four times in five they stay small enough.
+I knew why one in five, as everybody does. With the pilot gone there is nobody in the berth to put the corrections to. The ship can work them out, but it may not choose between them, and the errors grow for thirty-eight days. Four times in five they stay small enough. The figure is older than the berth. In the first years the Lanterns flew with nobody aboard, and one in five did not arrive. The law that puts a sleeper in every ship was passed on that count, and the count is in the first paper of the examination.
 
 "How bad is the course already?" I said.
 
@@ -65,6 +65,20 @@ If I went, and lived, I should come home two days behind the ship, and until I s
 "I'm his mother, and I've asked at every moon, and I'm not going to stop at the last." She looked at the chart, at the bead on the end of the wire. "He stayed with his shift. He had a place on the boat and he gave it back, and you heard that man say he called him a fool for it, and so would I have. I told him to wait for a number, and he wouldn't wait, and I've been angry with him three months. I'd like the chance to go on being angry."
 
 She asked honestly: she knew exactly what it was worth against the other side and she put it on the scale anyway, with her own life beside it, and did not pretend that it weighed more than it did.
+
+"Or show me those," she said, and she meant the grips. "You had an afternoon at it, you told us that yourself. Show me, and I'll go down for him, and you get back in your box and take this lot home asleep. Then there's nobody on the scale but me."
+
+I had not thought of it, and I ought to have. It gave the ship its pilot, and the boat somebody who wanted to be in it.
+
+"I asked at m02n whether any of you could fly one," I said, "and none of you could. I had an afternoon, and since then three boats and nine hours, and I have lost two of the boats. That field is faster than anything I have flown. You would not get round it once."
+
+"You don't know that."
+
+"I know what I was at m00n, and that field was slow. There are four seats. I am not sending them down empty to be lost in the first minute."
+
+She looked at the grips, and at her own hands, and folded her arms again.
+
+"Then it's you or it's nobody," she said.
 
 "How long before the boat has to leave?" I said.
 
@@ -104,7 +118,15 @@ I think he had expected an argument. He stood a moment with his mouth a little o
 
 "Halloran told her not to come," Abel Tarrant said heavily. "Twice, from what I hear. Would again. Put eighteen of us in a boat so eighteen would get home. Won't thank anyone for staking us to fetch him." He looked up at me from under his brows. "Not saying don't. Saying that's what he'd say."
 
-The father of the small girl had her on his knee, awake now, and he put his bound hand over the back of her head and looked at me across it, and I have not forgotten that either.
+The father of the small girl had her on his knee, awake now, with his bound hand over the back of her head. He did not speak to me. He lifted his face to the wall, as they all did when they wanted the ship.
+
+"You write things down," he said. "Write that I said no. Put my name to it, and hers, and say that nobody asked us."
+
+"I can log that it was said, and by whom," the ship said. "The entry will stand under the pilot's name. Every entry does."
+
+He looked at me then, across the child's head.
+
+"Even that," he said.
 
 0842 ended it. He stood in the doorway of the hold, as he had stood in other doorways.
 
@@ -136,6 +158,6 @@ It had said something very like that to me in the first half-hour, when I asked 
 
 "Logged, under your name. I have copied my list to your boat."
 
-It was not much of a rule, and it told the ship nothing about how. But I had spent nine hours asking that ship for rules and being told there were none, and in the end it turned out that somebody had to make one, and that I was the only person aboard. I do not know whether it moved the number. The inquiry thought not. But for thirty-eight days the ship would have nobody asleep in the berth to decide for it, and I had decided one thing for it before I left: the people first, whatever came up.
+It was not much of a rule, and it told the ship nothing about how. But I had spent nine hours asking that ship for rules and being told there were none, and in the end it turned out that somebody had to make one, and the ship would take it from nobody but me. There were fifty-four other people aboard. None of them was the person the Corp had put there. I do not know whether it moved the number. The inquiry thought not. But for thirty-eight days the ship would have nobody asleep in the berth to decide for it, and I had decided one thing for it before I left: the people first, whatever came up.
 
 "One boat is left," the ship said. "It stays with you."

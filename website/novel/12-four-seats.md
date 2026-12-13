@@ -44,38 +44,6 @@ I went round, and had two shields to do it on.
 
 It was faster. I had flown fields that grew faster with each orbit for nine hours, and had thought that I knew what the words meant. On the ship it had meant that things came down a screen more quickly. In the boat it meant weight. The hand in my back leaned harder, and the rocks did not come toward me so much as arrive. One of them took a shield. The second ring was there before I had looked for one. I went into it because it was in front of me, and the boat went down by the tail.
 
-"Name?"
-
-"Wren." A man, older, coughing. "Tobias Wren. God. God almighty."
-
-There were two after that, close together, and the world slowed for them: one high and near, on a lit piece in the open; one a long way down the funnel, small, green against the dark thing itself, where I did not think a boat could go and come back. I had all the time I wanted to look at them, and a list at my elbow, and I knew nothing about either. A ring is a ring. I took the near one, and did not try for both.
-
-"Name?"
-
-"Adaeze Cole." She was crying, and it did not stop her speaking clearly. "Who's down there still? Who've you got?"
-
-"Stanek and Wren," said Tobias Wren.
-
-"Is that all?"
-
-"There's a seat," Mirela Stanek said.
-
-The lit piece came round the second time.
-
-Three aboard, twice round, and the world slow. I had one shield. I could feel, without any instrument, what a third orbit would be: the second had been to the first as the first was to anything I had flown.
-
-"Pilot." His voice had changed. There was less of it, and it came in pieces. "Three aboard. That's three more than I'd have laid money on. It's getting past us here. Go home."
-
-I have told this to the inquiry, and I will tell it the same way here. I do not know why I went round the third time. I can give the reasons, and they are all true. There was a seat, and a seat was a person; I had gone by a dozen and more at m05n with a full boat and knew what an empty one was worth. A fifth person in that boat also brought the air down from three days to two and a half, with a ship two days off, and I had that figure with the rest. There were three people behind me, and not one of them said go. Five rings were left in that field, and a woman had put her hand on my arm and said *if*. Five rings; one seat; one name. A coin would have been better odds.
-
-*Which is it you've come for, pilot? Him, or four?*
-
-I went round. I cannot tell you which. I have tried for a good many years to find out, and I think now that there is nobody in a position to know.
-
-Of the third orbit I remember less than I should. I remember that I stopped going round things and began going between them. I remember the helmet ringing, and the last shield going, and a long time, perhaps as much as a minute, with nothing on the nose at all and the three of them behind me not making a sound. I remember a bright piece, dead ahead, and going into it as square as I have ever done anything, and one shield coming back like a lamp being lit. I remember the count. I could hear it all the time now under everything, twelve people on a word, and it was slower than it had been.
-
-There was a ring. It was on the left, and I went left of a rock to miss the rock, and it was there. I did not choose it. I had not seen another in half an orbit. The boat went down by the tail for the fourth time.
-
 I heard someone getting breath behind me, in short pulls, like a person who has been holding it.
 
 "Name?" I said.
@@ -88,7 +56,7 @@ Nothing.
 
 He would answer to it, she had said. He would not to Pell.
 
-I flew the boat. I flew it round a lit piece and across the pull and through a gap, and for what must have been several seconds I only flew, because I did not trust what I should say. I have been told since, by people who love the story, that it was meant. I was there. It was a rock, and I went left of it.
+I flew the boat. I flew it round a lit piece and across the pull and through a gap, and for what must have been several seconds I only flew, because I did not trust what I should say. I have been told since, by people who love the story, that it was meant. I was there. It was the next ring, and it was in front of me.
 
 "Jonah Pell," I said.
 
@@ -96,13 +64,55 @@ I flew the boat. I flew it round a lit piece and across the pull and through a g
 
 "Your mother's on the Lantern. She says to tell you she's still angry."
 
-There was a noise behind me that I am not going to describe. Adaeze Cole said something to him. I think one of them had hold of him.
+There was a noise behind me that I am not going to describe. Mirela Stanek said something to him. I think she had hold of him.
+
+There were two after that, close together, and the world slowed for them: one high and near, on a lit piece in the open; one a long way down the funnel, small, green against the dark thing itself, where I did not think a boat could go and come back. I had all the time I wanted to look at them, and a list at my elbow, and I knew nothing about either. A ring is a ring. I took the near one, and did not try for both.
+
+"Name?"
+
+"Adaeze Cole." She was crying, and it did not stop her speaking clearly. "Who's down there still? Who've you got?"
+
+"Me, and Jonah off Halloran's shift," said Mirela Stanek.
+
+"Is that all?"
+
+"There's a seat," she said.
+
+The lit piece came round the second time.
+
+Three aboard, twice round, and the world slow. I had one shield. I could feel, without any instrument, what a third orbit would be: the second had been to the first as the first was to anything I had flown.
+
+"Pilot." His voice had changed. There was less of it, and it came in pieces. "Three aboard. That's three more than I'd have laid money on. It's getting past us here. Go home."
+
+"Do as he says." It was Jonah, and it was the most I had heard from him. "I've been on that bar. You can't hold it a round longer because somebody asks you. He isn't saying it to be kind."
+
+"There's a seat, Jonah," Mirela Stanek said.
+
+"There's twelve of them on the bar. I can count as well as you." Then he spoke to the back of my helmet. "You've got me. That's what she sent you for, isn't it? So you've done it. Go."
+
+I have told this to the inquiry, and I will tell it the same way here. I do not know why I went round the third time. I can give the reasons, and they are all true. There was a seat, and a seat was a person; I had gone by a dozen and more at m05n with a full boat and knew what an empty one was worth. A fifth person in that boat also brought the air down from three days to two and a half, with a ship two days off, and I had that figure with the rest. Of the three behind me one had said that there was a seat, and one was crying, and the one I had been asked to find had told me to go. He was right about the bar. Halloran had told me so before I saw a ring: every time I went round, it was heavier there.
+
+And I had him. If I turned for home then, with the one name aboard that I had been given at the lock and a seat empty, Halloran had his answer.
+
+*Which is it you've come for, pilot? Him, or four?*
+
+I went round. I cannot tell you whether it was for the seat, or so as not to be a pilot who had come for one. I have tried for a good many years to find out.
+
+"That's on their backs," Jonah said. "Not yours."
+
+Of the third orbit I remember less than I should. I remember that I stopped going round things and began going between them. I remember the helmet ringing, and the last shield going, and a long time, perhaps as much as a minute, with nothing on the nose at all and the three of them behind me not making a sound. I remember a bright piece, dead ahead, and going into it as square as I have ever done anything, and one shield coming back like a lamp being lit. I remember the count. I could hear it all the time now under everything, twelve people on a word, and it was slower than it had been.
+
+There was a ring. It was on the left, and I went left of a rock to miss the rock, and it was there. I did not choose it. I had not seen another in half an orbit. The boat went down by the tail for the fourth time.
+
+"Name?"
+
+"Wren." A man, older, coughing. "Tobias Wren. God. God almighty."
 
 "That's four," I said, on the open channel. "Halloran. That's four. The seats are full."
 
 "Who?" It was hardly a voice.
 
-"Stanek. Wren. Cole. Pell."
+"Stanek. Pell. Cole. Wren."
 
 I heard him say them, not to me but to the people on the bars, one at a time, between the counts, and after each there was a sort of sound from them, short, on the breath; and then they took up the count again.
 

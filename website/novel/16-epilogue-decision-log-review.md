@@ -12,7 +12,7 @@ Source. The ship's log. Every entry in it stands under the pilot's name.
 
 Basis. The ship's log of the incident. The trainer records of all pilots. Fleet arrival records. Each decision is assessed on what could be known when it was made. The figures are the department's and were made afterwards. The ship had none to give the pilot at the time, except at decision 7. Where the pilot made a figure at the time, it is given. A decision by a pilot is not given a likelihood. No pilot had been woken before this incident, so there's no baseline.
 
-Heads. Cargo: lots in the hold, and lots spent or lost by the decision. The pilot's commission is paid on the cargo delivered. Recovery: persons the decision could bring aboard, and the number to be expected. Risk: what the decision put at risk, and the chance of losing it. Success: the chance that the decision did what it was made for. Pilot: the pilot's own chance of reaching Earth. Given from decision 7 only. Before it every boat was flown from the seat of the ship, at no risk to the pilot. Assessment: rational where the figures supported the decision when it was made, irrational where they did not. The result is not counted.
+Heads. Cargo: lots in the hold, and lots spent or lost by the decision. The pilot's commission is paid on the cargo delivered. Recovery: persons the decision could bring aboard, and the number to be expected. Risk: what the decision put at risk, and the chance of losing it. Success: the chance that the decision did what it was made for. Pilot: the pilot's own chance of reaching Earth. Given from decision 7 only. Before it every boat was flown from the seat of the ship, at no risk to the pilot. Assessment: by persons expected to reach Earth, on the figures at the time. Rational where the decision raised that number, irrational where it lowered it, not settled where a figure is wanting. Cargo is recorded as a cost and does not enter the assessment. The result is not counted.
 
 Decisions. The 10 major decisions, in the order of the log.
 
@@ -59,7 +59,7 @@ Recovery: 16 persons. Expected: 13 on the pilot's figure, 10 on the department's
 Risk: 2 boats, with no light0re left to recharge their shields.\
 Success: 60%.\
 Decision: made. Hold fitted for 34 persons. 24 persons recovered at m04n and m05n, none on the registry. Their employment made public. The following Lantern, 2 days later, found no mine answering.\
-Assessment: irrational. The pilot's own figures said return.
+Assessment: not settled. 10 persons expected, at a cost of 29 lots. The alternative was recovery by the following ship, 2 days later. No figure can be given for that. The pilot's own figures said return. They counted the following ship as certain.
 
 6. *Pickup of fourth person, m04n*\
 At: m04n, third flight, 1 orbit. 42 persons aboard the ship. 3 in Lightboat-12. The fourth on one side, the wormhole on the other, as at decision 2. No wormhole after it.\
@@ -110,7 +110,7 @@ Pilot: the pilot in the boat, from 0% to 99%.\
 Decision: made, with 3 minutes left. 5 persons recovered. Air left in the boat: 12 hours.\
 Assessment: rational. 5 persons at 99%, at no risk to the ship. Against that pilot's commission.
 
-Totals. Decisions assessed: 10. Rational: 6. Irrational: 4. Cargo loaded: 38 lots. Delivered: 0. Boats lost: 3, 1 of them the following Lantern's. Persons at the 7 mines: 90. On Earth: 58. Dead: 6. Not recovered: 26. Of the 58 on Earth, 28 were recovered after a decision assessed irrational. Likelihood of this result from decision 7 on: 7%. The figure includes the arrival of the first ship, and supposes the decision of the following pilot made.
+Totals. Decisions assessed: 10. Rational: 6. Irrational: 3. Not settled: 1. Cargo loaded: 38 lots. Delivered: 0. Boats lost: 3, 1 of them the following Lantern's. Persons at the 7 mines: 90. On Earth: 58. Dead: 6. Not recovered: 26. Of the 58 on Earth, 4 were recovered after a decision assessed irrational, and 24 after the decision not settled. Likelihood of this result from decision 7 on: 7%. The figure includes the arrival of the first ship, and supposes the decision of the following pilot made.
 
 The department had assumed that a pilot paid on the cargo keeps the cargo. Pilots woken to date: 2. Pilots who acted against their own commission: 2.
 

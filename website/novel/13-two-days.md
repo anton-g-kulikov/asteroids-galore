@@ -4,7 +4,7 @@ I could turn round now.
 
 There was nothing coming at the boat, and nothing to steer for but a heading. I let go of the grips, which I had not done since the rail, and my hands kept the shape of them. Then I got the helmet off and looked at the people I had taken.
 
-They had theirs off already. Mirela Stanek was a woman of about my own age, with a cut over one eye that had dried black. Tobias Wren was older than his voice, grey, and had not finished coughing. Adaeze Cole had stopped crying and was looking at the list on my screen as though she could read it from where she sat. Jonah Pell was in the fourth shell, nineteen, very thin, with his arms folded. I should have known him by that alone.
+They had theirs off already. Mirela Stanek was a woman of about my own age, with a cut over one eye that had dried black. Jonah Pell was in the second shell, nineteen, very thin, with his arms folded. I should have known him by that alone. Adaeze Cole had stopped crying and was looking at the list on my screen as though she could read it from where she sat. Tobias Wren was older than his voice, grey, and had not finished coughing.
 
 I told them the rest. I had told fifty-four people what I was doing with their lives, and these four had not been asked either.
 
@@ -24,7 +24,7 @@ Tobias Wren laughed, and it turned into the cough. "Two days," he said, when he 
 
 They took it as I suppose they had taken a good deal in that place. Stanek asked how much a shift's worth came to, and worked it out aloud, a mouthful each every six hours, and said that she would keep the count of it herself. I let her. She did not know me.
 
-"My mother's on your ship," Jonah Pell said. It was the first thing he had said since his name.
+"My mother's on your ship," Jonah Pell said. He had not spoken since the third orbit.
 
 "Yes."
 
@@ -47,6 +47,10 @@ In the seventh hour the light astern went out.
 It did not fade. The Heart had been a coin on the little screen, and then a bead, and I had got into the way of glancing at it; and between one glance and the next there was no bead. I said nothing, and I did not need to. Adaeze Cole had been watching it the whole time.
 
 Stanek began. She said a name, and then another, in a level voice, and Wren came in on the third; and I understood, some way through, that it was the people on the bars as they had stood, from one end to the other, an order that my list did not have. After them came the four from the pieces. I followed on the screen and found each one. They kept Halloran for the end, and it was Jonah who said it.
+
+"He held it a round longer than he need have," Jonah said, when the roll was done. He said it to me.
+
+It was Tobias Wren who answered him. "He did, son. I was the round."
 
 I have been asked what two days in a lightboat are like, and I have not much to tell. It is four shells and a place in the nose, and one cannot stand. It was cold, though not as the ship had been. Our suits took care of our bodily functions, and we cared only about water discipline. By the twentieth hour the water was a thing we thought about between mouthfuls, and by the thirtieth nobody talked, because talking dried the mouth. We slept, by turns, sitting, with one of us always awake to watch the lamp.
 

@@ -116,6 +116,18 @@ The old man opened his mouth and shut it again.
 
 She came. That made four of them, in a space meant for one, and she did not look at the others; she looked at the screen first, and the lines on it, and then at me.
 
+"Before you ask me whatever it is," she said. "There's six cradles free back there, and sixteen suits ahead. Why is it the whole hold or nothing? Fetch six, keep the load, and have a look at the place while you're about it."
+
+She had put it to me, and the ship answered.
+
+"The hold carries the ore in vacuum. For people the cargo must be put out, and the hold shut, filled and warmed. That takes longer than m04n stays in range. If it is not begun before the first flight, it can't be done for this moon."
+
+"So it's six and the load, or the hold and all of them."
+
+"Six, and ten left for the next ship. The boat can't choose which six."
+
+"No. It can't." She turned to me. "Go on, then."
+
 "Can they last two days down there?"
 
 "I don't know," she said.
