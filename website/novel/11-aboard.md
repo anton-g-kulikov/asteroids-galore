@@ -22,7 +22,7 @@ It should not have surprised me. A pilot is not a miner; a pilot is on a differe
 
 "Over what?"
 
-"Over the list. What I have: thirty-six cradles, a tab for every waking, and a hundred and thirty-nine days of water for one. What I don't have: eighteen more cradles. So eighteen of us are out at any time, a day at a turn, on a tab and a fifth of the water, and then into a cradle to get it back. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
+"Over the list. What I have: thirty-six cradles, a tab for every waking, and a hundred and thirty-nine days of water for one. What I don't have: eighteen more cradles. So eighteen of us are out in the hold at any time, a day at a turn, on a tab and a fifth of the water, and then into a cradle to get it back. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
 
 "Are you on the list?"
 
@@ -104,7 +104,7 @@ I cannot do better than that. I had leaned in a seat for nine hours, with my sho
 
 I saw the Lantern.
 
-The little screen showed it astern, and I looked, because I had lived in it for three months and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the seam of the hold's great doors down one side, where the cargo had gone. The part that people were in was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
+The little screen showed it astern, and I looked, because I had lived in it for three months and nine hours and had not the least idea what it was like. It was very long, and dark, and nearly all of it was hold: a plain blunt box, with the seam of the hold's great doors down one side, where the cargo had gone. The part that was built for people was a small thing at the forward end. On the very front of it there was a light. One lamp, white, quite steady. I do not know what I had thought the name was for.
 
 It did not stop. It drew away from the boat as it had drawn away from six moons, at its own pace, with fifty-four people in it and nobody to decide for them. I watched the lamp as long as there was a lamp to watch. I tried to tell, from the look of it, which kind of ship it was: one of the four that get home, or the one that does not. It looked like a ship.
 
