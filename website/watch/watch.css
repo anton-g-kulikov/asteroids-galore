@@ -59,14 +59,27 @@ button:disabled { cursor: default; opacity: 0.35; }
 .label { margin: 0; font-size: 13px; letter-spacing: 0.08em; color: var(--dim); }
 .label b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .label.out, .label.out b { color: var(--green); }
-.cradles, .outs, .strip, .tabs { list-style: none; margin: 0; padding: 0; display: grid; }
-.cradles, .outs { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
-.cradles li, .outs li { aspect-ratio: 4 / 3; display: grid; place-items: center; box-sizing: border-box; border-radius: 6px; }
-.cradles li { border: 1px solid rgba(143, 196, 204, 0.3); }
-.cradles li::after, .outs li::after { content: ""; border-radius: 50%; }
-.cradles li::after { width: 9px; height: 9px; background: rgba(93, 255, 160, 0.35); }
-.outs li::after { width: 12px; height: 12px; background: var(--green); }
-.cradles li.ringed::after, .outs li.ringed::after { background: var(--gold); box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--gold); }
+.crew, .strip, .tabs { list-style: none; margin: 0; padding: 0; display: grid; }
+/* One square a person. In a cradle: an outlined cradle with a dim dot. Out: no cradle, a bright dot. */
+.crew { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.crew li { aspect-ratio: 4 / 3; display: grid; place-items: center; box-sizing: border-box; border-radius: 6px;
+  border: 1px solid rgba(143, 196, 204, 0.3); transition: border-color 0.25s; }
+.crew li::after { content: ""; border-radius: 50%; width: 8px; height: 8px; background: rgba(93, 255, 160, 0.35);
+  transition: width 0.25s, height 0.25s, background-color 0.25s; }
+.crew li.out { border-color: transparent; }
+.crew li.out::after { width: 12px; height: 12px; background: var(--green); }
+.crew li.ringed::after { background: var(--gold); box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--gold); }
+.crew li.ringed:not(.out)::after { width: 10px; height: 10px; }
+#stay { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.sub { margin: 4px 0 -6px; font-size: 11px; letter-spacing: 0.12em; color: var(--dim); }
+/* The deck's key, drawn as the deck draws: a bright dot for out, an outlined cradle with a dim dot for in */
+.deck-key { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 10px; font-size: 11px; }
+.deck-key i { display: inline-grid; place-items: center; flex: none; }
+.deck-key .dk-out { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+.deck-key .dk-in { width: 16px; height: 12px; margin-left: 10px; box-sizing: border-box; border: 1px solid rgba(143, 196, 204, 0.45); border-radius: 3px; }
+.deck-key .dk-in::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: rgba(93, 255, 160, 0.45); }
+@media (max-width: 639px) { .wide-only { display: none; } }
+@media (prefers-reduced-motion: reduce) { .crew li, .crew li::after { transition: none; } }
 
 .deck h3 { margin-top: 10px; }
 .follow { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -121,14 +134,16 @@ button:disabled { cursor: default; opacity: 0.35; }
 
 /* The list, below everything */
 .list { display: flex; flex-direction: column; gap: 10px; }
-.rota { width: 100%; max-width: 560px; margin: 0 auto; table-layout: fixed; border-collapse: separate; border-spacing: 1px; font-size: 9px; line-height: 1; }
+.rota { width: 100%; max-width: 560px; margin: 0; table-layout: fixed; border-collapse: separate; border-spacing: 1px; font-size: 9px; line-height: 1; }
 .rota th { font-weight: 400; color: var(--dim); text-align: right; padding-right: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rota thead th:first-child { width: 4.6em; }
 .rota thead th { text-align: center; padding: 0 0 4px; overflow: visible; }
 .rota thead th.now { color: var(--gold); font-weight: 700; }
+.rota thead th.mark { color: var(--gold); font-size: 10px; }
 .rota td { height: 8px; padding: 0; border-radius: 1.5px; background: rgba(93, 255, 160, 0.12); }
 .rota td.on { background: rgba(93, 255, 160, 0.6); }
 .rota td.on.now { background: var(--green); }
+.rota td { cursor: pointer; }
 .rota td.now { box-shadow: inset 0 0 0 1px var(--gold); }
 .rota tr.her th { color: var(--gold); }
 .rota tr.stay td { background: rgba(93, 255, 160, 0.06); }

@@ -38,15 +38,22 @@
     </div>
   </section>
 
+  <section class="list" aria-label="The list">
+    <h2>THE LIST</h2>
+    <p class="note">Each row a place on 1263’s list, each square a day. Bright: out of a cradle.<span class="wide-only"> Tap a day to go to it.</span></p>
+    <table class="rota" id="rota" aria-hidden="true"></table>
+  </section>
+
   <div class="columns">
     <section class="deck" aria-label="The crew deck">
       <h2>THE CREW DECK</h2>
       <div class="berth"><div class="berth-box" aria-hidden="true"></div><span>THE BERTH · EMPTY</span></div>
-      <p class="label">CRADLES · <b id="inCount">36</b> IN</p>
-      <ol class="cradles" id="cradles" aria-label="Cradles"></ol>
-      <p class="label out">OUT · <b id="outCount">18</b></p>
-      <ol class="outs" id="outs" aria-label="Out of a cradle"></ol>
-      <p class="note">Out a day at a turn, nobody out two days running. Four stay in: three children and 0117.</p>
+      <p class="label">ABOARD · 54 <span class="deck-key"><i class="dk-out"></i><span class="out">OUT · <b id="outCount">18</b></span><i class="dk-in"></i><span>IN A CRADLE · <b id="inCount">36</b></span></span></p>
+      <p class="sub">1263’S LIST, IN ORDER</p>
+      <ol class="crew" id="crew" aria-label="The fifty on 1263’s list"></ol>
+      <p class="sub">STAY IN THE WHOLE RUN</p>
+      <ol class="crew" id="stay" aria-label="Those who stay in"></ol>
+      <p class="note">Each square is one person and keeps its place. Out a day at a turn, nobody out two days running: the eighteen out move down the list and round again. Four stay in: three children and 0117.</p>
 
       <h3>FOLLOW</h3>
       <div class="follow" id="follow"></div>
@@ -103,11 +110,6 @@
     </div>
   </div>
 
-  <section class="list" aria-label="The list">
-    <h2>THE LIST</h2>
-    <p class="note">Each row a place on 1263’s list, each square a day. Bright: out of a cradle.</p>
-    <table class="rota" id="rota" aria-hidden="true"></table>
-  </section>
 </main>
 <script type="module" src="/watch/watch.ts"></script>
 </body>

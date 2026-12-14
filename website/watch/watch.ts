@@ -19,9 +19,10 @@ const wy = (v: number) => 10 + (1 - v / WATER_AT_START) * 110
 const points = Array.from({ length: DAYS + 1 }, (_, d) => `${wx(d).toFixed(1)} ${wy(waterLeft(d)).toFixed(1)}`)
 
 // Fixed parts, drawn once.
-const cradles = $('cradles'), outs = $('outs'), strip = $('strip'), followRow = $('follow')
-cradles.innerHTML = '<li></li>'.repeat(VOYAGE.cradles)
-outs.innerHTML = '<li></li>'.repeat(VOYAGE.outPerDay)
+const crew = $('crew'), stay = $('stay'), strip = $('strip'), followRow = $('follow')
+// One square for each person, always in the same place: the list in order, then those who stay in.
+crew.innerHTML = Array.from({ length: ADULTS }, (_, i) => `<li data-place="${i + 1}"></li>`).join('')
+stay.innerHTML = VOYAGE.stayIn.map(who => `<li data-who="${who}"></li>`).join('')
 strip.innerHTML = '<li></li>'.repeat(DAYS)
 followRow.innerHTML = FOLLOW.map((p, i) => `<button class="who" type="button" data-i="${i}" aria-pressed="false">${p.name}</button>`).join('')
 const markLine = $('markLine'), markBox = $('markBox')
@@ -32,12 +33,17 @@ markBox.setAttribute('transform', `rotate(45 ${wx(LOG_DAY)} 129)`)
 // The list: a row for each place and for those who stay in, a column for each day.
 const dayNumbers = Array.from({ length: DAYS }, (_, i) => i + 1)
 $('rota').innerHTML =
-  `<thead><tr><th></th>${dayNumbers.map(d => `<th data-day="${d}">${d === 1 || d % 5 === 0 ? d : ''}</th>`).join('')}</tr></thead><tbody>`
+  `<thead><tr><th></th>${dayNumbers.map(d => d === LOG_DAY ? `<th class="mark" data-day="${d}" title="Day ${d}: the log">◇</th>` : `<th data-day="${d}">${d === 1 || d % 5 === 0 ? d : ''}</th>`).join('')}</tr></thead><tbody>`
   + Array.from({ length: ADULTS }, (_, i) => i + 1).map(p =>
     `<tr${p === 1 ? ' class="her"' : ''}><th>${listName(p)}</th>${dayNumbers.map(d => `<td data-day="${d}"${outOn(d).includes(p) ? ' class="on"' : ''}></td>`).join('')}</tr>`).join('')
   + VOYAGE.stayIn.map(who => `<tr class="stay"><th>${who}</th>${dayNumbers.map(d => `<td data-day="${d}"></td>`).join('')}</tr>`).join('')
   + '</tbody>'
 const rotaCells = [...document.querySelectorAll<HTMLElement>('#rota [data-day]')]
+// A tap on the list goes to that day.
+$('rota').addEventListener('click', e => {
+  const d = (e.target as HTMLElement).closest<HTMLElement>('[data-day]')?.dataset.day
+  if (d) { stop(); go(Number(d)) }
+})
 
 // Back to the book's last chapter, where the link to this page is.
 const chapters = Object.keys(import.meta.glob('../novel/*.md')).sort()
@@ -64,17 +70,16 @@ function show() {
   $('inCount').textContent = String(inCount)
   $('outCount').textContent = String(out.length)
 
-  // The cradles: those who stay in first, then the list in order. The followed one is ringed.
-  const inside: (number | string)[] = [...VOYAGE.stayIn, ...inPlaces]
-  ;[...cradles.children].forEach((cell, i) => {
-    const who = inside[i]
-    cell.className = who === followedPlace || ('stayIn' in p && who === p.name) ? 'ringed' : ''
-    cell.setAttribute('title', typeof who === 'string' ? who : who === 1 ? '1263' : 'In a cradle')
-  })
-  ;[...outs.children].forEach((cell, i) => {
-    cell.className = out[i] === followedPlace ? 'ringed' : ''
-    cell.setAttribute('title', out[i] === 1 ? '1263' : 'Out')
-  })
+  // Each person in their own square: bright when out this day. The followed one is ringed.
+  for (const cell of crew.children as HTMLCollectionOf<HTMLElement>) {
+    const place = Number(cell.dataset.place), isOut = outSet.has(place)
+    cell.className = (isOut ? 'out' : '') + (place === followedPlace ? ' ringed' : '')
+    cell.title = `${place === 1 ? '1263' : `Place ${place} on the list`}: ${isOut ? 'out' : 'in a cradle'}`
+  }
+  for (const cell of stay.children as HTMLCollectionOf<HTMLElement>) {
+    cell.className = 'stayIn' in p && cell.dataset.who === p.name ? 'ringed' : ''
+    cell.title = `${cell.dataset.who === 'CHILD' ? 'A child' : cell.dataset.who}: in a cradle the whole run`
+  }
 
   // Following one person through the run.
   for (const b of followRow.querySelectorAll<HTMLElement>('button')) b.setAttribute('aria-pressed', String(Number(b.dataset.i) === follow))
