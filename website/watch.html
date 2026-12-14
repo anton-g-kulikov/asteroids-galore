@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Watch — Lightboat</title>
+<!-- Gives away the novel's ending: kept out of search and reached only from the end of the book. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="The Lantern's run home, day by day: who is in a cradle, who is out, and the water left.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/watch/watch.css">
+</head>
+<body>
+<main class="watch-page">
+  <header class="intro">
+    <a class="back" id="back" href="/read">← THE BOOK</a>
+    <h1>WATCH</h1>
+    <p class="lede">The Lantern’s run home from m06n. Fifty-four people aboard, thirty-six cradles, and nobody in the pilot’s berth. The ship runs the lids to 1263’s list: eighteen out of a cradle each day, on a tab and a fifth of the water.</p>
+  </header>
+
+  <section class="dayboard" aria-label="Day">
+    <div class="day-head">
+      <p class="day-count" aria-live="polite"><span>DAY</span> <b id="day">1</b> <span>OF 38</span></p>
+      <div class="steps">
+        <button class="round" id="prev" type="button" aria-label="Previous day">‹</button>
+        <button class="play" id="play" type="button" aria-pressed="false">PLAY</button>
+        <button class="round" id="next" type="button" aria-label="Next day">›</button>
+      </div>
+    </div>
+    <div class="track">
+      <div class="marks" aria-hidden="true"><span class="mark22"></span><span class="earth">EARTH</span></div>
+      <label class="hidden" for="scrub">Day of the run</label>
+      <input type="range" id="scrub" min="1" max="38" step="1" value="1">
+      <div class="track-labels" aria-hidden="true"><span>m06n</span><span>◇ DAY 22: THE LOG</span><span>DAY 38</span></div>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section class="deck" aria-label="The crew deck">
+      <h2>THE CREW DECK</h2>
+      <div class="berth"><div class="berth-box" aria-hidden="true"></div><span>THE BERTH · EMPTY</span></div>
+      <p class="label">CRADLES · <b id="inCount">36</b> IN</p>
+      <ol class="cradles" id="cradles" aria-label="Cradles"></ol>
+      <p class="label out">OUT · <b id="outCount">18</b></p>
+      <ol class="outs" id="outs" aria-label="Out of a cradle"></ol>
+      <p class="note">Out a day at a turn, nobody out two days running. Four stay in: three children and 0117.</p>
+
+      <h3>FOLLOW</h3>
+      <div class="follow" id="follow"></div>
+      <div class="followed">
+        <p><b id="followName">1263</b> <span id="followState">· OUT THIS DAY</span></p>
+        <ol class="strip" id="strip" aria-hidden="true"></ol>
+        <p class="key"><span><i class="k-out"></i> OUT</span><span><i class="k-in"></i> IN A CRADLE</span></p>
+      </div>
+      <p class="note small">The book gives the figures and 1263’s place first on her list, not the rest of the order: this is one order that fits them.</p>
+    </section>
+
+    <div class="side">
+      <section aria-label="Water">
+        <h2>WATER ON THE WALL</h2>
+        <p class="big"><b class="water" id="water">135.4</b> <span>PERSON-DAYS LEFT · −3.6 THIS DAY</span></p>
+        <svg class="chart" id="chart" viewBox="0 0 360 150" role="img" aria-label="Water left">
+          <line class="base" x1="10" y1="120" x2="350" y2="120"></line>
+          <path class="area" id="area"></path>
+          <path class="line" id="line"></path>
+          <path class="ahead" id="ahead"></path>
+          <line class="mark" id="markLine" y1="10" y2="120"></line>
+          <rect class="mark" id="markBox" y="125" width="8" height="8"></rect>
+          <circle class="dot" id="dot" r="5"></circle>
+          <text x="10" y="146">139</text>
+          <text x="350" y="146" text-anchor="end">2.2</text>
+        </svg>
+        <p class="note">Loaded: four days for a crew of thirty-six awake. Five went in the rescue, so the shifts start with 139. A day out takes a fifth of a day’s water: 3.6 a day for eighteen.</p>
+      </section>
+
+      <section aria-label="Tabs">
+        <h2>TABS</h2>
+        <p class="big"><b class="tabs-count">18</b> <span>THIS DAY · <b id="tabsAll">18</b> SINCE m06n</span></p>
+        <ol class="tabs" aria-hidden="true">
+          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        </ol>
+        <p class="note">A tab for every waking.</p>
+      </section>
+
+      <section aria-label="This day">
+        <h2>THIS DAY</h2>
+        <p class="entry" id="record" aria-live="polite"></p>
+        <p class="entry said" id="said" hidden></p>
+        <div class="entry four" id="four" hidden>
+          <p class="four-head">◇ DAY 22</p>
+          <span></span><span></span><span></span><span></span>
+          <p>The log has four lines for this day. Something came up. No rule covered it. Where a rule’s number would go, the ship entered the only order it had: “Get them home. Every one of them.”</p>
+        </div>
+        <div class="entry earth-box" id="earth" hidden>
+          <p class="earth-head">EARTH</p>
+          <p>Earth. Fifty-four people aboard. No pilot, no cargo. The pilot’s boat comes in two days later on the next Lantern, with four more.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="list" aria-label="The list">
+    <h2>THE LIST</h2>
+    <p class="note">Each row a place on 1263’s list, each square a day. Bright: out of a cradle.</p>
+    <table class="rota" id="rota" aria-hidden="true"></table>
+  </section>
+</main>
+<script type="module" src="/watch/watch.ts"></script>
+</body>
+</html>

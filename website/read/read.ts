@@ -82,7 +82,11 @@ function show() {
         ${prev ? link(`#${encodeURIComponent(prev.slug)}`, '← PREVIOUS', 'chip') : '<span></span>'}
         ${link('#', 'CONTENTS', 'chip')}
         ${next ? link(`#${encodeURIComponent(next.slug)}`, 'NEXT →', 'chip') : '<span></span>'}
-      </nav>`
+      </nav>` + (next ? '' : `
+      <aside class="after">
+        <p>The Lantern’s thirty-eight days home, with nobody in the berth.</p>
+        <a class="watch" href="/watch">WATCH</a>
+      </aside>`)
     if (changed) startSoundtrack()               // each chapter starts the soundtrack again
   }
   if (changed) window.scrollTo(0, 0)

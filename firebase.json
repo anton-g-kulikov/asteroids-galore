@@ -109,6 +109,15 @@
           ]
         },
         {
+          "source": "/watch",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
           "source": "**/*.@(css|svg|jpg|png)",
           "headers": [
             {

@@ -17,6 +17,6 @@ export default defineConfig({
   build: {
     outDir: '../dist-website',
     emptyOutDir: true,
-    rollupOptions: { input: { index: page('index.html'), read: page('read.html'), listen: page('listen.html') } },
+    rollupOptions: { input: { index: page('index.html'), read: page('read.html'), listen: page('listen.html'), watch: page('watch.html') } },
   },
 })

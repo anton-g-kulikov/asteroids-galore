@@ -66,6 +66,19 @@ body { display: block; }
   font: 700 13px var(--mono); letter-spacing: 0.08em; color: var(--green); text-decoration: none; text-align: center;
   padding: 10px 14px; border: 1.5px solid currentColor; border-radius: 999px;
 }
+.turn .chip { white-space: nowrap; }
 .turn .chip:hover { background: rgba(93, 255, 160, 0.1); }
 .turn .chip:first-child { justify-self: start; }
 .turn .chip:last-child { justify-self: end; }
+
+/* After the book's last chapter: the way to the Watch page, below the book */
+.after { margin-top: 48px; padding: 28px 20px; border: 1px solid #1d2731; border-radius: 16px; text-align: center; }
+.after p { margin: 0 0 20px; font: 14px/1.6 var(--mono); color: #93a6b8; }
+.after .watch {
+  display: inline-block; box-sizing: border-box; width: 200px; padding: 16px 0;
+  font: 700 22px var(--mono); letter-spacing: 0.1em; color: #ffd166; text-decoration: none;
+  border: 2px solid currentColor; border-radius: 999px;
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.45), inset 0 0 12px rgba(255, 209, 102, 0.2);
+}
+.after .watch:hover { background: rgba(255, 209, 102, 0.1); }
+.after .watch:focus-visible { outline: 2px solid #ffd166; outline-offset: 4px; }
