@@ -25,6 +25,10 @@ body {
 
 main { text-align: center; padding: 24px; }
 
+/* The home page's moving sky (home.ts), behind everything */
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+body:has(> .sky) { background: none; }
+
 .title {
   margin: 0 0 clamp(48px, 10vh, 88px);
   font: 700 clamp(44px, 13vw, 112px)/1 var(--mono);
