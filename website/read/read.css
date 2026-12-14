@@ -30,6 +30,8 @@ body { display: block; }
   -webkit-text-stroke: 2px var(--green);
   filter: drop-shadow(0 0 6px rgba(93, 255, 160, 0.7)) drop-shadow(0 0 18px rgba(93, 255, 160, 0.3));
 }
+.read-title:has(+ .byline) { margin-bottom: 12px; }
+.byline { margin: 0 0 32px; font: 14px/1.6 var(--mono); color: #93a6b8; letter-spacing: 0.04em; }
 .contents { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
 .contents li { counter-increment: ch; border-bottom: 1px solid #141b22; }
 .contents a {
