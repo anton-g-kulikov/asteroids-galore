@@ -142,7 +142,7 @@ It had said that last sentence to me once before. At m00n it had meant that ever
 
 The manifest has them on one line. I have it here: three numbers, the moon, the boat, and the ship's word. 1261. 1262. 1264. I did not know those numbers then; they were three dots and the letter of a shift. I read them a long while afterwards, with the copy on my own table, and I did what anyone would do who had learned how the Corp numbers its people. I looked for the gap.
 
-She had stood in a line with them one morning, two of them in front of her and one behind. She had come forward to the seat and told me what the lines were, and heard the count, and said "That'd be them," and gone aft asking nothing. She did not come forward again before m03n. Nobody did.
+She had stood in a line with them one morning. She had come forward to the seat and told me what the lines were, and heard the count, and said "That'd be them," and gone aft asking nothing. She did not come forward again before m03n. Nobody did.
 
 I took my hands off the grips. I remember doing it, and looking at them afterwards as if they were someone else's.
 

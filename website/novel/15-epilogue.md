@@ -34,7 +34,7 @@ One letter comes every year. It is from the wife of one of the four who were out
 
 The cards are from the fifty-eight. I keep them in a box. The manifest I keep on the table, and that is for the other thirty-two, who do not write.
 
-No pilot has been woken since. I am asked about that, by the few who still ask me anything: whether it is strange that there were only the two of us. It is not strange. The Corp said, when the inquiry was done, that it would go over every rig and every drill on its books, and I take it that it did. Nothing has broken up out there in all these years; or no Lantern has been called to it, which comes to the same. If that is what the six bought, and the twenty-six, it is something to put against them. I have not found anything else.
+No pilot has been woken since. I am asked about that, by the few who still ask me anything: whether it is strange that there were only the two of us. It is not strange. The Corp said, when the inquiry was done, that it would go over every rig and every drill on its books. I had seen what its books left out. Nothing has broken up out there in all these years; or no Lantern has been called to it, which comes to the same. If that is what the six bought, and the twenty-six, it is something to put against them. I have not found anything else.
 
 The child brings the post in now, that week, and has done so since she could reach the mat. She counts them before I do. She knows me. That took rather more than the week Robin gave her, and I can no longer find the place where it happened; one year there was a child who would take a cup from me and not a spoon, and another year there was one who wanted to know what a lot was, and how many days each one was worth.
 

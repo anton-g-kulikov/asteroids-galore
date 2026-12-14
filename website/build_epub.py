@@ -10,7 +10,7 @@ out = pathlib.Path(sys.argv[2])
 
 TITLE = 'Lightboat'
 AUTHOR = 'Anton Kulikov'
-VERSION = '1.15'   # shown on the title page and kept in the metadata; raise it when the text changes
+VERSION = '1.16'   # shown on the title page and kept in the metadata; raise it when the text changes
 COVER = next((p for p in (pathlib.Path(__file__).parent / f'epub-cover.{e}' for e in ('jpg', 'png')) if p.exists()), None)
 LANG = 'en-GB'
 BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel'))

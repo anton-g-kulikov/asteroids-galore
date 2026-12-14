@@ -64,7 +64,7 @@ She asked me why. At a different table from the inquiry's I gave a different ans
 
 I said that it had come home.
 
-"It came home. That doesn't make you right. It makes you lucky, and fifty-four people with you. She told me what the old man said to you. He got here, and he was wheeled across that bay, and what he said is still true."
+"It came home. That doesn't make you right. It makes you lucky, and fifty-four people with you."
 
 I said that she would have done the same. I told her what I had told myself at the second moon, with a man left behind on it: that she would have gone left for him without a thought. I had carried that since m01n as the best thing I knew about her.
 

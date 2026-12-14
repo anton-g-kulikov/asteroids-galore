@@ -22,13 +22,13 @@ It should not have surprised me. A pilot is not a miner; a pilot is on a differe
 
 "Over what?"
 
-"Over the list. What I have: thirty-six cradles, a tab for every waking, and a hundred and thirty-nine days of water for one. What I don't have: eighteen more cradles. So eighteen of us are out at any time, a day at a turn, on a tab and a fifth of the water, and then into a cradle to get it back. Thirty-eight days of that is a hundred and thirty-seven. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
+"Over the list. What I have: thirty-six cradles, a tab for every waking, and a hundred and thirty-nine days of water for one. What I don't have: eighteen more cradles. So eighteen of us are out at any time, a day at a turn, on a tab and a fifth of the water, and then into a cradle to get it back. The children stay in. So does the old man, and I haven't told him. I gave the ship the list while you were at the berth, and it says it can run the lids to it."
 
 "Are you on the list?"
 
 "Same as the rest. I've put myself out first."
 
-It was her sum, and I could follow it. A hundred and thirty-nine, less a hundred and thirty-seven. If I took the two, the ship went home with nothing over, for thirty-eight days, with nobody in the berth; and I was the reason there would be nobody in the berth.
+It was her sum, and I could follow it. If I took the two, the ship went home with nothing over, for thirty-eight days, with nobody in the berth; and I was the reason there would be nobody in the berth.
 
 "Leave it on the wall," I said.
 

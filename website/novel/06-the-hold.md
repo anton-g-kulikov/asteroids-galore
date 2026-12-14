@@ -164,7 +164,7 @@ I put that with my other figures. It was the first of them in which the thirty a
 
 "Yes," I said.
 
-I will say here, as I did not there, that he was right. Figures with a hole in them are still figures. You do not get to fill the hole with what you would like to be true. You leave it empty, and go by the terms you have, and the terms I had said home. I knew how to do that; it was what I was good at, and I had done it an hour before, at the Town.
+He was right. Figures with a hole in them are still figures, and mine said home. I knew how to go by them; it was what I was good at, and I had done it an hour before, at the Town.
 
 I did not decide it for the sixteen. I had never seen them; they were only a figure to me, and I had just left two people behind at the last moon. What I could not do was the other thing. I could not hand it on. I had spent five hours learning what it was to be handed this, and I knew precisely the kind of person who would be handed it next, and I could not sit at ease in that seat and tell myself that they would manage. I did not think they would be worse than I was. I thought they would be the same.
 
