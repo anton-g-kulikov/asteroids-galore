@@ -18,7 +18,7 @@ For: Information. No decision required.
 
 3. Mines. Lost: 7. Reported separately by Mine Operations.
 
-4. Numbered personnel. On the registry at the four crewed mines: 36. Reached Earth: 30. Contracts paid on arrival: 30, paid. Not returned: 6. Contracts closed. Nothing due under the arrival clause.
+4. Numbered personnel. On the registry at the four crewed mines: 36, dependants included. Reached Earth: 30. Contracts among them paid on arrival. Not returned: 6. Contracts among them closed. Nothing due under the arrival clause.
 
 5. Unregistered persons. Reached Earth with no number and no contract: 28. Lodged at the port. The fact of their employment is now public. Claims entered. Legal: employment cannot be denied; settlement advised, without admission. Provision made. Not returned: 26. Names held on the ship's manifest only. Legal: the manifest is not a record of employment.
 

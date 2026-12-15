@@ -104,7 +104,7 @@ Thirty people looked at me, or at the floor. A child asked something and was hus
 
 "It'll be the two from the pump house," a man said at last. He was the father of the small girl; he had her asleep against his shoulder, and both his hands were bound. He said it to the people nearest him. "He wouldn't have left her. And she can't walk far."
 
-I had not asked who they were, out of cowardice. I had asked for names at m00n and let them go; I had been given a name at m01n a great many times. I did not want these. He gave me the pump house instead, and a woman who could not walk far, and I have them still.
+I had not asked who they were, out of cowardice. I had been told two names at m00n and let them go; I had been given a name at m01n a great many times. I did not want these. He gave me the pump house instead, and a woman who could not walk far, and I have them still.
 
 The old man nodded. He did it slowly, looking at the floor, like a man checking a sum that someone else has done and finding it correct. I had not wanted him to. 2051 was standing by the forward door with her arms folded, and when the old man nodded she looked away from him, at the wall. She had lived beside them for eleven years.
 

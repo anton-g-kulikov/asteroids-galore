@@ -1,6 +1,6 @@
 # Woken
 
-Nobody had told me what it was like to be woken, because it was not supposed to happen. The training gave it one afternoon. A Lantern wakes its pilot when the rules run out, the instructor said, and in his lifetime they never had; then he went on to the forms. I learned the forms. I sat the examination in a hall with four hundred others, most of whom had come, as I had, for the pay and for nothing else, and a month later I was asleep on a freighter with a photograph of a nine-day-old child inside the lid.
+Nobody had told me what it was like to be woken, because it was not supposed to happen. The training gave it one afternoon. A Lantern wakes its pilot when the rules run out, the instructor said, and in his lifetime they never had; then he went on to the forms. I learned the forms. I sat the examination in a hall with four hundred others, most of whom had come, as I had, for the pay and for nothing else, and two weeks later I was asleep on a freighter with a photograph of a nine-day-old child inside the lid.
 
 So when the lid opened I thought we were home. I thought: two years old, and walking.
 

@@ -26,7 +26,7 @@ I brought the boat inside the ring.
 
 Nothing happened that I could feel. On the boat's hull there was a block of eight small hollow circles, two across and four down, and one of them filled. Somebody who had spent nine hours on a piece of a moon was now in a seat in a boat that I was steering from a chair, and what I had of it was a dot.
 
-That much I had been taught. A lightboat does in a small way what the ship does in a large one. It opens a wormhole the size of a person, a few boat's lengths off at most, and takes a suit from the ground into a seat; at a shift change it sets people down the same way. The ring on the screen was how near I had to come.
+That much I had been taught. A lightboat does in a small way what the ship does in a large one. It opens a wormhole the size of a person, a few boat lengths off at most, and takes a suit from the ground into a seat; at a shift change it sets people down the same way. The ring on the screen was how near I had to come.
 
 I had been complaining to myself since the lid opened, and at the sight of that dot I stopped. I went looking for the next ring.
 
@@ -66,7 +66,7 @@ He sat down on the edge of the nearest cradle as he said it, heavily, like a man
 
 "Four aboard," the ship said. "Two signals still on m00n."
 
-It said this to the room. The woman had been helping the lame man to a cradle; she turned round. She said two names. I am sorry to say that I did not keep them. I heard them as one hears names at a table full of strangers, and by the time they mattered they were gone. The ship did not keep them either. It had their numbers.
+It said this to the room. The woman had been helping the lame man to a cradle; she turned round. She said two names. I am sorry to say that I did not keep them. I heard them as one hears names at a table full of strangers, and by the time they mattered they were gone. The ship had the sound of them in its log, and nobody to put them to. It had their numbers.
 
 "This ship does not stop," it said. "m00n will not stay in range for long."
 
@@ -94,7 +94,7 @@ I sat on my hands. It took some minutes. The ship waited.
 
 "The figures are on your screen."
 
-The screen gave three figures. The cargo was counted in lots, thirty-eight of them. Four of those the ship would keep whatever happened: it made its wormholes out of light0re, and its way home. One recharge, to put back the shield I had lost, was one lot.
+The screen gave three figures. The cargo was counted in lots, thirty-eight of them. Four of those the ship would keep whatever happened, in a bay of their own at the after end of the hold: it made its wormholes out of light0re, the boat's as well as its own, and its way home. One recharge was one lot, and put a boat back to three shields whatever it had lost.
 
 One in thirty-eight. I did not need the ship to work that out. The commission was paid on the cargo, the cargo was two years, and a thirty-eighth part of two years is nineteen days. Nineteen days of a child's life, already missed, and the pay for them to go into a small curve of light on the nose of a boat, where the next rock I did not see would put it out.
 

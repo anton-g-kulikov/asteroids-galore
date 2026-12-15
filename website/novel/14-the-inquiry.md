@@ -14,8 +14,6 @@ The person with the forms was at the front of them. I had been promised him too.
 
 One time in five. I had said that number to fifty-four people in a level voice, and I had said it again in a boat, and I found in that bay that I had not until then said it to myself. I could not see well enough to read his form. Tobias Wren had me by the elbow. I had not known that I needed it.
 
-He did not ask for numbers. He had the list, the fifty-four and the twenty, off my ship, with the name of 0842's brother at the foot, and somebody had made a form for it. He asked the four behind me for their names, one at a time, and put a mark against each. Four marks in twenty. Then he asked me about the other sixteen, and I told him what the light astern had done in the seventh hour.
-
 There is a rail across that bay, and people are kept behind it. Robin was at the rail.
 
 I have had a long time to think how to put down the next part, and I have decided to put down very little. She was two years older. I was four months older, and had felt ten hours of it and two days. She had come down to that port at the hour the Corp had given her two years before, to see a pilot wheeled out in a chair; and she had seen fifty-four strangers come out, and after them nobody. She looked at the suit. She put her hand up to my face, across the rail, as one tests whether a thing is hot.
@@ -28,9 +26,11 @@ I had known. I had seen a girl that size at m03n, and that one had not known me 
 
 "Give her a week," Robin said. Her voice was not steady. "She took a week to get used to the man who reads the meter."
 
-The forms had not begun yet. 2051 stood a little way along the rail, with her arms folded, looking past me at the lock. She did not know. I had sent no word; there is no means of sending one from a ship on a highway, and I should not have known what to put. Robin had stopped looking at me and was looking at her. Jonah came out last of the four. He had gone quite white. He did not call out. She went under the rail, which is not allowed, and walked across the bay, and stopped in front of him.
+2051 stood a little way along the rail, with her arms folded, looking past me at the lock. She did not know. I had sent no word; there is no means of sending one from a ship on a highway, and I should not have known what to put. Robin had stopped looking at me and was looking at her. Jonah came out last of the four. He had gone quite white. He did not call out. She went under the rail, which is not allowed, and walked across the bay, and stopped in front of him.
 
 She took him by both arms. I had once seen a man take a woman so, at a lock, and had thought it an embrace until I heard what he said. I waited to hear what she would say. She did not say anything at all.
+
+The man with the forms did not ask for numbers. He had the list, the fifty-four and the twenty, off my ship, with the name of 0842's brother at the foot, and somebody had made a form for it. He asked the four for their names, one at a time, and put a mark against each. Four marks in twenty. Then he asked me about the other sixteen, and I told him what the light astern had done in the seventh hour.
 
 I did not see the Lantern come in. Robin did, and what I have of it is hers.
 
@@ -94,7 +94,7 @@ He looked at me a moment longer. Then he looked at the boy beside me, at the fol
 
 There is one entry in the log that they spent an afternoon on. It is on the twenty-second day of the run home, and it is four lines long. Something came up. The ship records what, in its own terms, which I do not altogether follow; it records that no rule covered it; and it records what it did, and under that, where a rule's number would go, the words of the only order it had. The three of them could not agree whether a ship with no such order would have done the same. I have read the entry more times than I have read anything. I cannot tell you either.
 
-This is what they found. The numbers said go home, and the pilot stayed. The Lantern reached Earth without her, with fifty-four people aboard, and her boat was taken aboard the next Lantern with four more. She had disposed of cargo, which is against the rules, and no commission was payable. She had risked fifty-four lives at one in five to bring out four.
+This is what they found. The numbers said go home. The pilot took the boat. The Lantern reached Earth without her, with fifty-four people aboard, and her boat was taken aboard the next Lantern with four more. She had disposed of cargo, which is against the rules, and no commission was payable. She had risked fifty-four lives at one in five to bring out four.
 
 They did not say that I was wrong. They did not say that I was right.
 

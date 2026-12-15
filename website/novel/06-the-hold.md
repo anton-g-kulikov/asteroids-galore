@@ -194,7 +194,7 @@ It was the most beautiful thing I saw in all those hours. I am sorry to have to 
 
 "Hold open. Cargo away," the ship said. "I have kept the light0re I need to open wormholes for the boat and to reach Earth. The rest of the hold has room and air for thirty-four people."
 
-"Thirty-four," said 1263. She was still there; she had watched it go with the look she gave to everything. "Nothing back there to sit on, and it won't be warm. I'll go and see."
+"Thirty-four," said 1263. She was still there; she had watched it go with the look she gave to everything. "Nothing back there to sit on, and it won't be warm, and four lots of the stuff behind the end wall. I'll go and see."
 
 She went, and as she passed the doorway 0842 turned and went with her.
 

@@ -10,13 +10,14 @@ out = pathlib.Path(sys.argv[2])
 
 TITLE = 'Lightboat'
 AUTHOR = 'Anton Kulikov'
-VERSION = '1.17'   # shown on the title page and kept in the metadata; raise it when the text changes
+VERSION = '1.18'   # shown on the title page and kept in the metadata; raise it when the text changes
 COVER = next((p for p in (pathlib.Path(__file__).parent / f'epub-cover.{e}' for e in ('jpg', 'png')) if p.exists()), None)
 LANG = 'en-GB'
 BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel'))
 MODIFIED = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 # Parts as laid out in the Claude Doc's Chapters tab.
+PAPERS = {16, 17}   # the two corporate papers: short lines, set left-aligned
 PARTS = {1: 'Part One: The Registry', 7: 'Part Two: Nobody\'s List', 11: 'Part Three: The Heart'}
 
 CSS = '''body { font-family: serif; line-height: 1.5; margin: 0 5%; }
@@ -26,6 +27,7 @@ p.num + h1 { margin-top: 0.3em; }
 h1 + p, h2 + p { text-indent: 0; margin-top: 2em; }
 p { margin: 0; text-indent: 1.5em; text-align: justify; }
 p.flush { text-indent: 0; margin-top: 0.8em; }
+.paper p { text-align: left; }
 .part { text-align: center; margin-top: 35%; }
 .part h1 { margin-top: 0; }
 .title { text-align: center; margin-top: 30%; }
@@ -77,7 +79,7 @@ for f in files:
         body.append(f'<p{cls}>{text}</p>')
     label = title if is_epilogue else f'{n}. {title}'
     items.append((f'c{n:02d}', f'c{n:02d}.xhtml', label,
-                  page(title, '<section epub:type="chapter">\n' + '\n'.join(body) + '\n</section>'), 'chapter', None))
+                  page(title, ('<section class="paper" epub:type="chapter">\n' if n in PAPERS else '<section epub:type="chapter">\n') + '\n'.join(body) + '\n</section>'), 'chapter', None))
 
 # nav.xhtml, nested by part
 nav = ['<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>']

@@ -76,7 +76,7 @@ I had not thought of it, and I ought to have. It gave the ship its pilot, and th
 
 She looked at the grips, and at her own hands, and folded her arms again.
 
-"Then it's you or it's nobody," she said.
+"Then it's you or it's nobody," she said. "I can't put myself on the scale, and you can put the lot of us on it."
 
 "How long before the boat has to leave?" I said.
 

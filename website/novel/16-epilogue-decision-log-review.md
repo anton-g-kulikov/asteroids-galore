@@ -111,7 +111,7 @@ Pilot: the pilot in the boat, from 0% to 99%.\
 Decision: made, with 3 minutes left. 5 persons recovered. Air left in the boat: 12 hours.\
 Assessment: rational. 5 persons at 99%, at no risk to the ship. Against that pilot's commission.
 
-Totals. Decisions assessed: 10. Rational: 4. Irrational: 3. Not settled: 3. Cargo loaded: 38 lots. Delivered: 0. Boats lost: 3, 1 of them the following Lantern's. Persons at the 7 mines: 90. On Earth: 58. Dead: 6. Not recovered: 26. Of the 58 on Earth: 30 from the 4 mines on the registry. 24 from m04n and m05n, after decision 5, not settled. 4 from m06n, after decisions 7 and 9, assessed irrational. Likelihood of this result from decision 7 on: 7%. That is 9% for the boat, as at decision 9, by 80% for the ship without its pilot. It supposes the decision of the following pilot made.
+Totals. Decisions assessed: 10. Rational: 4. Irrational: 3. Not settled: 3. Cargo loaded: 38 lots. Delivered: 0. Boats lost: 3, 1 of them the following Lantern's. Persons at the 7 mines: 90. On Earth: 58. Dead: 6. Not recovered: 26. Of the 58 on Earth: 30 from the 4 mines on the registry. 24 from m04n and m05n, after decision 5, not settled. 4 from m06n, after decisions 7 and 9, assessed irrational. Likelihood of this result as seen at decision 7: 6%. That is 7% for 4 persons in the boat, by 80% for the ship without its pilot, the two taken as independent. It supposes the decision of the following pilot made.
 
 The department had assumed that a pilot paid on the cargo keeps the cargo. Pilots woken to date: 2. Pilots who acted against their own commission: 2.
 
