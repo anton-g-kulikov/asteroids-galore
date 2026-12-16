@@ -1,7 +1,7 @@
 import type { Game } from '../game/types'
 import { drawHud, type StoryHud } from './hud'
 import { LAUNCH_TIME } from '../game/tuning'
-import { drawAsteroid, drawCastaway, drawDrop, drawGrid, drawOre, drawShip, drawStartWormhole, drawWormhole, startWormholeAt } from './sprites'
+import { drawAsteroid, drawCastaway, drawClimbLane, drawDrop, drawGrid, drawOre, drawShip, drawStartWormhole, drawWormhole, startWormholeAt } from './sprites'
 import { text } from './text'
 
 /**
@@ -43,7 +43,8 @@ export function render(ctx: CanvasRenderingContext2D, g: Game, story: StoryHud =
 
   drawSky(ctx, g)
 
-  if (g.wormhole) drawWormhole(ctx, g, g.wormhole)
+  if (g.wormhole?.lane) drawClimbLane(ctx, g, g.wormhole)   // m06n: the way out is a climb lane
+  else if (g.wormhole) drawWormhole(ctx, g, g.wormhole)
   for (const a of g.asteroids) drawAsteroid(ctx, g, a)
   for (const d of g.drops) if (g.story) drawOre(ctx, g, d); else drawDrop(ctx, g, d)   // in story a shield in flight is a piece of light0re
   for (const c of g.castaways) drawCastaway(ctx, g, c)

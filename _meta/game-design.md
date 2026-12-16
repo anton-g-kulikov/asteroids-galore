@@ -1749,7 +1749,7 @@ What is built so far (2026-12-05), by the Designer:
 - **The wormhole a level starts from.** Wired by the Engineer into every mission's start, story and arcade (`drawStartWormhole` and the ship's scale, WORMSTART-01, LAUNCH-05). There is no ship before the wormhole opens; then the ship grows out of it and the wormhole closes, in 0.6 s.
 - **Ore in the field.** Every drop in a story flight is a piece of light0re (`drawOre`, STORY-R28), wired by the Engineer.
 - **The boat picker: shields, recharge and ore** (STORY-R30). Each boat carries its own shields as the flight's arcs (`drawShields`, STORY-R29), at 1.1 times its flight size. Above a boat with fewer than 3 stands `RECHARGE · 1 ORE`, held to spend; a touch there holds the recharge, and anywhere else in the boat's share of the width holds the boat. With no ore to spare it reads `NO ORE TO SPARE`. Over the cards: `ORE 38 · 4 KEPT FOR HOME`. The cards stand lower than before (at 350, 120 high), so the ore line clears a Lantern line of five lines.
-- **The orbit: the arc fills each lap and goes back after a missed wormhole, the start ring, and the lap ruler** (STORY-R18, R22, R31). The lap's wormhole stays in full view as it meets the boat's mark at the arc's right end, where a lap ends; elsewhere it fades over the horizon at either end.
+- **The orbit: the arc fills each lap and goes back after a missed wormhole, the start ring, and the lap ruler** (STORY-R18, R22, R31). The lap turns as its wormhole opens above the field, a few seconds before it reaches the boat (the Engineer), so the mark grows to 0.85 of the arc over a lap and waits there; the wormhole comes over the right end and meets it as the boat reaches it in the field, in full view near the mark. When a wormhole goes by untaken, the mark and the lit part go back to the left end in 0.4 s.
 
 Who does what, as proposed to the Engineer and the Producer:
 
@@ -1757,6 +1757,52 @@ Who does what, as proposed to the Engineer and the Producer:
 - **The Designer:** the drawing and its hit areas: the wormhole start, the arc's reset, the parsec ruler, the switches on story screens, the shields, the recharge control and the load line on the picker, and the ore crystal.
 - **The Writer:** the *Lantern*'s line that a recharge uses ore, and what it says once there is no ore to spare.
 - **Answered by the owner:** the wormhole start is for every level in arcade as well as story ("Oh, yes, arcade should also start each level from a wormhole", replacing an earlier "Story only"), and the Engineer's ore proposal is to be test-flown ("Agree, test it"), so its numbers may still move.
+
+### The escape window and the drift (2026-12-12; built 2026-12-16)
+
+**Built on 2026-12-16** (the owner: "Yes, build it"), from the artifact "Lightboat Story Screens", sections 19 and 20. They draw the owner's decision under "No way to Earth from `m06n` (2026-12-12)" in the story rules. The rules and numbers are the Engineer's, and the lines are the Writer's. What changed in building is under "As built", after the proposals.
+
+The escape window, at `m06n`:
+
+- **The climb lane in the field.** It comes down the field the way a wormhole does: a clear way up between the rocks, edged in violet, with violet chevrons climbing it. Violet is the colour every way out already has. Its width is the Engineer's; it is drawn 100 wide, about twice the boat. When the boat is in, the rocks fall away below it and the boat climbs up the field.
+- **The miners' call is heard in flight.** The sender and one line show under the HUD for a few seconds as the lane opens, on a dark backing so they read over the field. It is the only line the game shows in flight.
+- **On the arc, the lane takes the ring's place at the lap's end** (0.85 of the arc, where the wormhole meets the boat's `>`). It is two short violet rails standing on the arc, with a chevron between them for each window. It is shown dim from the start of the flight, so the player knows there are three chances before the first, and it lights as each lap comes to its end.
+- **A missed window is shown like a missed wormhole.** The lit part goes back to the left in 0.4 s and a lap pip is added. The top chevron also goes out, so the lane shortens as it closes, and two chevrons left reads as the second window of three. This answers the Producer's "which window it is (1 of 3)" without words on the arc.
+- **Taking the lane:** the boat's `>` leaves the arc upward, through the lane. It is off the orbit.
+- **Missing the third window:** the `>` sinks into the moon under the arc, and the arc goes dark. In the field the boat would be pulled down off the foot of the screen; that is not drawn yet.
+- **The early window when the boat is full.** The lane comes down the field at once. On the arc the lane mark slides from its place to meet the `>`, as an early wormhole's ring does, and slides back if the boat misses it. Whether an early window counts as one of the three is the Engineer's.
+- **The way in is unchanged:** the wormhole start of every level.
+- **The row of figures** at the top left never shows more than 8 at `m06n`, since only 8 of its 20 can be reached.
+
+The drift screen, after the escape:
+
+- **No flying.** The screen plays by itself, and a tap reads on, as on every story screen.
+- **The picture.** The view is from above. Across the top runs the highway, the Lanterns' road home, with its chevrons pointing to Earth. Below it the boat lies adrift, with the Pilot's green glass.
+- **The call** is the dashed green ring a moon's call has had since the first mission, with a pulse going out to it. Where the ring crosses the highway, the stretch is lit green, with `IN REACH 19 MIN` under it: how long a passing *Lantern* is in reach.
+- **The window sets the distance.** The later the boat got out, the further below the highway it lies, so the call lights a shorter stretch. The drawing uses 19, 14 and 8 minutes to show the idea. The Engineer's figures are odds (9, 7 and 5 in 10), and the stretch only has to shrink as they do.
+- **The two days** go by as `HOUR 0` to `HOUR 46` counts up where a moon's name would stand.
+- **The next *Lantern*** comes along the highway from the left, drawn as the *Lantern* is everywhere, only small. When it reaches the lit stretch it hears the call and wakes its pilot. A ring fills round it: the ring every choice in the story fills while it is held, only now someone else is holding it.
+- **A yes:** the ring turns green, a wormhole opens on the boat's path (the only ring after the ship's), and the boat goes in.
+- **A no:** the *Lantern* leaves the lit stretch before its ring has filled. The ring goes out, and the *Lantern* goes on along the highway while the stretch dims. A no is always shown this way, never as a pilot refusing, as the Engineer suggested: the window can't be reached in time, and nothing goes wrong on board. The ring fills slower on a no, so it falls short even on the longest stretch.
+- **The lines** (the call heard, the pilot woken, the cost on the card, the wormhole) are the Writer's.
+
+As built (2026-12-16):
+
+- **In flight:** the lane as proposed (`drawClimbLane`, its mouth at the foot of the circle it is taken in). The miners' call stands for 3.5 s, wrapped to 38 a row, its sender in the miners' yellow. On the arc the lane's mark is two rails and three chevrons; while a lane is in the field it stands where the lane is, as a wormhole's ring would. Taking the lane or missing the third ends the flight at once, so the `>` leaving the arc is not drawn.
+- **The drift is read, not timed.** Its picture keeps pace with the blocks: the next *Lantern* comes along the highway as its first block types, and its ring fills over its four blocks, full and green with the last. Only the end plays by the clock: on a yes a wormhole opens round the boat and the boat goes in; on a no the *Lantern* passes once the Captain's call is typed, out of reach before its ring has filled. `TAP TO CONTINUE` waits for that end, at 698.
+- **No moon's name and no `HOUR` count** on the drift: the boat is clear of `m06n`, and the screen is paced by reading. The stretch says `IN REACH`, with no minutes: the Engineer's figures are odds. The highway stands at 530, the call's ring is 76 round the boat, and the boat lies 30, 46 or 60 below the highway by window.
+- **All six blocks of a yes fit above the picture:** 24 between blocks on this screen, not 34, and the next ship's blocks set apart by place, not colour, since the script signs them as the hero's ship and the hero: 14 further in, 13 px rows 18 apart, and a double line of light. The view says so with `next: true`.
+- **The manifest:** the lamps stand in two columns, five and four. NOT PICKED UP is a broken orange ring; HELD THE DRILL is the figure in a suit, in its yellow (the Engineer's stand-in, kept).
+- **The drift's view** also carries the boat that flew and the people in it (`boat`, `aboard`), for its picture.
+
+What the Engineer plans for the drawing to read (2026-12-12; the Engineer's rules proposal, built in 0.8.0):
+
+- **The lane is the wormhole object** (`g.wormhole`), with a lane flag and a width. Its x is dealt as a wormhole's is, across 0.2 to 0.8 of the field, and its y is the lane's top. It is 100 wide, taken when the boat's centre is within 50 of x. At `m06n` it comes alone, with no shield beside it.
+- **On `g.story`:** `windows` (opened so far, 0 to 3), `missed` (gone by untaken, 0 to 3), `open` (a lane is in the field) and `openedAt`. The lane mark reads `missed` and `open`.
+- **The early window counts as one of the three.** It opens when the boat is full or all 8 reachable are aboard. The mark's slide reads the lane's place through `orbitWormholeAt`, as a ring's does.
+- **Events:** `{ kind: 'escape', window }` and `{ kind: 'pulledIn' }`, for the `>` leaving the arc up or down. `over` stays for a destroyed boat.
+- **The miners' call** shows from `openedAt` for 3.5 s, timed by the render. `windows` says which call it is.
+- **The drift reads** `escape: { window, pickedUp }`, rolled as the flight ends: 9, 7 and 5 in 10 by window.
 
 ### Open
 

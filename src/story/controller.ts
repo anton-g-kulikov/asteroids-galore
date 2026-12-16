@@ -291,7 +291,7 @@ export function createStoryController(opts: {
         counts: isStop ? { lantern: lanternAboard(s), room: lanternRoom(s), moon: moonName(s.moon), still: still(s), lost: s.dead[s.moon] } : null,
         choice: choiceView(),
         tapToContinue: mode === 'screen' && allShown() && !sc.choice,
-        drift: sc.kind === 'drift' ? s.escape : null,
+        drift: sc.kind === 'drift' && s.escape ? { ...s.escape, boat: s.lastTrip?.boat ?? s.boat, aboard: s.lastTrip?.picked ?? 0 } : null,
       }
     },
     pickerView() {

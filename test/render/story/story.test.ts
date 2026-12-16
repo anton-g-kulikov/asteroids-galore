@@ -2,17 +2,17 @@ import { expect, test } from 'vitest'
 import { createGame } from '../../../src/game/game'
 import { createRecords } from '../../../src/game/records'
 import type { Game } from '../../../src/game/types'
-import { drawHud } from '../../../src/render/hud'
-import { drawHull } from '../../../src/render/sprites'
+import { CALL_SHOWN, drawHud } from '../../../src/render/hud'
+import { drawClimbLane, drawHull } from '../../../src/render/sprites'
 import { devControlAt, devLayout, devPillRect, drawDevPanel, onDevPill } from '../../../src/render/story/dev'
 import { drawLantern, drawMark } from '../../../src/render/story/lantern'
-import { groupedXs } from '../../../src/render/story/look'
+import { groupedXs, MARK } from '../../../src/render/story/look'
 import { drawManifest } from '../../../src/render/story/manifest'
-import { drawOrbit, orbitBoatAt, orbitPoint, orbitStartAt, orbitTicks, orbitWormholeAt, ORBIT_RISE, LAP_END, RESET, wormholeLight } from '../../../src/render/story/orbit'
+import { drawOrbit, laneRest, orbitBoatAt, orbitPoint, orbitStartAt, orbitTicks, orbitWormholeAt, ORBIT_RISE, LAP_END, RESET, wormholeLight } from '../../../src/render/story/orbit'
 import type { OrbitView } from '../../../src/render/story/orbit'
 import { shipRadius } from '../../../src/game/tuning'
 import { drawStoryPicker, PICKER_SCALE, rechargeRect, storyCardAt, storyCards, storyRechargeAt } from '../../../src/render/story/picker'
-import { choiceSideAt, drawChain, drawStoryScreen, drawTransmission, LINE_CHARS, transmissionLength, wrapLine } from '../../../src/render/story/screen'
+import { choiceSideAt, drawChain, drawStoryScreen, drawTransmission, driftAt, LINE_CHARS, reachOf, transmissionLength, wrapLine } from '../../../src/render/story/screen'
 import { startEntryAt, startEntryRects } from '../../../src/render/story/start'
 import type { DevPanelView, LanternView, ManifestView, MoonOutcome, PickerView, StoryScreenView, TransmissionView } from '../../../src/story/view'
 
@@ -566,4 +566,100 @@ test('STORY-R29 shields off the field are drawn with the flight\'s own arcs: one
   expect(arcsOf(five.calls)).toHaveLength(5)
   const none = recorder(); drawShields(none.ctx, 20, 0)
   expect(arcsOf(none.calls)).toEqual([])
+})
+
+test('STORY-R32 the manifest\'s lamps stand in two columns, the longer on the left: nine endings stand five and four, none on another', () => {
+  const g = game()
+  const v: ManifestView = { callsign: '', heading: 'CAPTAIN', rows: [], counts: [], countsShown: 0, cargo: 'NO COMMISSION', lamps: Array.from({ length: 9 }, (_, i) => ({ name: `E${i}`, lit: false, justReached: false })) }
+  const a = recorder(); drawManifest(a.ctx, g, v)
+  const at = a.calls.filter((c, i) => c.name === 'translate' && a.calls[i + 1]?.name === 'rotate').map(c => c.args as number[])
+  expect(at).toHaveLength(9)
+  expect(new Set(at.map(p => p.join(','))).size).toBe(9)
+  const xs = at.map(p => p[0])
+  expect(xs.filter(x => x === xs[0])).toHaveLength(5)
+  expect(xs.filter(x => x !== xs[0])).toHaveLength(4)
+})
+
+test('STORY-R33 after No answer the boat\'s people are a broken orange ring, apart from the cross of the dead; those who held the drill are the figure in a suit, in its yellow', () => {
+  const g = game()
+  const a = recorder(); drawMark(a.ctx, g, 100, 100, 'adrift')
+  const dashes = a.calls.filter(c => c.name === 'setLineDash').map(c => (c.args[0] as number[]).length)
+  expect(dashes[0]).toBeGreaterThan(0)
+  expect(a.calls.filter(c => c.name === 'stroke').map(c => c.strokeStyle)).toEqual(['#ff7b54'])
+  expect(a.calls.some(c => c.name === 'fill')).toBe(false)
+  expect(MARK.notPickedUp).toBe('#ff7b54')
+  expect(MARK.drill).toBe('#ffe66b')
+})
+
+test('STORY-R34 on m06n the way out is a climb lane: violet rails up the field from its mouth, with chevrons, and no wormhole', () => {
+  const g = game({ state: 'play', time: 10, clock: 3 })
+  g.wormhole = { x: 200, y: 300, r: 50, lane: true }
+  const a = recorder(); drawClimbLane(a.ctx, g, g.wormhole)
+  expect(a.calls.some(c => c.name === 'createRadialGradient')).toBe(false)
+  const rails = a.calls.filter(c => c.name === 'moveTo' && c.args[1] === 350).map(c => c.args[0])
+  expect(rails).toEqual([150, 250])   // 50 either side of its centre, from the foot of the circle it is taken in
+  expect(a.calls.filter(c => c.name === 'stroke').length).toBeGreaterThan(2)   // the rails and the chevrons
+})
+
+test('STORY-R35 on m06n the arc has the climb lane\'s mark where a wormhole\'s ring would be: a chevron for each window, dim from the start and lit as the lap ends', () => {
+  const g = game({ state: 'play', time: 10 })
+  g.wormhole = { x: 200, y: 100, r: 34 }
+  const ring = (calls: Call[]): boolean => calls.some(c => c.name === 'arc' && c.args[2] === 5.5 * g.U)
+  const plain = recorder(); drawOrbit(plain.ctx, g, orbit({ sinceLap: 10 }))
+  expect(ring(plain.calls)).toBe(true)
+  const esc = { windows: 1, of: 3, missed: 1, open: false, sinceOpened: 9, call: null }
+  const m06 = recorder(); drawOrbit(m06.ctx, g, orbit({ sinceLap: 10 }), esc)
+  expect(ring(m06.calls)).toBe(false)
+  expect(m06.calls.filter(c => c.name === 'stroke' && c.strokeStyle === '#b48cff').length).toBe(4)   // the rails, and three chevrons
+  expect(laneRest(0)).toBeCloseTo(0.45)
+  expect(laneRest(LAP_END)).toBe(1)
+})
+
+test('STORY-R36 the miners\' call at an escape window shows in flight under the HUD for 3.5 s from the window opening, then not', () => {
+  const g = game({ state: 'play', time: 10 })
+  const call = { sender: 'MINER, m06n', lines: ["Twice round. It's getting past us. Go."] }
+  const flight = (sinceOpened: number) => ({ moon: 'm06n', still: 3, aboard: 4, seats: 8, captainAboard: true, escape: { windows: 2, of: 3, missed: 1, open: true, sinceOpened, call } })
+  const a = recorder(); drawHud(a.ctx, g, { flight: flight(1) })
+  expect(a.texts()).toContain('MINER, m06n')
+  expect(a.texts()).toContain("Twice round. It's getting past us. Go.")
+  const b = recorder(); drawHud(b.ctx, g, { flight: flight(CALL_SHOWN + 0.1) })
+  expect(b.texts()).not.toContain('MINER, m06n')
+})
+
+test('STORY-R37 the drift: the next Lantern\'s ring fills while its blocks are read and is full on a yes; on a no it passes out of reach before its ring has filled; a later window lights a shorter stretch', () => {
+  const yes = { window: 1, pickedUp: true }, no = { window: 1, pickedUp: false }
+  expect(driftAt(yes, 2, 1, null).lantern).toBeNull()                 // before the next ship speaks, no Lantern
+  expect(driftAt(yes, 4, 0.5, null).ring).toBeGreaterThan(0)
+  expect(driftAt(yes, 4, 0.5, null).ring).toBeLessThan(1)
+  expect(driftAt(yes, 6, 1, 0).ring).toBe(1)
+  expect(driftAt(yes, 6, 1, 0.1).yes).toBe(true)
+  expect(driftAt(yes, 6, 1, 0.1).done).toBe(false)
+  expect(driftAt(yes, 6, 1, 3).into).toBe(1)                          // the boat has gone into the wormhole
+  expect(driftAt(yes, 6, 1, 3).done).toBe(true)
+  let most = 0
+  for (let t = 0; t < 8; t += 0.05) most = Math.max(most, driftAt(no, 2, 1, t).ring)
+  expect(most).toBeGreaterThan(0.3)
+  expect(most).toBeLessThan(1)
+  expect(driftAt(no, 2, 1, 8).done).toBe(true)
+  const len = (w: number) => reachOf(w).x1 - reachOf(w).x0
+  expect(len(1)).toBeGreaterThan(len(2))
+  expect(len(2)).toBeGreaterThan(len(3))
+})
+
+test('STORY-R38 the drift screen: no moon\'s name, the next ship\'s blocks set 14 further in than the hero\'s, and the prompt only once its picture has played out', () => {
+  const g = game({ clock: 1 })
+  const tx = (sender: string, next: boolean): TransmissionView => ({ sender, voice: 'pilot', faint: false, lines: ['We answer.'], typed: 10, next })
+  const v = screen({ chain: { named: [0, 1, 2, 3, 4, 5, 6], current: 6, passed: [] }, title: 'm06n', transmissions: [tx('CAPTAIN', false), tx('PILOT', true)], drift: { window: 2, pickedUp: false, boat: 2, aboard: 4 } })
+  const a = recorder(); drawStoryScreen(a.ctx, g, v)
+  expect(a.texts()).not.toContain('m06n')
+  const x = (name: string) => a.calls.find(c => c.name === 'fillText' && c.args[0] === name)!.args[1] as number
+  expect(x('PILOT') - x('CAPTAIN')).toBe(14 * g.U)
+  expect(a.texts()).toContain('HIGHWAY · TO EARTH')
+  // all typed: the next Lantern still has to pass, so no prompt yet; once it has, the prompt
+  const done = { ...v, tapToContinue: true }
+  const b = recorder(); drawStoryScreen(b.ctx, g, done)
+  expect(b.texts()).not.toContain('TAP TO CONTINUE')
+  g.clock += 10
+  const c = recorder(); drawStoryScreen(c.ctx, g, done)
+  expect(c.texts()).toContain('TAP TO CONTINUE')
 })

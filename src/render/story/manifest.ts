@@ -5,13 +5,14 @@ import { drawMark, type PersonMark } from './lantern'
 import { BLUE, GOLD, groupedXs, MARK } from './look'
 
 // How each fate is drawn: a disc for people who are somewhere, a ring for a place nobody filled or
-// nobody can account for, a cross for the dead.
-const FORM: Record<Mark, PersonMark> = { earth: 'aboard', left: 'left', dead: 'lost', anotherShip: 'away', missing: 'missing', onTheirWay: 'away', notReached: 'unreached', drill: 'still', notPickedUp: 'away' }   // drill, notPickedUp: the Engineer's stand-ins for the Designer
+// nobody can account for, a cross for the dead. Those who held the drill on m06n are the figure in a suit
+// that waves from the rocks, still there; those in the boat no Lantern took aboard, a broken orange ring.
+const FORM: Record<Mark, PersonMark> = { earth: 'aboard', left: 'left', dead: 'lost', anotherShip: 'away', missing: 'missing', onTheirWay: 'away', notReached: 'unreached', drill: 'still', notPickedUp: 'adrift' }
 
 /**
  * The manifest, drawn over the backdrop at a story's ending: the captain, a row per moon the
  * captain was told about with one mark per person, the counts, a line for the cargo, and the
- * eight endings as lamps. A lit lamp carries its ending's name; an unlit one has none.
+ * endings as lamps, in two columns. A lit lamp carries its ending's name; an unlit one has none.
  */
 export function drawManifest(ctx: CanvasRenderingContext2D, g: Game, v: ManifestView): void {
   const { W, U } = g
@@ -49,8 +50,10 @@ export function drawManifest(ctx: CanvasRenderingContext2D, g: Game, v: Manifest
   const paid = v.cargo.startsWith('COMMISSION PAID')
   text(ctx, v.cargo, W / 2, cy + 64 * U, 13 * U, paid ? GOLD : 'rgba(255,255,255,.6)', 'center', 700)
 
+  // two columns, the longer on the left: nine endings stand five and four
+  const perColumn = Math.ceil(v.lamps.length / 2)
   v.lamps.forEach((lamp, i) => {
-    const x = (i < 4 ? 30 : 212) * U, ly = (520 + (i % 4) * 24) * U
+    const x = (i < perColumn ? 30 : 212) * U, ly = (520 + (i % perColumn) * 24) * U
     ctx.save()
     ctx.translate(x, ly); ctx.rotate(Math.PI / 4)
     ctx.beginPath(); ctx.rect(-5 * U, -5 * U, 10 * U, 10 * U)

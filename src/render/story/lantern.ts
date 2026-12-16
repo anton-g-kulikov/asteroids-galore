@@ -9,8 +9,8 @@ export const LANTERN_HEIGHT = 198
 /** Every place the *Lantern* has once the ore is dropped. */
 export const LANTERN_PLACES = 70
 
-/** The marks people are counted with: aboard, still on the moon, lost, left behind, missing. */
-export type PersonMark = 'aboard' | 'still' | 'lost' | 'left' | 'missing' | 'away' | 'unreached'
+/** The marks people are counted with: aboard, still on the moon, lost, left behind, missing, and adrift (not picked up). */
+export type PersonMark = 'aboard' | 'still' | 'lost' | 'left' | 'missing' | 'away' | 'unreached' | 'adrift'
 
 /** One person, as a mark `r` across, centred on (x, y). Form as well as colour tells them apart. */
 export function drawMark(ctx: CanvasRenderingContext2D, g: Game, x: number, y: number, kind: PersonMark, r = 4 * g.U): void {
@@ -21,6 +21,10 @@ export function drawMark(ctx: CanvasRenderingContext2D, g: Game, x: number, y: n
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; glow(ctx, col, 6 * U); ctx.fill()
   } else if (kind === 'still') {
     ctx.translate(x, y + r + U); drawPerson(ctx, r * 0.72, U, 0.3)
+  } else if (kind === 'adrift') {
+    // after No answer, those in the boat nobody took aboard: the drift's call, a broken ring, in the orange of the lost
+    ctx.beginPath(); ctx.arc(x, y, r * 0.82, 0, TAU)
+    ctx.strokeStyle = ORANGE; ctx.lineWidth = 1.7 * U; ctx.setLineDash([1.9 * U, 1.6 * U]); glow(ctx, ORANGE, 5 * U); ctx.stroke(); ctx.setLineDash([])
   } else if (kind === 'left' || kind === 'missing' || kind === 'unreached') {
     // a ring: left behind in pale, missing in green, and in violet the people the second freighter did not reach
     ctx.beginPath(); ctx.arc(x, y, r * 0.82, 0, TAU)

@@ -34,6 +34,8 @@ export interface TransmissionView {
   faint: boolean
   /** The paragraphs, any length, already filled in; each starts on a new line. On a card a paragraph `# 2047` is a heading. */
   lines: string[]
+  /** After m06n, the next ship's Lantern or pilot: the same names as the hero's ship and the hero, drawn set apart from them. */
+  next?: boolean
   /** Characters typed so far, counted across the paragraphs in order (`transmissionLength`); equal to their total once it is all shown. */
   typed: number
 }
@@ -82,8 +84,11 @@ export interface StoryScreenView {
   choice: ChoiceView | null
   /** TAP TO CONTINUE: every transmission shown and no choice to make. */
   tapToContinue: boolean
-  /** The drift after m06n's escape (2026-12-12): the window the boat got out through (1 to 3), and whether the next Lantern took it aboard. Null on every other screen. */
-  drift?: { window: number; pickedUp: boolean } | null
+  /**
+   * The drift after m06n's escape (2026-12-12): the window the boat got out through (1 to 3), and whether the next Lantern took it
+   * aboard; the boat that flew (1 to 3) and the people in it, for its picture. Null on every other screen.
+   */
+  drift?: { window: number; pickedUp: boolean; boat?: 1 | 2 | 3; aboard?: number } | null
 }
 
 /** The boat picker: arcade's, with lost boats as broken outlines and a hold bar under the one held. */

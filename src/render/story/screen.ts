@@ -1,5 +1,7 @@
+import { shipRadius } from '../../game/tuning'
 import type { Game } from '../../game/types'
 import type { ChainView, ChoiceView, StoryScreenView, TransmissionView } from '../../story/view'
+import { drawHull, drawWormhole } from '../sprites'
 import { glow, outlined, text } from '../text'
 import { drawLantern, drawMark, LANTERN_HEIGHT, type PersonMark } from './lantern'
 import { CARD, GREEN, groupedXs, LINE, ORANGE, PALE, SUIT, TAU, VOICE } from './look'
@@ -16,6 +18,8 @@ const PARA = 10, HEAD_SIZE = 20, HEAD_STEP = 28
 const HEADING = '# '
 /** How far older rows take to fade out as the stack scrolls up under the head. */
 const FADE = 36
+/** Between the drift's blocks: 24, so that its six fit above its picture. */
+const DRIFT_GAP = 24
 
 /**
  * The chain of moons, centred on `y`: m00n to m05n always, 24 apart, and m06n once the story has named
@@ -91,17 +95,26 @@ const shownText = (p: string): string => p.startsWith(HEADING) ? p.slice(HEADING
 
 interface Row { text: string; at: number; y: number; heading: boolean }
 
-/** A block's rows, each with the characters before it and its baseline below the block's `y`; and where the next block starts. */
-function layout(t: TransmissionView, U: number): { rows: Row[]; next: number } {
-  const card = t.sender === null, rows: Row[] = []
-  let y = card ? 0 : LINE_STEP * U, at = 0, last = 0
+/**
+ * How a block is set. The next ship's Lantern and pilot (after m06n) sign with the same names as the hero's ship and the hero,
+ * on purpose, so they are set apart by their place and not their colour: 14 further in, a little smaller and closer, with a
+ * double line of light in place of the one.
+ */
+const PLAIN = { indent: 0, size: LINE_SIZE, step: LINE_STEP, sender: 12 }
+const NEXT = { indent: 14, size: 13, step: 18, sender: 11 }
+const setOf = (t: Pick<TransmissionView, 'next'>): typeof PLAIN => t.next ? NEXT : PLAIN
+
+/** A block's rows, each with the characters before it and its baseline below the block's `y`; and where the next block starts, `gap` below its last row. */
+function layout(t: TransmissionView, U: number, gap = GAP): { rows: Row[]; next: number } {
+  const card = t.sender === null, rows: Row[] = [], set = setOf(t)
+  let y = card ? 0 : set.step * U, at = 0, last = 0
   t.lines.forEach((p, k) => {
     const heading = card && p.startsWith(HEADING), text = shownText(p)
     if (card && k) y += (heading ? 2 * PARA : PARA) * U
     if (heading) { rows.push({ text, at, y, heading }); at += text.length; last = y; y += HEAD_STEP * U; return }
-    for (const r of wrapLine(text)) { rows.push({ text: r, at, y, heading }); at += r.length; last = y; y += LINE_STEP * U }
+    for (const r of wrapLine(text)) { rows.push({ text: r, at, y, heading }); at += r.length; last = y; y += set.step * U }
   })
-  return { rows, next: last + GAP * U }
+  return { rows, next: last + gap * U }
 }
 
 /** The characters of a transmission's paragraphs, all together, as they are typed (a heading's mark is not typed). */
@@ -113,22 +126,23 @@ export const transmissionLength = (t: Pick<TransmissionView, 'lines'>): number =
  * its headings in the ship's line, the first row on `y`. Rows above `fadeTop` are faded out, as the
  * stack scrolls up under the head. Returns the y of the next block.
  */
-export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: TransmissionView, y: number, fadeTop = -Infinity): number {
+export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: TransmissionView, y: number, fadeTop = -Infinity, gap = GAP): number {
   const { U } = g
-  const { rows, next } = layout(t, U)
+  const { rows, next } = layout(t, U, gap)
+  const set = setOf(t), textX = TEXT_X + set.indent * U, barX = BAR_X + set.indent * U   // the margins, as everywhere, unscaled
   const base = t.faint ? 0.6 : 1
   const fade = (at: number): number => base * Math.max(0, Math.min(1, (at - fadeTop) / (FADE * U)))
   ctx.save()
   if (t.sender !== null) {
     const color = VOICE[t.voice]
     ctx.globalAlpha = fade(y)
-    text(ctx, t.sender, TEXT_X, y, 12 * U, color, 'left', 700)
+    text(ctx, t.sender, textX, y, set.sender * U, color, 'left', 700)
     if (t.faint) {
       // a weak signal: three bars after the name, one lit
       const sw = ctx.measureText(t.sender).width, a = ctx.globalAlpha
       for (let i = 0; i < 3; i++) {
         ctx.fillStyle = color; ctx.globalAlpha = a * (i ? 0.33 : 1.17)
-        ctx.fillRect(TEXT_X + sw + (10 + i * 5) * U, y - (3 + i * 3) * U, 3 * U, (3 + i * 3) * U)
+        ctx.fillRect(textX + sw + (10 + i * 5) * U, y - (3 + i * 3) * U, 3 * U, (3 + i * 3) * U)
       }
     }
     ctx.globalAlpha = base
@@ -142,7 +156,13 @@ export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: Tran
       ctx.strokeStyle = g
     }
     if (t.faint) ctx.setLineDash([3 * U, 5 * U])
-    ctx.beginPath(); ctx.moveTo(BAR_X, from); ctx.lineTo(BAR_X, end); ctx.stroke()
+    ctx.beginPath()
+    if (t.next) {
+      // the next ship's: two thin lines, 3 apart
+      ctx.lineWidth = U
+      for (const dx of [-1.5, 1.5]) { ctx.moveTo(barX + dx * U, from); ctx.lineTo(barX + dx * U, end) }
+    } else { ctx.moveTo(barX, from); ctx.lineTo(barX, end) }
+    ctx.stroke()
     glow(ctx); ctx.setLineDash([])
   }
   const words = t.sender === null ? CARD : t.faint ? 'rgba(255,255,255,.8)' : 'rgba(255,255,255,.92)'
@@ -151,8 +171,8 @@ export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: Tran
     if (left <= 0) break
     const shown = left < r.text.length ? r.text.slice(0, left) + '▌' : r.text.trimEnd()   // a block where the typing has got to
     ctx.globalAlpha = fade(y + r.y)
-    if (r.heading) text(ctx, shown, TEXT_X, y + r.y, HEAD_SIZE * U, LINE, 'left', 800)
-    else text(ctx, shown, TEXT_X, y + r.y, LINE_SIZE * U, words, 'left', 600)
+    if (r.heading) text(ctx, shown, textX, y + r.y, HEAD_SIZE * U, LINE, 'left', 800)
+    else text(ctx, shown, textX, y + r.y, set.size * U, words, 'left', 600)
   }
   ctx.restore()
   return y + next
@@ -163,18 +183,18 @@ export function drawTransmission(ctx: CanvasRenderingContext2D, g: Game, t: Tran
  * `y` down; once they do not, the whole stack rides up so the newest row stays on `limit`, and older rows
  * fade out as they go up under the head. Returns the y under the last block.
  */
-function drawStack(ctx: CanvasRenderingContext2D, g: Game, blocks: TransmissionView[], y: number, limit: number): number {
+function drawStack(ctx: CanvasRenderingContext2D, g: Game, blocks: TransmissionView[], y: number, limit: number, gap = GAP): number {
   const { W, H, U } = g
   let bottom = y
-  for (const t of blocks) bottom += layout(t, U).next
-  const over = Math.max(0, bottom - GAP * U - limit)
-  if (!over) { for (const t of blocks) y = drawTransmission(ctx, g, t, y); return y }
+  for (const t of blocks) bottom += layout(t, U, gap).next
+  const over = Math.max(0, bottom - gap * U - limit)
+  if (!over) { for (const t of blocks) y = drawTransmission(ctx, g, t, y, -Infinity, gap); return y }
   // nothing is drawn above `top`; a row is fully faded with its baseline at `top` + 12, so no letter is cut
   const top = y - 24 * U
   ctx.save()
   ctx.beginPath(); ctx.rect(0, top, W, H); ctx.clip()
   let at = y - over
-  for (const t of blocks) at = drawTransmission(ctx, g, t, at, top + 12 * U)
+  for (const t of blocks) at = drawTransmission(ctx, g, t, at, top + 12 * U, gap)
   ctx.restore()
   return at
 }
@@ -214,6 +234,133 @@ export function drawChoice(ctx: CanvasRenderingContext2D, g: Game, v: ChoiceView
   drawSide(ctx, g, v, 'right', y)
 }
 
+// ---- The drift, after m06n's escape (the Designer's section 20, 2026-12-12) ----
+
+/** The highway, the Lanterns' road home, across the drift's picture; the boat lies `DRIFT_DEPTH[window - 1]` below it. */
+export const HIGHWAY_Y = 530
+/** The boat's call reaches `CALL_R` round it: the later the window, the further from the highway, and the shorter the stretch it lights. */
+export const CALL_R = 76
+export const DRIFT_DEPTH = [30, 46, 60]
+/** Where the call meets the highway, in field units from the left: the stretch a passing *Lantern* can hear it on. */
+export function reachOf(window: number): { depth: number; x0: number; x1: number } {
+  const depth = DRIFT_DEPTH[Math.min(3, Math.max(1, window)) - 1], h = Math.sqrt(CALL_R * CALL_R - depth * depth)
+  return { depth, x0: 200 - h, x1: 200 + h }
+}
+/** After the last block, on a yes: the wormhole opens, the boat goes in, it closes; on a no, the next *Lantern* passes at this pace. */
+const INTO = { open: 0.4, start: 0.5, go: 0.7, close: 1.3, shut: 0.4 }, PASS = 90
+const clamp01 = (k: number): number => Math.max(0, Math.min(1, k))
+const easeOut = (k: number): number => 1 - (1 - k) * (1 - k)
+
+/**
+ * Where the drift's picture stands. Everything but its last part follows the blocks shown, so it keeps pace with the reading:
+ * `shown` blocks with `frac` of the last typed, and `after` seconds since the last was typed out (null until then).
+ * - On a yes, the next *Lantern* comes along the highway as its first block is typed, into the lit stretch, and its ring fills
+ *   while its four blocks are read: its pilot's decision, the ring every choice in the story fills, held by someone else. With
+ *   the last typed it is full and green, and a wormhole opens round the boat; the boat goes in, and it closes.
+ * - On a no nothing more is said: once the Captain's call is typed the next *Lantern* passes along the highway, its ring filling
+ *   too slowly while it is in reach, and goes out of reach before it has filled. Never a pilot saying no.
+ * `done`: the picture has come to its end, and the prompt may show.
+ */
+export function driftAt(d: { window: number; pickedUp: boolean }, shown: number, frac: number, after: number | null): {
+  lantern: number | null; ring: number; yes: boolean; lit: number; wormhole: number; into: number; done: boolean
+} {
+  const r = reachOf(d.window)
+  if (d.pickedUp) {
+    const q = clamp01((shown - 3 + frac) / 4), enter = shown > 3 ? 1 : shown === 3 ? clamp01(frac * 1.6) : 0
+    const at = r.x0 + 12 + (r.x1 - r.x0 - 24) * 0.8 * q
+    const lantern = shown < 3 ? null : enter < 1 ? -40 + (r.x0 + 12 + 40) * easeOut(enter) : at
+    const k = after ?? -1
+    const open = easeOut(clamp01(k / INTO.open)), into = easeOut(clamp01((k - INTO.start) / INTO.go)), close = easeOut(clamp01((k - INTO.close) / INTO.shut))
+    return { lantern, ring: enter >= 1 ? q : 0, yes: after !== null, lit: 1 - open, wormhole: k >= 0 ? open * (1 - close) : 0, into, done: k >= INTO.close + INTO.shut + 0.2 }
+  }
+  if (after === null) return { lantern: null, ring: 0, yes: false, lit: 1, wormhole: 0, into: 0, done: false }
+  const x = -40 + after * PASS, tIn = (r.x0 + 40) / PASS, tOut = (r.x1 + 40) / PASS
+  // filling at a pace that would need longer than the stretch lasts: it is out of reach first
+  const ring = after < tIn ? 0 : clamp01((Math.min(after, tOut) - tIn) / ((tOut - tIn) * 1.45))
+  const gone = clamp01((after - tOut) / 0.6)
+  return { lantern: x, ring: ring * (1 - gone), yes: false, lit: 1 - 0.6 * clamp01((after - tOut) / 1.2), wormhole: 0, into: 0, done: after > tOut + 1.2 }
+}
+
+/** The drift's last block typed out: when, by the game's clock. The one thing the drawing keeps, so the end of the picture can play out. */
+let driftDone: { at: number } | null = null
+
+function drawHighway(ctx: CanvasRenderingContext2D, g: Game, window: number, lit: number, label: number): void {
+  const { W, U } = g, y = HIGHWAY_Y * U, r = reachOf(window)
+  ctx.save(); ctx.lineCap = 'round'
+  ctx.strokeStyle = 'rgba(143,196,204,.32)'; ctx.lineWidth = U
+  ctx.beginPath(); ctx.moveTo(0, y - 6 * U); ctx.lineTo(W, y - 6 * U); ctx.moveTo(0, y + 6 * U); ctx.lineTo(W, y + 6 * U); ctx.stroke()
+  // chevrons pointing home
+  ctx.strokeStyle = 'rgba(143,196,204,.3)'; ctx.lineWidth = 1.2 * U
+  for (let x = 20 * U; x < W; x += 40 * U) { ctx.beginPath(); ctx.moveTo(x - 2 * U, y - 3 * U); ctx.lineTo(x + 2 * U, y); ctx.lineTo(x - 2 * U, y + 3 * U); ctx.stroke() }
+  text(ctx, 'HIGHWAY · TO EARTH', 14, y - 16 * U, 10 * U, 'rgba(143,196,204,.6)', 'left', 700)
+  if (lit > 0) {
+    // the stretch the call reaches, lit in the call's green
+    ctx.globalAlpha = lit
+    ctx.fillStyle = 'rgba(93,255,160,.12)'; ctx.fillRect(r.x0 * U, y - 6 * U, (r.x1 - r.x0) * U, 12 * U)
+    ctx.strokeStyle = GREEN; ctx.lineWidth = 2 * U; glow(ctx, GREEN, 8 * U)
+    ctx.beginPath()
+    ctx.moveTo(r.x0 * U, y - 6 * U); ctx.lineTo(r.x1 * U, y - 6 * U); ctx.moveTo(r.x0 * U, y + 6 * U); ctx.lineTo(r.x1 * U, y + 6 * U)
+    ctx.moveTo(r.x0 * U, y - 10 * U); ctx.lineTo(r.x0 * U, y + 10 * U); ctx.moveTo(r.x1 * U, y - 10 * U); ctx.lineTo(r.x1 * U, y + 10 * U)
+    ctx.stroke(); glow(ctx)
+    ctx.globalAlpha = lit * label
+    if (label > 0) text(ctx, 'IN REACH', (r.x0 + r.x1) / 2 * U, y - 16 * U, 10 * U, GREEN, 'center', 700)
+  }
+  ctx.restore()
+}
+
+/**
+ * The drift's picture, under its blocks: the highway across, the boat adrift below it with its call, and the next *Lantern*.
+ * Seen from above. The call is the dashed green ring a moon's call has had since the first mission, with a pulse going out to it.
+ */
+function drawDrift(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView, d: NonNullable<StoryScreenView['drift']>): boolean {
+  const { U } = g
+  if (!v.tapToContinue) driftDone = null
+  else if (!driftDone) driftDone = { at: g.clock }
+  const last = v.transmissions[v.transmissions.length - 1]
+  const frac = last ? Math.min(1, last.typed / Math.max(1, transmissionLength(last))) : 0
+  const p = driftAt(d, v.transmissions.length, frac, driftDone ? g.clock - driftDone.at : null)
+  const r = reachOf(d.window), bx = 200 * U, by = (HIGHWAY_Y + r.depth) * U
+
+  drawHighway(ctx, g, d.window, p.lit, p.lantern === null ? 1 : 0)   // the label gives way to the next Lantern's ring
+  // the call: the dashed ring and a pulse, while the boat is still calling
+  if (p.lit > 0) {
+    ctx.save()
+    ctx.strokeStyle = GREEN; ctx.lineWidth = 1.6 * U; glow(ctx, GREEN, 8 * U); ctx.globalAlpha = 0.65 * p.lit; ctx.setLineDash([8 * U, 7 * U])
+    ctx.beginPath(); ctx.arc(bx, by, CALL_R * U, 0, TAU); ctx.stroke(); ctx.setLineDash([])
+    if (!p.yes) {
+      const k = (g.clock / 1.8) % 1
+      ctx.globalAlpha = (1 - k) * 0.5 * p.lit; ctx.lineWidth = 1.2 * U
+      ctx.beginPath(); ctx.arc(bx, by, (14 + k * (CALL_R - 14)) * U, 0, TAU); ctx.stroke()
+    }
+    glow(ctx); ctx.restore()
+  }
+  // a yes: a wormhole opens round the boat, the only one after the ship's own, and the boat goes into it
+  if (p.wormhole > 0.01) drawWormhole(ctx, g, { x: bx, y: by, r: 24 * U * p.wormhole })
+  if (p.into < 1) {
+    ctx.save()
+    ctx.translate(bx, by); ctx.scale(1 - p.into * 0.8, 1 - p.into * 0.8); ctx.globalAlpha = 1 - p.into
+    const boat = d.boat ?? 3
+    drawHull(ctx, shipRadius(boat) * U * 0.8, boat, d.aboard ?? 0, false, { glass: GREEN })
+    ctx.restore()
+  }
+  // the next Lantern on the highway, small, nose to Earth, with its pilot's ring
+  if (p.lantern !== null && p.lantern < 460) {
+    const lx = p.lantern * U, ly = HIGHWAY_Y * U
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(Math.PI / 2); ctx.scale(0.26, 0.26)
+    drawLantern(ctx, g, { aboard: 0, room: 36, oreAboard: true, boats: ['ready', 'ready', 'ready'] }, 0, -LANTERN_HEIGHT / 2 * U)
+    ctx.restore()
+    if (p.ring > 0) {
+      ctx.save()
+      ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 2 * U; ctx.beginPath(); ctx.arc(lx, ly, 34 * U, 0, TAU); ctx.stroke()
+      const col = p.yes ? GREEN : LINE
+      ctx.strokeStyle = col; ctx.lineWidth = 3.5 * U; ctx.lineCap = 'round'; glow(ctx, col, 10 * U)
+      ctx.beginPath(); ctx.arc(lx, ly, 34 * U, -Math.PI / 2, -Math.PI / 2 + TAU * p.ring); ctx.stroke()
+      ctx.restore()
+    }
+  }
+  return p.done
+}
+
 /**
  * A story screen, drawn over the backdrop: the chain and the title, then either the stop after a
  * trip (the moon's people, the *Lantern*, the counts) or the transmissions, with the *Lantern*
@@ -221,6 +368,7 @@ export function drawChoice(ctx: CanvasRenderingContext2D, g: Game, v: ChoiceView
  */
 export function drawStoryScreen(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView): void {
   const { W, U } = g
+  if (v.drift) { drawDriftScreen(ctx, g, v, v.drift); return }
   // the head sits higher on the screens that also carry the *Lantern*; the opening's cards have none
   const chainY = (v.ending ? 52 : v.lantern ? 44 : 58) * U
   if (v.chain) drawChain(ctx, g, v.chain, chainY)
@@ -259,6 +407,23 @@ export function drawStoryScreen(ctx: CanvasRenderingContext2D, g: Game, v: Story
   else if (v.tapToContinue) {
     ctx.globalAlpha = 0.6 + 0.4 * Math.sin(g.stateTime * 4)
     text(ctx, 'TAP TO CONTINUE', W / 2, 630 * U, 20 * U, '#ffffff')
+    ctx.globalAlpha = 1
+  }
+}
+
+/**
+ * The drift after m06n's escape: no flying, and no moon's name, since the boat is clear of it. The chain, the blocks from just
+ * under it (24 between them, not 34, so the six of a yes fit above the picture), and the picture under them. The
+ * prompt waits for the picture's end, and stands lower, under the call's ring.
+ */
+function drawDriftScreen(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView, d: NonNullable<StoryScreenView['drift']>): void {
+  const { W, U } = g
+  if (v.chain) drawChain(ctx, g, v.chain, 58 * U)
+  drawStack(ctx, g, v.transmissions, 100 * U, (HIGHWAY_Y - 32) * U, DRIFT_GAP)
+  const done = drawDrift(ctx, g, v, d)
+  if (v.tapToContinue && done) {
+    ctx.globalAlpha = 0.6 + 0.4 * Math.sin(g.stateTime * 4)
+    text(ctx, 'TAP TO CONTINUE', W / 2, 698 * U, 20 * U, '#ffffff')
     ctx.globalAlpha = 1
   }
 }

@@ -258,11 +258,11 @@ test('STORY-C11 m06n: the boat that got out drifts on a screen of its own, with 
     return c
   }
   const yes = at06(0)
-  expect([yes.mode, yes.screenView()!.drift, yes.screenView()!.people]).toEqual(['screen', { window: 2, pickedUp: true }, null])
+  expect([yes.mode, yes.screenView()!.drift, yes.screenView()!.people]).toEqual(['screen', { window: 2, pickedUp: true, boat: 3, aboard: 5 }, null])   // the boat that flew and the people in it, for the picture
   readAll(yes); yes.tap()
   expect([yes.mode, yes.screenView()!.title, yes.screenView()!.drift]).toEqual(['screen', 'HOME', null])
   const no = at06(0.99)
-  expect([no.screenView()!.drift, no.state.ending]).toEqual([{ window: 2, pickedUp: false }, 'noAnswer'])
+  expect([no.screenView()!.drift, no.state.ending]).toEqual([{ window: 2, pickedUp: false, boat: 3, aboard: 5 }, 'noAnswer'])
   readAll(no); no.tap(); no.takeEvents()
   expect(no.mode).toBe('manifest')
   tick(no, FEEL.countGap * 8)

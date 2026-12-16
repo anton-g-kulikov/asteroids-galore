@@ -9,7 +9,9 @@ import { drawOrbit } from './story/orbit'
 import type { OrbitView } from './story/orbit'
 import { groupedXs } from './story/look'
 import { drawStartEntries } from './story/start'
-import { outlined, text } from './text'
+import { wrapLine } from './story/screen'
+import { VOICE } from './story/look'
+import { FONT, outlined, text } from './text'
 
 /** Scores get long: 25680 reads better as 25,680. */
 const fmt = (n: number): string => n.toLocaleString('en-US')
@@ -56,6 +58,7 @@ function drawStoryCounters(ctx: CanvasRenderingContext2D, g: Game, top: number, 
     drawPerson(ctx, 2.7 * U, U * 0.6, i % 2 ? 0.3 : -0.3)
     ctx.restore()
   }
+  if (v.escape?.call) drawFlightCall(ctx, g, v.escape.call, v.escape.sinceOpened)
   const full = v.aboard >= v.seats
   text(ctx, `ABOARD ${v.aboard}/${v.seats}`, W - 14, top - 8 * U, 13 * U, full ? '#5dffa0' : '#ffd166', 'right', 700)
   const step = 11 * U, pr = 3.6 * U, px = W - 14 - pr - (v.seats - 1) * step, py = top + 8 * U
@@ -66,9 +69,34 @@ function drawStoryCounters(ctx: CanvasRenderingContext2D, g: Game, top: number, 
   }
 }
 
+/** How long the miners' call at an escape window stands in flight, in seconds, with its fade in and out. */
+export const CALL_SHOWN = 3.5
+const CALL_IN = 0.3, CALL_OUT = 0.5
+
+/**
+ * The miners' call at m06n's escape window: the only words the game shows in flight. The sender in the miners' yellow and the
+ * line in white, wrapped to 38, centred under the HUD on a dark backing so it reads over the field, for CALL_SHOWN seconds from
+ * the window opening.
+ */
+function drawFlightCall(ctx: CanvasRenderingContext2D, g: Game, call: { sender: string; lines: string[] }, since: number): void {
+  const a = Math.max(0, Math.min(1, since / CALL_IN, (CALL_SHOWN - since) / CALL_OUT))
+  if (a <= 0) return
+  const { W, U } = g
+  const rows = call.lines.flatMap(l => wrapLine(l, 38).map(r => r.trimEnd()))
+  ctx.save()
+  ctx.font = `600 ${Math.round(14 * U)}px ${FONT}`
+  const w = Math.max(120 * U, ...rows.map(r => ctx.measureText(r).width)) + 28 * U, h = (30 + rows.length * 19) * U, y = 92 * U
+  ctx.globalAlpha = a * 0.8; ctx.fillStyle = '#000000'
+  ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y, w, h, 10 * U); ctx.fill()
+  ctx.globalAlpha = a
+  text(ctx, call.sender, W / 2, y + 17 * U, 11 * U, VOICE.miner, 'center', 700)
+  rows.forEach((r, i) => text(ctx, r, W / 2, y + (37 + i * 19) * U, 14 * U, 'rgba(255,255,255,.92)', 'center', 600))
+  ctx.restore()
+}
+
 function drawPlayHud(ctx: CanvasRenderingContext2D, g: Game, top: number, flight?: StoryFlightView | null, orbit?: OrbitView | null): void {
   const { W, U } = g
-  if (flight) { drawStoryCounters(ctx, g, top, flight); drawFoot(ctx, g, orbit); return }
+  if (flight) { drawStoryCounters(ctx, g, top, flight); drawFoot(ctx, g, orbit, flight.escape); return }
   // Top left: the mission, and under it one number at a time. With crew on
   // board it is what they are worth, in green with a plus: banked at the next
   // wormhole, gone if the ship is lost first. With the seats empty it is the
@@ -96,10 +124,10 @@ function drawPlayHud(ctx: CanvasRenderingContext2D, g: Game, top: number, flight
 }
 
 // Along the foot of the field: how far the mission's target is. And for the first seconds, where to hold.
-function drawFoot(ctx: CanvasRenderingContext2D, g: Game, orbit?: OrbitView | null): void {
+function drawFoot(ctx: CanvasRenderingContext2D, g: Game, orbit?: OrbitView | null, escape?: StoryFlightView['escape']): void {
   const { W, H, U } = g
   if (orbit) {
-    drawOrbit(ctx, g, orbit)
+    drawOrbit(ctx, g, orbit, escape)
     if (g.time < 3.5) drawTouchHints(ctx, g, 0.35 * Math.min(1, 3.5 - g.time))
     return
   }

@@ -161,6 +161,37 @@ export function drawWormhole(ctx: CanvasRenderingContext2D, g: Game, w: Wormhole
   ctx.restore()
 }
 
+/**
+ * On m06n a way out is a climb lane, not a wormhole (the Designer, 2026-12-12; the owner's decision of that day): a clear way up
+ * between the rocks, edged in violet, the colour every way out has, with violet chevrons climbing it. It comes down the field
+ * as a wormhole does. The rails stand `w.r` either side of its centre and run from its mouth, the foot of the circle it is
+ * taken in, up past the top of the field; they fade in over the first 70 above the mouth, so the mouth reads as the way in.
+ */
+export function drawClimbLane(ctx: CanvasRenderingContext2D, g: Game, w: Wormhole): void {
+  const { U, clock } = g
+  const mouth = w.y + w.r, top = -20 * U, half = w.r
+  if (mouth < top) return
+  ctx.save()
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+  const fill = ctx.createLinearGradient(0, mouth, 0, mouth - 140 * U)
+  fill.addColorStop(0, 'rgba(180,140,255,0)'); fill.addColorStop(1, 'rgba(180,140,255,.08)')
+  ctx.fillStyle = fill; ctx.fillRect(w.x - half, top, half * 2, mouth - top)
+  const rail = ctx.createLinearGradient(0, mouth, 0, mouth - 70 * U)
+  rail.addColorStop(0, 'rgba(180,140,255,0)'); rail.addColorStop(1, '#b48cff')
+  ctx.strokeStyle = rail; ctx.lineWidth = 2 * U; glow(ctx, '#b48cff', 8 * U)
+  ctx.beginPath(); ctx.moveTo(w.x - half, mouth); ctx.lineTo(w.x - half, top); ctx.moveTo(w.x + half, mouth); ctx.lineTo(w.x + half, top); ctx.stroke()
+  // the chevrons climb at 60 a second, 52 apart, from 30 above the mouth
+  const gap = 52 * U, off = (clock * 60 * U) % gap, from = mouth - 30 * U
+  ctx.lineWidth = 2.6 * U; ctx.strokeStyle = '#b48cff'
+  for (let y = from - off + gap; y > top; y -= gap) {
+    if (y > from) continue
+    ctx.globalAlpha = 0.85 * Math.max(0, Math.min(1, (from - y) / (90 * U)))
+    ctx.beginPath(); ctx.moveTo(w.x - 13 * U, y + 7 * U); ctx.lineTo(w.x, y - 6 * U); ctx.lineTo(w.x + 13 * U, y + 7 * U); ctx.stroke()
+  }
+  glow(ctx)
+  ctx.restore()
+}
+
 /** A level's first wormhole is as big as the one that ends it, in field units. */
 export const START_WORMHOLE_R = 34
 const clamp01 = (k: number): number => Math.max(0, Math.min(1, k))

@@ -1,5 +1,6 @@
 import type { Game } from '../../game/types'
 import { glow } from '../text'
+import type { StoryFlightView } from '../../story/view'
 import { BLUE, GREEN, LINE, TAU, VIOLET } from './look'
 
 /**
@@ -141,8 +142,17 @@ function fading(ctx: CanvasRenderingContext2D, g: Game, colour: string): CanvasG
   return fade
 }
 
-/** The orbit, in place of arcade's straight bar. */
-export function drawOrbit(ctx: CanvasRenderingContext2D, g: Game, v: OrbitView): void {
+/** m06n's escape windows, as the flight view gives them. */
+export type EscapeView = NonNullable<StoryFlightView['escape']>
+
+/**
+ * How lit the climb lane's mark stands at the lap's end while no lane is in the field: dim from the flight's start, so the
+ * three chances show before the first, and lit as the boat's mark comes up to it.
+ */
+export const laneRest = (boat: number): number => 0.45 + 0.55 * clamp01((boat - 0.62) / 0.2)
+
+/** The orbit, in place of arcade's straight bar. On m06n (`escape`), the climb lane's mark stands where a wormhole's ring would. */
+export function drawOrbit(ctx: CanvasRenderingContext2D, g: Game, v: OrbitView, escape?: EscapeView | null): void {
   const { U } = g
   const boat = orbitBoatAt(v)
   ctx.save()
@@ -173,7 +183,12 @@ export function drawOrbit(ctx: CanvasRenderingContext2D, g: Game, v: OrbitView):
   const start = orbitStartAt(v)
   if (start > 0) ring(ctx, g, 0, start)
   const worm = orbitWormholeAt(g, boat)
-  if (worm) ring(ctx, g, worm.t, wormholeLight(worm.t, boat) * worm.alpha)
+  if (escape) {
+    // m06n: the lane's mark, at the lap's end until a lane is in the field, then where its lane is, as a ring would be
+    const left = Math.max(0, escape.of - escape.missed)
+    if (worm && g.wormhole?.lane) laneMark(ctx, g, worm.t, wormholeLight(worm.t, boat) * worm.alpha, left, escape.of)
+    else laneMark(ctx, g, LAP_END, laneRest(boat), left, escape.of)
+  } else if (worm) ring(ctx, g, worm.t, wormholeLight(worm.t, boat) * worm.alpha)
 
   // the boat: an open chevron, ">", pointing the way it flies (the owner: "use only > shape, just not the
   // arrow"). In the ship's line of light, green with the captain aboard.
@@ -191,6 +206,28 @@ function ring(ctx: CanvasRenderingContext2D, g: Game, t: number, alpha: number):
   ctx.beginPath(); ctx.arc(p.x, p.y, 5.5 * U, 0, TAU); ctx.fillStyle = '#000'; ctx.fill()
   ctx.strokeStyle = VIOLET; ctx.lineWidth = 2 * U; glow(ctx, VIOLET, 8 * U); ctx.stroke()
   ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * U, 0, TAU); ctx.fillStyle = VIOLET; ctx.fill()
+  ctx.restore()
+}
+
+/**
+ * The climb lane on the arc (m06n): two short violet rails standing on the arc, with a chevron between them for each window
+ * the miners hold. A missed window's chevron goes out, from the top, so the lane shortens as it closes: two lit of three
+ * reads as the second window of three. `alpha`: how lit it is; `left`: windows still to come, of `of`.
+ */
+export function laneMark(ctx: CanvasRenderingContext2D, g: Game, t: number, alpha: number, left: number, of: number): void {
+  const { U } = g, p = orbitPoint(g, t)
+  ctx.save()
+  ctx.translate(p.x, p.y)
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = VIOLET
+  ctx.globalAlpha = alpha; ctx.lineWidth = 1.5 * U; glow(ctx, VIOLET, (4 + 8 * alpha) * U)
+  const tall = (8 + of * 9) * U
+  ctx.beginPath(); ctx.moveTo(-7 * U, -5 * U); ctx.lineTo(-7 * U, -tall); ctx.moveTo(7 * U, -5 * U); ctx.lineTo(7 * U, -tall); ctx.stroke()
+  for (let i = 0; i < of; i++) {
+    const cy = (-12 - i * 9) * U, gone = i >= left
+    ctx.globalAlpha = gone ? 0.18 * alpha : alpha; ctx.lineWidth = (gone ? 1 : 2.2) * U
+    ctx.beginPath(); ctx.moveTo(-4 * U, cy + 3 * U); ctx.lineTo(0, cy - 1.5 * U); ctx.lineTo(4 * U, cy + 3 * U); ctx.stroke()
+  }
+  glow(ctx)
   ctx.restore()
 }
 
