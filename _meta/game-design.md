@@ -1303,6 +1303,57 @@ The Engineer's tests are STORY-09, STORY-F12 and STORY-D05. The headless figures
 - **Starting from 38 (the owner: "much more than 8 ore at the start"):** no story reaches the drop without cargo, and play is otherwise the same as from 12, within the noise of 100 stories: the ore before the drop was never the limit. What the start changes is the story, not the risk.
 - **Three pieces after the drop in place of two** gives back about a third of what strong captains lose: a small lever. A bigger one would be letting the drop keep a recharge or two, which the owner ruled out ("the only way to restore shield becomes picking up ore while flying").
 
+### No way to Earth from m06n (2026-12-12)
+
+**The owner's decision. Built on 2026-12-12 (the rules, the flight and the story's screens), with the script's lines from 2026-12-13. Released in 0.8.0 (f523b7b, 2026-12-16) with the Engineer's stand-ins; drawn by the Designer in d391466 the same day.** The owner changed the novel's ending with the Longform Fiction session, and the game follows it.
+- **The ending.**
+  - The *Lantern* can open one last wormhole to put the boat at `m06n`, but can't sustain it. Nothing at `m06n` leads to Earth.
+  - The miners hold off the drill so the boat can escape the moon's gravity. The owner: "I like the idea of miners holding off the drill to allow the lifeboat to escape the moon's gravity".
+  - The boat drifts near the highway, sending a distress signal that covers only part of it.
+  - The next *Lantern*, homeward bound two days behind, may or may not take it aboard. If it does, the Captain reaches Earth two days after the crew.
+- **The gameplay.** The Producer proposed it; the owner answered "All as proposed".
+  1. **The way in is unchanged.** The boat comes out of the *Lantern*'s last wormhole, like every level's start.
+  2. **The wormhole out becomes an escape window.**
+     - At each lap's end the miners call that the drill is held, and a climb lane opens. Flying into it is the escape.
+     - They hold for three windows, the same limit as three trips to a moon. Miss the third, and the moon takes the boat: Lost at the heart.
+     - The window opens early when the boat is full, as the wormhole did.
+  3. **A later escape lowers the odds of rescue.** The boat is pulled further from the part of the highway the signal covers.
+     - Starting figures for the Engineer to test: about 9 in 10 at the first window, 7 in 10 at the second, 5 in 10 at the third.
+     - The odds don't depend on how many are aboard. Making them depend on the oxygen would make saving people lower everyone's chances.
+  4. **A drift screen follows the escape, with no flying.** The signal goes out, then the next *Lantern*'s pilot decides. Their cost (one of their own boats, from their payout, plus the light0re) can be told on the card.
+  5. **The endings.** The *Lantern*'s 2-in-10 loss is crossed with pickup or not.
+     - *Lantern* home, boat picked up: Home, or The light that stayed. The Captain arrives two days after the crew.
+     - *Lantern* lost, boat picked up: Lightboat.
+     - Not picked up: the Captain dies. As in Lost at the heart, there is no card, only the manifest.
+     - That's one new ending, or two if the "not picked up" cases are told apart. The Writer will propose which.
+- **Only 8 of `m06n`'s 20 can be reached, as in the novel.** The owner: "Yes, only 8". The other 12 are on the drill's brake bars and can't come off. The Engineer is to propose what this does to The light that stayed, which today needs a full boat, and to the early window.
+- **In "The commission", the second freighter is the next *Lantern*.** It is homeward bound, as in the novel, and still detours to `m04n`–`m06n`. The owner: "Yes, it detours". The 60-in-100 rule is unchanged. The Engineer is to say whether `m06n`'s share comes from the 8 who can be reached.
+- **The Engineer's rules, as flown headless:**
+  - 8 reachable; the 12 on the brake bars get their own line in the manifest.
+  - Three windows, the early one (boat full or all 8 aboard) counting as one.
+  - Pickup odds 9/7/5, rolled once from the window taken.
+  - The light that stayed: the *Lantern* full, and the boat leaving with all it could carry (its seats or the 8, whichever is fewer).
+  - The commission's `m06n` share is taken from the 8.
+  - The climb lane is 100 wide.
+  - Staying to the last window instead of the first costs about half a person saved and drops the Captain's survival from 87% to 70% (expert), and doubles The light that stayed (18% to 37%).
+  - The owner answered "Build it" (2026-12-12).
+- **As built (2026-12-12):**
+  - `src/story/numbers.ts`: `M06_REACHABLE` 8, `HELD_THE_DRILL` 12, `ESCAPE_WINDOWS` 3, `PICKUP_ODDS` 9/7/5 in 10. `ESCAPE_LANE` 100 in `src/game/tuning.ts`.
+  - The flight (`src/game/simulation.ts`): on `m06n` every way out is a climb lane, `g.wormhole` with `lane: true`, taken when the boat's centre comes within 50 of its centre (x, y) as a wormhole is, with no shield beside it. `g.story` keeps `escapeWindows`, `windows` (opened), `missed`, `open`, `openedAt`, `escaped` (the window taken) and `pulledIn`. A window opens at each lap's end, and early (after the same wait as a full boat's) once the boat is full or everyone it can reach is aboard; no more than three. The third gone by untaken, the moon pulls the boat in: the event `pulledIn`, the state `over`, those aboard lost. Taken, the event `escape` with its window, then home as the last wormhole was.
+  - The story (`src/story/story.ts`): the flight carries the 8 (`reachable`). Out, the *Lantern*'s loss is rolled, then the pickup at its window's odds (`escape: { window, pickedUp }`). Not picked up is the ninth ending, `noAnswer` ("No answer"): as after Lost at the Heart there is no card, no voice and no sound on the manifest, and those in the boat are under `NOT PICKED UP` (mark `notPickedUp`, second among the counts). The light that stayed: the *Lantern* full and the boat out with all it could carry (`allItCould`). The commission's `m06n` share is of the 8.
+  - The screens (`src/story/controller.ts`): after the escape, the drift screen (`kind: 'drift'`, its view carries `drift: { window, pickedUp }`): the miners' faint block, the Captain's call and, if picked up, the four blocks of "Taken aboard" (the next ship's Lantern and pilot are `next: true` on their transmissions, so each calls as another speaker); then the ending's cards, or the manifest alone after No answer. The manifest's `m06n` row has the 12 as their own mark and count, `drill`, labelled `HELD THE DRILL`, except in the commission's other-ship report, where they are on nobody's list.
+  - The lines are the script's (`## m06n`, accepted by the owner on 2026-12-13): the miners' call for each window (`escapeCall`, given to the flight's view as `escape.call`), and the drift's blocks (`drift`).
+  - In flight, `StoryFlightView.escape` gives the drawing `windows`, `of`, `missed`, `open`, `sinceOpened` and the call. Nothing of the lane, the arc's mark, the miners' call or the drift is drawn yet: the Designer's. The manifest's `drill` mark is drawn for now as a figure still on the moon, in the figures' yellow, and `notPickedUp` as one away, in the dead's orange: the Engineer's stand-ins.
+  - The dev control: a `PICKED UP` chance (chance, yes, no), `TO WORMHOLE` puts a lane before the boat on `m06n`, and the nine endings in five rows with `NEW` and `GO` beside the ninth.
+  - Checked by STORY-07, 07b, F16, F17, C11, C12, L18, M02 to M04 and D03; the headless check `sim/story/escape.sim.ts` flies the built rules.
+- **The Producer's playtest (2026-12-16), sent to the Designer and the Engineer at the owner's "Yes, send it":**
+  - The climb lane is on screen for under two seconds at `m06n`'s speed.
+  - It arrives with the miners' "Go now" line, whose box covers the band it enters by, and with no warning.
+  - Knowing the rules, the Producer missed all three windows on a first flight.
+  - Smaller points: the drift screen waits for a tap after each block without saying so, and the next ship crosses the `IN REACH` bracket and the boat midway.
+  - Proposals are the Designer's and the Engineer's to bring to the owner.
+- **The call's opening.** The owner chose "Lanterns on the highway" in place of "Any Lantern". The Writer has it in the script's doc as a suggestion, with " We are by the highway." cut, waiting for the owner.
+
 ### The Engineer's proposal for the orbit (2026-11-22)
 
 **A proposal for the owner to decide on. Nothing is built: story mode as built still flies a first trip and shorter returns.** Flown in the headless check, which is described below the table. Nothing has been played.
