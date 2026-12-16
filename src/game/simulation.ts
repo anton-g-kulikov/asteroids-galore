@@ -8,7 +8,7 @@ import { spawnAsteroid, spawnChoice, spawnDilemma, spawnDrop, spawnRescue } from
 import {
   CHOICE_EVERY, DILEMMA_EVERY, LAUNCH_TIME, DROPS_WITHIN, FIRST_RESCUE, GRACE, LAST_LEVEL, LEVEL_MIN_TIME, MAX_SHIELDS, SEAT_WAIT, SHIELDS,
   SLOW_TIME, WELL_PULL, WELL_TIME, WORM_WAITS,
-  STORY_SPEED, STUCK_SECONDS, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
+  ESCAPE_LANE, STORY_SPEED, STUCK_SECONDS, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
 } from './tuning'
 import type { Asteroid, Game, StoryFlight } from './types'
 
@@ -235,6 +235,16 @@ function gameOver(g: Game): void {
   if (!g.story) saveBest(g)
 }
 
+// m06n: the last escape window has gone by. The moon pulls the boat in, and those aboard are lost with it.
+function pullIn(g: Game): void {
+  g.story!.pulledIn = true
+  g.lost = g.onboard
+  g.results.push({ ...missionSoFar(g), saved: 0, lost: g.lost })
+  emit(g, { kind: 'pulledIn' })
+  buzz([60, 40, 140])
+  setState(g, 'over')
+}
+
 function win(g: Game): void {
   g.flash = 1
   emit(g, { kind: 'home' })
@@ -256,13 +266,14 @@ export const targetOf = (g: Game): number => g.story?.target ?? levelTarget(g.le
  */
 export function startStoryTrip(g: Game, t: {
   level: number; boat: number; people: number; isReturn: boolean; shields: number
-  startSpeed: number; target: number; captainAboard: boolean; oneWormhole?: boolean; drops?: number
+  startSpeed: number; target: number; captainAboard: boolean; oneWormhole?: boolean; drops?: number; escapeWindows?: number
 }): void {
   g.seed = newSeed()
   startGame(g)
   g.level = t.level; g.shipType = t.boat; g.pick = t.boat; g.ship.r = shipRadius(t.boat); g.shields = t.shields
   g.story = { onMoon: t.people, target: t.target, startSpeed: t.startSpeed, wayOutWhenFull: t.captainAboard, waiting: 0, lap: 0, lapAt: 0, passedAt: null, openedAt: 0, gates: 0, oneWormhole: !!t.oneWormhole, stranded: null,
-    drops: t.drops ?? (t.isReturn ? 0 : shieldDrops(t.level)) }  // no shield drops on a flight back, unless set
+    drops: t.drops ?? (t.isReturn ? 0 : shieldDrops(t.level)),   // no shield drops on a flight back, unless set
+    escapeWindows: t.escapeWindows ?? 0, windows: 0, missed: 0, open: false, escaped: 0, pulledIn: false }
   if (t.level > 1) g.rescueTimer = 4                            // the first crew comes as it does on arriving at a mission in arcade
   g.speed = storySpeed(g, g.story)
   launch(g, false)
@@ -280,11 +291,16 @@ export const orbitAt = (g: Game): { at: number; laps: number } => {
 /**
  * How a story flight ended: the people brought out (or aboard when the boat was lost, or left on the orbit), and the
  * shields left. `stuck`: the third trip's one wormhole was missed; a boat destroyed after that is stuck all the same.
+ * On m06n `window` is the escape window the boat got out through (0 if it did not); a boat the moon pulled in is destroyed.
  */
-export function storyTripResult(g: Game): { picked: number; destroyed: boolean; shieldsLeft: number; stuck: boolean } {
+export function storyTripResult(g: Game): { picked: number; destroyed: boolean; shieldsLeft: number; stuck: boolean; window: number } {
   const destroyed = g.state === 'over', stuck = g.story?.stranded != null
-  return { picked: destroyed ? g.lost : stuck ? g.onboard : g.saved, destroyed, shieldsLeft: g.shields, stuck }
+  return { picked: destroyed ? g.lost : stuck ? g.onboard : g.saved, destroyed, shieldsLeft: g.shields, stuck, window: g.story?.escaped ?? 0 }
 }
+
+/** m06n: everyone the boat can reach is aboard: nobody left on the moon, left behind this lap, or on a planetoid in sight. */
+const nobodyLeft = (g: Game, s: StoryFlight): boolean =>
+  g.onboard > 0 && s.onMoon + s.waiting === 0 && !g.asteroids.some(a => a.planet && a.people > 0 && !a.dead)
 
 /**
  * Story: crew come as arcade sends them (its timer, its two-crew pairs, its shield choice rows), but
@@ -309,15 +325,16 @@ function dealStory(g: Game, s: StoryFlight): void {
  * Story: the lap's end gives the people left behind in it back to the moon, and brings the wormhole, once a lap (after the
  * least time a mission takes); mission 06 also opens one when
  * the boat is full. On a moon's third trip only the first comes; once it is missed the boat flies on for STUCK_SECONDS
- * with no way out, and the flight ends there.
+ * with no way out, and the flight ends there. On m06n each way out is an escape window: no more than the miners hold for,
+ * and the early one also when everyone the boat can reach is aboard.
  */
 function storyGate(g: Game, s: StoryFlight, dt: number): void {
   const lap = Math.floor(g.levelScore / s.target)
   if (lap > s.lap) { s.lap = lap; s.lapAt = g.levelTime; s.onMoon += s.waiting; s.waiting = 0 }   // the lap has ended: those left behind in it are on the moon again
   if (s.stranded !== null) { s.stranded += dt; if (s.stranded >= STUCK_SECONDS) setState(g, 'between'); return }
-  if (g.wormhole || (s.oneWormhole && s.gates >= 1)) return
+  if (g.wormhole || (s.oneWormhole && s.gates >= 1) || (s.escapeWindows > 0 && s.windows >= s.escapeWindows)) return
   if (lap > s.gates && g.levelTime >= LEVEL_MIN_TIME) { s.gates = lap; s.openedAt = g.levelTime; openWormhole(g); return }
-  if (s.wayOutWhenFull && isFull(g)) { g.wormTimer -= dt; if (g.wormTimer <= 0) { s.openedAt = g.levelTime; openWormhole(g) } }
+  if (s.wayOutWhenFull && (isFull(g) || (s.escapeWindows > 0 && nobodyLeft(g, s)))) { g.wormTimer -= dt; if (g.wormTimer <= 0) { s.openedAt = g.levelTime; openWormhole(g) } }
 }
 
 /** Advances the game by `dt` seconds. `steer` is -1, 0 or 1. */
@@ -418,7 +435,11 @@ function openWormhole(g: Game): void {
   const r = 34 * U, y = -r - 30 * U
   g.wormCount++
   emit(g, { kind: 'wormhole' })
-  if (g.level < LAST_LEVEL) g.wormhole = { x: rand(W * 0.2, W * 0.8), y, r }
+  if (g.story && g.story.escapeWindows > 0) {                  // m06n: a climb lane, alone (no shield beside it)
+    const half = ESCAPE_LANE / 2 * U
+    g.wormhole = { x: rand(W * 0.2, W * 0.8), y: -half - 30 * U, r: half, lane: true }
+    g.story.windows++; g.story.open = true
+  } else if (g.level < LAST_LEVEL) g.wormhole = { x: rand(W * 0.2, W * 0.8), y, r }
   else {
     const side = random() < 0.5 ? -1 : 1, off = rand(W * 0.2, W * 0.3)
     g.wormhole = { x: W / 2 + side * off, y, r }
@@ -460,12 +481,18 @@ function playerAndSpawns(g: Game, dt: number, steer: number, scroll: number): vo
   if (g.wormhole) {
     g.wormhole.y += scroll * 0.75 * dt
     if (Math.hypot(g.wormhole.x - ship.x, g.wormhole.y - ship.y) < g.wormhole.r) {
+      if (g.wormhole.lane && g.story) { g.story.escaped = g.story.windows; g.story.open = false; emit(g, { kind: 'escape', window: g.story.windows }) }
       enterWormhole(g)
       return
     } else if (g.wormhole.y - g.wormhole.r > H + 10) {
+      const lane = g.wormhole.lane
       g.wormhole = null
       g.wormTimer = nextWormWait(g)
       if (g.story?.oneWormhole) g.story.stranded = 0
+      if (lane && g.story) {
+        g.story.open = false; g.story.missed++
+        if (g.story.missed >= g.story.escapeWindows) { pullIn(g); return }
+      }
     } else if (g.story && g.wormhole.y - g.wormhole.r > ship.y && (g.story.passedAt === null || g.story.passedAt < g.story.openedAt)) {
       g.story.passedAt = g.levelTime                     // gone by the boat untaken: the orbit's mark starts back with it (the owner)
     }

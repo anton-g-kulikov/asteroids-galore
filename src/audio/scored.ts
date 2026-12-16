@@ -106,6 +106,8 @@ export function scoredFor(e: SoundEvent, chord: number, semis: number): FxPlan {
         ...[69, 73, 76, 81].map((m, i) => note('arp', [m + semis], ms(i * 0.07), 0.12)),
         note('lead', [81 + semis], 0.3, 1.4, 0.5),
       ], true)
+    case 'escape': return plan([])                     // m06n: the lane taken; the home cue that follows says it
+    case 'pulledIn':                                   // m06n: the moon takes the boat; the Composer's to give it its own (2026-12-12)
     case 'destroyed': {                                // the biggest hit, held; the music fades out under it
       const r = root(45)
       return plan([

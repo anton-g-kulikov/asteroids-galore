@@ -24,6 +24,18 @@ export const LANTERN_LOST = 0.2
  */
 export const MAX_TRIPS = 3
 
+/**
+ * m06n's way out (the owner, 2026-12-12: "Build it", the Engineer's rules as flown headless): no wormhole to Earth. Of its
+ * 20 people only M06_REACHABLE can be reached (the owner: "only 8"); the rest are on the drill's brake bars. The miners hold
+ * the drill for ESCAPE_WINDOWS escape windows; the boat that gets out drifts, and the next Lantern picks it up with the odds
+ * of the window it took (PICKUP_ODDS, first to last), however many are aboard.
+ */
+export const M06_REACHABLE = 8
+/** On m06n, those on the drill's brake bars: never reachable, neither left behind nor dead (a line of their own on the manifest). */
+export const HELD_THE_DRILL = MOON_PEOPLE[6] - M06_REACHABLE
+export const ESCAPE_WINDOWS = 3
+export const PICKUP_ODDS = [0.9, 0.7, 0.5]
+
 /** A return flight is the last part of the mission's target: this share of it (the Engineer's proposal). */
 export const RETURN_SHARE = 1 / 3
 /** Mission 06's target, in parsecs; its way out also opens as soon as the boat is full (the Engineer's proposal). */

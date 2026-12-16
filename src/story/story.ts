@@ -4,13 +4,14 @@
 
 import { SHIELDS, shieldDrops } from '../game/tuning'
 import {
-  LANTERN_LOST, MAX_TRIPS, MOON_PEOPLE, ORE_KEPT, ORE_PIECES_AFTER_DROP, ORE_START, ROOM, SECOND_FREIGHTER, SECOND_FREIGHTER_SHARE, boatSeats, storyStartSpeed, storyTarget,
+  ESCAPE_WINDOWS, LANTERN_LOST, M06_REACHABLE, MAX_TRIPS, MOON_PEOPLE, PICKUP_ODDS, ORE_KEPT, ORE_PIECES_AFTER_DROP, ORE_START, ROOM, SECOND_FREIGHTER, SECOND_FREIGHTER_SHARE, boatSeats, storyStartSpeed, storyTarget,
 } from './numbers'
 import type { BoatState, MoonIndex } from './view'
 
 export type Phase = 'briefing' | 'flying' | 'stop' | 'leaving' | 'oreChoice' | 'picker' | 'lanternChoice' | 'ending'
-export type Ending = 'commission' | 'pastTheList' | 'fullShip' | 'emptyRail' | 'home' | 'lightThatStayed' | 'lightboat' | 'lostAtTheHeart'
-export const ENDINGS: Ending[] = ['commission', 'pastTheList', 'fullShip', 'emptyRail', 'home', 'lightThatStayed', 'lightboat', 'lostAtTheHeart']
+export type Ending = 'commission' | 'pastTheList' | 'fullShip' | 'emptyRail' | 'home' | 'lightThatStayed' | 'lightboat' | 'lostAtTheHeart' | 'noAnswer'
+/** The endings, in the order of their lamps. "No answer" (the boat got out and no Lantern took it aboard) is the ninth (2026-12-12). */
+export const ENDINGS: Ending[] = ['commission', 'pastTheList', 'fullShip', 'emptyRail', 'home', 'lightThatStayed', 'lightboat', 'lostAtTheHeart', 'noAnswer']
 export type Boat = 1 | 2 | 3
 /** The moons the second freighter goes to: m04n to m06n only (the owner: "it's a narrative device, and yes, it shouldn't save all crew"). */
 export const SECOND_FREIGHTER_REACH: MoonIndex[] = [4, 5, 6]
@@ -49,6 +50,8 @@ export interface StoryState {
   anotherShip: number[]
   /** After mission 06: was the Lantern, sent home alone, lost. */
   lanternLost: boolean | null
+  /** After mission 06, when the boat got out: the window it took (1 to 3) and whether the next Lantern took it aboard. */
+  escape: { window: number; pickedUp: boolean } | null
   /** Per moon: has its miner spoken (once, at the first stop with someone from their moon aboard). */
   spoke: boolean[]
   /** Has the faint voice from m06n been heard (leaving m04n). */
@@ -74,7 +77,7 @@ export function newStory(): StoryState {
   return {
     phase: 'briefing', moon: 0, trips: 0, saved: [0, 0, 0, 0, 0, 0, 0], dead: [0, 0, 0, 0, 0, 0, 0], oreAboard: true,
     boats: ['ready', 'ready', 'ready'], boat: 1, boatShields: [SHIELDS, SHIELDS, SHIELDS], ore: ORE_START, oreSpent: 0, named: [0], lastTrip: null, boatsLost: 0,
-    m06Committed: false, ending: null, secondFreighter: null, anotherShip: [0, 0, 0, 0, 0, 0, 0], lanternLost: null,
+    m06Committed: false, ending: null, secondFreighter: null, anotherShip: [0, 0, 0, 0, 0, 0, 0], lanternLost: null, escape: null,
     spoke: [false, false, false, false, false, false, false], m06nHeard: false, goingBackTold: false,
   }
 }
@@ -85,6 +88,11 @@ const need = (ok: boolean, what: string) => { if (!ok) throw new Error(`story: $
 
 /** People still on the moon in play. */
 export const still = (s: StoryState, m: number = s.moon): number => MOON_PEOPLE[m] - s.saved[m] - s.dead[m]
+/**
+ * People a boat can reach on a moon: everyone still there, but on m06n only M06_REACHABLE of its people, less those already
+ * brought out or lost (the owner, 2026-12-12: "only 8"). The rest hold the drill.
+ */
+export const reachable = (s: StoryState, m: number = s.moon): number => m === 6 ? Math.max(0, M06_REACHABLE - s.saved[6] - s.dead[6]) : still(s, m)
 /** Can the boat go back to this moon: people are still there and it has had fewer than three trips (mission 06 is one flight). */
 export const canGoBack = (s: StoryState): boolean => still(s) > 0 && s.trips < MAX_TRIPS
 /** People aboard the Lantern. */
@@ -119,7 +127,7 @@ export function tripSetup(s: StoryState) {
   need(s.phase === 'flying', 'not flying')
   const level = s.moon + 1, isReturn = s.trips > 0
   return {
-    level, boat: s.boat, seats: boatSeats(s.boat), people: still(s), isReturn,
+    level, boat: s.boat, seats: boatSeats(s.boat), people: reachable(s), isReturn,
     /** The boat's own shields: what it came back with, or a full set after a recharge (the owner, 2026-12-05). */
     shields: s.boatShields[s.boat - 1],
     /**
@@ -132,16 +140,21 @@ export function tripSetup(s: StoryState) {
     captainAboard: s.moon === 6,
     /** The last trip a moon allows: one wormhole, at the end of the first lap; missing it loses the boat on the orbit. */
     oneWormhole: s.moon < 6 && s.trips === MAX_TRIPS - 1,
+    /** m06n: the way out is an escape window, and the miners hold the drill for this many (none elsewhere). */
+    escapeWindows: s.moon === 6 ? ESCAPE_WINDOWS : 0,
   }
 }
 
 /**
  * A trip has ended: `picked` people brought out (or aboard a boat that was destroyed, or left on the orbit).
+ * On m06n `window` is the escape window the boat took (1 to 3); a boat that did not get out (destroyed, or pulled in after
+ * the last window) is `destroyed`. The boat that got out drifts: the Lantern's loss is rolled first, then the pickup, at the
+ * odds of its window. Not picked up, the Captain and those aboard die: "No answer", with no card.
  * `stuck`: the third trip's wormhole was missed. The boat stays on the orbit with those aboard: a lost boat like a
  * destroyed one, and the story goes on (the owner, 2026-12-05: "Only the rescued; story goes on"). Those aboard
  * are counted with the dead in lost boats for now (the Writer's proposal, the owner's to decide).
  */
-export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean }, rand: () => number): StoryState {
+export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean; window?: number }, rand: () => number, pickupRand: () => number = rand): StoryState {
   need(s.phase === 'flying', 'not flying')
   const n = copy(s), m = s.moon
   n.trips++
@@ -149,10 +162,13 @@ export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean
   n.lastTrip = { picked: out.picked, destroyed: lost, boat: s.boat, ...(out.stuck && m < 6 ? { stuck: true } : {}) }
   if (m === 6) {                                      // mission 06: one trip, then an ending
     if (out.destroyed) { n.dead[6] += out.picked; return end(n, 'lostAtTheHeart') }
-    n.saved[6] += out.picked
+    const window = Math.min(ESCAPE_WINDOWS, Math.max(1, out.window ?? 1))
     n.lanternLost = rand() < LANTERN_LOST
+    n.escape = { window, pickedUp: pickupRand() < PICKUP_ODDS[window - 1] }
+    if (!n.escape.pickedUp) { n.dead[6] += out.picked; return end(n, 'noAnswer') }
+    n.saved[6] += out.picked
     if (n.lanternLost) return end(n, 'lightboat')
-    return end(n, lanternAboard(n) >= ROOM && out.picked >= boatSeats(s.boat) ? 'lightThatStayed' : 'home')
+    return end(n, lanternAboard(n) >= ROOM && allItCould(s, out.picked) ? 'lightThatStayed' : 'home')
   }
   if (lost) {
     n.dead[m] += out.picked
@@ -168,6 +184,12 @@ export function endTrip(s: StoryState, out: { picked: number; destroyed: boolean
   n.phase = 'stop'
   return n
 }
+
+/**
+ * The light that stayed asks the boat to leave m06n with all it could carry: every seat, or every one of the 8 who can be
+ * reached, whichever is fewer (2026-12-12; a full boat before, which a twelve can no longer be from 8).
+ */
+export const allItCould = (s: StoryState, picked: number): boolean => picked >= Math.min(boatSeats(s.boat), M06_REACHABLE)
 
 /** On the stop: go back for those still there, by way of the picker. */
 export function goBack(s: StoryState): StoryState {
@@ -236,6 +258,6 @@ function end(n: StoryState, ending: Ending): StoryState {
 /** Home with the ore. The second freighter comes 60 times in 100 and brings out a share of the people on m04n to m06n, never all (the owner). */
 function commission(n: StoryState, rand: () => number): StoryState {
   n.secondFreighter = rand() < SECOND_FREIGHTER
-  if (n.secondFreighter) for (const m of SECOND_FREIGHTER_REACH) n.anotherShip[m] = Math.ceil(still(n, m) * SECOND_FREIGHTER_SHARE)
+  if (n.secondFreighter) for (const m of SECOND_FREIGHTER_REACH) n.anotherShip[m] = Math.ceil(reachable(n, m) * SECOND_FREIGHTER_SHARE)   // on m06n, of the 8 it can reach
   return end(n, 'commission')
 }

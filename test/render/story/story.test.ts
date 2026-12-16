@@ -280,7 +280,7 @@ test('STORY-R13 the manifest names the captain, a row per named moon, the counts
 const dev = (extra: Partial<DevPanelView> = {}): DevPanelView => ({
   moon: 2, place: 'stop', places: ['trip', 'afterTrip', 'stop', 'leaving', 'boats'], inFlight: false,
   state: { lantern: 18, still: 4, lost: 2, boats: [false, true, true], oreAboard: true },
-  trip: { aboard: 3, shields: 2 }, chance: { secondFreighter: 'chance', lanternHome: 'yes' },
+  trip: { aboard: 3, shields: 2 }, chance: { secondFreighter: 'chance', lanternHome: 'yes', pickup: 'chance' },
   endings: manifest.lamps.map(l => l.name), feel: { typingPerSecond: 60, holdSeconds: 1.2 }, invincible: false, ...extra,
 })
 

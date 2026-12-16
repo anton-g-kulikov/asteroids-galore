@@ -3,7 +3,7 @@
 // Each screen also reports what it did: the moons its lines named, and who has now spoken.
 
 import scriptText from '../../_meta/story-script.md?raw'
-import { MAX_TRIPS, MOON_PEOPLE, ROOM, ROOM_WITH_ORE } from './numbers'
+import { HELD_THE_DRILL, MAX_TRIPS, MOON_PEOPLE, ROOM, ROOM_WITH_ORE } from './numbers'
 import { HEADING, parseCountWords, parseScript, parseStandIns, type CountWords, type ScriptBlock } from './scriptParse'
 import { isCaptain, lanternAboard, oreToSpare, readyBoats, still, type Ending, type Heard, type StoryState } from './story'
 import type { MoonIndex, Voice } from './view'
@@ -17,7 +17,8 @@ export const COUNT_WORDS: CountWords[] = parseCountWords(scriptText)
 export const SCRIPT_TEXT: string = scriptText
 
 /** A transmission or a card, filled in and not yet typed. A card has no sender. */
-export interface Tx { sender: string | null; voice: Voice; faint: boolean; lines: string[] }
+/** `next`: the next ship's Lantern or pilot (after m06n), another speaker than the hero's own ship and the hero. */
+export interface Tx { sender: string | null; voice: Voice; faint: boolean; lines: string[]; next?: boolean }
 export interface Screen { transmissions: Tx[]; heard: Heard }
 
 /** The characters a transmission types, all paragraphs together, in order; a card's heading mark is not typed (as `transmissionLength` draws it). */
@@ -32,6 +33,7 @@ const BOATS_LEFT = ['No boats left.', 'One boat left.', 'Two boats left.', 'Thre
 export const ENDING_NAMES: Record<Ending, string> = {
   commission: 'THE COMMISSION', pastTheList: 'PAST THE LIST', fullShip: 'A FULL SHIP', emptyRail: 'THE EMPTY RAIL',
   home: 'HOME', lightThatStayed: 'THE LIGHT THAT STAYED', lightboat: 'LIGHTBOAT', lostAtTheHeart: 'LOST AT THE HEART',
+  noAnswer: 'NO ANSWER',
 }
 
 const ANY_MOON = 'Blocks used at any moon from m00n to m05n'
@@ -198,7 +200,9 @@ export function leaving(s: StoryState, callsign: string): Screen {
   if (st > 0) txs.push(fill(blocks(ANY_MOON, 'Going on with people still there')[0], s, callsign, [st]))
   const standIn = STAND_INS[m]
   if (!s.spoke[m] && standIn) txs.push(lantern(counted(standIn, ahead(m)).line))
-  for (const b of until(blocks(moonName(m), `Leaving ${moonName(m)}`), 'Then the choice')) txs.push(fill(b, s, callsign, ahead(m)))
+  // the faint voice from m06n: everyone there, then those on the drill's brake (the owner, 2026-12-12: "only 8")
+  const ns = m === 5 ? [MOON_PEOPLE[6], HELD_THE_DRILL] : ahead(m)
+  for (const b of until(blocks(moonName(m), `Leaving ${moonName(m)}`), 'Then the choice')) txs.push(fill(b, s, callsign, b.faint ? ns : ahead(m)))
   return screen(txs)
 }
 
@@ -228,6 +232,30 @@ export function stayed(s: StoryState, callsign: string): Screen {
   return screen(list.map(b => b === last && one ? fill(b, s, callsign, [], ['One boat is left. It stays with you.']) : fill(b, s, callsign)))
 }
 
+/** The miners' call in flight as escape window `window` (1 to 3) opens; any after the third takes the third's. */
+export function escapeCall(window: number): Tx {
+  const calls = blocks('m06n', 'At each window')
+  const b = calls[Math.min(calls.length, Math.max(1, window)) - 1]
+  return { sender: b.sender, voice: b.voice, faint: b.faint, lines: b.lines }
+}
+
+/**
+ * Clear of m06n: the miners' faint block from "Home" as the boat leaves, the Captain's call by the highway, and, if the
+ * next Lantern takes the boat aboard, the four blocks of "Taken aboard". After No answer nothing more is said.
+ */
+export function drift(s: StoryState, callsign: string): Screen {
+  const boatEmpty = s.saved[6] + s.dead[6] === 0
+  const faint = faintOf(blocks('Endings', 'Home'))
+  const call = blocks('m06n', 'Clear of m06n')[0]
+  const txs = [
+    fill(faint, s, callsign, [], boatEmpty ? ['You came. Nobody else did.'] : undefined),
+    fill(call, s, callsign, [], boatEmpty ? call.lines.map(l => l.replace('with people from the mine aboard', 'with its pilot aboard')) : undefined),
+  ]
+  // the next ship's Lantern and pilot sign as the hero's ship and the hero did at the start; the Captain is the hero
+  if (s.escape?.pickedUp) txs.push(...blocks('m06n', 'Taken aboard').map(b => ({ ...fill(b, s, callsign), next: b.sender !== 'CAPTAIN' })))
+  return screen(txs)
+}
+
 /** People left behind on the moons the captain reached, and the dead. */
 export const leftBehind = (s: StoryState): number => { let n = 0; for (let m = 0; m <= Math.min(s.moon, 5); m++) n += still(s, m); return n }
 const deadCount = (s: StoryState): number => s.dead.reduce((a, b) => a + b, 0)
@@ -237,7 +265,8 @@ const card = (b: ScriptBlock, s: StoryState, callsign: string, ns: number[] = []
 const cardOf = (list: ScriptBlock[]) => list.find(b => b.sender === null)!
 const faintOf = (list: ScriptBlock[]) => list.find(b => b.faint)!
 
-/** An ending's faint voice from m06n and its cards. "Lost at the Heart" has none: the manifest comes up alone. */
+/** An ending's faint voice from m06n and its cards. After m06n the faint voice is on the drift's screen, and the cards follow
+ * the next ship's answer; "Lost at the Heart" and "No answer" have none: the manifest comes up alone. */
 export function ending(s: StoryState, callsign: string): Screen {
   const e = s.ending!, aboard = lanternAboard(s), txs: Tx[] = []
   const c = (b: ScriptBlock, ns: number[] = [], lines?: string[]) => txs.push(card(b, s, callsign, ns, lines))
@@ -263,18 +292,17 @@ export function ending(s: StoryState, callsign: string): Screen {
     if (s.m06nHeard) f(faintOf(own))
     c(cardOf(own), [aboard, leftBehind(s), deadCount(s)])
   } else if (e === 'home' || e === 'lightThatStayed' || e === 'lightboat') {
-    const home = blocks('Endings', 'Home'), boatEmpty = s.saved[6] === 0
-    f(faintOf(home), boatEmpty ? ['You came. Nobody else did.'] : undefined)
+    const boatEmpty = s.saved[6] === 0
     if (e === 'home') {
-      const b = cardOf(home)
+      const b = cardOf(blocks('Endings', 'Home'))
       const lines = boatEmpty ? b.lines.map(l => l
-        .replace('Your boat came through the wormhole to Earth with [N] more.', 'Your boat came through the wormhole to Earth empty.')
+        .replace('Two days later the next Lantern brought your boat to Earth, with [N] more.', 'Two days later the next Lantern brought your boat to Earth, with only you in it.')
         .replace('to bring out [N].', 'and brought nobody out of m06n.')) : b.lines
       c(b, boatEmpty ? [aboard, aboard] : [aboard, s.saved[6], aboard, s.saved[6]], lines)
     } else if (e === 'lightThatStayed') c(cardOf(blocks('Endings', 'The light that stayed')))
     else {
       const b = cardOf(blocks('Endings', 'Lightboat'))
-      c(b, boatEmpty ? [aboard] : [s.saved[6], aboard], boatEmpty ? b.lines.map((l, i) => i === 0 ? 'Your boat came through the wormhole to Earth empty.' : l) : undefined)
+      c(b, boatEmpty ? [aboard] : [s.saved[6], aboard], boatEmpty ? b.lines.map((l, i) => i === 0 ? 'The next Lantern took your boat aboard and brought it to Earth, with only you in it.' : l) : undefined)
     }
   }
   return screen(txs)

@@ -22,7 +22,7 @@ export const VOICE: Record<Voice, string> = { lantern: LINE, pilot: GREEN, miner
 export const CARD = 'rgba(255,255,255,.86)'
 
 /** The colour a mark on the manifest, and its count, is drawn in. */
-export const MARK: Record<Mark, string> = { earth: GREEN, left: PALE, dead: ORANGE, anotherShip: BLUE, missing: GREEN, onTheirWay: BLUE, notReached: VIOLET }
+export const MARK: Record<Mark, string> = { earth: GREEN, left: PALE, dead: ORANGE, anotherShip: BLUE, missing: GREEN, onTheirWay: BLUE, notReached: VIOLET, drill: SUIT, notPickedUp: ORANGE }   // drill, notPickedUp: the Engineer's stand-ins for the Designer
 
 export interface Rect { x: number; y: number; w: number; h: number }
 export const inRect = (r: Rect, x: number, y: number): boolean => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h

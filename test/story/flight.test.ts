@@ -116,13 +116,13 @@ test('STORY-F8 a story flight never touches arcade\'s bests, and its result is w
   g.onboard = 3
   g.wormhole = { x: g.ship.x, y: g.ship.y, r: 30 }
   update(g, STEP, 0)
-  expect([g.state, storyTripResult(g)]).toEqual(['between', { picked: 3, destroyed: false, shieldsLeft: 3, stuck: false }])
+  expect([g.state, storyTripResult(g)]).toEqual(['between', { picked: 3, destroyed: false, shieldsLeft: 3, stuck: false, window: 0 }])
   const lost = trip()
   fly(lost.g, 2)
   lost.g.onboard = 2; lost.g.shields = 0; lost.g.grace = 0
   lost.g.asteroids.push(rock(lost.g, lost.g.ship.x, lost.g.ship.y))
   update(lost.g, STEP, 0)
-  expect([lost.g.state, storyTripResult(lost.g)]).toEqual(['over', { picked: 2, destroyed: true, shieldsLeft: 0, stuck: false }])
+  expect([lost.g.state, storyTripResult(lost.g)]).toEqual(['over', { picked: 2, destroyed: true, shieldsLeft: 0, stuck: false, window: 0 }])
   expect(saves() + lost.saves()).toBe(0)
 })
 
@@ -261,4 +261,55 @@ test('STORY-F15 a story flight brings the drops it is given, each a piece of lig
   while (g.wormhole && g.state === 'play') { untouched(g); calm(g); update(g, STEP, 0) }
   expect(g.story!.passedAt).toBe(at)                                    // once per wormhole
   expect(g.levelTime - g.story!.lapAt).toBeGreaterThan(1)               // seconds after the lap turned                   // the new lap began just now
+})
+
+// m06n (2026-12-12): its way out is an escape window, a climb lane; the miners hold the drill for three of them.
+const m06 = (over: Partial<Parameters<typeof startStoryTrip>[1]> = {}) => trip({ level: 7, boat: 3, people: 8, startSpeed: 2.2, target: 300, captainAboard: true, escapeWindows: 3, drops: 0, ...over })
+
+test('STORY-F16 m06n: three escape windows, each a climb lane 100 wide and alone; the one taken is the one reported; the third missed, the moon pulls the boat in with those aboard', () => {
+  const run = (take: number) => {
+    const { g } = m06()
+    const lanes: { r: number; lane: boolean; drops: number }[] = [], kinds: string[] = []
+    let had = false
+    for (let i = 0; i < 240 * 60 && (g.state === 'play' || g.state === 'launch'); i++) {
+      untouched(g); calm(g); g.onboard = 2
+      if (g.wormhole && !had) {
+        lanes.push({ r: g.wormhole.r / g.U, lane: !!g.wormhole.lane, drops: g.drops.length })
+        g.wormhole.x = lanes.length === take ? g.ship.x : g.ship.x > g.W / 2 ? 0 : g.W    // into this one, or where the boat is not
+      }
+      had = !!g.wormhole
+      g.events.length = 0
+      update(g, STEP, 0)
+      kinds.push(...g.events.map(e => e.kind === 'escape' ? `escape ${e.window}` : e.kind))
+    }
+    return { g, lanes, kinds }
+  }
+  const missed = run(0)
+  expect(missed.lanes).toEqual([1, 2, 3].map(() => ({ r: 50, lane: true, drops: 0 })))   // 100 wide, no shield beside it
+  expect([missed.g.story!.windows, missed.g.story!.missed, missed.g.story!.pulledIn, missed.g.state]).toEqual([3, 3, true, 'over'])
+  expect(missed.kinds).toContain('pulledIn')
+  expect(storyTripResult(missed.g)).toMatchObject({ picked: 2, destroyed: true, window: 0 })
+  const second = run(2)
+  expect([second.lanes.length, second.g.story!.missed, second.g.story!.escaped, second.g.state]).toEqual([2, 1, 2, 'won'])
+  expect(second.kinds).toContain('escape 2')
+  expect(storyTripResult(second.g)).toMatchObject({ picked: 2, destroyed: false, window: 2 })
+})
+
+test('STORY-F17 m06n: a window opens early once everyone the boat can reach is aboard, and counts as one of the three; other moons have no escape windows', () => {
+  const early = (escapeWindows: number) => {
+    const { g } = m06({ escapeWindows, captainAboard: escapeWindows > 0, target: 2000 })
+    fly(g, 2)
+    for (let i = 0; i < 40 * 60 && !g.wormhole; i++) {
+      g.grace = 9; calm(g)
+      g.onboard = 2; g.story!.onMoon = 0; g.story!.waiting = 0
+      for (const a of g.asteroids) if (a.planet) a.people = 0
+      update(g, STEP, 0)
+    }
+    return g
+  }
+  const g = early(3)
+  expect(g.wormhole).not.toBeNull()
+  expect(g.levelScore).toBeLessThan(2000)                            // before the lap's end
+  expect([g.wormhole!.lane, g.story!.windows, g.story!.open]).toEqual([true, 1, true])
+  expect(early(0).wormhole).toBeNull()                                // without escape windows, not full is not a way out
 })

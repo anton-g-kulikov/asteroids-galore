@@ -124,10 +124,11 @@ test('STORY-C05 the manifest: counts appear one by one, then the lamp; the lamps
   expect(d.manifestView()!.countsShown).toBe(0)
   tick(d, FEEL.countGap + 0.05)
   expect(d.manifestView()!.countsShown).toBe(1)
-  tick(d, FEEL.countGap * 3)
+  tick(d, FEEL.countGap * 4)
   const v = d.manifestView()!
   expect(v.lamps.find(l => l.justReached)!.lit).toBe(true)
-  expect(d.takeEvents().map(e => e.kind)).toEqual(['count', 'count', 'lamp'])   // on Earth (70), the fourth count skipped (none), then the lamp; zeros are silent
+  // on Earth (70), m06n's 8 left behind, its 12 holding the drill, the dead silent (none), then the lamp
+  expect(d.takeEvents().map(e => e.kind)).toEqual(['count', 'count', 'count', 'lamp'])
   expect(JSON.parse(st.data.get(LAMPS_KEY)!)).toEqual(['fullShip'])
   expect(st.data.has(STORY_KEY)).toBe(false)
   d.tap()
@@ -142,7 +143,7 @@ test('STORY-C06 under the boat picker only the last transmission of the screen b
   const d = make(st).c
   readAll(d); holdFor(d, 'right')                                     // stay with the last boat
   readAll(d)
-  expect(d.screenView()!.transmissions.map(t => t.sender)).toEqual(['CAPTAIN', 'LANTERN', 'CAPTAIN', 'LANTERN', 'LANTERN'])
+  expect(d.screenView()!.transmissions.map(t => t.sender)).toEqual(['CAPTAIN', 'LANTERN', 'CAPTAIN', 'LANTERN', 'LANTERN', 'LANTERN'])
   d.tap()
   expect(d.mode).toBe('picker')
   const under = d.screenView()!
@@ -242,4 +243,37 @@ test('STORY-C09 the same speaker straight after itself has no call and no wait: 
   expect(d.takeEvents()).toEqual([{ kind: 'call', voice: 'pilot', faint: false }])
   d.tick(1 / 60)
   expect(d.screenView()!.transmissions[1].typed).toBe(0)                     // and the wait before typing
+})
+
+test('STORY-C11 m06n: the boat that got out drifts on a screen of its own, with its window and the answer; picked up, the ending follows, not picked up, the manifest alone and silent', () => {
+  const at06 = (pickup: number) => {
+    const st = store()
+    const s = { ...make().c.state, phase: 'picker', moon: 6, m06Committed: true, boat: 3, boats: ['ready', 'ready', 'ready'], named: [0, 1, 2, 3, 4, 5, 6], oreAboard: false, saved: [6, 7, 11, 12, 16, 18, 0] }
+    st.setItem(STORY_KEY, JSON.stringify(s))
+    const c = createStoryController({ store: st, callsign: () => 'COSMIC OTTER 42', rand: () => 0.99, pickupRand: () => pickup })
+    holdFor(c, 3)
+    const t = c.takeTrip()!
+    expect([c.mode, t.people, t.escapeWindows]).toEqual(['flight', 8, 3])   // 8 of m06n's 20 can be reached; three windows
+    c.tripEnded({ picked: 5, destroyed: false, shieldsLeft: 1, window: 2 })
+    return c
+  }
+  const yes = at06(0)
+  expect([yes.mode, yes.screenView()!.drift, yes.screenView()!.people]).toEqual(['screen', { window: 2, pickedUp: true }, null])
+  readAll(yes); yes.tap()
+  expect([yes.mode, yes.screenView()!.title, yes.screenView()!.drift]).toEqual(['screen', 'HOME', null])
+  const no = at06(0.99)
+  expect([no.screenView()!.drift, no.state.ending]).toEqual([{ window: 2, pickedUp: false }, 'noAnswer'])
+  readAll(no); no.tap(); no.takeEvents()
+  expect(no.mode).toBe('manifest')
+  tick(no, FEEL.countGap * 8)
+  expect(no.takeEvents()).toEqual([])                                 // no counts sounded and no lamp: the Captain is dead
+})
+
+test('STORY-C12 a story saved before m06n\'s escape resumes where it was, with no escape yet', () => {
+  const st = store()
+  const old: Record<string, unknown> = { ...make().c.state, phase: 'picker', moon: 4, oreAboard: false, saved: [6, 7, 11, 12, 0, 0, 0], named: [0, 1, 2, 3, 4] }
+  delete old.escape
+  st.setItem(STORY_KEY, JSON.stringify(old))
+  const c = make(st).c
+  expect([c.mode, c.state.moon, c.state.escape]).toEqual(['picker', 4, null])
 })

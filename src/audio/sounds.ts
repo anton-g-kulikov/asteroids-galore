@@ -88,7 +88,9 @@ export function cuesFor(e: SoundEvent): Cue[] {
     case 'wormhole': return [{ sound: 'pulse', gain: PULSE.quiet }]
     case 'enter': return [{ sound: 'enter', stopOthers: true }]
     case 'home': return [{ sound: 'home', stopOthers: true }]
+    case 'pulledIn':                             // m06n: the moon takes the boat; the Composer's to give it its own (2026-12-12)
     case 'destroyed': return [{ sound: 'destroyed', stopOthers: true }]
+    case 'escape': return []                     // m06n: the lane taken; the home cue that follows says it
     case 'choice': return [{ sound: 'click', pitch: clickPitch(e.ship) }]
     case 'mark': return [{ sound: 'click', pitch: clickPitch(e.ship), gain: MARK_GAIN }]
   }

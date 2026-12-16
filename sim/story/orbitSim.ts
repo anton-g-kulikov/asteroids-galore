@@ -19,7 +19,8 @@ import {
 } from '../../src/story/story'
 import { decide, records, type Skill } from './storySim'
 
-export interface Pilot { takeEvery: boolean; stayAtShields: number; boat: 'biggest' | 'four' }
+/** `m06`: the latest escape window the pilot means to take at m06n (it takes an earlier one when full, out of people or low on shields). */
+export interface Pilot { takeEvery: boolean; stayAtShields: number; boat: 'biggest' | 'four'; m06?: number }
 export const STAYS: Pilot = { takeEvery: false, stayAtShields: 2, boat: 'biggest' }
 
 /**
@@ -38,6 +39,7 @@ function prng(seed: number) {
 /** One flight of the built game. */
 function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: number) {
   const lastTrip = t.oneWormhole                       // a moon's third trip: the pilot takes its one wormhole
+  const windows = t.escapeWindows                       // m06n: its escape windows, as built (2026-12-12)
   const g: Game = createGame(records)
   startStoryTrip(g, t)
   seedRandom(seed)                                      // the flight's own numbers, the same for every pilot
@@ -47,6 +49,7 @@ function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: numb
   while ((g.state === 'play' || g.state === 'launch') && frame < 60 * 60 * 20) {
     const onOrbit = g.story!.onMoon + g.story!.waiting + g.asteroids.reduce((a, x) => a + (x.planet ? x.people : 0), 0)
     const leaving = lastTrip || p.takeEvery || g.onboard >= seats(g) || onOrbit <= 0 || g.shields < p.stayAtShields
+      || (windows > 0 && g.story!.windows >= Math.min(windows, p.m06 ?? windows))
     if (lapseLeft > 0) lapseLeft -= STEP
     else if (frame % sk.react === 0) {
       const w = g.wormhole
@@ -61,7 +64,8 @@ function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: numb
     if (had && !g.wormhole && g.state === 'play' && !leaving) stays++
     frame++
   }
-  return { result: storyTripResult(g), seconds: g.time, stays, laps: orbitAt(g).laps }
+  const result = storyTripResult(g)
+  return { result, seconds: g.time, stays, laps: orbitAt(g).laps, window: result.window, pulledIn: !!g.story?.pulledIn }
 }
 
 /** A whole story, under the built rules. */
@@ -75,6 +79,8 @@ function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
   const rand = prng(seed * 7919 + 13)
   let s: StoryState = startFlying(newStory())
   let seconds = 0, flights = 0, stays = 0, n = 0, oneFlight = 0, lapSeconds = 0, laps = 0, lastTrips = 0, stuckBoats = 0, stuckAboard = 0, oreAtDrop = -1
+  /** m06n: the window taken (0: none), those aboard, the boat's seats, pulled in by the moon, destroyed. */
+  let m06: { window: number; aboard: number; seats: number; pulledIn: boolean; destroyed: boolean; seconds: number } | null = null
   // the rules before shields cost ore: one count of shields left, kept for a flight back, full again at a new moon or a new boat
   let kept = SHIELDS
   const pickFrom = (ready: Boat[]) => (p.boat === 'four' && ready.includes(1) ? 1 : ready[ready.length - 1]) as Boat
@@ -98,6 +104,7 @@ function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
       }
       if (t.oneWormhole) lastTrips++
       const f = flight(t, sk, p, (seed * 104729 + (n++) * 7907) >>> 0)
+      if (t.captainAboard) m06 = { window: f.window, aboard: f.result.picked, seats: t.seats, pulledIn: f.pulledIn, destroyed: f.result.destroyed && !f.pulledIn, seconds: f.seconds }
       seconds += f.seconds; flights++; stays += f.stays
       if (!f.result.destroyed && f.laps > 0) { lapSeconds += f.seconds; laps += f.laps }
       const moon = s.moon
@@ -115,6 +122,7 @@ function fly(seed: number, sk: Skill, p: Pilot, rules: Rules) {
   }
   const left = [0, 1, 2, 3, 4, 5].reduce((a, m) => a + still(s, m), 0)
   return {
+    m06, ending: s.ending, lanternLost: s.lanternLost, lanternAboard: lanternAboard(s),
     lantern: lanternAboard(s), dead: s.dead.reduce((a, b) => a + b, 0), left,
     home06: s.ending === 'home' || s.ending === 'lightThatStayed' || s.ending === 'lightboat' ? s.saved[6] : 0,
     out: s.moon < 6, boatsLost: s.boatsLost, full: lanternAboard(s) >= 70, flights, stays, minutes: seconds / 60, oneFlight,

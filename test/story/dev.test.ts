@@ -41,13 +41,14 @@ test('STORY-D05 a stop after a moon\'s third trip offers no going back: TAP TO C
   expect(c.state.phase).toBe('leaving')
 })
 
-test('STORY-D03 any of the eight endings can be shown, with its manifest, from the state as set', () => {
+test('STORY-D03 any of the nine endings can be shown, with its manifest, from the state as set', () => {
   for (const e of ENDINGS) {
     const s = endingState(e, 4, defaultsFor(4), 6, true)
     const c = ctl(s)
     expect(c.state.ending).toBe(e)
-    expect(c.mode, e).toBe(e === 'lostAtTheHeart' ? 'manifest' : 'screen')
-    if (e !== 'lostAtTheHeart') expect(c.screenView()!.ending).toBe(true)
+    const silent = e === 'lostAtTheHeart' || e === 'noAnswer'        // the Captain is dead: the manifest alone
+    expect(c.mode, e).toBe(silent ? 'manifest' : 'screen')
+    if (!silent) expect(c.screenView()!.ending).toBe(true)
     for (let i = 0; i < 40 && c.mode === 'screen'; i++) c.tap()
     expect(c.mode).toBe('manifest')
     expect(c.manifestView()!.rows.flatMap(r => r.marks).length).toBe(peopleOn(s))
@@ -61,7 +62,7 @@ test('STORY-D04 the panel has an INVINCIBLE switch on its title row, clear of ev
   const g = createGame(createRecords(null))
   const view = (invincible: boolean, inFlight: boolean) => ({
     moon: 2 as MoonIndex, place: 'trip' as const, places: placesAt(2), inFlight, state: { ...defaultsFor(2) }, trip: { aboard: 0, shields: 3 },
-    chance: { secondFreighter: 'chance' as const, lanternHome: 'chance' as const }, endings: ENDINGS.map(String), feel: { typingPerSecond: 60, holdSeconds: 1.2 }, invincible,
+    chance: { secondFreighter: 'chance' as const, lanternHome: 'chance' as const, pickup: 'chance' as const }, endings: ENDINGS.map(String), feel: { typingPerSecond: 60, holdSeconds: 1.2 }, invincible,
   })
   for (const inFlight of [false, true]) {
     const { controls } = devLayout(g, view(true, inFlight))

@@ -8,7 +8,7 @@ import type { Game } from './game/types'
 import { choiceSideAt, devControlAt, drawBackdrop, drawDevPanel, drawDevPill, drawManifest, drawStoryPicker, drawStoryScreen, onDevPill, startEntryAt, storyCardAt, storyRechargeAt, type DevControlId } from './render/story'
 import { FEEL, createStoryController, savedMoon, type StoryController, type StoryEvent } from './story/controller'
 import { defaultsFor, endingState, jumpState, placesAt, roomOf, type DevSet } from './story/dev'
-import { ENDING_NAMES } from './story/lines'
+import { ENDING_NAMES, escapeCall } from './story/lines'
 import { MOON_PEOPLE, boatSeats } from './story/numbers'
 import { ENDINGS, newStory } from './story/story'
 import type { DevPanelView, DevPlace, MoonIndex } from './story/view'
@@ -76,33 +76,35 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
   let pending: ReturnType<StoryController['takeTrip']> = null
   // the dev control: open or not, and what it is set to
   let panel: { inFlight: boolean } | null = null
-  const dev = { moon: 0 as MoonIndex, place: 'trip' as DevPlace, set: defaultsFor(0) as DevSet, freighter: 'chance' as 'chance' | 'yes' | 'no', lanternHome: 'chance' as 'chance' | 'yes' | 'no', invincible: false }
+  const dev = { moon: 0 as MoonIndex, place: 'trip' as DevPlace, set: defaultsFor(0) as DevSet, freighter: 'chance' as 'chance' | 'yes' | 'no', lanternHome: 'chance' as 'chance' | 'yes' | 'no', pickup: 'chance' as 'chance' | 'yes' | 'no', invincible: false }
   /** Story chance, never the run's seed; the dev control can force either telling. */
   const rand = () => {
     const forced = story?.state.moon === 6 ? dev.lanternHome : dev.freighter
     if (!enabled || forced === 'chance') return Math.random()
     return story?.state.moon === 6 ? (forced === 'yes' ? 0.99 : 0) : (forced === 'yes' ? 0 : 0.99)
   }
+  /** The next Lantern's pickup after m06n's escape: chance, or forced by the dev control. */
+  const pickupRand = () => !enabled || dev.pickup === 'chance' ? Math.random() : dev.pickup === 'yes' ? 0 : 0.99
 
   /** Every end of a flight goes through here: the record of it first, then the story. */
-  const endTrip = (r: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean }) => {
+  const endTrip = (r: { picked: number; destroyed: boolean; shieldsLeft: number; stuck?: boolean; window?: number }) => {
     if (story?.mode !== 'flight') return
     o.flights?.ended({ moon: g.level - 1, boat: g.shipType, isReturn: !!pending?.isReturn, picked: r.picked, destroyed: r.destroyed, laps: orbitAt(g).laps, dev: enabled })
     story.tripEnded(r)
   }
   const start = () => {
-    story = createStoryController({ store: o.store, callsign: o.callsign, rand })
+    story = createStoryController({ store: o.store, callsign: o.callsign, rand, pickupRand })
     g.stateTime = 0
   }
   const startDev = (initial: ReturnType<typeof newStory>, afterTrip = false) => {
-    story = createStoryController({ store: o.store, callsign: o.callsign, rand, dev: true, initial, afterTrip })
+    story = createStoryController({ store: o.store, callsign: o.callsign, rand, pickupRand, dev: true, initial, afterTrip })
     g.story = null; setState(g, 'between'); g.stateTime = 0; pending = null; panel = null
   }
   const panelView = (): DevPanelView => ({
     moon: dev.moon, place: dev.place, places: placesAt(dev.moon), inFlight: !!panel?.inFlight,
     state: { lantern: dev.set.lantern, still: dev.set.still, lost: dev.set.lost, boats: dev.set.boats, oreAboard: dev.set.oreAboard },
     trip: { aboard: g.onboard, shields: g.shields },
-    chance: { secondFreighter: dev.freighter, lanternHome: dev.lanternHome },
+    chance: { secondFreighter: dev.freighter, lanternHome: dev.lanternHome, pickup: dev.pickup },
     endings: ENDINGS.map(e => ENDING_NAMES[e]),
     feel: { typingPerSecond: FEEL.typingPerSecond, holdSeconds: FEEL.holdSeconds },
     invincible: dev.invincible,
@@ -117,9 +119,12 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
       case 'go': startDev(jumpState(dev.moon, dev.place, dev.set), dev.place === 'afterTrip'); break
       case 'newStory': startDev(newStory()); break
       case 'endTrip': case 'loseBoat':
-        if (story?.mode === 'flight') { endTrip({ picked: g.onboard, destroyed: name === 'loseBoat', shieldsLeft: g.shields }); g.story = null; setState(g, 'between') }
+        if (story?.mode === 'flight') { endTrip({ picked: g.onboard, destroyed: name === 'loseBoat', shieldsLeft: g.shields, window: g.story?.escapeWindows ? Math.max(1, g.story.windows) : 0 }); g.story = null; setState(g, 'between') }
         panel = null; break
-      case 'toWormhole': if (story?.mode === 'flight') g.wormhole = { x: g.ship.x, y: g.ship.y - 90, r: 30 }; panel = null; break
+      case 'toWormhole':                                                   // on m06n an escape window: counted as the game counts one
+        if (story?.mode === 'flight' && g.story?.escapeWindows) { if (g.story.windows < g.story.escapeWindows) { g.story.windows++; g.story.openedAt = g.levelTime }; g.story.open = true; g.wormhole = { x: g.ship.x, y: g.ship.y - 90, r: 50 * g.U, lane: true } }
+        else if (story?.mode === 'flight') g.wormhole = { x: g.ship.x, y: g.ship.y - 90, r: 30 }
+        panel = null; break
       case 'moon': dev.moon = Number(arg) as MoonIndex; dev.set = defaultsFor(dev.moon); if (!placesAt(dev.moon).includes(dev.place)) dev.place = 'trip'; break
       case 'place': if (placesAt(dev.moon).includes(arg as DevPlace)) dev.place = arg as DevPlace; break
       case 'lantern': dev.set.lantern = clamp(dev.set.lantern + step, 0, roomOf(dev.set)); break
@@ -133,6 +138,7 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
       case 'ore': dev.set.oreAboard = arg === 'aboard'; dev.set.lantern = clamp(dev.set.lantern, 0, roomOf(dev.set)); break
       case 'freighter': dev.freighter = arg as typeof dev.freighter; break
       case 'lanternHome': dev.lanternHome = arg as typeof dev.lanternHome; break
+      case 'pickup': dev.pickup = arg as typeof dev.pickup; break
       case 'ending': startDev(endingState(ENDINGS[Number(arg)], dev.moon, dev.set, Math.max(g.onboard, dev.set.still), dev.freighter !== 'no')); break
     }
   }
@@ -235,7 +241,14 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
       const moon = savedMoon(o.store)
       return { storyLabel: moon ? `STORY · ${moon}` : 'STORY' }
     },
-    flightView() { return story?.mode === 'flight' ? story.flightView(g.onboard) : null },
+    flightView() {
+      if (story?.mode !== 'flight') return null
+      const v = story.flightView(g.onboard), f = g.story
+      if (!f || !f.escapeWindows) return v
+      // m06n: the escape windows, and the miners' call from the moment the latest opened (the render times how long it stands)
+      const call = f.windows > 0 ? escapeCall(f.windows) : null
+      return { ...v, escape: { windows: f.windows, of: f.escapeWindows, missed: f.missed, open: f.open, sinceOpened: g.levelTime - f.openedAt, call: call && { sender: call.sender ?? '', lines: call.lines } } }
+    },
     orbitView() {
       if (story?.mode !== 'flight' || !g.story) return null
       const { at, laps } = orbitAt(g)
@@ -244,7 +257,7 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
     },
     musicMode() {
       if (!story || story.mode === 'flight') return null
-      if (story.mode === 'manifest' || story.mode === 'done') return story.state.ending === 'lostAtTheHeart' ? 'silent' : 'over'
+      if (story.mode === 'manifest' || story.mode === 'done') return story.state.ending === 'lostAtTheHeart' || story.state.ending === 'noAnswer' ? 'silent' : 'over'
       return 'results'                                                        // the pad alone, as between missions
     },
     takeEvents() { return story?.takeEvents() ?? [] },

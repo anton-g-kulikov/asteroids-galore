@@ -2,8 +2,8 @@
 // that could have happened, for any moon and place, and for showing any ending. With nothing else
 // set, every earlier moon was emptied and no boat was lost; the steppers then change it.
 
-import { MOON_PEOPLE, ROOM, ROOM_WITH_ORE, SECOND_FREIGHTER_SHARE, boatSeats } from './numbers'
-import { SECOND_FREIGHTER_REACH, newStory, still, type Boat, type Ending, type StoryState } from './story'
+import { M06_REACHABLE, MOON_PEOPLE, ROOM, ROOM_WITH_ORE, SECOND_FREIGHTER_SHARE, boatSeats } from './numbers'
+import { SECOND_FREIGHTER_REACH, newStory, reachable, type Boat, type Ending, type StoryState } from './story'
 import type { BoatState, DevPlace, MoonIndex } from './view'
 
 export interface DevSet {
@@ -77,15 +77,16 @@ export function endingState(ending: Ending, moon: MoonIndex, set: DevSet, aboard
   if (ending === 'emptyRail') { s.boats = ['lost', 'lost', 'lost']; s.boatsLost = 3 }
   if (ending === 'commission') {
     s.secondFreighter = freighter
-    if (freighter) for (const m of SECOND_FREIGHTER_REACH) s.anotherShip[m] = Math.ceil(still(s, m) * SECOND_FREIGHTER_SHARE)
+    if (freighter) for (const m of SECOND_FREIGHTER_REACH) s.anotherShip[m] = Math.ceil(reachable(s, m) * SECOND_FREIGHTER_SHARE)
     if (!s.named.includes(4)) s.named = [...s.named, 4 as MoonIndex].sort((a, b) => a - b)
   }
   if (at === 6) {
     const seats = boatSeats(s.boat)
-    const inBoat = ending === 'lightThatStayed' ? seats : Math.min(aboard, seats)
-    if (ending === 'lostAtTheHeart') s.dead[6] = inBoat
+    const inBoat = Math.min(ending === 'lightThatStayed' ? seats : aboard, seats, M06_REACHABLE)
+    if (ending === 'lostAtTheHeart' || ending === 'noAnswer') s.dead[6] = inBoat
     else s.saved[6] = inBoat
     s.lanternLost = ending === 'lostAtTheHeart' ? null : ending === 'lightboat'
+    s.escape = ending === 'lostAtTheHeart' ? null : { window: 1, pickedUp: ending !== 'noAnswer' }
     s.trips = 1
     s.lastTrip = { picked: inBoat, destroyed: ending === 'lostAtTheHeart', boat: s.boat }
   }

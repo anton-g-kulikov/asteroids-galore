@@ -100,13 +100,40 @@ describe('story rules', () => {
     const stay = chooseLantern(full, 'stay')
     expect([stay.m06Committed, stay.phase]).toEqual([true, 'picker'])
     const flying = pickBoat(stay, 3)
-    expect([flying.moon, flying.phase, tripSetup(flying)]).toEqual([6, 'flying', expect.objectContaining({ level: 7, people: 20, boat: 3, isReturn: false })])
-    // mission 06 is one trip: through with a full boat and a full ship, or lost
-    expect(endTrip(flying, { picked: 12, destroyed: false, shieldsLeft: 1 }, never).ending).toBe('lightThatStayed')
-    expect(endTrip(flying, { picked: 5, destroyed: false, shieldsLeft: 1 }, never).ending).toBe('home')
-    expect(endTrip(flying, { picked: 12, destroyed: false, shieldsLeft: 1 }, always).ending).toBe('lightboat')   // the ship lost on automatic, 2 in 10
+    // m06n: only 8 of its 20 can be reached, and its way out is three escape windows (2026-12-12)
+    expect([flying.moon, flying.phase, tripSetup(flying)]).toEqual([6, 'flying', expect.objectContaining({ level: 7, people: 8, boat: 3, isReturn: false, escapeWindows: 3 })])
+    // mission 06 is one trip: out with all the boat could carry and a full ship, out, or lost; then picked up (always) or not
+    const out = (picked: number, lantern: () => number = never, window = 1) => endTrip(flying, { picked, destroyed: false, shieldsLeft: 1, window }, lantern, always)
+    expect(out(8).ending).toBe('lightThatStayed')                       // a twelve with all 8 reachable aboard
+    expect(out(5).ending).toBe('home')
+    expect(out(8, always).ending).toBe('lightboat')                     // the ship lost on automatic, 2 in 10
     expect(endTrip(flying, { picked: 7, destroyed: true, shieldsLeft: 0 }, never).ending).toBe('lostAtTheHeart')
-    expect(() => goBack(endTrip(flying, { picked: 5, destroyed: false, shieldsLeft: 1 }, never))).toThrow()
+    expect(() => goBack(out(5))).toThrow()
+  })
+
+  test('STORY-07b m06n: the pickup comes at the odds of the window the boat got out through, however many are aboard; not picked up is No answer', () => {
+    let s = begin()
+    for (let m = 0; m < 5; m++) {
+      s = trip(s, still(s)); s = afterLeaving(goOn(s))
+      if (s.phase === 'oreChoice') s = chooseOre(s, 'drop', never)
+      s = pick(s)
+    }
+    const flying = pickBoat(chooseLantern(afterLeaving(goOn(trip(s, still(s)))), 'stay'), 3)
+    const at = (window: number, roll: number, picked = 6) => endTrip(flying, { picked, destroyed: false, shieldsLeft: 1, window }, never, () => roll)
+    // 9, 7 and 5 in 10: a roll just under the odds is picked up, just over is not
+    for (const [w, odds] of [[1, 0.9], [2, 0.7], [3, 0.5]]) {
+      expect([at(w, odds - 0.01).escape, at(w, odds - 0.01).ending]).toEqual([{ window: w, pickedUp: true }, 'home'])
+      expect([at(w, odds + 0.01).escape, at(w, odds + 0.01).ending]).toEqual([{ window: w, pickedUp: false }, 'noAnswer'])
+      expect(at(w, odds + 0.01, 1).ending).toBe('noAnswer')            // however many are aboard
+    }
+    const lost = at(2, 0.99, 6)
+    expect([lost.saved[6], lost.dead[6]]).toEqual([0, 6])              // not picked up: those aboard die with the Captain
+    // a boat that did not get out has no pickup: destroyed, or pulled in after the last window
+    expect(endTrip(flying, { picked: 4, destroyed: true, shieldsLeft: 0 }, never, () => 0).escape).toBeNull()
+    // a four leaving with 4, every seat taken, and the Lantern full: the light that stayed
+    const four = pickBoat(chooseLantern(afterLeaving(goOn(trip(s, still(s)))), 'stay'), 1)
+    expect(endTrip(four, { picked: 4, destroyed: false, shieldsLeft: 1, window: 3 }, never, always).ending).toBe('lightThatStayed')
+    expect(endTrip(four, { picked: 3, destroyed: false, shieldsLeft: 1, window: 3 }, never, always).ending).toBe('home')
   })
 
   test('STORY-08 moves are pure: the state given is never changed', () => {

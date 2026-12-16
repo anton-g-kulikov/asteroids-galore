@@ -1,5 +1,5 @@
 // What a story keeps on the device: the story under way (between screens, so it can be resumed),
-// and which of the eight endings have been reached (the manifest's lamps, the one thing kept
+// and which of the endings have been reached (the manifest's lamps, the one thing kept
 // between stories). Nothing goes to the cloud.
 
 import { ORE_KEPT } from './numbers'
@@ -35,6 +35,7 @@ export function loadStory(store: Store | null): StoryState | null {
       s.oreSpent = 0
       delete old.shields
     }
+    if (!('escape' in s)) s.escape = null                  // saved before m06n's escape: a story mid-way has not had one
     if (Object.keys(fresh).some(k => !(k in s)) || s.phase === 'ending') return null
     return s as StoryState
   } catch { return null }

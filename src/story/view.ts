@@ -82,6 +82,8 @@ export interface StoryScreenView {
   choice: ChoiceView | null
   /** TAP TO CONTINUE: every transmission shown and no choice to make. */
   tapToContinue: boolean
+  /** The drift after m06n's escape (2026-12-12): the window the boat got out through (1 to 3), and whether the next Lantern took it aboard. Null on every other screen. */
+  drift?: { window: number; pickedUp: boolean } | null
 }
 
 /** The boat picker: arcade's, with lost boats as broken outlines and a hold bar under the one held. */
@@ -105,7 +107,8 @@ export interface PickerView {
 
 /** One mark on the manifest. */
 /** `notReached`: after "The commission", someone on m04n to m06n whom no ship brought out. */
-export type Mark = 'earth' | 'left' | 'dead' | 'anotherShip' | 'missing' | 'onTheirWay' | 'notReached'
+/** `drill`: on m06n, those on the drill's brake bars, whom no boat can reach (2026-12-12). */
+export type Mark = 'earth' | 'left' | 'dead' | 'anotherShip' | 'missing' | 'onTheirWay' | 'notReached' | 'drill' | 'notPickedUp'
 
 /** The manifest, at a story's ending only. */
 export interface ManifestView {
@@ -134,6 +137,11 @@ export interface StoryFlightView {
   seats: number
   /** Mission 06: the captain is in the boat, and its glass is green. */
   captainAboard: boolean
+  /**
+   * m06n's escape windows (2026-12-12), for the lane mark and the miners' call; null on every other flight. The game state
+   * (g.story) has the same: `windows` opened, `missed`, `open`, `openedAt`.
+   */
+  escape?: { windows: number; of: number; missed: number; open: boolean; sinceOpened: number; call: { sender: string; lines: string[] } | null } | null
 }
 
 /** The places within a moon the dev control can jump to. */
@@ -149,7 +157,7 @@ export interface DevPanelView {
   inFlight: boolean
   state: { lantern: number; still: number; lost: number; boats: [boolean, boolean, boolean]; oreAboard: boolean }
   trip: { aboard: number; shields: number }
-  chance: { secondFreighter: 'chance' | 'yes' | 'no'; lanternHome: 'chance' | 'yes' | 'no' }
+  chance: { secondFreighter: 'chance' | 'yes' | 'no'; lanternHome: 'chance' | 'yes' | 'no'; pickup: 'chance' | 'yes' | 'no' }
   /** The eight endings by name, for "Show an ending". */
   endings: string[]
   feel: { typingPerSecond: number; holdSeconds: number }

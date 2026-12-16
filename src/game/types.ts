@@ -51,7 +51,8 @@ export interface LevelResult {
 
 export interface Well { x: number; y: number; dwell: number; depth: number }
 
-export interface Wormhole { x: number; y: number; r: number }
+/** A wormhole, or on m06n a climb lane (`lane`): taken when the ship's centre comes within `r` of (x, y). */
+export interface Wormhole { x: number; y: number; r: number; lane?: boolean }
 
 /** A shield arc drifting down the field; flying through it adds a shield. `fall` is its share of the scroll speed. */
 export interface Drop { x: number; y: number; r: number; fall: number }
@@ -201,4 +202,19 @@ export interface StoryFlight {
   stranded: number | null
   /** The shield drops this flight brings, spread as a mission's are: the mission's own on a first flight, none on a flight back unless set. */
   drops: number
+  /**
+   * m06n (2026-12-12): its way out is an escape window, a climb lane, and the miners hold the drill for this many; 0 elsewhere.
+   * A window opens at each lap's end, and early when the boat is full or everyone it can reach is aboard.
+   */
+  escapeWindows: number
+  /** Escape windows opened so far (0 to escapeWindows), the early ones counted. */
+  windows: number
+  /** Escape windows gone by untaken (left the foot of the field). The last one missed, the moon pulls the boat in. */
+  missed: number
+  /** An escape window is open now: its lane is in the field. */
+  open: boolean
+  /** The window the boat escaped through (1 to escapeWindows); 0 until it has. */
+  escaped: number
+  /** The last window went by untaken: the moon has the boat, and those aboard are lost. */
+  pulledIn: boolean
 }

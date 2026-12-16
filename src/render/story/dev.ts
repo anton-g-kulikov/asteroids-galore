@@ -40,7 +40,7 @@ export type DevControlId =
   | `moon:${0 | 1 | 2 | 3 | 4 | 5 | 6}` | `place:${DevPlace}`
   | `${'lantern' | 'still' | 'lost' | 'aboard' | 'shields' | 'typing' | 'hold'}:${'-' | '+'}`
   | `boat:${1 | 2 | 3}` | `ore:${'aboard' | 'dropped'}`
-  | `${'freighter' | 'lanternHome'}:${'chance' | 'yes' | 'no'}` | `ending:${number}`
+  | `${'freighter' | 'lanternHome' | 'pickup'}:${'chance' | 'yes' | 'no'}` | `ending:${number}`
 
 export interface DevControl extends Rect {
   id: DevControlId
@@ -100,19 +100,24 @@ export function devLayout(g: Game, v: DevPanelView): { controls: DevControl[]; w
   }
 
   word('CHANCE', 24, 398, 'head')
-  word('FREIGHTER', 24, 424, 'row')
-  ;([['chance', 'CHANCE'], ['yes', 'COMES'], ['no', 'LATE']] as const).forEach(([k, l], i) => chip(`freighter:${k}`, 150 + i * 75, 406, 72, l, { on: v.chance.secondFreighter === k }))
-  word('LANTERN ALONE', 24, 458, 'row')
-  ;([['chance', 'CHANCE'], ['yes', 'ARRIVES'], ['no', 'LOST']] as const).forEach(([k, l], i) => chip(`lanternHome:${k}`, 150 + i * 75, 440, 72, l, { on: v.chance.lanternHome === k }))
+  word('FREIGHTER', 24, 422, 'row')
+  ;([['chance', 'CHANCE'], ['yes', 'COMES'], ['no', 'LATE']] as const).forEach(([k, l], i) => chip(`freighter:${k}`, 150 + i * 75, 404, 72, l, { on: v.chance.secondFreighter === k }))
+  word('LANTERN ALONE', 24, 452, 'row')
+  ;([['chance', 'CHANCE'], ['yes', 'ARRIVES'], ['no', 'LOST']] as const).forEach(([k, l], i) => chip(`lanternHome:${k}`, 150 + i * 75, 434, 72, l, { on: v.chance.lanternHome === k }))
+  word('PICKED UP', 24, 482, 'row')        // m06n's escape: the next Lantern takes the boat aboard, or not
+  ;([['chance', 'CHANCE'], ['yes', 'YES'], ['no', 'NO']] as const).forEach(([k, l], i) => chip(`pickup:${k}`, 150 + i * 75, 464, 72, l, { on: v.chance.pickup === k }))
 
-  word('SHOW AN ENDING', 24, 492, 'head')
-  v.endings.forEach((name, i) => chip(`ending:${i}`, 27 + (i % 2) * 176, 500 + Math.floor(i / 2) * 30, 171, name, {}, 26))
+  // nine endings in two columns, five rows; NEW STORY and GO share the last row with the ninth
+  word('SHOW AN ENDING', 24, 506, 'head')
+  v.endings.forEach((name, i) => chip(`ending:${i}`, 27 + (i % 2) * 176, 512 + Math.floor(i / 2) * 26, 171, name, {}, 24))
+  const last = 512 + Math.floor((v.endings.length - 1) / 2) * 26
+  const odd = v.endings.length % 2 === 1
+  chip('newStory', odd ? 203 : 27, odd ? last : last + 26, odd ? 83 : 171, odd ? 'NEW' : 'NEW STORY', {}, 24)
+  chip('go', odd ? 290 : 203, odd ? last : last + 26, odd ? 83 : 171, 'GO', { on: true }, 24)
 
-  word('FEEL', 24, 638, 'head')
-  word('TYPE', 24, 664, 'row'); stepper('typing', 62, 646, v.feel.typingPerSecond)
-  word('HOLD', 206, 664, 'row'); stepper('hold', 246, 646, v.feel.holdSeconds.toFixed(1))
-
-  chip('newStory', 27, 680, 140, 'NEW STORY'); chip('go', 233, 680, 140, 'GO', { on: true })
+  word('FEEL', 24, 654, 'head')
+  word('TYPE', 24, 678, 'row'); stepper('typing', 62, 660, v.feel.typingPerSecond)
+  word('HOLD', 206, 678, 'row'); stepper('hold', 246, 660, v.feel.holdSeconds.toFixed(1))
   return { controls, words }
 }
 

@@ -6,7 +6,7 @@ import { BLUE, GOLD, groupedXs, MARK } from './look'
 
 // How each fate is drawn: a disc for people who are somewhere, a ring for a place nobody filled or
 // nobody can account for, a cross for the dead.
-const FORM: Record<Mark, PersonMark> = { earth: 'aboard', left: 'left', dead: 'lost', anotherShip: 'away', missing: 'missing', onTheirWay: 'away', notReached: 'unreached' }
+const FORM: Record<Mark, PersonMark> = { earth: 'aboard', left: 'left', dead: 'lost', anotherShip: 'away', missing: 'missing', onTheirWay: 'away', notReached: 'unreached', drill: 'still', notPickedUp: 'away' }   // drill, notPickedUp: the Engineer's stand-ins for the Designer
 
 /**
  * The manifest, drawn over the backdrop at a story's ending: the captain, a row per moon the
