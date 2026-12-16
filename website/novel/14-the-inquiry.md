@@ -4,7 +4,7 @@ They had the chair ready, and it was not for me.
 
 That is what I remember of the arrival: a white bay, and a chair on wheels with a medical officer standing behind it, as I had been told there would be at the end of a run. I came to the end of mine out of a cradle, on a crew deck that was not my own, with four other lids standing open down the room. By the time I had got to the lock on my own legs the chair was going away across the bay with a young man in it, in sleep-clothes, holding on to both its arms. He did not look round. I do not think he could have.
 
-There were more people in that bay than a pilot is promised. A Lantern had come in two days before with no pilot in its berth and nothing in its hold, and the Corp had had two days with its logs and with fifty-four people who were willing to talk. They knew what I had done at every moon. They knew that I had gone to m06n in a boat with four seats, and that this ship had been two days behind mine. They did not know whether it had stopped for me. Nobody could have told them: nobody learns what a ship did until it arrives. So they had come down to see who walked out of the lock, and they counted us as we came. Five.
+There were more people in that bay than a pilot is promised. A Lantern had come in two days before with no pilot in its berth and nothing in its hold, so the Corp had had two days with its logs and with fifty-four people who were willing to talk. They knew what I had done at every moon. They knew that I had gone to m06n in a boat with four seats, and that this ship had been two days behind mine. They did not know whether it had stopped for me. Nobody could have told them: nobody learns what a ship did until it arrives. So they had come down to see who walked out of the lock, and they counted us as we came. Five.
 
 The person with the forms was at the front of them. I had been promised him too.
 
@@ -12,21 +12,21 @@ The person with the forms was at the front of them. I had been promised him too.
 
 "Two days ago," he said. "Fifty-four persons. No cargo."
 
-One time in five. I had said that number to fifty-four people in a level voice, and I had said it again in a boat, and I found in that bay that I had not until then said it to myself. I could not see well enough to read his form. Tobias Wren had me by the elbow. I had not known that I needed it.
+One time in five. I had said that number to fifty-four people in a level voice, I had said it again in a boat, yet I found in that bay that I had not until then said it to myself. I could not see well enough to read his form. Tobias Wren had me by the elbow. I had not known that I needed it.
 
 There is a rail across that bay, and people are kept behind it. Robin was at the rail.
 
-I have had a long time to think how to put down the next part, and I have decided to put down very little. She was two years older. I was four months older, and had felt ten hours of it and two days. She had come down to that port at the hour the Corp had given her two years before, to see a pilot wheeled out in a chair; and she had seen fifty-four strangers come out, and after them nobody. She looked at the suit. She put her hand up to my face, across the rail, as one tests whether a thing is hot.
+I have had a long time to think how to put down the next part, and I have decided to put down very little. She was two years older. I was four months older, and had felt ten hours of it and two days. She had come down to that port at the hour the Corp had given her two years before, to see a pilot wheeled out in a chair. She had seen fifty-four strangers come out, and after them nobody. She looked at the suit. She put her hand up to my face, across the rail, as one tests whether a thing is hot.
 
 There was someone behind her knee.
 
-She was the size of the one on the ship, about as high as the arm of a seat, with Robin's hair. She held on to Robin's trouser leg with one hand and looked at me round it, with interest, as one looks at whoever has come in; and then she looked at the chair, which had wheels, and was better.
+She was the size of the one on the ship, about as high as the arm of a seat, with Robin's hair. She held on to Robin's trouser leg with one hand and looked at me round it, with interest, as one looks at whoever has come in; then she looked at the chair, which had wheels, and was better.
 
-I had known. I had seen a girl that size at m03n, and that one had not known me either, and none of that was any help. I got down on the floor of the bay, to be of a height, and said her name, which I had said a great many times to a photograph. She went further behind the leg.
+I had known. I had seen a girl that size at m03n, and that one had not known me either, but none of that was any help. I got down on the floor of the bay, to be of a height, and said her name, which I had said a great many times to a photograph. She went further behind the leg.
 
 "Give her a week," Robin said. Her voice was not steady. "She took a week to get used to the man who reads the meter."
 
-2051 stood a little way along the rail, with her arms folded, looking past me at the lock. She did not know. I had sent no word; there is no means of sending one from a ship on a highway, and I should not have known what to put. Robin had stopped looking at me and was looking at her. Jonah came out last of the four. He had gone quite white. He did not call out. She went under the rail, which is not allowed, and walked across the bay, and stopped in front of him.
+2051 stood a little way along the rail, with her arms folded, looking past me at the lock. She did not know. I had sent no word; there is no means of sending one from a ship on a highway, and I should not have known what to put. Robin had stopped looking at me and was looking at her. Jonah came out last of the four. He had gone quite white. He did not call out. She went under the rail, which is not allowed, walked across the bay, and stopped in front of him.
 
 She took him by both arms. I had once seen a man take a woman so, at a lock, and had thought it an embrace until I heard what he said. I waited to hear what she would say. She did not say anything at all.
 
@@ -38,7 +38,7 @@ It came in on time. I say so because it is in the report and because it is the p
 
 She did not know who any of them were. She told me them by what she saw, and I knew each one. There was a boy of nine holding a smaller one by the hand. There was a man with a girl on his shoulders. There was a woman with eleven people behind her in a line, who stopped in the doorway and said their names over, one by one, to the man with the forms, before he could ask her for a number. There was a short square woman with grey hair who walked out, looked once round the bay, and went. There was a man heavy in the shoulders who stood aside at the lock until the last of them was through. I had not needed to be told that he would.
 
-The chair came out near the end, and Robin started toward it, and there was an old man in it. He was the oldest aboard and thirty-eight days in a cradle had not been kind to him, and a medical officer wheeled him across the bay, as I had once been promised I should be wheeled. His contract paid on arrival. He had arrived.
+The chair came out near the end and Robin started toward it, but there was an old man in it. He was the oldest aboard and thirty-eight days in a cradle had not been kind to him, so a medical officer wheeled him across the bay, as I had once been promised I should be wheeled. His contract paid on arrival. He had arrived.
 
 Then the lock was shut. One woman had not gone off with the rest. She was looking at Robin, and at the child, and she came across.
 
@@ -48,7 +48,7 @@ She told Robin all of it, standing up, with the number in it. She could not tell
 
 They waited at our table. 2051 had a son on that moon, and nobody else to tell about him. So Robin heard about Jonah as she had heard about me: that he was the youngest of his shift, that he had been offered a place in a boat and had stayed. Robin told me afterwards that she worked it out on the first evening and could not look across the table. If a boat came back it would have me in it. It had four seats, and there were twenty people on that moon. 2051 had worked it out before she ever crossed the bay.
 
-Robin has told me those two days a piece at a time, and never all of them at once. 2051 had come off the ship in a suit, with nothing, and Robin found her a coat. She gave her our bed, and 2051 would not have it and lay down on the floor beside the child's cot, so that for two nights nobody slept in the bed at all. They fell out once. On the second morning 2051 held out a cup of water and the child, who took nothing from strangers, took it; Robin said, more sharply than she meant, that she would see to that herself, and then had to sit down. 2051 told her that she had had one of that age and knew better than to mind. It was 2051 who went down to the port at noon to ask whether the hour had changed. Robin could not do it. As long as nobody had asked, she said, the hour was still the hour. They came back down together at the time the next Lantern was due.
+Robin has told me those two days a piece at a time, and never all of them at once. 2051 had come off the ship in a suit, with nothing, and Robin found her a coat. She gave her our bed, but 2051 would not have it and lay down on the floor beside the child's cot, so that for two nights nobody slept in the bed at all. They fell out once. On the second morning 2051 held out a cup of water and the child, who took nothing from strangers, took it; Robin said, more sharply than she meant, that she would see to that herself, and then had to sit down. 2051 told her that she had had one of that age and knew better than to mind. It was 2051 who went down to the port at noon to ask whether the hour had changed. Robin could not do it. As long as nobody had asked, she said, the hour was still the hour. They came back down together at the time the next Lantern was due.
 
 The Corp sent us home in a car, and me in clothes that were not mine. I had no cargo, so there was nothing to sign for; I had no ship, so there was nothing to hand over; and the inquiry, they explained, had been waiting to learn whether there would be a pilot to put its questions to. It would send for me.
 
@@ -74,11 +74,11 @@ Then she got up and put the stove on, because the child wanted her milk, and tha
 
 I did what there was to do. I learned to cut up food very small. I learned that the child would let me carry her downstairs but not up, and would take a cup from me but not a spoon, and that on the ninth day, for no reason I could discover, she would walk across the room and put a wooden brick in my lap and walk away again. Robin said that was a great deal. I kept the brick in my pocket for the rest of the day, where the photograph had been.
 
-Jonah Pell came on the fourth day. The Corp had put the four of them in a hostel by the port and did not know what to call them; they had no contracts to be paid off on and no numbers to be sent home under. He had walked. He stood in our doorway with his arms folded and said that he did not want anything, and that his mother had sent him to see whether I was eating. He came most days after that. He sat in the kitchen and the child climbed on him as if he were furniture, a thing she had not yet done to me, and I minded that less than I should have expected.
+Jonah Pell came on the fourth day. The Corp had put the four of them in a hostel by the port and did not know what to call them; they had no contracts to be paid off on and no numbers to be sent home under. He had walked. He stood in our doorway with his arms folded and said that he did not want anything, and that his mother had sent him to see whether I was eating. He came most days after that. He sat in the kitchen and the child climbed on him as if he were furniture, a thing she had not yet done to me, but I minded that less than I should have expected.
 
-The inquiry sat for eleven days, in a warm room, with the Rules open on the table. I had known that it would; I had thought of that room in the first four minutes, at the seat, with my legs shaking. There were three of them, and they were not unkind. They had the ship's log, which is every word and every figure, and the record of each flight, and as long as they liked.
+The inquiry sat for eleven days, in a warm room, with the Rules open on the table. I had known that it would; I had thought of that room in the first four minutes, at the seat, with my legs shaking. There were three of them, and they were not unkind. They had the ship's log, which is every word and every figure, the record of each flight, and as long as they liked.
 
-They asked me why Lightboat-8 and not Lightboat-4. They asked about eight-tenths of a second at m04n. They asked by what authority a list had been begun, and the ship had told them that already. They read Section four aloud. They asked me whether I had understood the ship when it gave me the numbers leaving m05n, and I said that I had, and they asked me to say them, and I said them. They asked what I had said to the other pilot. They had that already, from his ship.
+They asked me why Lightboat-8 and not Lightboat-4. They asked about eight-tenths of a second at m04n. They asked by what authority a list had been begun, and the ship had told them that already. They read Section four aloud. They asked me whether I had understood the ship when it gave me the numbers leaving m05n. I said that I had, they asked me to say them, and I said them. They asked what I had said to the other pilot. They had that already, from his ship.
 
 The old man was called on the third day. They wheeled him; the chair had been his since the bay. Jonah was on the bench beside me, waiting to be called himself, and the old man had them stop at the door.
 
@@ -90,7 +90,7 @@ The old man was called on the third day. They wheeled him; the chair had been hi
 
 "No."
 
-He looked at me a moment longer. Then he looked at the boy beside me, at the folded arms, and I saw him work out who that must be. He lifted his hand off his knee, a little way, and put it down, and they wheeled him in.
+He looked at me a moment longer. Then he looked at the boy beside me, at the folded arms, and I saw him work out who that must be. He lifted his hand off his knee, a little way, and put it down. They wheeled him in.
 
 There is one entry in the log that they spent an afternoon on. It is on the twenty-second day of the run home, and it is four lines long. Something came up. The ship records what, in its own terms, which I do not altogether follow; it records that no rule covered it; and it records what it did, and under that, where a rule's number would go, the words of the only order it had. The three of them could not agree whether a ship with no such order would have done the same. I have read the entry more times than I have read anything. I cannot tell you either.
 
@@ -100,7 +100,7 @@ They did not say that I was wrong. They did not say that I was right.
 
 I have thought about that for years, as I have about the rest. I think now that they were right to say neither.
 
-Nobody sent me a bill. I had put twenty-nine lots of the Corp's ore out of the hold, by an order with my name on it, and the Corp could have taken the room, and whatever we earned for the rest of our lives. For a year I waited for the letter. It has not come. I have never been told why.
+Nobody sent me a bill. I had put twenty-nine lots of the Corp's ore out of the hold, by an order with my name on it, so the Corp could have taken the room and whatever we earned for the rest of our lives. For a year I waited for the letter. It has not come. I have never been told why.
 
 They had the other pilot in for one afternoon, and I was not in the room. He had been woken under Section nine, as I had. He had put off a boat and spent ore that were not his, and the price of both was taken from his commission; he was paid the rest. I am told that they asked him why, and that he said he did not know.
 

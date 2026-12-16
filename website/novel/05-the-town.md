@@ -2,21 +2,21 @@
 
 The people of m03n called it the Town, and they meant nothing clever by it: they lived there. The registry had twelve there, and I had read that figure off the screen as I had read the others, as so many signals. I was in among the pieces before I understood that it had not said twelve miners.
 
-There were no rigs in that field, and no benches. A piece went by me, blue-green, with a flight of steps cut into it: five steps, going up to nothing. Another had a length of wall with a round window. The ruling sagged worse than at m02n, and the whole field came on a little quicker from the first, as the woman had told me it would. But I had the trick of the hollows by then, which is to hold off and let the boat be carried, and I gave them less thought than they deserved. I was looking at the rings. The first I came to beat triple, and one of the three beats was lighter than the others, and quicker. I took it for a fault in a suit.
+There were no rigs in that field, and no benches. A piece went by me, blue-green, with a flight of steps cut into it: five steps, going up to nothing. Another had a length of wall with a round window. The ruling sagged worse than at m02n, and the whole field came on a little quicker from the first, as the woman had told me it would. But I had the trick of the hollows by then, which is to hold off and let the boat be carried, so I gave them less thought than they deserved. I was looking at the rings. The first I came to beat triple, and one of the three beats was lighter than the others, and quicker. I took it for a fault in a suit.
 
 The second was the same. Two beats together, and a third, small and fast, running ahead of them.
 
-I had six dots before I saw what I ought to have seen at once, and when I saw it I all but put the boat into a rock. A suit sends at the pulse of whoever is in it. I had read that in the section on shift changes; it is how a ship tells a sleeper from a body. Nobody of eight or nine years old has the pulse of a miner.
+I had six dots before I saw what I ought to have seen at once. When I saw it I all but put the boat into a rock. A suit sends at the pulse of whoever is in it. I had read that in the section on shift changes; it is how a ship tells a sleeper from a body. Nobody of eight or nine years old has the pulse of a miner.
 
 I flew the rest of that orbit as though the boat were made of glass, which did it no good at all. I lost a shield to my own care, and another on the way to the seventh dot, a single ring out by itself, beating slow. Twice, among the grey, I passed something small that shone as the boat's own lines shone. I went round both, as I went round everything. One shield. Seven. I took the wormhole the second time it came.
 
 I did not go aft, and this time I can't say that I chose not to. I had my hand on the back of the seat to get up. What stopped me was a sound from the crew deck, coming forward along thirty steps of plating, which I had not heard since I left and had heard for only nine days before that. A child was crying. Then another voice, a child's as well, told it to stop.
 
-I sat down again. I think I was afraid that I should stand in the door of that room and look, and not be able to leave off looking, and I had a boat to send.
+I sat down again. I think I was afraid that I should stand in the door of that room and look, and not be able to leave off looking, when I had a boat to send.
 
 So for the second time the room came to me.
 
-She came by herself, as far as I could tell: a girl, with a great deal of dark hair, in the grey under-suit they wear inside the big ones, with the feet in it. She walked as they do, as though the floor might not be there the next time. She came round the side of the seat and stopped, and looked at me, and then looked at the screens, which were better.
+She came by herself, as far as I could tell: a girl, with a great deal of dark hair, in the grey under-suit they wear inside the big ones, with the feet in it. She walked as they do, as though the floor might not be there the next time. She came round the side of the seat and stopped, looked at me, and then looked at the screens, which were better.
 
 *Two years old, and walking.* I had thought it as a sentence, at the lid, not four hours before. I had not known what it looked like. It came up to the arm of the seat.
 
@@ -36,7 +36,7 @@ A woman had come up behind her, fifty or so and broad, with grey in her hair and
 
 "About that size. I'm told."
 
-She had been carried by Lanterns, and did not need telling what a sleeper meant by that. She shifted the child on her hip, and looked past me at the chart, and I saw her find the fifth mark on it and stay there.
+She had been carried by Lanterns, and did not need telling what a sleeper meant by that. She shifted the child on her hip and looked past me at the chart. I saw her find the fifth mark on it and stay there.
 
 "Is the ship going on to m04n?" she said. "The night shift was sent there."
 
@@ -64,13 +64,13 @@ She heard that out with her head a little on one side.
 
 "That's an answer," she said, and took the child aft.
 
-I went back for the five. I take no credit for it: there were two full orbits to be had and a boat on the rail, and after m02n I should have liked a reason not to, and could not find one that would stand up.
+I went back for the five. I take no credit for it: there were two full orbits to be had and a boat on the rail. After m02n I should have liked a reason not to, but could not find one that would stand up.
 
 "Lightboat-12. Recharge it."
 
 Thirty-three. Five lots. I knew the figure for that too, without working it out: a quarter of a year.
 
-The field was quicker the second time, and wider, and three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it, and gave a shield to the looking, and at the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of the three I had lost at m02n. I took the wormhole.
+The field was quicker the second time, and wider, but three of the five came easily: a single ring on a piece with a doorway in it, and then a double, slow and steady, behind a rock that I went round on the high side. The last ring I never saw. I went round twice looking for it and gave a shield to the looking. At the end of the second orbit the field was moving at a rate that I did not care to see a third time with three people in the boat. I thought of the three I had lost at m02n. I took the wormhole.
 
 "Three more aboard," the ship said. "Two signals still on m03n."
 
@@ -92,13 +92,13 @@ What I had to put against them was soon counted. Two boats, where there had been
 
 "No."
 
-So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the wormhole after. One in eight, for two people. Against that I put Lightboat-12. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It was nowhere near worth it, and for the first time in those hours I worked a thing out properly and then did as it said.
+So I made my own. I had flown four orbits of that field and had not one sight of that ring. I put a fifth, faster, at one chance in four of showing it to me, and at no better than evens of getting the boat to it and to the wormhole after. One in eight, for two people. Against that I put Lightboat-12. I had lost one boat in nine flights, and every one of the nine was on a slower field than this. It was nowhere near worth it. For the first time in those hours I worked a thing out properly and then did as it said.
 
 I got up, then, and went aft. I had not been in that room since the man at the lock. If I was going to do this I was not going to have the ship say it for me.
 
 Thirty people. The lamps were on over thirty cradles now, and the lit place had spread down both sides of the room nearly to the end. There were children in it. A boy of nine or so was sitting very upright on the edge of a cradle with his suit still on, minding a smaller one, and I knew his pulse; I had seen it on the screen. The old man sat where he always sat. 0842 was at the far end with his back against the after wall, and he looked up when I came in, as did all of them.
 
-I told them. I said that there were two signals left, and that the ship could open one more wormhole there, at the end of one orbit, and that a boat which was not at it would stay. I said that I had flown that trip once and brought back nobody, and that I had two boats, and that there were people on the next moon. I said that I was not sending it.
+I told them. I said that there were two signals left, that the ship could open one more wormhole there, at the end of one orbit, and that a boat which was not at it would stay. I said that I had flown that trip once and brought back nobody, that I had two boats, and that there were people on the next moon. I said that I was not sending it.
 
 Thirty people looked at me, or at the floor. A child asked something and was hushed.
 
@@ -106,9 +106,9 @@ Thirty people looked at me, or at the floor. A child asked something and was hus
 
 I had not asked who they were, out of cowardice. I had been told two names at m00n and let them go; I had been given a name at m01n a great many times. I did not want these. He gave me the pump house instead, and a woman who could not walk far, and I have them still.
 
-The old man nodded. He did it slowly, looking at the floor, like a man checking a sum that someone else has done and finding it correct. I had not wanted him to. 2051 was standing by the forward door with her arms folded, and when the old man nodded she looked away from him, at the wall. She had lived beside them for eleven years.
+The old man nodded. He did it slowly, looking at the floor, like a man checking a sum that someone else has done and finding it correct. I had not wanted him to. 2051 was standing by the forward door with her arms folded. When the old man nodded she looked away from him, at the wall. She had lived beside them for eleven years.
 
-0842 looked at me down the length of the room. I think he was hearing me say to thirty people, beforehand and in a level voice, the thing I had said to him at the lock when it was already done. He did not look away, and nor did I, and it was I who had somewhere to go.
+0842 looked at me down the length of the room. I think he was hearing me say to thirty people, beforehand and in a level voice, the thing I had said to him at the lock when it was already done. He did not look away, and nor did I, but it was I who had somewhere to go.
 
 "We go on," I said, when I was back in the seat.
 
@@ -116,6 +116,6 @@ The old man nodded. He did it slowly, looking at the floor, like a man checking 
 
 The manifest has them as a number and a dependant, which is how the registry enters a wife of thirty years. I did not learn any more than that, and I did not try to.
 
-I have left out one thing. Going forward through the crew deck, between the cradles, I counted. I had not meant to. I had been counting the cargo in days ever since the first shield, nineteen to the lot, and had made myself stop; and now, with the cargo put out of my head, I found that I had started counting something else. Thirty lamps lit. Six dark. Six cradles standing open at the after end of the room, with the lids up, and a woman behind me who knew of one person on m04n and could not say how many.
+I have left out one thing. Going forward through the crew deck, between the cradles, I counted. I had not meant to. I had been counting the cargo in days ever since the first shield, nineteen to the lot, and had made myself stop. Now, with the cargo put out of my head, I found that I had started counting something else. Thirty lamps lit. Six dark. Six cradles standing open at the after end of the room, with the lids up, and a woman behind me who knew of one person on m04n and could not say how many.
 
 The small girl had been put down in the cradle nearest the door. It was built for a miner. She took up about a quarter of it.

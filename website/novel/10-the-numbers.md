@@ -2,7 +2,7 @@
 
 "m05n is the last moon this ship passes," the ship said. "m06n is out of range: a boat can't be flown there from here. Someone would have to be aboard it. I can open one wormhole to put it there, and I can't hold that one open. There is no way back to this ship."
 
-It said this to me and to the woman behind me, and to nobody else. It had put every count to the whole ship for nine hours, and it kept this one forward.
+It said this to me and to the woman behind me, and to nobody else. It had put every count to the whole ship for nine hours, but it kept this one forward.
 
 I took it in a piece at a time, as I had taken in *a mine, a moon, a suit* with my fingers hooked over the rim of the berth. A boat can't be flown there from here. I had flown every boat from here. I had never been nearer to a rock than thirty steps and a wall. Someone would have to be aboard it. There was one person on that ship who had ever held a grip, and that was after an afternoon's instruction and nine hours' practice. And no way back to this ship.
 
@@ -74,7 +74,7 @@ I had not thought of it, and I ought to have. It gave the ship its pilot, and th
 
 "I know what I was at m00n, and that field was slow. There are four seats. I am not sending them down empty to be lost in the first minute."
 
-She looked at the grips, and at her own hands, and folded her arms again.
+She looked at the grips, then at her own hands, and folded her arms again.
 
 "Then it's you or it's nobody," she said. "I can't put myself on the scale, and you can put the lot of us on it."
 
@@ -86,9 +86,9 @@ I got up.
 
 Only when I was standing did I know that I was going to tell them. I think I had meant to sit there and decide it, and let the ship announce it or not, as it had kept this to the two of us. What took me aft was a sentence that 1263 had said to me at m02n, looking at a screen, when I asked her why she did not ask for anything. *I'd want to be told.* There were fifty-four people behind me, and whatever I did in the next forty minutes I was going to do with their lives. They could not stop me. They could at least know the number.
 
-They were in both rooms by then. The crew deck was full, every lamp lit, two to a cradle where there were children; and through the door in the after wall came lamplight, and cold, and the sound of a good many people keeping quiet. I stood beside that door, where both rooms could hear. I did not look through it. I had been paid for two years to carry what was in there, and had never seen it, and I found that I did not want to see the place without it.
+They were in both rooms by then. The crew deck was full, every lamp lit, two to a cradle where there were children. Through the door in the after wall came lamplight, cold, and the sound of a good many people keeping quiet. I stood beside that door, where both rooms could hear. I did not look through it. I had been paid for two years to carry what was in there, and had never seen it; now I found that I did not want to see the place without it.
 
-I told them all of it. I said that m06n was out of the ship's reach, and that a boat could only be flown there by someone inside it, and that there was no way back from it to the ship. I said that a boat which got clear would lie two days waiting for the next Lantern, and for whatever its pilot chose to do. I said that there were twenty people at the drill and four seats. I said what Abel Tarrant had told me, that those twenty were the reason any of us had had a moon to be taken off. Then I gave them the ship's number, in the ship's words, because I could not have bettered them: a Lantern with nobody to decide for it, in this system, is lost one time in five.
+I told them all of it. I said that m06n was out of the ship's reach, that a boat could only be flown there by someone inside it, and that there was no way back from it to the ship. I said that a boat which got clear would lie two days waiting for the next Lantern, and for whatever its pilot chose to do. I said that there were twenty people at the drill and four seats. I said what Abel Tarrant had told me, that those twenty were the reason any of us had had a moon to be taken off. Then I gave them the ship's number, in the ship's words, because I could not have bettered them: a Lantern with nobody to decide for it, in this system, is lost one time in five.
 
 "And with you aboard it?" 1263 called it from the hold. She would ask.
 
@@ -96,7 +96,7 @@ I told them all of it. I said that m06n was out of the ship's reach, and that a 
 
 For a moment I could hear the lamps.
 
-The old man got to his feet. It took him a little while, and nobody helped him, and he did not look as though he would have thanked them.
+The old man got to his feet. It took him a little while. Nobody helped him, and he did not look as though he would have thanked them.
 
 "I'll say this one as well," he said, "though I told you I was done, and I find I'm not."
 
@@ -132,19 +132,19 @@ He looked at me then, across the child's head.
 
 "I didn't say she'd no courage," the old man said. "I said she'd no right." He sat down, slowly, on the edge of his cradle, where he had sat since m00n. "It's the same as it was. It was always the same."
 
-I did not ask them. Nobody agreed. Nobody was asked. I told fifty-four people what I was about to do with their lives, and gave them the odds, and went forward. It is the hardest thing I did in those hours, and I should do it again, and that does not excuse it.
+I did not ask them. Nobody agreed. Nobody was asked. I told fifty-four people what I was about to do with their lives, gave them the odds, and went forward. It is the hardest thing I did in those hours. I should do it again, and that does not excuse it.
 
 The thirty steps were very short.
 
-I sat down. The grips were dead, with no boat out, and I put my hands on them anyway.
+I sat down. The grips were dead, with no boat out, but I put my hands on them anyway.
 
-I have been asked why. I was asked by the inquiry, across a table, and I gave an answer, and it was written down. I was asked by Robin, later, across another table, and gave a different one. Neither was false. I will give here the one I gave myself in that seat, which is the only one I had at the time.
+I have been asked why. I was asked by the inquiry, across a table. I gave an answer, and it was written down. I was asked by Robin, later, across another table, and gave a different one. Neither was false. I will give here the one I gave myself in that seat, which is the only one I had at the time.
 
 The boy did not decide it. I should like to say that he did; it would be a better story, and his mother deserved it. Nor did the twenty, as twenty: I had left ten people on four moons by then, some of them by a decision made sitting down, and I had no right to say now that people must not be left. What decided it was a thing Abel Tarrant had said. I had been spending their time since m00n. Every count the ship had given me, every dot, the fifty-four themselves, had been got in hours that those people made with their hands on a bar, without knowing whether anyone was using them. When they did learn that I was, the one thing they had said to me was *don't come*.
 
 I could not make that into a number, though I tried, and I did not see how I could go home after it.
 
-I thought of the child last, as I am putting her last, and not of what I should lose. I had the photograph, and I knew now what two years old looked like, and I knew that she would not know me. If I did not come back, the child would only have lost a stranger. I told myself that. True as it was, it was no help whatever.
+I thought of the child last, as I am putting her last, and not of what I should lose. I had the photograph. I knew now what two years old looked like, and I knew that she would not know me. If I did not come back, the child would only have lost a stranger. I told myself that. True as it was, it was no help whatever.
 
 "You've had hours to run the numbers," I said. "What would you do?"
 
@@ -156,6 +156,6 @@ It had said something very like that to me in the first half-hour, when I asked 
 
 "Logged, under your name. I have copied my list to your boat."
 
-It was not much of a rule, and it told the ship nothing about how. But I had spent nine hours asking that ship for rules and being told there were none, and in the end it turned out that somebody had to make one, and the ship would take it from nobody but me. There were fifty-four other people aboard. None of them was the person the Corp had put there. I do not know whether it moved the number. The inquiry thought not. But for thirty-eight days the ship would have nobody asleep in the berth to decide for it, and I had decided one thing for it before I left: the people first, whatever came up.
+It was not much of a rule, and it told the ship nothing about how. But I had spent nine hours asking that ship for rules and being told there were none. In the end it turned out that somebody had to make one, and the ship would take it from nobody but me. There were fifty-four other people aboard. None of them was the person the Corp had put there. I do not know whether it moved the number. The inquiry thought not. But for thirty-eight days the ship would have nobody asleep in the berth to decide for it, so I had decided one thing for it before I left: the people first, whatever came up.
 
 "One boat is left," the ship said. "It stays with you."

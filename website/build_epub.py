@@ -1,19 +1,26 @@
 """Build Lightboat.epub (EPUB 3, with an EPUB 2 toc.ncx) from website/novel/*.md.
 
 Usage, from the repo root: python3 -I website/build_epub.py website/novel website/public/lightboat.epub
+
+Add --kindle as a third argument for the edition sold on the Kindle Store: no cover page besides the cover image
+(Amazon shows the image itself), no version line, and a copyright page after the title page. Write that one
+outside website/public, which is served: python3 -I website/build_epub.py website/novel _meta/kindle/lightboat-kindle.epub --kindle
 """
 import html, re, sys, uuid, zipfile, datetime, pathlib
 import xml.etree.ElementTree as ET
 
 src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
+KINDLE = '--kindle' in sys.argv[3:]
 
 TITLE = 'Lightboat'
 AUTHOR = 'Anton Kulikov'
-VERSION = '1.18'   # shown on the title page and kept in the metadata; raise it when the text changes
+VERSION = '1.19'   # shown on the title page and kept in the metadata; raise it when the text changes
 COVER = next((p for p in (pathlib.Path(__file__).parent / f'epub-cover.{e}' for e in ('jpg', 'png')) if p.exists()), None)
 LANG = 'en-GB'
-BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel'))
+BOOK_ID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'lightboat-novel-kindle' if KINDLE else 'lightboat-novel'))
+COPYRIGHT = [f'Copyright © 2026 {AUTHOR}', 'All rights reserved.',
+             'This is a work of fiction. Names, characters, places and events are the product of the author\'s imagination.']
 MODIFIED = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 # Parts as laid out in the Claude Doc's Chapters tab.
@@ -34,6 +41,8 @@ p.flush { text-indent: 0; margin-top: 0.8em; }
 .title h1 { font-size: 2.4em; letter-spacing: 0.1em; margin-top: 0; }
 .title p.author { text-align: center; text-indent: 0; letter-spacing: 0.2em; margin-top: 1.5em; }
 .title p.version { text-align: center; text-indent: 0; font-size: 0.8em; letter-spacing: 0.1em; margin-top: 2em; }
+.copyright { margin-top: 40%; }
+.copyright p { text-align: center; text-indent: 0; font-size: 0.85em; margin-top: 0.8em; }
 .cover { margin: 0; padding: 0; text-align: center; }
 .cover img { max-width: 100%; max-height: 100%; }
 '''
@@ -51,11 +60,14 @@ def page(title, body):
 
 files = sorted(src.glob('[0-9][0-9]-*.md'))
 items = []   # (id, href, title, xhtml, kind, part)
-if COVER:
+if COVER and not KINDLE:
     items.append(('cover', 'cover.xhtml', 'Cover',
                   page('Cover', f'<section class="cover" epub:type="cover"><img src="{COVER.name}" alt="{TITLE}"/></section>'), 'front', None))
 items.append(('title', 'title.xhtml', TITLE,
-              page(TITLE, f'<section class="title" epub:type="titlepage"><h1>{TITLE}</h1><p class="author">{AUTHOR}</p><p class="version">Version {VERSION}</p></section>'), 'front', None))
+              page(TITLE, f'<section class="title" epub:type="titlepage"><h1>{TITLE}</h1><p class="author">{AUTHOR}</p>' + ('' if KINDLE else f'<p class="version">Version {VERSION}</p>') + '</section>'), 'front', None))
+if KINDLE:
+    items.append(('copyright', 'copyright.xhtml', 'Copyright',
+                  page('Copyright', '<section class="copyright" epub:type="copyright-page">' + ''.join(f'<p>{html.escape(l, quote=False)}</p>' for l in COPYRIGHT) + '</section>'), 'front', None))
 for f in files:
     n = int(f.name[:2])
     lines = [l for l in f.read_text().split('\n\n') if l.strip()]
@@ -103,7 +115,7 @@ if open_part:
     nav.append('</ol></li>')
 nav.append('</ol></nav>')
 nav.append('<nav epub:type="landmarks" hidden="hidden"><ol>'
-           + ('<li><a epub:type="cover" href="cover.xhtml">Cover</a></li>' if COVER else '') +
+           + ('<li><a epub:type="cover" href="cover.xhtml">Cover</a></li>' if COVER and not KINDLE else '') +
            '<li><a epub:type="titlepage" href="title.xhtml">Title</a></li>'
            '<li><a epub:type="bodymatter" href="part01.xhtml">Start</a></li></ol></nav>')
 nav_xhtml = page('Contents', '\n'.join(nav))
@@ -134,7 +146,7 @@ opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
        '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
        f'<dc:identifier id="bookid">{BOOK_ID}</dc:identifier><dc:title>{TITLE}</dc:title><dc:creator>{AUTHOR}</dc:creator>'
        f'<dc:language>{LANG}</dc:language><meta property="dcterms:modified">{MODIFIED}</meta>'
-       f'<meta property="schema:version">{VERSION}</meta>'
+       + ('' if KINDLE else f'<meta property="schema:version">{VERSION}</meta>')
        + ('<meta name="cover" content="cover-image"/>' if COVER else '') + '</metadata>'
        '<manifest>' + ''.join(manifest) + '</manifest>'
        '<spine toc="ncx">' + ''.join(spine) + '</spine></package>\n')
@@ -156,4 +168,4 @@ with zipfile.ZipFile(out, 'w') as z:
         z.write(COVER, 'OEBPS/' + COVER.name, compress_type=zipfile.ZIP_STORED)
 
 words = sum(len(re.sub('<[^>]+>', ' ', x).split()) for _, _, _, x, k, _ in items if k == 'chapter')
-print('version', VERSION + ';', 'cover', (COVER.name if COVER else 'none') + ';', out, out.stat().st_size, 'bytes;', len([i for i in items if i[4] == 'chapter']), 'chapters;', words, 'words')
+print(('kindle edition;' if KINDLE else 'version ' + VERSION + ';'), 'cover', (COVER.name if COVER else 'none') + ';', out, out.stat().st_size, 'bytes;', len([i for i in items if i[4] == 'chapter']), 'chapters;', words, 'words')

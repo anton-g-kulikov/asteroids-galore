@@ -16,7 +16,7 @@ By seats it should have been the other. Anyone can see that. If a boat was to be
 
 "Lightboat-12," I said.
 
-One orbit. I flew it as I had flown the last one at m01n, high and wide, for sight; and it went well, which is the hard part to tell. The first ring came up early, in the open, and I took it. Marit Sole, or Anselm Okoro, or Petra Vaughn, or Callum Reyes. The second lay under a housing with rails on it, and I got in and out of there with both shields. The third was far across, and I gave a shield for it and did not grudge it. Three dots in a block of twelve, before the orbit was two-thirds gone. I remember thinking that I had been right about the boat.
+One orbit. I flew it as I had flown the last one at m01n, high and wide, for sight. It went well, which is the hard part to tell. The first ring came up early, in the open, and I took it. Marit Sole, or Anselm Okoro, or Petra Vaughn, or Callum Reyes. The second lay under a housing with rails on it, and I got in and out of there with both shields. The third was far across, so I gave a shield for it and did not grudge it. Three dots in a block of twelve, before the orbit was two-thirds gone. I remember thinking that I had been right about the boat.
 
 Then there was nothing for a long way. Grey, and grey. A bright piece that I let go, because it was down a hollow. I began to look for the wormhole, and to think that three of four was a thing I could carry.
 
@@ -24,13 +24,13 @@ The fourth ring and the wormhole came up together.
 
 I knew it at once. One does not forget the arrangement. A green ring low on the left, beating single; the wormhole high on the right; and the world going slow so that I could take a good look at both. It was m01n again, the same picture, as though someone had kept it for me.
 
-I knew the answer, too. I had worked it out once already, at speed, with nothing to go by, and had been called a name for it and had lived with it for five hours, and it was right. Right, and I would have a boat, and three people in it. Left, and I should have four people in a boat that was going nowhere. There was nothing to decide. I had only to do again what I had done before.
+I knew the answer, too. I had worked it out once already, at speed, with nothing to go by. I had been called a name for it and had lived with it for five hours, and it was right. Right, and I would have a boat, and three people in it. Left, and I should have four people in a boat that was going nowhere. There was nothing to decide. I had only to do again what I had done before.
 
 But this time I had four names in front of me, and I would not choose. I thought that I could have both: go left, take the fourth, and come round hard for the wormhole with nobody left behind. I had worked out at m01n that it could not be done. But I was flying well, and this time I believed that it could.
 
 The record has it at eight-tenths of a second. I closed the left grip and the nose came round toward the green, and I felt the boat begin to slide. If I went on, I should never get back up. I let the green ring go and closed the right grip, hard, and held it. I have heard it described, by a man reading from a page in a warm room, as the pilot hesitating between a ring and the wormhole. I did not hesitate. I went for both.
 
-Eight-tenths of a second is not long. In open space, at m00n, I could have had it back. At m04n the lines ran down to the left, that way, toward the hollow where the green ring was; and a boat that has once begun to slide goes on sliding while you ask it not to. I had the right grip against the stop. The nose came back. The wormhole grew, and came on, and I saw the dark inside it that was not the same as the dark outside, and it went by on the right of the screen at about the width of the boat.
+Eight-tenths of a second is not long. In open space, at m00n, I could have had it back. At m04n the lines ran down to the left, that way, toward the hollow where the green ring was; and a boat that has once begun to slide goes on sliding while you ask it not to. I had the right grip against the stop. The nose came back. The wormhole grew and came on. I saw the dark inside it that was not the same as the dark outside, and it went by on the right of the screen at about the width of the boat.
 
 The green ring had gone off the foot of the screen some time before.
 
@@ -38,7 +38,7 @@ There was no noise. I have said so of Lightboat-8, and I say it again because it
 
 Then the grips went slack in my hands.
 
-I had not known that they could. They had gone live under my fingers at m00n and I had never once felt them otherwise with a boat out. They simply stopped being connected to anything. On the screen Lightboat-12 held the line I had last given it, and a rock came toward it, and it slid a little, of its own accord, and went by.
+I had not known that they could. They had gone live under my fingers at m00n and I had never once felt them otherwise with a boat out. They simply stopped being connected to anything. On the screen Lightboat-12 held the line I had last given it. A rock came toward it, and it slid a little, of its own accord, and went by.
 
 The screen showed the rail, and one boat on it.
 
@@ -58,7 +58,7 @@ I sat and looked at the list, still on the small screen over the place where the
 
 "I can't tell you, Captain. Their suits carry no numbers. I have four names and I had four signals, and nothing that joins one to the other."
 
-I had not thought of it. I had ordered names written down, and been pleased with myself, and stood in the crew deck and listened to a roll. A number is sewn on a suit, and a suit sends it. A name is only said. The ship could tell me that three hearts were beating in that boat and one on a piece of m04n, and it could not tell me whose.
+I had not thought of it. I had ordered names written down, been pleased with myself, and stood in the crew deck and listened to a roll. A number is sewn on a suit, and a suit sends it. A name is only said. The ship could tell me that three hearts were beating in that boat and one on a piece of m04n, but it could not tell me whose.
 
 "How shall I enter them?" it said.
 
@@ -72,9 +72,9 @@ It had never asked me that before. The registry had always known how.
 
 "Entered."
 
-It is so in my copy. Four names, bracketed, and against them a three and a one, and a line that no other entry in the manifest has, with the hour. I have been written to about it, more than once, by people who wanted to know which. I have had to answer that I do not know, and that the ship did not, and that the only people who ever knew were the four themselves.
+It is so in my copy. Four names, bracketed, and against them a three and a one, and a line that no other entry in the manifest has, with the hour. I have been written to about it, more than once, by people who wanted to know which. I have had to answer that I do not know, that the ship did not, and that the only people who ever knew were the four themselves.
 
-I did not hear him come. I doubt I should have heard much just then. I knew that someone was standing behind the seat, and supposed it was 1263, because she was the one who came; and then he spoke.
+I did not hear him come. I doubt I should have heard much just then. I knew that someone was standing behind the seat, and supposed it was 1263, because she was the one who came; then he spoke.
 
 "The lock didn't open."
 
@@ -104,7 +104,7 @@ He had been at the lock, and did not need it explained; I daresay the whole of t
 
 "No. Don't be."
 
-"His name..." He said it. I had not heard it from him since m01n, and he said it now quite quietly, to the screen, where the list was, and asked for nothing. But the ship had heard a name, and it had its orders.
+"His name..." He said it. I had not heard it from him since m01n. He said it now quite quietly, to the screen, where the list was, and asked for nothing. But the ship had heard a name, and it had its orders.
 
 "m01n is a registry mine," it said. "I have him by his number."
 

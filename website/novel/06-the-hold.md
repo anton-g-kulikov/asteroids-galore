@@ -2,7 +2,7 @@
 
 "That is every crewed moon in the registry," the ship said.
 
-I had been waiting for that sentence since m02n. For five hours I had been handed one moon after another, each as it came into range, each with its figure, and I had told myself that four would be the end of it. Every crewed moon: four of them, called and answered. I let my hands come off the grips and lie on my knees, and I remember the plain animal comfort of it, like getting a boot off.
+I had been waiting for that sentence since m02n. For five hours I had been handed one moon after another, each as it came into range, each with its figure, and I had told myself that four would be the end of it. Every crewed moon: four of them, called and answered. I let my hands come off the grips and lie on my knees. I remember the plain animal comfort of it, like getting a boot off.
 
 "The next Lantern on this highway passes here in two days."
 
@@ -42,7 +42,7 @@ Five hours I had wanted a rule. I had asked for one at m00n and been read the en
 
 "m04n comes into range in a little over half an hour."
 
-Half an hour was longer than I had ever sat in that seat with nothing to fly, and I did not get the use of it. The crew deck had heard the ship. Thirty people had been told that there was a moon ahead with no room for it and a ship two days behind, and they did not wait for the pilot. It came up the plating as noise first, and then as words. I got up and went aft as far as the door, and stood in it, and for some time nobody looked round.
+Half an hour was longer than I had ever sat in that seat with nothing to fly, but I did not get the use of it. The crew deck had heard the ship. Thirty people had been told that there was a moon ahead with no room for it and a ship two days behind, and they did not wait for the pilot. It came up the plating as noise first, and then as words. I got up, went aft as far as the door, and stood in it. For some time nobody looked round.
 
 A young man was on his feet between the cradles. One of the two I had brought off m00n in Lightboat-4, he was shaking as I had shaken.
 
@@ -76,7 +76,7 @@ Nobody had an answer for him. 1263 had got up while the ship was speaking and go
 
 There was a tab for me too. It sits in a clip inside the lid of the berth, to be taken before the pilot tries to stand; they showed it to us in the one afternoon the training gave to waking. I had looked at the photograph and at nothing else. It was in the lid still, five hours on.
 
-It went on. I could not tell you how the thirty divided, and I do not think they could have told me. The Town had children down the chain, and wanted the ship to go on; the crews from the first three moons had nobody there, and had been on a rock, and wanted Earth. The old man sat on the edge of his cradle and let them shout; having made up his mind, he was waiting for the noise to be over.
+It went on. I could not tell you how the thirty divided, and I do not think they could have told me. The Town had children down the chain and wanted the ship to go on; the crews from the first three moons had nobody there, had been on a rock, and wanted Earth. The old man sat on the edge of his cradle and let them shout; having made up his mind, he was waiting for the noise to be over.
 
 Somebody asked 0842 what he said, by his number, as a man who had lost more than most.
 
@@ -84,7 +84,7 @@ Somebody asked 0842 what he said, by his number, as a man who had lost more than
 
 They all turned round.
 
-I had nothing for them. I had not decided, and I was not going to pretend to thirty people that I had. I said that I had half an hour, and that I had come to hear it, and that I would hear the rest from anyone who cared to come forward. Then I went back to the seat, and heard it begin again behind me before I got there.
+I had nothing for them. I had not decided, and I was not going to pretend to thirty people that I had. I said that I had half an hour, that I had come to hear it, and that I would hear the rest from anyone who cared to come forward. Then I went back to the seat, and heard it begin again behind me before I got there.
 
 I heard them on the plating almost as soon as I had sat down. Two of them, this time. The old man came first, walking carefully, with one hand on the wall; it was the only time he came forward of the crew deck, and I think the thirty steps cost him something. 2051 was a pace behind him. She had left the child. Further back, in the doorway itself, not coming in, stood 0842.
 
@@ -106,7 +106,7 @@ He stopped. Then, because he was an honest man:
 
 It would. I could not find one word in it that I had not already said to myself, most of them before the lid was fully open; and he was correct about the tools.
 
-I had done it in figures as well, while he got his breath. Thirty aboard, and those were as good as home. Sixteen ahead. I had brought off five in every six so far, which made thirteen of the sixteen; and I had lost one boat in nine flights, and the fields were faster at every moon. Behind us a ship with three boats and room for everyone. In the hold thirty-three lots, which was twenty months and more of two people's lives, and on top of that a rule. Every term that I could put a figure to said home. There was one that I could not: whether the sixteen could last two days.
+I had done it in figures as well, while he got his breath. Thirty aboard, and those were as good as home. Sixteen ahead. I had brought off five in every six so far, which made thirteen of the sixteen; but I had lost one boat in nine flights, and the fields were faster at every moon. Behind us a ship with three boats and room for everyone. In the hold thirty-three lots, which was twenty months and more of two people's lives, and on top of that a rule. Every term that I could put a figure to said home. There was one that I could not: whether the sixteen could last two days.
 
 "It said it can't tell her what that pilot will decide," 2051 said. She did not raise her voice. "I heard that too, and you left it out."
 
@@ -126,11 +126,11 @@ The old man opened his mouth and shut it again.
 
 "Is 1263 awake?" I said. "Ask her if she'll come forward."
 
-She came. That made four of them, in a space meant for one, and she did not look at the others; she looked at the screen first, and the lines on it, and then at me.
+She came. That made four of them, in a space meant for one. She did not look at the others; she looked at the screen first, and the lines on it, and then at me.
 
 "Before you ask me whatever it is," she said. "There's six cradles free back there, and sixteen suits ahead. Why is it the whole hold or nothing? Fetch six, keep the load, and have a look at the place while you're about it."
 
-She had put it to me, and the ship answered.
+She had put it to me, but the ship answered.
 
 "The hold carries the ore in vacuum. For people the cargo must be put out, and the hold shut, filled and warmed. Begun now, that is done when the first boat comes back. Begun after the first flight, it is not done while m04n is in range."
 
@@ -166,9 +166,9 @@ I put that with my other figures. It was the first of them in which the thirty a
 
 He was right. Figures with a hole in them are still figures, and mine said home. I knew how to go by them; it was what I was good at, and I had done it an hour before, at the Town.
 
-I did not decide it for the sixteen. I had never seen them; they were only a figure to me, and I had just left two people behind at the last moon. What I could not do was the other thing. I could not hand it on. I had spent five hours learning what it was to be handed this, and I knew precisely the kind of person who would be handed it next, and I could not sit at ease in that seat and tell myself that they would manage. I did not think they would be worse than I was. I thought they would be the same.
+I did not decide it for the sixteen. I had never seen them; they were only a figure to me, and I had just left two people behind at the last moon. What I could not do was the other thing. I could not hand it on. I had spent five hours learning what it was to be handed this, and I knew precisely the kind of person who would be handed it next. I could not sit at ease in that seat and tell myself that they would manage. I did not think they would be worse than I was. I thought they would be the same.
 
-There was the other half of it, and I looked at that too, because he had made me. The cargo was two years, and not my two years only. Robin had worked that out before I had, at our own table, and had put a name to what it would cost; and we had tossed a coin for who should pay which part. We had not tossed for this. I was about to spend the whole of what Robin had waited for, thirty-eight days from the door, without a word to her, on the judgment of a woman five hours out of the box. I have said that I was never sure which of us won that toss. I knew then that I had lost it.
+There was the other half of it, and I looked at that too, because he had made me. The cargo was two years, and not my two years only. Robin had worked that out before I had, at our own table, and had put a name to what it would cost; then we had tossed a coin for who should pay which part. We had not tossed for this. I was about to spend the whole of what Robin had waited for, thirty-eight days from the door, without a word to her, on the judgment of a woman five hours out of the box. I have said that I was never sure which of us won that toss. I knew then that I had lost it.
 
 "Open the hold," I said.
 
@@ -178,17 +178,17 @@ The old man had been leaning on the edge of the small screen all this time. He s
 
 "No."
 
-"No." He stood a moment longer. I thought he would say something more, and I should not have blamed him. He turned round, with his hand on the wall again, and went aft, and 0842 moved out of the doorway to let him by.
+"No." He stood a moment longer. I thought he would say something more, and I should not have blamed him. He turned round, with his hand on the wall again, and went aft. 0842 moved out of the doorway to let him by.
 
 2051 stayed where she was, with her eyes on the fifth mark of the chart. I should have thought the less of her if she had thanked me.
 
-I have been told since that it was the best thing I did. It is the part people ask for. After the inquiry the story got about, and for some years there were more people at the examination than there were desks, and a good many of them had come to be woken and to open a hold. Some came to see me first. I told them what I am putting down here: that the figures said home, and the figures were right. People came off those moons afterwards who would not otherwise have come off them, and I am glad of every one. It does not change the figures. I staked what was not mine on a thing I could not know, and however it came out, that would not make the bet right. If I had it to do again, with what I knew in that seat and no more, I ought to go home. I told them to go for the pay. Someone who goes for the pay will look at the figures.
+I have been told since that it was the best thing I did. It is the part people ask for. After the inquiry the story got about. For some years there were more people at the examination than there were desks, and a good many of them had come to be woken and to open a hold. Some came to see me first. I told them what I am putting down here: that the figures said home, and the figures were right. People came off those moons afterwards who would not otherwise have come off them, and I am glad of every one. It does not change the figures. I staked what was not mine on a thing I could not know, and however it came out, that would not make the bet right. If I had it to do again, with what I knew in that seat and no more, I ought to go home. I told them to go for the pay. Someone who goes for the pay will look at the figures.
 
 They did not believe me. I should not have, either.
 
 I had never seen into the hold, and I did not see into it then. What the ship gave me, on the small screen, was the view astern. I suppose it judged that I was entitled.
 
-It came out slowly at first and then all together, and it was light. I had been told as much at a numbered desk, that the ore holds light, and I had watched it run in threads through the hulls of three boats; but I had been carrying it behind a wall, asleep, by the ton, as a figure on a form, and I had not pictured what a ton of it would look like let go. It spread out behind us in a long bright scatter, widening, each piece turning, and the ship drew away from it steadily, as it draws away from everything. Twenty-nine lots. I turned it into days one last time, since there would not be another occasion for it, and then I watched until the ship took the picture away.
+It came out slowly at first and then all together, and it was light. I had been told as much at a numbered desk, that the ore holds light, and I had watched it run in threads through the hulls of three boats; but I had been carrying it behind a wall, asleep, by the ton, as a figure on a form, and I had not pictured what a ton of it would look like let go. It spread out behind us in a long bright scatter, widening, each piece turning, and the ship drew away from it steadily, as it draws away from everything. Twenty-nine lots. I turned it into days one last time, since there would not be another occasion for it. Then I watched until the ship took the picture away.
 
 It was the most beautiful thing I saw in all those hours. I am sorry to have to say so.
 

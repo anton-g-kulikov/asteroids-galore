@@ -4,11 +4,11 @@ He answered his own question before I could.
 
 "Pieces," he said, not to me, in a voice for use across a shop floor. "All of you out on the pieces. You'll have heard that. There's a boat, and it's four seats, and there's eight of you. Nobody calls it. You hear me? Not one of you says where you are. Not one of you says who. She takes who she comes to, and that's the end of it."
 
-Nobody answered. I listened. There were eight people out among that light with radios in their helmets, who had been an hour on pieces of a broken works, carried apart round that field and watching the ground go down a funnel, and a boat had come; and I heard breathing, on that channel, and once a click as though somebody had opened a mouth and shut it. That was all. Of everything that was done in those hours, it is what I think about most.
+Nobody answered. I listened. There were eight people out among that light with radios in their helmets, who had been an hour on pieces of a broken works, carried apart round that field and watching the ground go down a funnel, and a boat had come. I heard breathing, on that channel, and once a click as though somebody had opened a mouth and shut it. That was all. Of everything that was done in those hours, it is what I think about most.
 
 I went into the ring.
 
-I had filled sixty dots by then: fifty-four people who were on the ship, and six who were not. A little hollow circle on a hull, and then not hollow. This was a blow. Something came aboard behind me with a weight that set the boat down by the tail and swung it, and I had to catch it with both grips; and then there was breathing, very loud, and a voice saying *oh*, over and over, quite quietly, about two feet from the back of my head.
+I had filled sixty dots by then: fifty-four people who were on the ship, and six who were not. A little hollow circle on a hull, and then not hollow. This was a blow. Something came aboard behind me with a weight that set the boat down by the tail and swung it, and I had to catch it with both grips; then there was breathing, very loud, and a voice saying *oh*, over and over, quite quietly, about two feet from the back of my head.
 
 I could not turn round. There is no turning round in that place, in a helmet, with the field coming on.
 
@@ -22,7 +22,7 @@ I could not turn round. There is no turning round in that place, in a helmet, wi
 
 "Only me."
 
-I found her on the little screen, with my eyes, between two rocks: Mirela Stanek, twelfth of twenty. It was not the name I had been listening for. I had filled a seat with a living woman, at m06n, where nothing said that I should fill any, and for a moment I was sorry. I had not known that I could be. I had answered his question after all, and not as I should have liked.
+I found her on the little screen, with my eyes, between two rocks: Mirela Stanek, twelfth of twenty. It was not the name I had been listening for. I had filled a seat with a living woman, at m06n, where nothing said that I should fill any, yet for a moment I was sorry. I had not known that I could be. I had answered his question after all, and not as I should have liked.
 
 Then I flew, because there was nothing else that would bear thinking of.
 
@@ -56,7 +56,7 @@ Nothing.
 
 He would answer to it, she had said. He would not to Pell.
 
-I flew the boat. I flew it round a lit piece and across the pull and through a gap, and for what must have been several seconds I only flew, because I did not trust what I should say. I have been told since, by people who love the story, that it was meant. I was there. It was the next ring, and it was in front of me.
+I flew the boat. I flew it round a lit piece and across the pull and through a gap. For what must have been several seconds I only flew, because I did not trust what I should say. I have been told since, by people who love the story, that it was meant. I was there. It was the next ring, and it was in front of me.
 
 "Jonah Pell," I said.
 
@@ -66,11 +66,11 @@ I flew the boat. I flew it round a lit piece and across the pull and through a g
 
 There was a noise behind me that I am not going to describe. Mirela Stanek said something to him. I think she had hold of him.
 
-There were two after that, close together, and the world slowed for them: one high and near, on a lit piece in the open; one a long way down the funnel, small, green against the dark thing itself, where I did not think a boat could go and come back. I had all the time I wanted to look at them, and a list at my elbow, and I knew nothing about either. A ring is a ring. I took the near one, and did not try for both.
+There were two after that, close together, and the world slowed for them: one high and near, on a lit piece in the open; one a long way down the funnel, small, green against the dark thing itself, where I did not think a boat could go and come back. I had all the time I wanted to look at them, and a list at my elbow, yet I knew nothing about either. A ring is a ring. I took the near one, and did not try for both.
 
 "Name?"
 
-"Adaeze Cole." She was crying, and it did not stop her speaking clearly. "Who's down there still? Who've you got?"
+"Adaeze Cole." She was crying, but it did not stop her speaking clearly. "Who's down there still? Who've you got?"
 
 "Me, and Jonah off Halloran's shift," said Mirela Stanek.
 
@@ -90,7 +90,7 @@ Three aboard, twice round, and the world slow. I had one shield. I could feel, w
 
 "There's twelve of them on the bar. I can count as well as you." Then he spoke to the back of my helmet. "You've got me. That's what she sent you for, isn't it? So you've done it. Go."
 
-I have told this to the inquiry, and I will tell it the same way here. I do not know why I went round the third time. I can give the reasons, and they are all true. There was a seat, and a seat was a person; I had gone by a dozen and more at m05n with a full boat and knew what an empty one was worth. A fifth person in that boat also brought the air down from three days to two and a half, with a ship two days off, and I had that figure with the rest. Of the three behind me one had said that there was a seat, and one was crying, and the one I had been asked to find had told me to go. He was right about the bar. Halloran had told me so before I saw a ring: every time I went round, it was heavier there.
+I have told this to the inquiry, and I will tell it the same way here. I do not know why I went round the third time. I can give the reasons, and they are all true. There was a seat, and a seat was a person; I had gone by a dozen and more at m05n with a full boat and knew what an empty one was worth. A fifth person in that boat also brought the air down from three days to two and a half, with a ship two days off, and I had that figure with the rest. Of the three behind me one had said that there was a seat, one was crying, and the one I had been asked to find had told me to go. He was right about the bar. Halloran had told me so before I saw a ring: every time I went round, it was heavier there.
 
 And I had him. If I turned for home then, with the one name aboard that I had been given at the lock and a seat empty, Halloran had his answer.
 
@@ -100,7 +100,7 @@ I went round. I cannot tell you whether it was for the seat, or so as not to be 
 
 "That's on their backs," Jonah said. "Not yours."
 
-Of the third orbit I remember less than I should. I remember that I stopped going round things and began going between them. I remember the helmet ringing, and the last shield going, and a long time, perhaps as much as a minute, with nothing on the nose at all and the three of them behind me not making a sound. I remember a bright piece, dead ahead, and going into it as square as I have ever done anything, and one shield coming back like a lamp being lit. I remember the count. I could hear it all the time now under everything, twelve people on a word, and it was slower than it had been.
+Of the third orbit I remember less than I should. I remember that I stopped going round things and began going between them. I remember the helmet ringing, the last shield going, and a long time, perhaps as much as a minute, with nothing on the nose at all and the three of them behind me not making a sound. I remember a bright piece, dead ahead, and going into it as square as I have ever done anything, and one shield coming back like a lamp being lit. I remember the count. I could hear it all the time now under everything, twelve people on a word, and it was slower than it had been.
 
 There was a ring. It was on the left, and I went left of a rock to miss the rock, and it was there. I did not choose it. I had not seen another in half an orbit. The boat went down by the tail for the fourth time.
 
@@ -114,11 +114,11 @@ There was a ring. It was on the left, and I went left of a rock to miss the rock
 
 "Stanek. Pell. Cole. Wren."
 
-I heard him say them, not to me but to the people on the bars, one at a time, between the counts, and after each there was a sort of sound from them, short, on the breath; and then they took up the count again.
+I heard him say them, not to me but to the people on the bars, one at a time, between the counts, and after each there was a sort of sound from them, short, on the breath; then they took up the count again.
 
-Four were still out on the pieces. There would be no fourth orbit, and on the way out of the third I went by all of them. They came up one after another, green, beating single, and I had no seat, and the boat does not take what it has no seat for. I went by as close as I could this time. I did not go wide. The order had been that nobody should call the boat, and the boat was full and leaving, and still not one of them said a word to it.
+Four were still out on the pieces. There would be no fourth orbit, and on the way out of the third I went by all of them. They came up one after another, green, beating single, but I had no seat, and the boat does not take what it has no seat for. I went by as close as I could this time. I did not go wide. The order had been that nobody should call the boat. The boat was full and leaving, and still not one of them said a word to it.
 
-I said theirs. I had the list. I could not tell which ring was whose, and so at each one I read out all the names that had no mark, the four from the pieces and the twelve on the bars, sixteen of them, as fast as I could say them and fly. I do not know that it was any use to anybody. It seemed to me that if I could not take them I could at least show that the thing was written down.
+I said theirs. I had the list. I could not tell which ring was whose, so at each one I read out all the names that had no mark, the four from the pieces and the twelve on the bars, sixteen of them, as fast as I could say them and fly. I do not know that it was any use to anybody. It seemed to me that if I could not take them I could at least show that the thing was written down.
 
 The lit piece came round the third time.
 

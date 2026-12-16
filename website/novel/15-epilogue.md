@@ -12,7 +12,7 @@ I do not mind that. Robin thought at first that I did, and used to get to the ma
 
 Some have never stopped.
 
-2051 writes every year. It is nearly the same card each time, and under her name there is a line in another hand. He has a number now. He put it on the card the year he was given it, and then crossed it through and wrote *Jonah*.
+2051 writes every year. It is nearly the same card each time. Under her name there is a line in another hand. He has a number now. He put it on the card the year he was given it, then crossed it through and wrote *Jonah*.
 
 0842 sent a card for two years with his number on it and nothing else. The third year there was a name beside the number, and it was not his own. It is the name I said I would not put down here. I still have not. He has, and has every year since.
 
@@ -30,7 +30,7 @@ I send one card myself. It goes that week to the other pilot, by way of the Corp
 
 There are letters too, which are a different thing. Somebody's sister wrote to ask which three. A man wrote who had grown up beside a pump house. I answer all of those, with what I have, which is never what they want.
 
-One letter comes every year. It is from the wife of one of the four who were out on the pieces at m06n when the boat was full, and it asks the same thing each time, in nearly the same words: whether I knew whose ring it was that I went to on the second orbit. She has read the report, and as she reads it Jonah Pell's mother stood at the lock and asked for him by name. What she gave me at the lock was a message; the asking was earlier. The rest she has right: he was the second aboard, out of eight, and her husband was one of those I went by at the end with no seat. I write back each year that I could not tell one ring from another, and that the boat took whom it came to. That is true. I have no means of proving it to her; and I know what I hoped.
+One letter comes every year. It is from the wife of one of the four who were out on the pieces at m06n when the boat was full, and it asks the same thing each time, in nearly the same words: whether I knew whose ring it was that I went to on the second orbit. She has read the report; as she reads it Jonah Pell's mother stood at the lock and asked for him by name. What she gave me at the lock was a message; the asking was earlier. The rest she has right: he was the second aboard, out of eight, and her husband was one of those I went by at the end with no seat. I write back each year that I could not tell one ring from another, and that the boat took whom it came to. That is true. I have no means of proving it to her; and I know what I hoped.
 
 The cards are from the fifty-eight. I keep them in a box. The manifest I keep on the table, and that is for the other thirty-two, who do not write.
 

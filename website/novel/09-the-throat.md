@@ -16,9 +16,9 @@ I went past them. There was nothing else to be done; the boat takes a suit aboar
 
 *Whom to pick up when there are more people than seats.* The ship had said that to me at m00n, in the first half-hour, as one of the things it could not decide. It had never come up until m05n, and then I found that there was nothing to decide after all. I took the first four I reached. That was the whole of my judgment in the matter.
 
-I tried to swallow, and my tongue stuck to the roof of my mouth. I had drunk a cup of hot water at m00n, and nothing since.
+I tried to swallow, but my tongue stuck to the roof of my mouth. I had drunk a cup of hot water at m00n, and nothing since.
 
-I went aft. Forty-two people were in the ship by then and the crew deck could not hold them; the door in the after wall stood open, and there was lamplight beyond it, and cold coming through. 0842 was at the lock, and so was Ines Morrow, one on each side of it, and I understood that there were now two of them counting the boats in.
+I went aft. Forty-two people were in the ship by then and the crew deck could not hold them; the door in the after wall stood open, with lamplight beyond it and cold coming through. 0842 was at the lock, and so was Ines Morrow, one on each side of it. I understood that there were now two of them counting the boats in.
 
 Four came through. Bare grey chests; no yellow. Three were of an age with the people from m04n, and went past me to the lit end of the room, where somebody called out a name. The fourth was a man of fifty or more, heavy and slow, with a seamed face and very pale eyes, and on his suit was a square of cleaner cloth where four figures had been.
 
@@ -80,7 +80,7 @@ Then the words that I could by now have said along with it.
 
 Lightboat-4 was on its rail, alone. I looked at it for a good while.
 
-I had sat in that seat and heard those words three times before. Once I had gone and brought back an empty boat. Once I had stayed, and left two. Once I had gone, an hour ago, and I have told what came of it. If there was any teaching to be had from the three together I did not know what it was, and now it was the last boat. A boat that missed the wormhole this time would not leave me one fewer. It would leave me a rail with nothing on it, and a ship going home, and a crew at a drill with their hands on a bar until the boats stopped coming.
+I had sat in that seat and heard those words three times before. Once I had gone and brought back an empty boat. Once I had stayed, and left two. Once I had gone, an hour ago, and I have told what came of it. If there was any teaching to be had from the three together I did not know what it was, and now it was the last boat. A boat that missed the wormhole this time would not leave me one fewer. It would leave me a rail with nothing on it, a ship going home, and a crew at a drill with their hands on a bar until the boats stopped coming.
 
 Against that there were four seats. Not ten: four. The most I could bring out of m05n on one orbit was four of the ten, whatever I did.
 
@@ -94,13 +94,13 @@ I could not do it, and this time the names were not the reason; what Abel Tarran
 
 "I don't want it removed. I want it somewhere I can't see it while I fly."
 
-The small screen showed the one boat, and the chart under it, and nothing else.
+The small screen showed the one boat, the chart under it, and nothing else.
 
 "Lightboat-4," I said.
 
 I will not make much of that flight, though it was the best flying I did. I was afraid that two green rings would come up together when I had one seat left, and that I should have to choose. They came up one at a time. I took the first four, and the block filled. I went on round with ten minutes of the orbit still to fly and nothing to do in them but stay alive and go past people, and I went past six.
 
-The last of the six went by early, on a long grey piece with rails, and after it there was a clear run of rock and bright stuff and bent lines, and then the wormhole by itself in the middle of the screen. There was nothing to choose.
+The last of the six went by early, on a long grey piece with rails. After it there was a clear run of rock and bright stuff and bent lines, and then the wormhole by itself in the middle of the screen. There was nothing to choose.
 
 I put the boat into it with both hands.
 
@@ -110,11 +110,11 @@ I put the boat into it with both hands.
 
 "Six left on m05n. Logged."
 
-It gave me all three, one after the other, and then it put the list back without being asked. The list had grown: there were thirty-four names on it now, in two blocks, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
+It gave me all three, one after the other, then put the list back without being asked. The list had grown: there were thirty-four names on it now, in two blocks, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
 
-I worked it out. I could not have stopped myself; it was the simplest problem I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, and there would have been no third trip to fly, and nobody left behind. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
+I worked it out. I could not have stopped myself; it was the simplest problem I was ever set. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, with no third trip to fly and nobody left behind. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
 
-Fifty-four aboard. I put that against it, as I was to put it against a good deal, and it did not cancel anything.
+Fifty-four aboard. I put that against it, as I was to put it against a good deal, but it did not cancel anything.
 
 On the chart the ship's mark had drawn level with the sixth bead and was beginning to leave it behind. There was one more, at the end of the wire.
 
