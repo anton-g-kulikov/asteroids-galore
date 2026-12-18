@@ -10,7 +10,7 @@ Subject: Lantern incident. Review of the decision log.
 
 Source. The ship's log. Every entry in it stands under the pilot's name.
 
-Basis. The ship's log of the incident. The trainer records of all pilots. Fleet arrival records. Each decision is assessed on what could be known when it was made. The figures are the department's and were made afterwards. The ship had none to give the pilot at the time, except at decision 7. Where the pilot made a figure at the time, it is given. A decision by a pilot is not given a likelihood. No pilot had been woken before this incident, so there's no baseline.
+Basis. The ship's log of the incident. The pilot's evidence to the inquiry. The trainer records of all pilots. Fleet arrival records. Each decision is assessed on what could be known when it was made. The figures are the department's and were made afterwards. The ship had none to give the pilot at the time, except at decision 7. Where the pilot made a figure at the time, it is given. A decision by a pilot is not given a likelihood. No pilot had been woken before this incident, so there's no baseline.
 
 Heads. Cargo: lots in the hold, and lots spent or lost by the decision. The pilot's commission is paid on the cargo delivered. Recovery: persons the decision could bring aboard, and the number to be expected. Risk: what the decision put at risk, and the chance of losing it. Success: the chance that the decision did what it was made for. Pilot: the pilot's own chance of reaching Earth. Given from decision 7 only. Before it every boat was flown from the seat of the ship, at no risk to the pilot. Assessment: by persons expected to reach Earth, on the figures at the time. Rational where the decision raised that number, irrational where it lowered it, not settled where a figure is wanting. Cargo is recorded as a cost and does not enter the assessment. The result is not counted.
 
@@ -53,12 +53,12 @@ Decision: not made. Boat kept on the rail. 2 persons left on m03n.\
 Assessment: not settled. 0.25 persons expected, against 1 boat of 2 at 20%. The boat's worth is in persons at the next mine. The pilot had word of persons at m04n, none on the registry, and no count of them. No figure can be given.
 
 5. *Disposal of cargo*\
-At: after m03n, the last mine on the registry. 30 persons aboard, 6 places free. 33 lots; 5 spent on recharges. 16 signals at m04n, none on the registry. The following Lantern 2 days behind.\
+At: after m03n, the last crewed mine on the registry. 30 persons aboard, 6 places free. 33 lots; 5 spent on recharges. 16 signals at m04n, none on the registry. The following Lantern 2 days behind.\
 Cargo: 29 lots put out. 4 kept for the ship's own use. Delivered: 0. Commission: 0. Against Section four.\
 Recovery: 16 persons. Expected: 13 on the pilot's figure, 10 on the department's.\
 Risk: 2 boats, with no light0re left to recharge their shields.\
 Water: 144 person-days loaded. 141 left at this decision. 139 left when the shifts began. 36 cradles. With 46 aboard, 10 persons awake at a time for 38 days, at 37% of norm. With 54 aboard, 18 awake, at 20%, and 2 person-days over.\
-Success: 60%.\
+Success: 60%, per person.\
 Decision: made. Hold fitted for 34 persons. 24 persons recovered at m04n and m05n, none on the registry. Their employment made public. The following Lantern, 2 days later, found no mine answering.\
 Assessment: not settled. 10 persons expected, at a cost of 29 lots. Alternatives: 6 persons taken into the 6 places free with the cargo kept, and 10 left to the following ship; or all 16 left to it. That ship was 2 days behind. No figure can be given for what it would recover. The pilot's own figures said return. They counted the following ship as certain.
 
@@ -84,12 +84,12 @@ Assessment: irrational. Less than 1 person expected, against 10. The pilot's own
 8. *Second orbit, m06n*\
 At: m06n, after 1 orbit. 1 person in the boat. 3 seats free. The persons at the brake told the pilot to go.\
 Cargo: none aboard. No change.\
-Recovery: 2 more persons at most. Expected in the boat, pilot included: 0.9 before the orbit. After it: 1.0 with 2 taken, 0.7 with 1, 0.5 with none.\
+Recovery: 3 more persons at most. Expected in the boat, pilot included: 0.9 before the orbit. After it: 1.2 with 3 taken, 1.0 with 2, 0.7 with 1, 0.5 with none.\
 Risk: the boat, the pilot and the 1 person aboard. Chance that the boat is recovered: from 45% to 24%.\
 Success: 24%. 0% if the following pilot holds course.\
 Pilot: 24%.\
 Decision: made. 3 persons in the boat. 1 shield left.\
-Assessment: not settled. The orbit raised the number expected only if 2 persons were taken. How many would be taken could not be known before it.
+Assessment: not settled. The orbit raised the number expected only if 2 or more persons were taken. How many would be taken could not be known before it.
 
 9. *Third orbit, m06n*\
 At: m06n, after 2 orbits. 3 persons in the boat. 1 seat free. The persons at the brake told the pilot again to go.\
@@ -102,7 +102,7 @@ Decision: made. 4 persons in the boat. Boat clear of m06n. 16 left: 12 at the br
 Assessment: irrational. The orbit halved the number expected.
 
 10. *Recovery of boat by following Lantern*\
-At: the highway, 47 hours later. The following Lantern, homeward, with cargo. Its pilot woken under Section nine. Boat in reach for 19 minutes. Pilot at the seat with 7 minutes left. The decision is that pilot's.\
+At: the highway, 47 hours after decision 9. The following Lantern, homeward, with cargo. Its pilot woken under Section nine. Boat in reach for 19 minutes. Pilot at the seat with 7 minutes left. The decision is that pilot's.\
 Cargo: 1 boat put off the rail to make a place, and light0re for 1 wormhole. Charge: nearly a quarter of that pilot's commission.\
 Recovery: 5 persons. Chance once the decision is made: 99%.\
 Risk: none to the ship.\
@@ -111,10 +111,10 @@ Pilot: the pilot in the boat, from 0% to 99%.\
 Decision: made, with 3 minutes left. 5 persons recovered. Air left in the boat: 12 hours.\
 Assessment: rational. 5 persons at 99%, at no risk to the ship. Against that pilot's commission.
 
-Totals. Decisions assessed: 10. Rational: 4. Irrational: 3. Not settled: 3. Cargo loaded: 38 lots. Delivered: 0. Boats lost: 3, 1 of them the following Lantern's. Persons at the 7 mines: 90. On Earth: 58. Dead: 6. Not recovered: 26. Of the 58 on Earth: 30 from the 4 mines on the registry. 24 from m04n and m05n, after decision 5, not settled. 4 from m06n, after decisions 7 and 9, assessed irrational. Likelihood of this result as seen at decision 7: 6%. That is 7% for 4 persons in the boat, by 80% for the ship without its pilot, the two taken as independent. It supposes the decision of the following pilot made.
+Totals. Decisions assessed: 10. Rational: 4. Irrational: 3. Not settled: 3. Cargo loaded: 38 lots. Delivered: 0. Boats lost: 3, 1 of them the following Lantern's. Persons at the 7 mines: 90. On Earth: 58. Dead: 6. Not recovered: 26. Of the 58 on Earth: 30 from the 4 crewed mines on the registry. 24 from m04n and m05n, after decision 5, not settled. 4 from m06n, after decisions 7 to 9: 7 and 9 assessed irrational, 8 not settled. Likelihood of this result as seen at decision 7: 6%. That is 7% for 4 persons in the boat, by 80% for the ship without its pilot, the two taken as independent. It supposes the decision of the following pilot made.
 
 The department had assumed that a pilot paid on the cargo keeps the cargo. Pilots woken to date: 2. Pilots who acted against their own commission: 2.
 
-With the pilot not woken the log has no decisions. Cargo delivered in full, 38 lots. Persons recovered: 0. Nothing made public. Likelihood: 99%. Carried to the Board memorandum, paragraph 8.
+With the pilot not woken the log has no decisions. Cargo delivered in full: 34 lots, with 4 used in transit. Persons recovered: 0. Nothing made public. Likelihood: 99%. Carried to the Board memorandum, paragraph 8.
 
 Circulation. Not for pilots. Not for the inquiry.
