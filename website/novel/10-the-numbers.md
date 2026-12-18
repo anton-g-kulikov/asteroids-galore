@@ -24,7 +24,11 @@ It was the second time he had told a boat to keep away. He had twenty people on 
 
 "A place on the rail, and a wormhole. The rail will be full, so the pilot must put off one of the ship's own boats, and spend light0re. Both are charged to the pilot's commission."
 
-I had been examined on that and had forgotten it. A boat lost on a rescue has no rule. A boat put off by a pilot's own order has one. It is in the Rules, in a section nobody reads twice, among the weights of the boats. I knew what a commission was for. I had come out for one.
+"Couldn't it send a boat out for us?"
+
+"No. It will be in reach of your call for a short time. That is time to take a boat in. It is not time to send one out and bring it back."
+
+I had been examined on the charge and had forgotten it. A boat lost on a rescue has no rule. A boat put off by a pilot's own order has one. It is in the Rules, in a section nobody reads twice, among the weights of the boats. I knew what a commission was for. I had come out for one.
 
 "Two days, in a lightboat."
 
@@ -142,7 +146,7 @@ I went forward. The walk was very short.
 
 I sat down. The grips were dead, with no boat out, but I put my hands on them anyway.
 
-The inquiry asked me why, across a table, and wrote down what I said. Robin asked me later, across another table, and I gave her a different answer. Neither was false. This is the one I had in that seat.
+The inquiry asked me why, across a table, and wrote down what I said. Robin asked me, across another table, and I gave her a different answer. Neither was false. This is the one I had in that seat.
 
 The boy did not decide it, though his mother deserved that he should. Nor did the twenty: I had left ten people on four moons by then, and I had no right to say now that people must not be left. What decided it was a thing Abel Tarrant had said. I had been spending their time since m00n. Every count the ship had given me, every dot, the fifty-four themselves, had been got in hours that those people made with their hands on a bar, without knowing whether anyone was using them. When they did learn that I was, the one thing they had said to me was *don't come*.
 

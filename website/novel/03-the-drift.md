@@ -64,7 +64,7 @@ I put the boat into it. I told myself that there was only one left, and that I w
 
 "Two more aboard," the ship said. "One signal still on m01n."
 
-He was standing at the lock, the door from the rail, when I got there. He must have been there since the boat went out. The two came through, a man and a woman in suits so grey with dust that the numbers hardly showed. He watched their hands come up to their helmets and the helmets come off.
+He was standing at the lock, the door from the rail, halfway down the crew deck, when I got there. He must have been there since the boat went out. The two came through, a man and a woman in suits so grey with dust that the numbers hardly showed. He watched their hands come up to their helmets and the helmets come off.
 
 He knew them, having worked across the seam from them. He took the woman by both arms. I thought it was an embrace until I heard him.
 
@@ -138,7 +138,7 @@ He was at the lock. It had not opened. There is no reason to open a lock on an e
 
 "You cold bitch."
 
-Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, then said his brother's name. I stayed for all of it. I did not tell him that I had been awake for two hours, or about the afternoon in the trainer, or that two is more than one.
+Somebody had hold of his arm: the woman from m00n, I think, and one of his own crew on the other side. He was not trying to get to me. He only stood there, with them holding him, and said it again, then said his brother's name. I stayed for all of it. I did not tell him that I had been awake for two hours, or about the afternoon in the trainer, or that two is more than one. He knew about rules of that kind. He had lived six years under the one that kept his brother on the other rig.
 
 When he had stopped I went forward.
 

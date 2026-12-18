@@ -128,7 +128,7 @@ A cradle is a shell, tilted back, lined with something that warms, with a lid th
 
 "You get in," she said, "and somebody else decides when you wake up."
 
-I did what the ship told me. It talked me through binding the lame man's ankle from the medical locker, patiently, three times over which way the strap went. I found blankets. A hot drink came out of the forward wall and tasted like... hot water. Nobody had told me that any of this was the pilot's work, and I do not think it was. But I had been awake an hour, after nearly three months asleep, and it was something to do with my hands that had no rocks in it.
+I did what the ship told me. I got a strap from the medical locker. It talked me through binding the lame man's ankle, patiently, three times over which way the strap went. I found blankets. A hot drink came out of the forward wall and tasted like... hot water. Nobody had told me that any of this was the pilot's work, and I do not think it was. But I had been awake an hour, after nearly three months asleep, and it was something to do with my hands that had no rocks in it.
 
 The old man had not lain down. He sat on the edge of his cradle with the drink, watching me get the strap wrong.
 

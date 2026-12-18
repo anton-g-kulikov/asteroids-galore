@@ -8,7 +8,7 @@ The second had one slow beat and two small fast ones, running ahead of it.
 
 I had six dots before I saw what I ought to have seen at once. When I saw it I all but put the boat into a rock. A suit sends at the pulse of whoever is in it. I had read that in the section on shift changes; it is how a ship tells a man asleep from a dead one. Nobody of eight or nine years old has the pulse of a miner.
 
-I flew the rest of that orbit as though the boat were made of glass, which did it no good at all: I lost a shield by being too careful. The wormhole came up. I had six in the boat, two of them children, six still out, and two shields. I let it go by. The seventh dot was a single ring out by itself, beating slow, and it cost me another shield. Twice, among the grey, I passed something small that shone as the boat's own lines shone. I went round both, as I went round everything. One shield. Seven. I took the wormhole the second time it came.
+I flew the rest of that orbit as though the boat were made of glass, which did it no good at all: I lost a shield by being too careful. The wormhole came up. I had six in the boat, three of them children, six still out, and two shields. I let it go by. The seventh dot was a single ring out by itself, beating slow, and it cost me another shield. Twice, among the grey, I passed something small that shone as the boat's own lines shone. I went round both, as I went round everything. One shield. Seven. I took the wormhole the second time it came.
 
 This time I meant to go aft. I was half out of the seat when a sound from the crew deck stopped me. I had not heard it since I left home, and had heard it for only nine days before that. A child was crying. Then another voice, a child's as well, told it to stop.
 

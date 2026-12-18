@@ -108,7 +108,7 @@ I put the boat into it with both hands.
 
 "Six left on m05n. Logged."
 
-It gave me all three, one after the other, then put the list back without being asked. There were thirty-four names on it, in two blocks, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
+It gave me all three, one after the other, then put the list back without being asked. There were two blocks of names on it, sixteen and eighteen, and by itself at the foot the name of 0842's brother. Twelve marks in the lower block. Six without.
 
 I worked it out. I could not have stopped myself. Eighteen people. Three trips. With four seats, twelve. With twelve seats, the first trip would have brought twelve and the second the other six, with no third trip to fly and nobody left behind. The boat that would have done it was going round m04n with three people in it, because of eight-tenths of a second.
 
