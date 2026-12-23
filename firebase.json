@@ -71,6 +71,13 @@
         "**/.*",
         "**/node_modules/**"
       ],
+      "redirects": [
+        {
+          "source": "/play",
+          "destination": "https://play.getlightboat.com",
+          "type": 302
+        }
+      ],
       "headers": [
         {
           "source": "**/*.@(html)",

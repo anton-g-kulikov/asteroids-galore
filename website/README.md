@@ -1,6 +1,6 @@
 # The website
 
-getlightboat.web.app: the title and three buttons, READ, LISTEN and PLAY. Built with Vite apart from the game (`vite.website.config.ts`, into `dist-website/`), and deployed with it as the `website` hosting target.
+getlightboat.com (also reachable at getlightboat.web.app; `www` redirects to it, and `/play` redirects to the game at play.getlightboat.com): the title and three buttons, READ, LISTEN and PLAY. Built with Vite apart from the game (`vite.website.config.ts`, into `dist-website/`), and deployed with it as the `website` hosting target.
 
 - `npm run dev:website` serves it locally; `npm run build` builds it together with the game.
 - **Listen** (`listen.html`, `listen.ts`) plays the game's own music engine and sound effects from `src/music` and `src/audio`.
