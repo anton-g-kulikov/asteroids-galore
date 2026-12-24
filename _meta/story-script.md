@@ -224,7 +224,7 @@ The Pilot chooses, here and after a second trip: back for the people still there
 > m06n? The ship says six mines. That would make seven.
 
 > **MINER 1263, m02n**
-> It won't be in your ship's books. They drilled m06n to the core for the last of the light0re, and the drill never shut down. Now it's pulling every moon in towards it.
+> It won't be in your ship's books. They drilled m06n to the core for the last of the light0re, but for some reason the drill never shut down. Now it's pulling every moon in towards it.
 
 > **LANTERN**
 > m06n is not in the registry. I have added it to the chart.
@@ -250,7 +250,7 @@ Until 2026-12-05 the Pilot ordered cargo cut into shields here. Recharging the s
 > The registry says m04n runs itself.
 
 > **MINER 2051, m03n**
-> The registry is wrong. They were never given numbers. They're on nobody's list.
+> The registry is wrong, because they were never given numbers. They're on nobody's list.
 
 > **LANTERN**
 > [N] aboard. [N] signals still on m03n.
@@ -444,7 +444,7 @@ A boat that misses the third is taken by the moon: [Lost at the Heart](#lost-at-
 A screen with no flying: the boat waits by the highway. The faint block comes first, as the boat leaves. It is the one under [Home](#home). Then the Captain's call:
 
 > **CAPTAIN**
-> Any Lantern. This is a lightboat off m06n, with people from the mine aboard. We are by the highway. Answer.
+> Lanterns on the highway. This is a lightboat off m06n, with people from the mine aboard. Answer.
 
 - *If nobody else is aboard,* "with people from the mine aboard" is "with its pilot aboard".
 
@@ -532,14 +532,18 @@ The Pilot chooses again. When nobody is left:
 The hint. Shown after the count at the stop after a first trip, when people are still on the moon, and before the Lantern's explanation of the choice where that is shown.
 
 > **LANTERN**
-> This ship does not stop. m0Xn will not stay in range for long.
+> This ship does not stop. m0Xn is out of range in [N] minutes.
+
+The `[N]` is the minutes until the moon is out of the Lantern's range, as the novel has them: `m00n` 82, `m01n` 33, `m02n` 31, `m03n` 44, `m04n` 38, `m05n` 35. The owner's decision of 2026-12-19: a computer gives exact numbers, not "for long". They are fixed, not a countdown.
 
 ### Before a third trip
 
 The warning. Shown after the count at the stop after a second trip, when people are still on the moon.
 
 > **LANTERN**
-> m0Xn is almost out of range. I can't keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back.
+> m0Xn is out of range in [N] minutes. I can't keep a wormhole open there after that. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can't bring it back.
+
+The `[N]` is fewer than before a second trip, because a trip has passed: `m00n` 30, `m01n` 13, `m02n` 12, `m03n` 27, `m04n` 14, `m05n` 17. The novel has `m01n`, `m03n`, `m04n` and `m05n`. `m03n` is 27, not 16, on the owner's yes of 2026-12-19: 16 made the second trip (a recharge and two orbits) take 28 minutes. The novel's chapter 5 then gives the pilot "up to twenty minutes or so" to decide: 27 less the one orbit the boat needs. Each moon has its own orbit time (the owner, 2026-12-19): about 9 minutes at `m01n`, 7 at `m03n`, 11 at `m04n` and 15 at `m05n` (the novel's chapter 9 has "ten minutes of the orbit still to fly"), and 8 to 9 at `m00n` and `m02n`. `m05n` was 29 and 11; an 11-minute warning couldn't cover the one orbit a last trip needs, so it is 35 and 17, the 18 minutes between them a recharge and the one-orbit second trip. The owner's decision of 2026-12-19, as for the hint.
 
 ### After a third trip
 

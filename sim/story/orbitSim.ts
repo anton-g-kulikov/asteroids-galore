@@ -36,6 +36,9 @@ function prng(seed: number) {
   return () => { rs = (rs + 0x6d2b79f5) >>> 0; let x = rs; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296 }
 }
 
+/** For proposals, from the environment: SEEN=1, the pilot steers for a way out only once it is on screen; LANE_FALL, m06n's lane drifting slower. */
+const SEEN = !!process.env.SEEN, LANE_FALL = Number(process.env.LANE_FALL) || 0
+
 /** One flight of the built game. */
 function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: number) {
   const lastTrip = t.oneWormhole                       // a moon's third trip: the pilot takes its one wormhole
@@ -54,13 +57,16 @@ function flight(t: ReturnType<typeof tripSetup>, sk: Skill, p: Pilot, seed: numb
     else if (frame % sk.react === 0) {
       const w = g.wormhole
       if (!leaving) g.wormhole = null                    // staying: the pilot pays the wormhole no mind
+      if (SEEN && w && w.y + w.r < 0) g.wormhole = null   // SEEN: the pilot knows of a way out only once it is on screen
       want = decide(g, sk, want)
       g.wormhole = w
       if (prnd() < sk.lapse) lapseLeft = sk.lapseFor
     }
     queue.push(want); const steer = queue.length > sk.delay ? queue.shift()! : 0
     const had = !!g.wormhole
+    const lane = g.wormhole?.lane ? g.wormhole : null, y0 = lane?.y ?? 0
     update(g, STEP, steer)
+    if (lane && g.wormhole === lane && LANE_FALL) lane.y = y0 + (lane.y - y0) * LANE_FALL / 0.75   // LANE_FALL: the lane drifts at this share of the scroll, not 0.75
     if (had && !g.wormhole && g.state === 'play' && !leaving) stays++
     frame++
   }

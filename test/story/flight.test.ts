@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { createGame } from '../../src/game/game'
 import { createRecords } from '../../src/game/records'
 import { orbitAt, startStoryTrip, storyTripResult, update } from '../../src/game/simulation'
-import { DILEMMA_EVERY, SPEED_GAIN, STEP, STORY_SPEED, STUCK_SECONDS, shieldDrops } from '../../src/game/tuning'
+import { DILEMMA_EVERY, ESCAPE_LEAD, SPEED_GAIN, STEP, STORY_SPEED, STUCK_SECONDS, shieldDrops } from '../../src/game/tuning'
 import type { Game } from '../../src/game/types'
 
 const records = () => { const r = createRecords(null); let saves = 0; return { r: Object.assign(r, { saveBest: () => { saves++; return false } }), saves: () => saves } }
@@ -312,4 +312,20 @@ test('STORY-F17 m06n: a window opens early once everyone the boat can reach is a
   expect(g.levelScore).toBeLessThan(2000)                            // before the lap's end
   expect([g.wormhole!.lane, g.story!.windows, g.story!.open]).toEqual([true, 1, true])
   expect(early(0).wormhole).toBeNull()                                // without escape windows, not full is not a way out
+})
+
+test('STORY-F18 m06n: the climb lane starts ESCAPE_LEAD seconds of its own drift above the field, the window and the call counted from then, so the call comes first and the lane about two seconds after', () => {
+  const { g } = m06({ target: 2000 })
+  fly(g, 2)
+  let opened = -1, inView = -1
+  for (let i = 0; i < 120 * 60 && inView < 0; i++) {
+    untouched(g); calm(g)
+    g.onboard = 2; g.story!.onMoon = 0; g.story!.waiting = 0
+    for (const a of g.asteroids) if (a.planet) a.people = 0
+    update(g, STEP, 0)
+    if (opened < 0 && g.wormhole) { opened = g.levelTime; expect([g.story!.windows, g.story!.open]).toEqual([1, true]) }
+    if (opened >= 0 && g.wormhole && g.wormhole.y + g.wormhole.r > 0) inView = g.levelTime
+  }
+  expect(inView - opened).toBeGreaterThan(ESCAPE_LEAD * 0.8)          // a little under, as the boat speeds up on the way
+  expect(inView - opened).toBeLessThan(ESCAPE_LEAD + 0.6)              // the last 30 above the edge, and the slow motion as it comes in
 })

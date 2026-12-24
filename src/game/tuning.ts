@@ -18,6 +18,8 @@ export const STORY_SPEED = { gain: 0.65 }
 export const STUCK_SECONDS = 5
 /** Story, m06n: the climb lane's width, an escape window's way out (the Designer's 100, 2026-12-12). It is taken when the boat's centre comes within half of it. */
 export const ESCAPE_LANE = 100
+/** Story, m06n: seconds of its own drift the climb lane starts above the field, so the miners' call and the Designer's marker on the top edge come first (the owner, 2026-12-19: "Make all four m06n fixes."). */
+export const ESCAPE_LEAD = 2
 
 export const LEVEL_MIN_TIME = 20     // seconds of dodging before a level can end
 export const LAST_LEVEL = 7          // the wormhole of this level is the way home

@@ -2,8 +2,8 @@ import { expect, test } from 'vitest'
 import { createGame } from '../../../src/game/game'
 import { createRecords } from '../../../src/game/records'
 import type { Game } from '../../../src/game/types'
-import { CALL_SHOWN, drawHud } from '../../../src/render/hud'
-import { drawClimbLane, drawHull } from '../../../src/render/sprites'
+import { CALL_BACKING, CALL_SHOWN, drawHud } from '../../../src/render/hud'
+import { drawClimbLane, drawHull, LANE_AHEAD_GONE } from '../../../src/render/sprites'
 import { devControlAt, devLayout, devPillRect, drawDevPanel, onDevPill } from '../../../src/render/story/dev'
 import { drawLantern, drawMark } from '../../../src/render/story/lantern'
 import { groupedXs, MARK } from '../../../src/render/story/look'
@@ -662,4 +662,53 @@ test('STORY-R38 the drift screen: no moon\'s name, the next ship\'s blocks set 1
   g.clock += 10
   const c = recorder(); drawStoryScreen(c.ctx, g, done)
   expect(c.texts()).toContain('TAP TO CONTINUE')
+})
+
+test('STORY-R39 the climb lane warns before it comes in: while its mouth is above the field its rails stand as stubs on the top edge where it will enter, gone once it is well in', () => {
+  const g = game({ state: 'play', time: 10, clock: 3 })
+  const stubs = (y: number): number => {
+    const a = recorder(); drawClimbLane(a.ctx, g, { x: 200, y, r: 50, lane: true })
+    return a.calls.filter(c => c.name === 'moveTo' && c.args[1] === 0 && (c.args[0] === 150 || c.args[0] === 250)).length
+  }
+  expect(stubs(-300)).toBe(2)            // far above the field: only the warning
+  expect(stubs(-80)).toBe(2)
+  expect(stubs(LANE_AHEAD_GONE + 10)).toBe(0)   // its mouth well into the field: the lane itself, no warning
+})
+
+test('STORY-R40 the miners\' call has only a faint backing, so the climb lane shows through it, and its letters are edged in black', () => {
+  const g = game({ state: 'play', time: 10 })
+  const flight = { moon: 'm06n', still: 3, aboard: 4, seats: 8, captainAboard: true, escape: { windows: 1, of: 3, missed: 0, open: true, sinceOpened: 1, call: { sender: 'MINER, m06n', lines: ['Go now.'] } } }
+  const a = recorder(); drawHud(a.ctx, g, { flight })
+  expect(CALL_BACKING).toBeLessThanOrEqual(0.3)
+  expect(a.calls.some(c => c.name === 'strokeText' && c.args[0] === 'Go now.' && c.strokeStyle === '#000000')).toBe(true)
+})
+
+test('STORY-R41 the drift says TAP under a block that is fully typed and waits for a tap, not while it types, and not once everything is shown', () => {
+  const g = game({ clock: 1 })
+  const tx = (typed: number): TransmissionView => ({ sender: 'CAPTAIN', voice: 'pilot', faint: false, lines: ['We answer.'], typed })
+  const v = (typed: number, all: boolean) => screen({ chain: null, title: 'm06n', transmissions: [tx(typed)], tapToContinue: all, drift: { window: 1, pickedUp: true, boat: 2, aboard: 4 } })
+  const tap = (s: StoryScreenView): boolean => { const a = recorder(); drawStoryScreen(a.ctx, g, s); return a.texts().includes('TAP ▸') }
+  expect(tap(v(10, false))).toBe(true)
+  expect(tap(v(4, false))).toBe(false)
+  expect(tap(v(10, true))).toBe(false)
+})
+
+test('STORY-R42 the next Lantern on the drift comes home full, its people drawn in its places, not empty with its ore', () => {
+  const g = game({ clock: 1 })
+  const tx = (sender: string): TransmissionView => ({ sender, voice: 'pilot', faint: false, lines: ['Lightboat.'], typed: 10, next: true })
+  const v = screen({ chain: null, title: 'm06n', transmissions: [tx('MINER'), tx('CAPTAIN'), tx('LANTERN'), tx('PILOT')], drift: { window: 1, pickedUp: true, boat: 2, aboard: 4 } })
+  const a = recorder(); drawStoryScreen(a.ctx, g, v)
+  const green = a.calls.filter(c => c.name === 'fill' && c.fillStyle === '#5dffa0').length
+  expect(green).toBeGreaterThanOrEqual(70)
+})
+
+test('STORY-R43 while the climb lane is still above the field, its mark on the arc stands lit at the lap\'s end, not past the arc\'s end unseen', () => {
+  const g = game({ state: 'play', time: 10 })
+  g.wormhole = { x: 200, y: -300, r: 50, lane: true }
+  const esc = { windows: 1, of: 3, missed: 0, open: true, sinceOpened: 0.5, call: null }
+  const a = recorder(); drawOrbit(a.ctx, g, orbit({ at: 0.99, laps: 1, sinceLap: 0.5 }), esc)
+  const end = orbitPoint(g, LAP_END)
+  const at = a.calls.filter(c => c.name === 'translate').map(c => c.args)
+  expect(at).toContainEqual([end.x, end.y])
+  expect(a.calls.filter(c => c.name === 'stroke' && c.strokeStyle === '#b48cff').length).toBe(4)   // the rails and three chevrons
 })

@@ -170,6 +170,7 @@ export function drawWormhole(ctx: CanvasRenderingContext2D, g: Game, w: Wormhole
 export function drawClimbLane(ctx: CanvasRenderingContext2D, g: Game, w: Wormhole): void {
   const { U, clock } = g
   const mouth = w.y + w.r, top = -20 * U, half = w.r
+  laneAhead(ctx, g, w)
   if (mouth < top) return
   ctx.save()
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'
@@ -188,6 +189,31 @@ export function drawClimbLane(ctx: CanvasRenderingContext2D, g: Game, w: Wormhol
     ctx.globalAlpha = 0.85 * Math.max(0, Math.min(1, (from - y) / (90 * U)))
     ctx.beginPath(); ctx.moveTo(w.x - 13 * U, y + 7 * U); ctx.lineTo(w.x, y - 6 * U); ctx.lineTo(w.x + 13 * U, y + 7 * U); ctx.stroke()
   }
+  glow(ctx)
+  ctx.restore()
+}
+
+/** How far into the field the lane's mouth has come when its warning on the top edge has gone, in field units. */
+export const LANE_AHEAD_GONE = 90
+
+/**
+ * The lane's warning (the Producer's playtest, 2026-12-16: it came in with no warning, under the miners' call): while its
+ * mouth is above the field or just in, the lane's two rails stand as short stubs on the top edge where it will come in, with a
+ * pulsing bar between them, fading as the lane itself comes into view.
+ */
+function laneAhead(ctx: CanvasRenderingContext2D, g: Game, w: Wormhole): void {
+  const { U, clock } = g
+  const a = clamp01((LANE_AHEAD_GONE * U - (w.y + w.r)) / (40 * U))
+  if (a <= 0) return
+  const half = w.r, pulse = 0.55 + 0.45 * Math.sin(clock * Math.PI * 5)
+  ctx.save()
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#b48cff'; glow(ctx, '#b48cff', 10 * U)
+  ctx.globalAlpha = a
+  ctx.lineWidth = 3 * U
+  ctx.beginPath(); ctx.moveTo(w.x - half, 0); ctx.lineTo(w.x - half, 30 * U); ctx.moveTo(w.x + half, 0); ctx.lineTo(w.x + half, 30 * U); ctx.stroke()
+  ctx.globalAlpha = a * pulse
+  ctx.lineWidth = 4 * U
+  ctx.beginPath(); ctx.moveTo(w.x - half + 6 * U, 2 * U); ctx.lineTo(w.x + half - 6 * U, 2 * U); ctx.stroke()
   glow(ctx)
   ctx.restore()
 }

@@ -19,7 +19,7 @@ import type { Store } from './story/progress'
 import { shareIdFromPath, shareMessage, shareResult, shareUrl } from './cloud/share'
 import { createDebugHook } from './debugHook'
 import { createGame, fit } from './game/game'
-import { createInput } from './game/input'
+import { createInput, keyName, keySide } from './game/input'
 import { createRecords, type RecordStore } from './game/records'
 import { runSummary, type RunResult } from './game/runSummary'
 import { chooseSide, tryStart, update } from './game/simulation'
@@ -228,19 +228,16 @@ window.addEventListener('contextmenu', e => e.preventDefault())
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false })
 document.addEventListener('gesturestart', e => e.preventDefault())
 
-const sideOf = (key: string) =>
-  key === 'ArrowLeft' || key === 'a' || key === 'A' ? 'left' :
-  key === 'ArrowRight' || key === 'd' || key === 'D' ? 'right' : null
-
 window.addEventListener('keydown', e => {
+  const key = keyName(e)
   sound.unlock()
   loadMusic()
   fullscreen.tap()
-  if (e.key === 'm' || e.key === 'M') { if (!e.repeat) sound.toggleMute(); return }   // the sound effects
-  if (e.key === 'n' || e.key === 'N') { if (!e.repeat) music.press(game); return }   // the music: on the start screen, the drone
-  if (storyMode.key(e.key, true, e.repeat)) { e.preventDefault(); return }
+  if (key === 'm' || key === 'M') { if (!e.repeat) sound.toggleMute(); return }   // the sound effects
+  if (key === 'n' || key === 'N') { if (!e.repeat) music.press(game); return }   // the music: on the start screen, the drone
+  if (storyMode.key(key, true, e.repeat)) { e.preventDefault(); return }
   if (e.key === 'Escape') { closeBoard(); return }
-  const side = sideOf(e.key)
+  const side = keySide(key)
   if (side) { input.key(side, true); if (!e.repeat) chooseSide(game, side === 'left' ? -1 : 1) }
   else if (e.key === ' ' || e.key === 'Enter') { if (!e.repeat && !closeBoard()) tryStart(game) }   // closing the leaderboard is not a restart
   else return
@@ -248,8 +245,9 @@ window.addEventListener('keydown', e => {
   if (!e.repeat && game.state === 'menu') tryStart(game)   // a steering key also starts the first run
 })
 window.addEventListener('keyup', e => {
-  storyMode.key(e.key, false, false)
-  const side = sideOf(e.key)
+  const key = keyName(e)
+  storyMode.key(key, false, false)
+  const side = keySide(key)
   if (side) input.key(side, false)
 })
 

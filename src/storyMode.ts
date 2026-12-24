@@ -3,6 +3,7 @@
 
 import type { StoryFlightEnd } from './story/flightRecord'
 import { setState } from './game/game'
+import { keySide } from './game/input'
 import { orbitAt, startStoryTrip, storyTripResult } from './game/simulation'
 import type { Game } from './game/types'
 import { choiceSideAt, devControlAt, drawBackdrop, drawDevPanel, drawDevPill, drawManifest, drawStoryPicker, drawStoryScreen, onDevPill, startEntryAt, storyCardAt, storyRechargeAt, type DevControlId } from './render/story'
@@ -176,7 +177,7 @@ export function createStoryMode(o: { game: Game; store: Store | null; search: st
     },
     pointerUp() { story?.release(); versionHeld = -1 },
     key(key, down, repeat) {
-      const side = key === 'ArrowLeft' || key === 'a' || key === 'A' ? 'left' : key === 'ArrowRight' || key === 'd' || key === 'D' ? 'right' : null
+      const side = keySide(key)
       if (story) {
         if (panel) return true
         if (story.mode === 'flight') return false

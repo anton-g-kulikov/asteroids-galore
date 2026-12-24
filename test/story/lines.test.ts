@@ -61,13 +61,13 @@ describe('what each screen says', () => {
   test('STORY-L04 the first stop with someone aboard: the miner and the Pilot, the count, the Lantern on going back once; m01n named', () => {
     const r = show(trip(begin(), 4), stop)
     expect(senders(r.sc)).toEqual(['MINER 0117, m00n', 'PILOT', 'MINER 0117, m00n', 'LANTERN', 'LANTERN', 'LANTERN'])
-    expect(said(r.sc)).toContain('2 signals still on m00n. | LANTERN | This ship does not stop. m00n will not stay in range for long. | LANTERN | You can send the boat back')   // the hint before a second trip, before the choice is explained
+    expect(said(r.sc)).toContain('2 signals still on m00n. | LANTERN | This ship does not stop. m00n is out of range in 82 minutes. | LANTERN | You can send the boat back')   // the hint before a second trip, before the choice is explained
     expect(said(r.sc)).toContain('4 aboard. 2 signals still on m00n.')
     expect(said(r.sc)).toContain('The decision is yours, Pilot.')
     expect([r.s.named, r.s.spoke[0], r.s.goingBackTold]).toEqual([[0, 1], true, true])
     expect(said(r.sc)).not.toMatch(/\[N\]|\[CALLSIGN\]|m0Xn/)
     const back = show(trip(go(goBack(r.s)), 1), stop)                // a return: the count, and no explaining again
-    expect(said(back.sc)).toBe('LANTERN | 1 more aboard. 1 signal still on m00n. | LANTERN | m00n is almost out of range. I can\'t keep a wormhole open there much longer. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can\'t bring it back.')   // one, in the script's words; the warning before the third
+    expect(said(back.sc)).toBe('LANTERN | 1 more aboard. 1 signal still on m00n. | LANTERN | m00n is out of range in 30 minutes. I can\'t keep a wormhole open there after that. If the boat goes back, I can open one more, at the end of its first orbit. If it misses that one, I can\'t bring it back.')   // one, in the script's words; the warning before the third
     expect(said(show(trip(go(goBack(back.s)), 1), stop).sc)).toBe('LANTERN | 1 more aboard. No signals left on m00n.')
     const all = show(trip(begin(), 6), stop)                         // everyone out at once: no choice, so nothing on going back
     expect(said(all.sc)).toContain('6 aboard. No signals left on m00n.')
@@ -76,7 +76,7 @@ describe('what each screen says', () => {
 
   test('STORY-L05 nobody aboard: "Boat back. No one aboard."; leaving, what is left is logged and the Lantern names m01n in the miner\'s place', () => {
     const r = show(trip(begin(), 0), stop)
-    expect(said(r.sc)).toMatch(/^LANTERN \| Boat back\. No one aboard\. \| LANTERN \| This ship does not stop\. m00n will not stay in range for long\. \| LANTERN \| You can send the boat back/)
+    expect(said(r.sc)).toMatch(/^LANTERN \| Boat back\. No one aboard\. \| LANTERN \| This ship does not stop\. m00n is out of range in 82 minutes\. \| LANTERN \| You can send the boat back/)
     expect(r.s.named).toEqual([0])
     const l = show(goOn(r.s), leaving)
     expect(said(l.sc)).toMatch(/^LANTERN \| 6 left on m00n\. Logged\. \| LANTERN \| New signals from m01n\. \| LANTERN \| m01n is in range\./)
@@ -239,12 +239,12 @@ describe('the endings, on cards', () => {
     const up = drift({ ...at6, saved: [0, 0, 0, 0, 0, 0, 5], escape: { window: 1, pickedUp: true } }, CALL)
     expect(up.transmissions.map(t => [t.sender, t.faint, !!t.next])).toEqual([['MINER, m06n', true, false], ['CAPTAIN', false, false],
       ['LANTERN', false, true], ['PILOT', false, true], ['CAPTAIN', false, false], ['PILOT', false, true]])
-    expect(said(up)).toMatch(/^MINER, m06n \| Go\. We'll hold it until you're clear\. \| CAPTAIN \| Any Lantern\. This is a lightboat off m06n, with people from the mine aboard\./)
+    expect(said(up)).toMatch(/^MINER, m06n \| Go\. We'll hold it until you're clear\. \| CAPTAIN \| Lanterns on the highway\. This is a lightboat off m06n, with people from the mine aboard\. Answer\./)
     expect(said(up)).toMatch(/We answer\. Cast off a boat\.$/)
     const none = drift({ ...at6, dead: [0, 0, 0, 0, 0, 0, 5], escape: { window: 3, pickedUp: false } }, CALL)
     expect(none.transmissions.map(t => t.sender)).toEqual(['MINER, m06n', 'CAPTAIN'])           // No answer: nothing more is said
     const alone = said(drift({ ...at6, escape: { window: 2, pickedUp: false } }, CALL))
-    expect(alone).toBe('MINER, m06n | You came. Nobody else did. | CAPTAIN | Any Lantern. This is a lightboat off m06n, with its pilot aboard. We are by the highway. Answer.')
+    expect(alone).toBe('MINER, m06n | You came. Nobody else did. | CAPTAIN | Lanterns on the highway. This is a lightboat off m06n, with its pilot aboard. Answer.')
   })
 })
 

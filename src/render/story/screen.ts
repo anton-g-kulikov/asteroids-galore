@@ -240,7 +240,7 @@ export function drawChoice(ctx: CanvasRenderingContext2D, g: Game, v: ChoiceView
 export const HIGHWAY_Y = 530
 /** The boat's call reaches `CALL_R` round it: the later the window, the further from the highway, and the shorter the stretch it lights. */
 export const CALL_R = 76
-export const DRIFT_DEPTH = [30, 46, 60]
+export const DRIFT_DEPTH = [40, 54, 68]
 /** Where the call meets the highway, in field units from the left: the stretch a passing *Lantern* can hear it on. */
 export function reachOf(window: number): { depth: number; x0: number; x1: number } {
   const depth = DRIFT_DEPTH[Math.min(3, Math.max(1, window)) - 1], h = Math.sqrt(CALL_R * CALL_R - depth * depth)
@@ -284,7 +284,13 @@ export function driftAt(d: { window: number; pickedUp: boolean }, shown: number,
 /** The drift's last block typed out: when, by the game's clock. The one thing the drawing keeps, so the end of the picture can play out. */
 let driftDone: { at: number } | null = null
 
-function drawHighway(ctx: CanvasRenderingContext2D, g: Game, window: number, lit: number, label: number): void {
+/** The next Lantern on the drift: drawn at 0.2 of its size, with its pilot's ring 27 round it, so it passes over the stretch without
+ * covering the boat (the Producer's playtest, 2026-12-16: midway it sat on the bracket and the boat). */
+const NEXT_SCALE = 0.2, NEXT_RING = 27
+/** The next Lantern's people: full, as a Lantern coming home is (70, after its ore is dropped). */
+const NEXT_ABOARD = 70
+
+function drawHighway(ctx: CanvasRenderingContext2D, g: Game, window: number, lit: number, passing: boolean): void {
   const { W, U } = g, y = HIGHWAY_Y * U, r = reachOf(window)
   ctx.save(); ctx.lineCap = 'round'
   ctx.strokeStyle = 'rgba(143,196,204,.32)'; ctx.lineWidth = U
@@ -295,15 +301,15 @@ function drawHighway(ctx: CanvasRenderingContext2D, g: Game, window: number, lit
   text(ctx, 'HIGHWAY · TO EARTH', 14, y - 16 * U, 10 * U, 'rgba(143,196,204,.6)', 'left', 700)
   if (lit > 0) {
     // the stretch the call reaches, lit in the call's green
-    ctx.globalAlpha = lit
+    // while the next Lantern passes, the stretch steps back under it and its label gives way to the Lantern's ring
+    ctx.globalAlpha = lit * (passing ? 0.45 : 1)
     ctx.fillStyle = 'rgba(93,255,160,.12)'; ctx.fillRect(r.x0 * U, y - 6 * U, (r.x1 - r.x0) * U, 12 * U)
     ctx.strokeStyle = GREEN; ctx.lineWidth = 2 * U; glow(ctx, GREEN, 8 * U)
     ctx.beginPath()
     ctx.moveTo(r.x0 * U, y - 6 * U); ctx.lineTo(r.x1 * U, y - 6 * U); ctx.moveTo(r.x0 * U, y + 6 * U); ctx.lineTo(r.x1 * U, y + 6 * U)
     ctx.moveTo(r.x0 * U, y - 10 * U); ctx.lineTo(r.x0 * U, y + 10 * U); ctx.moveTo(r.x1 * U, y - 10 * U); ctx.lineTo(r.x1 * U, y + 10 * U)
     ctx.stroke(); glow(ctx)
-    ctx.globalAlpha = lit * label
-    if (label > 0) text(ctx, 'IN REACH', (r.x0 + r.x1) / 2 * U, y - 16 * U, 10 * U, GREEN, 'center', 700)
+    if (!passing) text(ctx, 'IN REACH', (r.x0 + r.x1) / 2 * U, y - 16 * U, 10 * U, GREEN, 'center', 700)
   }
   ctx.restore()
 }
@@ -321,7 +327,7 @@ function drawDrift(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView, d
   const p = driftAt(d, v.transmissions.length, frac, driftDone ? g.clock - driftDone.at : null)
   const r = reachOf(d.window), bx = 200 * U, by = (HIGHWAY_Y + r.depth) * U
 
-  drawHighway(ctx, g, d.window, p.lit, p.lantern === null ? 1 : 0)   // the label gives way to the next Lantern's ring
+  drawHighway(ctx, g, d.window, p.lit, p.lantern !== null)
   // the call: the dashed ring and a pulse, while the boat is still calling
   if (p.lit > 0) {
     ctx.save()
@@ -346,15 +352,17 @@ function drawDrift(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView, d
   // the next Lantern on the highway, small, nose to Earth, with its pilot's ring
   if (p.lantern !== null && p.lantern < 460) {
     const lx = p.lantern * U, ly = HIGHWAY_Y * U
-    ctx.save(); ctx.translate(lx, ly); ctx.rotate(Math.PI / 2); ctx.scale(0.26, 0.26)
-    drawLantern(ctx, g, { aboard: 0, room: 36, oreAboard: true, boats: ['ready', 'ready', 'ready'] }, 0, -LANTERN_HEIGHT / 2 * U)
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(Math.PI / 2); ctx.scale(NEXT_SCALE, NEXT_SCALE)
+    // homeward, as ours was to be: its ore dropped but for the bay it needs to get home, and full (the owner, 2026-12-19: "the
+    // second Lantern is empty, only holds ore"). Its three boats are on its rail: there is no place for ours.
+    drawLantern(ctx, g, { aboard: NEXT_ABOARD, room: NEXT_ABOARD, oreAboard: false, boats: ['ready', 'ready', 'ready'] }, 0, -LANTERN_HEIGHT / 2 * U)
     ctx.restore()
     if (p.ring > 0) {
       ctx.save()
-      ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 2 * U; ctx.beginPath(); ctx.arc(lx, ly, 34 * U, 0, TAU); ctx.stroke()
+      ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 2 * U; ctx.beginPath(); ctx.arc(lx, ly, NEXT_RING * U, 0, TAU); ctx.stroke()
       const col = p.yes ? GREEN : LINE
       ctx.strokeStyle = col; ctx.lineWidth = 3.5 * U; ctx.lineCap = 'round'; glow(ctx, col, 10 * U)
-      ctx.beginPath(); ctx.arc(lx, ly, 34 * U, -Math.PI / 2, -Math.PI / 2 + TAU * p.ring); ctx.stroke()
+      ctx.beginPath(); ctx.arc(lx, ly, NEXT_RING * U, -Math.PI / 2, -Math.PI / 2 + TAU * p.ring); ctx.stroke()
       ctx.restore()
     }
   }
@@ -419,7 +427,14 @@ export function drawStoryScreen(ctx: CanvasRenderingContext2D, g: Game, v: Story
 function drawDriftScreen(ctx: CanvasRenderingContext2D, g: Game, v: StoryScreenView, d: NonNullable<StoryScreenView['drift']>): void {
   const { W, U } = g
   if (v.chain) drawChain(ctx, g, v.chain, 58 * U)
-  drawStack(ctx, g, v.transmissions, 100 * U, (HIGHWAY_Y - 32) * U, DRIFT_GAP)
+  const below = drawStack(ctx, g, v.transmissions, 100 * U, (HIGHWAY_Y - 32) * U, DRIFT_GAP)
+  // between blocks, a block fully typed waits for a tap: say so under it (the Producer's playtest, 2026-12-16: nothing did)
+  const last = v.transmissions[v.transmissions.length - 1]
+  if (last && !v.tapToContinue && !v.choice && last.typed >= transmissionLength(last)) {
+    ctx.globalAlpha = 0.45 + 0.35 * Math.sin(g.stateTime * 4)
+    text(ctx, 'TAP ▸', W - TEXT_X, below - (DRIFT_GAP - 8) * U, 11 * U, '#ffffff', 'right', 700)
+    ctx.globalAlpha = 1
+  }
   const done = drawDrift(ctx, g, v, d)
   if (v.tapToContinue && done) {
     ctx.globalAlpha = 0.6 + 0.4 * Math.sin(g.stateTime * 4)

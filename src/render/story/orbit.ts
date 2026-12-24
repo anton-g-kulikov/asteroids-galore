@@ -186,8 +186,11 @@ export function drawOrbit(ctx: CanvasRenderingContext2D, g: Game, v: OrbitView, 
   if (escape) {
     // m06n: the lane's mark, at the lap's end until a lane is in the field, then where its lane is, as a ring would be
     const left = Math.max(0, escape.of - escape.missed)
-    if (worm && g.wormhole?.lane) laneMark(ctx, g, worm.t, wormholeLight(worm.t, boat) * worm.alpha, left, escape.of)
-    else laneMark(ctx, g, LAP_END, laneRest(boat), left, escape.of)
+    // while the lane is still above the field (its lead, the Engineer's ESCAPE_LEAD) the mark stands lit at the lap's end, as
+    // the window is open; it moves only once the lane is in view, as a ring does (else it would sit past the arc's end, unseen)
+    const lane = g.wormhole?.lane ? g.wormhole : null
+    if (worm && lane && lane.y + lane.r >= 0) laneMark(ctx, g, worm.t, wormholeLight(worm.t, boat) * worm.alpha, left, escape.of)
+    else laneMark(ctx, g, LAP_END, lane ? 1 : laneRest(boat), left, escape.of)
   } else if (worm) ring(ctx, g, worm.t, wormholeLight(worm.t, boat) * worm.alpha)
 
   // the boat: an open chevron, ">", pointing the way it flies (the owner: "use only > shape, just not the

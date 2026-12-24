@@ -3,7 +3,7 @@
 // Each screen also reports what it did: the moons its lines named, and who has now spoken.
 
 import scriptText from '../../_meta/story-script.md?raw'
-import { HELD_THE_DRILL, MAX_TRIPS, MOON_PEOPLE, ROOM, ROOM_WITH_ORE } from './numbers'
+import { HELD_THE_DRILL, MAX_TRIPS, MOON_PEOPLE, OUT_OF_RANGE_MINUTES, OUT_OF_RANGE_MINUTES_LATER, ROOM, ROOM_WITH_ORE } from './numbers'
 import { HEADING, parseCountWords, parseScript, parseStandIns, type CountWords, type ScriptBlock } from './scriptParse'
 import { isCaptain, lanternAboard, oreToSpare, readyBoats, still, type Ending, type Heard, type StoryState } from './story'
 import type { MoonIndex, Voice } from './view'
@@ -169,7 +169,9 @@ export function stop(s: StoryState, callsign: string): Screen {
     txs.push(st > 0 ? fill(more, s, callsign, [lt.picked, st]) : fill(empty, s, callsign, [lt.picked]))
   }
   // the three trips a moon allows (the owner, 2026-12-05): a hint before the second, a warning before the third, and no fourth
-  if (st > 0) txs.push(fill(blocks(ANY_MOON, ['Before a second trip', 'Before a third trip', 'After a third trip'][Math.min(s.trips, MAX_TRIPS) - 1])[0], s, callsign))
+  // the hint before a second trip gives the minutes until the moon is out of range, where the script has a count for them
+  const turn = Math.min(s.trips, MAX_TRIPS) - 1
+  if (st > 0) txs.push(fill(blocks(ANY_MOON, ['Before a second trip', 'Before a third trip', 'After a third trip'][turn])[0], s, callsign, turn < 2 ? [[OUT_OF_RANGE_MINUTES, OUT_OF_RANGE_MINUTES_LATER][turn][Math.min(s.moon, 5)]] : []))
   // the Lantern explains going back once, at the first stop where the choice is put
   if (st > 0 && s.trips < MAX_TRIPS && !s.goingBackTold) { txs.push(fill(explain, s, callsign)); h.goingBackTold = true }
   return screen(txs, h)

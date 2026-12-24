@@ -61,3 +61,12 @@ export const storyStartSpeed = (level: number): number => startSpeed(level === 5
 
 /** A story mission's target in parsecs: arcade's, but mission 06's own. */
 export const storyTarget = (level: number): number => level === 7 ? M06_TARGET : levelTarget(level)
+
+/**
+ * Minutes until each moon m00n to m05n is out of the Lantern's range, as the hint before a second trip says them (the novel's
+ * numbers; the owner, 2026-12-19: exact numbers every time, not "for long"). Fixed, said as the ship knows them, not a clock.
+ */
+export const OUT_OF_RANGE_MINUTES = [82, 33, 31, 44, 38, 35]
+
+/** The same, as the warning before a third trip says them: fewer, because a trip has passed (m03n's 27 leaves the novel's "up to twenty minutes or so" to decide, less the one orbit the boat needs). */
+export const OUT_OF_RANGE_MINUTES_LATER = [30, 13, 12, 27, 14, 17]

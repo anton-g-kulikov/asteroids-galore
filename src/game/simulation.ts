@@ -7,7 +7,7 @@ import { missionSoFar, scoreOf } from './score'
 import { spawnAsteroid, spawnChoice, spawnDilemma, spawnDrop, spawnRescue } from './spawn'
 import {
   CHOICE_EVERY, DILEMMA_EVERY, LAUNCH_TIME, DROPS_WITHIN, FIRST_RESCUE, GRACE, LAST_LEVEL, LEVEL_MIN_TIME, MAX_SHIELDS, SEAT_WAIT, SHIELDS,
-  SLOW_TIME, WELL_PULL, WELL_TIME, WORM_WAITS,
+  SLOW_TIME, WELL_PULL, WELL_TIME, WORM_WAITS, ESCAPE_LEAD,
   ESCAPE_LANE, STORY_SPEED, STUCK_SECONDS, handling, levelTarget, rescueGap, shieldDrops, shipRadius, speedAt, startSpeed,
 } from './tuning'
 import type { Asteroid, Game, StoryFlight } from './types'
@@ -436,8 +436,8 @@ function openWormhole(g: Game): void {
   g.wormCount++
   emit(g, { kind: 'wormhole' })
   if (g.story && g.story.escapeWindows > 0) {                  // m06n: a climb lane, alone (no shield beside it)
-    const half = ESCAPE_LANE / 2 * U
-    g.wormhole = { x: rand(W * 0.2, W * 0.8), y: -half - 30 * U, r: half, lane: true }
+    const half = ESCAPE_LANE / 2 * U, drift = g.H * 0.34 * g.speed * 0.75   // the lane's own drift, as the scroll moves it (below)
+    g.wormhole = { x: rand(W * 0.2, W * 0.8), y: -half - 30 * U - ESCAPE_LEAD * drift, r: half, lane: true }   // ESCAPE_LEAD seconds above the field
     g.story.windows++; g.story.open = true
   } else if (g.level < LAST_LEVEL) g.wormhole = { x: rand(W * 0.2, W * 0.8), y, r }
   else {

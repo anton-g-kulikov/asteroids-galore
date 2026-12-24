@@ -72,11 +72,14 @@ function drawStoryCounters(ctx: CanvasRenderingContext2D, g: Game, top: number, 
 /** How long the miners' call at an escape window stands in flight, in seconds, with its fade in and out. */
 export const CALL_SHOWN = 3.5
 const CALL_IN = 0.3, CALL_OUT = 0.5
+/** How dark the call's backing is: faint, so the climb lane shows through it. */
+export const CALL_BACKING = 0.3
 
 /**
  * The miners' call at m06n's escape window: the only words the game shows in flight. The sender in the miners' yellow and the
- * line in white, wrapped to 38, centred under the HUD on a dark backing so it reads over the field, for CALL_SHOWN seconds from
- * the window opening.
+ * line in white, wrapped to 38, centred under the HUD, for CALL_SHOWN seconds from the window opening. Its backing is faint and its
+ * letters are edged in black, so it reads over the field and the climb lane always shows through it (the Producer's playtest,
+ * 2026-12-16: a dark box hid the lane as it came in).
  */
 function drawFlightCall(ctx: CanvasRenderingContext2D, g: Game, call: { sender: string; lines: string[] }, since: number): void {
   const a = Math.max(0, Math.min(1, since / CALL_IN, (CALL_SHOWN - since) / CALL_OUT))
@@ -86,11 +89,16 @@ function drawFlightCall(ctx: CanvasRenderingContext2D, g: Game, call: { sender: 
   ctx.save()
   ctx.font = `600 ${Math.round(14 * U)}px ${FONT}`
   const w = Math.max(120 * U, ...rows.map(r => ctx.measureText(r).width)) + 28 * U, h = (30 + rows.length * 19) * U, y = 92 * U
-  ctx.globalAlpha = a * 0.8; ctx.fillStyle = '#000000'
+  ctx.globalAlpha = a * CALL_BACKING; ctx.fillStyle = '#000000'
   ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, y, w, h, 10 * U); ctx.fill()
   ctx.globalAlpha = a
-  text(ctx, call.sender, W / 2, y + 17 * U, 11 * U, VOICE.miner, 'center', 700)
-  rows.forEach((r, i) => text(ctx, r, W / 2, y + (37 + i * 19) * U, 14 * U, 'rgba(255,255,255,.92)', 'center', 600))
+  const edged = (str: string, ty: number, size: number, colour: string, weight: number): void => {
+    ctx.font = `${weight} ${Math.round(size)}px ${FONT}`; ctx.textAlign = 'center'
+    ctx.lineJoin = 'round'; ctx.lineWidth = 4 * U; ctx.strokeStyle = '#000000'; ctx.strokeText(str, W / 2, ty)
+    text(ctx, str, W / 2, ty, size, colour, 'center', weight)
+  }
+  edged(call.sender, y + 17 * U, 11 * U, VOICE.miner, 700)
+  rows.forEach((r, i) => edged(r, y + (37 + i * 19) * U, 14 * U, 'rgba(255,255,255,.92)', 600))
   ctx.restore()
 }
 
