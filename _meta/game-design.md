@@ -1353,7 +1353,7 @@ The Engineer's tests are STORY-09, STORY-F12 and STORY-D05. The headless figures
   - Knowing the rules, the Producer missed all three windows on a first flight.
   - Smaller points: the drift screen waits for a tap after each block without saying so, and the next ship crosses the `IN REACH` bracket and the boat midway.
   - Proposals are the Designer's and the Engineer's to bring to the owner.
-- **The call's opening.** The owner chose "Lanterns on the highway" in place of "Any Lantern". The Writer has it in the script's doc as a suggestion, with " We are by the highway." cut, waiting for the owner.
+- **The call's opening.** The owner chose "Lanterns on the highway" in place of "Any Lantern", with " We are by the highway." cut. The owner accepted the Writer's line, and it is live in 0.8.1.
 
 ### The Engineer's proposal for the orbit (2026-11-22)
 
